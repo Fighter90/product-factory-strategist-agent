@@ -148,3 +148,20 @@
 {"ts": "2026-12-06T10:08:47+00:00", "kind": "action", "msg": "Собран outputs/SIX_PAGER_EN.md (меморандум Amazon/Авито, ГОСТ 7.32) и пакет данных six_pager_pack", "tool": "pfs export --six-pager"}
 {"ts": "2026-12-06T10:08:48+00:00", "kind": "action", "msg": "Собран outputs/presentations/deck.html", "tool": "pfs export --deck"}
 {"ts": "2026-12-06T10:08:48+00:00", "kind": "action", "msg": "Собран финальный пакет: unit_economics.xlsx, growth_model.xlsx, cohort_retention.xlsx, market_sizing.xlsx, REPORT.md, SIX_PAGER.md, REPORT.docx, SIX_PAGER.docx, SIX_PAGER_EN.md, SIX_PAGER_EN.docx, SIX_PAGER.pdf, deck.html", "tool": "pfs finish"}
+{"ts": "2026-12-06T18:18:33+00:00", "kind": "action", "msg": "Собран outputs/SIX_PAGER.md (6 Pager Gate 1) и пакет данных six_pager_pack", "tool": "pfs export --six-pager"}
+{"ts": "2026-12-06T18:18:33+00:00", "kind": "action", "msg": "Роудмап: outputs/roadmap-детская-онлайн-школа-программирования-рост-2027.xlsx (проектов: 4, фич: 12; источник: 04_product_strategy.md)", "tool": "pfs roadmap"}
+{"ts": "2026-12-06T18:21:01+00:00", "kind": "action", "msg": "Собран outputs/SIX_PAGER_EN.md (6 Pager Gate 1) и пакет данных six_pager_pack", "tool": "pfs export --six-pager"}
+{"ts": "2026-12-06T18:22:17+00:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/unit_economics.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-06T18:22:17+00:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/growth_model.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-06T18:22:17+00:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/cohort_retention.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-06T18:22:17+00:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/market_sizing.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-06T18:22:17+00:00", "kind": "action", "msg": "Собран outputs/REPORT.md", "tool": "pfs export"}
+{"ts": "2026-12-06T18:22:19+00:00", "kind": "action", "msg": "Собран outputs/presentations/deck.html", "tool": "pfs export --deck"}
+{"ts": "2026-12-06T18:22:19+00:00", "kind": "action", "msg": "Собран финальный пакет: unit_economics.xlsx, growth_model.xlsx, cohort_retention.xlsx, market_sizing.xlsx, REPORT.md, SIX_PAGER.md, REPORT.docx, SIX_PAGER.docx, SIX_PAGER_EN.md, SIX_PAGER_EN.docx, SIX_PAGER.pdf, SIX_PAGER_EN.pdf, deck.html", "tool": "pfs finish"}
+{"ts": "2026-12-06T18:22:46+00:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/unit_economics.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-06T18:22:46+00:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/growth_model.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-06T18:22:46+00:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/cohort_retention.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-06T18:22:46+00:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/market_sizing.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-06T18:22:46+00:00", "kind": "action", "msg": "Собран outputs/REPORT.md", "tool": "pfs export"}
+{"ts": "2026-12-06T18:22:47+00:00", "kind": "action", "msg": "Собран outputs/presentations/deck.html", "tool": "pfs export --deck"}
+{"ts": "2026-12-06T18:22:47+00:00", "kind": "action", "msg": "Собран финальный пакет: unit_economics.xlsx, growth_model.xlsx, cohort_retention.xlsx, market_sizing.xlsx, REPORT.md, SIX_PAGER.md, REPORT.docx, SIX_PAGER.docx, SIX_PAGER_EN.md, SIX_PAGER_EN.docx, SIX_PAGER.pdf, SIX_PAGER_EN.pdf, deck.html", "tool": "pfs finish"}

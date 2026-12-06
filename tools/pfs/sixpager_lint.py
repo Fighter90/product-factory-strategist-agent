@@ -113,7 +113,7 @@ def run(pdir: Path) -> dict:
     text = path.read_text(encoding="utf-8")
     # формат: по самому документу (FAQ-1 или РЕФЕРАТ+ВВЕДЕНИЕ), иначе — по project.json
     fmt = memo.detect(text) or memo.fmt_of(pdir)
-    key = "sections_memo" if fmt == "memo" else "sections"
+    key = {"memo": "sections_memo", "gate": "sections_gate"}.get(fmt, "sections")
     sec = (cfg.get(key) or {}).get(lang) or (cfg.get(key) or {}).get("ru") or {}
     if not sec:
         return result
@@ -129,9 +129,11 @@ def run(pdir: Path) -> dict:
     # ---------- 1. Структура по эталону ----------
     if fmt == "memo":
         _memo_structure(lines, sec, cfg, lang, err, warns, tr)
+    if fmt == "gate":
+        _gate_structure(lines, sec, cfg, lang, err, warns, tr)
     faq_nums: list[int] = []
     faq_head: dict[int, int] = {}
-    for i, l in enumerate(lines if fmt != "memo" else [], 1):
+    for i, l in enumerate(lines if fmt not in ("memo", "gate") else [], 1):
         m = re.match(r"^##\s+FAQ-(\d)", l)
         if m:
             n = int(m.group(1))
@@ -140,7 +142,7 @@ def run(pdir: Path) -> dict:
                 faq_head[n] = i
         elif re.match(r"^##\s+", l) and not any(a in l for a in (sec.get("extra_h2_allowed") or [])):
             err(1, tr("err_sp_extra_h2", i=i, head=l.lstrip("#").strip()[:60]))
-    for n in (range(1, 7) if fmt != "memo" else []):
+    for n in (range(1, 7) if fmt not in ("memo", "gate") else []):
         if n not in faq_head:
             err(1, tr("err_sp_no_section", sec=f"FAQ-{n}"))
     if len(faq_nums) > 1 and faq_nums != sorted(faq_nums):
@@ -331,9 +333,9 @@ def run(pdir: Path) -> dict:
                 defs[n] = sm.group(0)
         used = set(re.findall(r"\[\^(\d+)\](?!:)", body_text))
         cited = set(re.findall(r"\[(S\d{3})\]", body_text)) \
-            | {sid for n, sid in defs.items() if n in used or fmt != "memo"}
+            | {sid for n, sid in defs.items() if n in used or fmt not in ("memo", "gate")}
         fn_end = len(lines)
-        if fmt == "memo":  # список источников — до следующего H2 (дальше приложения)
+        if fmt in ("memo", "gate"):  # список источников — до следующего H2 (дальше приложения)
             fn_end = next((k for k in range(fn_idx + 1, len(lines))
                            if lines[k].startswith("## ")), len(lines))
         listed = set(re.findall(r"\bS\d{3}\b", "\n".join(lines[fn_idx:fn_end])))
@@ -360,7 +362,10 @@ def run(pdir: Path) -> dict:
     gate = core.read_json(core.CONFIG / "quality_gate.json", {})
     block = gate.get(lang) if isinstance(gate.get(lang), dict) and "banned_terms" in gate.get(lang, {}) \
         else gate.get("ru", {})
+    allow = {t.casefold() for t in (sec.get("banned_terms_allow") or [])}  # «Гейт» — термин формы
     for term, instead in (((block or {}).get("banned_terms") or {}).get("replace") or {}).items():
+        if term.casefold() in allow:
+            continue
         first = next((i for i, l in enumerate(plain, 1)
                       if re.search(rf"(?<![\w-]){re.escape(term)}\w*", l, re.IGNORECASE)), None)
         if first is not None:
@@ -466,3 +471,77 @@ def _memo_structure(lines: list[str], sec: dict, cfg: dict, lang: str, err, warn
         need = mc.get("min_faq", 8)
         if n < need:
             err(1, tr("err_memo_faq", n=n, m=need))
+
+
+def _gate_structure(lines: list[str], sec: dict, cfg: dict, lang: str, err, warns: list[str], tr) -> None:
+    """Структура 6 Pager Gate 1: Executive Summary → Press Release → FAQ 1–6 по порядку →
+    список источников → приложения; таблицы шаблона в FAQ 1, 3, 4, 5 (по заголовкам столбцов),
+    прогноз по годам в FAQ 2, дата Gate 2 через 60–120 дней после даты ревью.
+    Пороги — quality_gate.json → sixpager.gate."""
+    import datetime as _dt
+    en = lang == "en"
+    heads = memo.GATE_H2_EN if en else memo.GATE_H2_RU
+    allowed_extra = sec.get("extra_h2_allowed") or []
+    pos: dict[str, int] = {}
+    for i, l in enumerate(lines, 1):
+        if not l.startswith("## "):
+            continue
+        title = l[3:].strip()
+        hit = next((h for h in heads if title == h or title.startswith(h + ":")
+                    or title.startswith(h + " ")), None)
+        if hit is None:
+            if not any(title.startswith(a) for a in allowed_extra):
+                err(1, tr("err_sp_extra_h2", i=i, head=title[:60]))
+            continue
+        pos.setdefault(hit, i)
+    for h in heads:
+        if h not in pos:
+            err(1, tr("err_sp_no_section", sec=h))
+    order = [h for h in heads if h in pos]
+    if [pos[h] for h in order] != sorted(pos[h] for h in order):
+        err(1, tr("err_sp_bad_order", order=", ".join(sorted(order, key=pos.get))))
+    gc = cfg.get("gate") or {}
+
+    def section(h: str) -> str:
+        got = _section_text(lines, rf"^##\s+{re.escape(h)}(?::|\s|$)")
+        return got[1] if got else ""
+
+    def has_table(body: str, cols: list[str]) -> bool:
+        for row in re.findall(r"^\s*\|(.+)\|\s*$", body, re.M):
+            low = row.casefold()
+            if all(c.casefold() in low for c in cols):
+                return True
+        return False
+
+    for h, cols in (gc.get("tables") or {}).items():
+        body = section(h)
+        if body and not has_table(body, cols):
+            err(1, tr("err_gate_table", sec=h, cols=" | ".join(cols)))
+    f2 = section("FAQ 2")
+    if f2 and not re.search(r"^\s*\|.*(?:20\d\d|Y(?:ear)?\s*1|Год\s*1)", f2, re.M):
+        err(1, tr("err_gate_forecast"))
+    f4 = section("FAQ 4")
+    if f4 and not re.search(r"(?i)\bnon[- ]blocking\b|\bblocking\b", "\n".join(
+            l for l in f4.splitlines() if l.lstrip().startswith("|") and "Blocking/Non" not in l)):
+        err(1, tr("err_gate_blocking"))
+    f5 = section("FAQ 5")
+    m = re.search(r"GATE\s*2\s*date\W*(\d{4}-\d{2}-\d{2}|\d{2}\.\d{2}\.\d{4})", f5, re.I)
+    if f5 and not m:
+        err(1, tr("err_gate_date", lo=gc.get("gate2_days", [60, 120])[0], hi=gc.get("gate2_days", [60, 120])[1]))
+    elif m:
+        rv = re.search(r"Gate 1,\s*(\d{4}-\d{2}-\d{2}|\d{2}\.\d{2}\.\d{4})", "\n".join(lines))
+        def _d(s: str):
+            return (_dt.date.fromisoformat(s) if "-" in s
+                    else _dt.date(int(s[6:]), int(s[3:5]), int(s[:2])))
+        if rv:
+            lo, hi = gc.get("gate2_days", [60, 120])
+            days = (_d(m.group(1)) - _d(rv.group(1))).days
+            if not lo <= days <= hi:
+                err(1, tr("err_gate_date", lo=lo, hi=hi))
+    es = section("Executive Summary")
+    if es:
+        n = len(re.findall(r"[0-9A-Za-zА-Яа-яЁё]+", "\n".join(
+            l for l in es.splitlines() if not l.lstrip().startswith(("|", ">", "<!--")))))
+        hi = gc.get("exec_summary_words", 220)
+        if n > hi:
+            warns.append(tr("warn_gate_exec_long", n=n, m=hi))

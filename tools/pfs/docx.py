@@ -375,6 +375,7 @@ def md_to_docx_xml(md_text: str, base_dir: Path | None = None,
         if m and gost:
             lvl, title = len(m.group(1)), m.group(2).strip()
             cur_head = re.sub(r"^\d+(\.\d+)*\s+", "", title)
+            cur_head = re.sub(r"^(FAQ \d+):.*$", r"\1", cur_head)  # 6 Pager: подпись — «FAQ N»
             if lvl == 2:
                 m_app = re.match(r"^(?:ПРИЛОЖЕНИЕ|APPENDIX)\s+([А-ЯA-Z])\b", title)
                 app_letter, app_no = (m_app.group(1), 0) if m_app else ("", app_no)
@@ -421,8 +422,11 @@ def md_to_docx_xml(md_text: str, base_dir: Path | None = None,
                 i += 1
             if gost:  # ГОСТ 7.32 п. 6.6: «Таблица N — Наименование» над таблицей слева
                 prev = body[-1] if body else ""
-                if 'w:val="Caption"' in prev:
-                    tbl_no += 1
+                if 'w:val="Caption"' in prev:  # подпись написал автор: только счётчик
+                    if app_letter:
+                        app_no += 1
+                    else:
+                        tbl_no += 1
                 elif not first_h2:  # таблица титульного листа — без подписи и номера
                     if app_letter:
                         app_no += 1
@@ -437,7 +441,7 @@ def md_to_docx_xml(md_text: str, base_dir: Path | None = None,
             if gost:
                 body.append("<w:p/>")  # пустая строка после таблицы
             continue
-        if gost and re.match(r"^Таблица\s+\d+\s*[—–-]", s):  # подпись таблицы, написанная автором
+        if gost and re.match(r"^(?:Таблица|Table)\s+(?:\d+|[А-ЯA-Z]\.\d+)\s*[—–-]", s):  # подпись автора
             nxt = next((lines[k].strip() for k in range(i + 1, n) if lines[k].strip()), "")
             if nxt.startswith("|"):
                 body.append(_p(s, "Caption", fn_ids=fn_ids))
@@ -556,7 +560,7 @@ def convert(md_path: Path, out: Path | None = None, gost: bool | None = None) ->
     text = md_path.read_text(encoding="utf-8")
     if gost is None:
         from . import memo
-        gost = memo.detect(text) == "memo"
+        gost = memo.detect(text) in ("memo", "gate")
     return save(out, text, base_dir=md_path.parent, gost=gost)
 
 

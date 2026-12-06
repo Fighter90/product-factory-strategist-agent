@@ -11,5 +11,5 @@
     "note": "пусто = любые открытые источники"
   },
   "stale_after_days": 180,
-  "six_pager_format": "memo"
+  "six_pager_format": "gate"
 }

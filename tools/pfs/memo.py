@@ -30,8 +30,8 @@ from pathlib import Path
 
 from . import core
 
-FORMATS = ("memo", "faq")
-DEFAULT_NEW = "memo"      # формат новых проектов (pfs new)
+FORMATS = ("gate", "memo", "faq")
+DEFAULT_NEW = "gate"      # формат новых проектов (pfs new): 6 Pager защиты Gate 1
 LEGACY = "faq"            # проекты без поля six_pager_format
 
 # Заголовки H2 меморандума по порядку (RU, ГОСТ: структурные элементы — прописными,
@@ -119,7 +119,10 @@ def set_fmt(pdir: Path, fmt: str) -> None:
 
 
 def detect(text: str) -> str | None:
-    """Формат по самому документу: FAQ-1 — прежний; РЕФЕРАТ/ABSTRACT + ВВЕДЕНИЕ — меморандум."""
+    """Формат по самому документу: Executive Summary + «FAQ 1:» — 6 Pager Gate 1; FAQ-1 —
+    прежний; РЕФЕРАТ/ABSTRACT + ВВЕДЕНИЕ — меморандум."""
+    if re.search(r"^##\s+Executive Summary\s*$", text, re.M) and re.search(r"^##\s+FAQ 1:", text, re.M):
+        return "gate"
     if re.search(r"^##\s+FAQ-1\b", text, re.M):
         return "faq"
     if re.search(r"^##\s+(РЕФЕРАТ|ABSTRACT)\s*$", text, re.M) and \
@@ -286,9 +289,12 @@ def refresh(path: Path, lang: str = "ru", pages: int | None = None) -> bool:
     if not path.exists():
         return False
     text = path.read_text(encoding="utf-8")
-    if detect(text) != "memo":
+    kind = detect(text)
+    if kind not in ("memo", "gate"):
         return False
     new = renumber_footnotes(path.parent.parent, text, lang)
+    if kind == "gate":
+        new = renumber_captions(new)
     text_for_volume = new
     if VOLUME_MARK in new:
         new = re.sub(rf"^{re.escape(VOLUME_MARK)}.*$",
@@ -525,4 +531,250 @@ def build(pdir: Path, lang: str = "ru") -> Path:
     refresh(path, lang)
     core.log(pdir, "action", f"Собран outputs/{path.name} (меморандум Amazon/Авито, ГОСТ 7.32) "
                              "и пакет данных six_pager_pack", tool="pfs export --six-pager")
+    return path
+
+
+# ---------- 6 Pager защиты Gate 1 («6 вопросов, чтобы защитить новый проект») ----------
+#
+# Форма комитета продуктового портфеля: шапка (проект, фронтмен, гейт и дата ревью,
+# срок от старта до гейта), Executive Summary (цель документа и что просим у ревью),
+# Press Release (анонс от лица компании), затем шесть вопросов FAQ 1–6 — по-английски, как
+# в оригинале, с русским переводом в скобках, — у каждого своя таблица: сегменты /
+# потребности / ценностное предложение; эффект на три года без НДС; стейкхолдеры и их
+# опасения; риски с пометкой Blocking / Non blocking; гипотезы / метод / критерий успеха
+# и дата Gate 2 (≈ через три месяца); запросы и ресурсы до Gate 2. Источники — по ГОСТ 7.0.100
+# (сквозные [N]); расчёты и Excel — в приложениях. DOCX — с типографикой ГОСТ 7.32.
+
+GATE_H2_RU = ["Executive Summary", "Press Release", "FAQ 1", "FAQ 2", "FAQ 3", "FAQ 4", "FAQ 5",
+              "FAQ 6", "СПИСОК ИСПОЛЬЗОВАННЫХ ИСТОЧНИКОВ", "ПРИЛОЖЕНИЕ А"]
+GATE_H2_EN = ["Executive Summary", "Press Release", "FAQ 1", "FAQ 2", "FAQ 3", "FAQ 4", "FAQ 5",
+              "FAQ 6", "REFERENCES", "APPENDIX A"]
+GATE_DAYS = (60, 120)   # Gate 2 — «примерно через три месяца» (можно меньше, но не больше)
+
+# (вопрос по-английски, перевод) — {co}: компания-заказчик (project.json → company)
+GATE_Q = {
+    1: ("What customer problem are you going to address? What’s the problem scale? "
+        "What is your product idea?",
+        "Какую проблему клиента мы решаем? Насколько она масштабна? В чём идея продукта?"),
+    2: ("How does this product idea benefit {co}? How does it align with {co}’s strategic moves? "
+        "Why now is the right time to do this?",
+        "Чем идея полезна {co_ru}? Как она связана со стратегией? Почему сейчас?"),
+    3: ("Which stakeholders have signed off on your estimates and assumptions? Were there any "
+        "concerns raised during these meetings? What commitments do you have from teams you need "
+        "support from?",
+        "Кто из стейкхолдеров согласовал оценки и допущения? Какие были опасения? Какие "
+        "обязательства получены от команд?"),
+    4: ("What are the risks (CX, T&S, etc.) for the customers and {co}?",
+        "Какие риски для клиентов и {co_ru}?"),
+    5: ("What are the success criteria and estimated date for Gate 2?",
+        "Каковы критерии успеха и ожидаемая дата Gate 2?"),
+    6: ("Do you have any requests between Gate 1 and Gate 2? What are your available resources "
+        "(team size, etc.)?",
+        "Какие запросы до Gate 2? Какие ресурсы у команды есть?"),
+}
+GATE_STAKEHOLDERS_RU = ["Other teams", "Back office (Legal, finance)", "Billing / Pricing",
+                        "Customer Support", "Sales", "Marketing"]
+BLOCKING_NOTE_RU = ("Примечание — * Blocking Risk: риск, который не даёт перейти на следующий этап и "
+                    "запустить продукт, пока нет согласованного плана снижения с выделенными "
+                    "ресурсами (если они нужны).")
+BLOCKING_NOTE_EN = ("Note — * Blocking Risk: the risk that blocks passing to the next stage and the "
+                    "product launch in the absence of an agreed mitigation plan with resource "
+                    "allocation (if required).")
+
+
+def gate_heading(n: int, lang: str = "ru", company: str = "") -> str:
+    """Заголовок FAQ N: вопрос по-английски; в RU — с переводом в скобках (как в оригинале)."""
+    en_q, ru_q = GATE_Q[n]
+    co = company or "the company"
+    en_q = en_q.format(co=co)
+    if lang == "en":
+        return f"FAQ {n}: {en_q}"
+    return f"FAQ {n}: {en_q} ({ru_q.format(co_ru=company or 'компании')})"
+
+
+_CAPTION = re.compile(r"^(Таблица|Table)\s+(\d+|[А-ЯA-Z]\.\d+)\s*([—–-])", re.M)
+
+
+def renumber_captions(text: str) -> str:
+    """Подписи «Таблица N — …» по порядку: в основной части — 1, 2, 3…; в приложении Б —
+    «Таблица Б.1» (ГОСТ 7.32 п. 6.6.3). Автор пишет любые номера — здесь они сводятся."""
+    out, n, app, k = [], 0, "", 0
+    for line in text.splitlines(keepends=True):
+        m_app = re.match(r"^##\s+(?:ПРИЛОЖЕНИЕ|APPENDIX)\s+([А-ЯA-Z])\b", line)
+        if m_app:
+            app, k = m_app.group(1), 0
+        elif line.startswith("## "):
+            app = ""
+        m = _CAPTION.match(line)
+        if m:
+            if app:
+                k += 1
+                num = f"{app}.{k}"
+            else:
+                n += 1
+                num = str(n)
+            line = f"{m.group(1)} {num} {m.group(3)}" + line[m.end():]
+        out.append(line)
+    return "".join(out)
+
+
+def build_gate(pdir: Path, lang: str = "ru") -> Path:
+    """Каркас 6 Pager Gate 1: шапка, Executive Summary, Press Release, FAQ 1–6 с таблицами
+    шаблона, источники по ГОСТ, приложения (расчёты, Excel). Текст по слотам — six-pager-writer."""
+    from . import export as ex  # локально: export импортирует memo
+    import datetime as _dt
+    meta = core.read_json(pdir / "project.json", {}) or {}
+    ex.build_six_pager_pack(pdir)
+    en = lang == "en"
+
+    def slot(ru: str, en_what: str) -> str:
+        return ex._en_pending(en_what) if en else \
+            ex._slot(ru).replace("SIX_PAGER_PROMPT.md", "SIX_PAGER_PROMPT_GATE.md")
+
+    H = GATE_H2_EN if en else GATE_H2_RU
+    company = meta.get("company", "")
+    decs = core.read_jsonl(pdir / "decisions.jsonl")
+    owner = (decs[-1].get("owner") if decs else None) or meta.get("owner_role", "")
+    if en and re.search(r"[а-яё]", owner, re.I):
+        owner = "product lead"
+    owner = owner[:1].upper() + owner[1:]
+    title = meta.get("title", "")
+    today = core.today()
+    try:
+        start = _dt.date.fromisoformat(str(meta.get("created", today))[:10])
+        life = (_dt.date.fromisoformat(today) - start).days
+    except ValueError:
+        life = 0
+    gate2 = (_dt.date.fromisoformat(today) + _dt.timedelta(days=90)).isoformat()
+    p: list[str] = [f"# {title}: 6 Pager — Gate 1", ""]
+    if en:
+        p += [f"{core.EN_DRAFT_MARK} Assembled {core.now()[:16]} by `pfs export --six-pager` "
+              "(Gate 1 six-pager: Executive Summary, Press Release, FAQ 1–6). The six-pager-writer "
+              "fills each slot in plain English from outputs/six_pager_pack.md; mandatory loop: "
+              "write → `pfs check --six-pager` → 0 errors.", ""]
+    else:
+        p += [f"> Каркас и пакет данных собраны {core.now()[:16]} командой `pfs export --six-pager` "
+              "(6 Pager защиты Gate 1: Executive Summary, Press Release, FAQ 1–6; оформление — ГОСТ "
+              "7.32). Текст по слотам пишет субагент `six-pager-writer` из "
+              "`outputs/six_pager_pack.md`; обязательный цикл: написать → `pfs check --six-pager` → "
+              "0 ошибок. Полная версия с доказательствами — REPORT.md.", ""]
+    if en:
+        p += ["| Field | Value |", "|---|---|", f"| Project | {title} |",
+              f"| Frontman (PM) | {owner} |", f"| Gate and review date | Gate 1, {today} |",
+              f"| Product development life time (from kickoff to current gate) | {life} days |",
+              "| Review result | pending |", f"| Date | {today} |", ""]
+    else:
+        p += ["| Поле | Значение |", "|---|---|", f"| Проект | {title} |",
+              f"| Фронтмен (PM) | {owner} |", f"| Гейт и дата ревью | Gate 1, {today} |",
+              f"| Срок от старта до текущего гейта (product development life time) | {life} дн. |",
+              "| Результат ревью | на рассмотрении |", f"| Дата | {today} |", ""]
+    # Executive Summary
+    p += [f"## {H[0]}", "",
+          slot("Цель документа (представить итоги discovery и стратегию) и что просим у ревью: "
+               "одобрить стратегию и критерии успеха для перехода к Gate 2. Второй абзац — суть "
+               "продукта одной-двумя фразами и ожидаемый эффект в числах со сносками.",
+               "purpose of the document and the approval requested at this review; the product in "
+               "one or two sentences and the expected effect"), ""]
+    p += [("Table 1 — Readiness traffic light (computed from the registry and checks)" if en else
+           "Таблица 1 — Светофор готовности (посчитан из реестра и проверок)"), "",
+          traffic_light(pdir, lang), ""]
+    # Press Release
+    p += [f"## {H[1]}", "",
+          slot("Анонс от лица компании (working backwards): **заголовок** и подзаголовок; "
+               "проблема клиента и партнёров; как продукт её решает; цитата руководителя; цитата "
+               "клиента с пометкой «гипотеза». 200–300 слов.",
+               "announcement on behalf of the company: headline, customer problem, solution, "
+               "leader quote, customer quote (marked hypothesis)"), ""]
+    # FAQ 1
+    p += [f"## {gate_heading(1, lang, company)}", "",
+          slot("Кросс-сегментный контекст и первый фокус; масштаб проблемы и адресуемый рынок "
+               "(диапазоны со сносками); ожидаемый эффект одной строкой; видение продукта и чем "
+               "оно отличается от того, что есть.",
+               "context and first focus; problem scale and addressable market; product vision"), "",
+          ("Table 1 — Target segments and value proposition" if en else
+           "Таблица 1 — Целевые сегменты и ценностное предложение"), "",
+          "| Segment | Needs | Value proposition |", "|---|---|---|",
+          ("| " + ex._en_pending("segment") + " | | |") if en else
+          "| <!-- slot: сегмент --> | <!-- slot: 2–4 потребности --> | <!-- slot: ценность --> |", ""]
+    # FAQ 2
+    p += [f"## {gate_heading(2, lang, company)}", "",
+          slot("Польза для компании и связь со стратегией; почему сейчас (окно возможностей); "
+               "каннибализация существующего продукта и инкрементальная доля эффекта.",
+               "benefit to the company, strategic fit, why now, cannibalisation"), "",
+          ("Table 2 — Three-year impact forecast (excluding VAT, not a budget)" if en else
+           "Таблица 2 — Прогноз эффекта на три года (без НДС, в бюджет не идёт)"), "",
+          slot("Таблица «Metrics | Год 1 | Год 2 | Год 3 | Total»: строки Output (прирост выручки, "
+               "млн руб.) и Input (аудитория, конверсия, чек, отток) — числа совпадают с трекшн-"
+               "моделью и Excel.",
+               "Metrics | Y1 | Y2 | Y3 | Total: Output rows and Input rows"), "",
+          slot("Затраты этапа discovery и известные затраты (команда, инфраструктура) без НДС.",
+               "discovery-stage and other known costs, excluding VAT"), ""]
+    # FAQ 3
+    p += [f"## {gate_heading(3, lang, company)}", "",
+          slot("С кем проведён roadshow (бизнес-заказчики, поддерживающие команды, вывод на "
+               "рынок); ключевые договорённости о совместном плане. Не придумывайте встречи: "
+               "если разговора не было — так и пишите и ставьте дату.",
+               "who was spoken to; never invent meetings — state 'not held, planned by DATE'"), "",
+          ("Table 3 — Stakeholders and commitments" if en else
+           "Таблица 3 — Стейкхолдеры и обязательства"), "",
+          "| Stakeholder department | Whom you have spoken to | Concerns, takeaways, agreements |",
+          "|---|---|---|"]
+    p += [f"| {d} | <!-- slot: роль или «встреча не проведена» --> | <!-- slot --> |"
+          for d in GATE_STAKEHOLDERS_RU] + [""]
+    # FAQ 4
+    p += [f"## {gate_heading(4, lang, company)}", "",
+          slot("Риски для клиентов (CX, доверие и безопасность) и для компании; блокирующие — с "
+               "планом снижения и ресурсом.",
+               "risks for customers (CX, T&S) and the company; blocking ones with a mitigation plan"), "",
+          ("Table 4 — Risks and mitigation" if en else "Таблица 4 — Риски и план снижения"), "",
+          "| Risks | Blocking/Non blocking* | Mitigation Plan |", "|---|---|---|",
+          "| <!-- slot: риск --> | <!-- slot: Blocking / Non blocking --> | <!-- slot --> |", "",
+          BLOCKING_NOTE_EN if en else BLOCKING_NOTE_RU, ""]
+    # FAQ 5
+    p += [f"## {gate_heading(5, lang, company)}", "",
+          slot("Самый простой и быстрый способ проверить problem-solution fit и что считаем "
+               "успехом и почему.",
+               "the simplest and fastest way to validate problem-solution fit; what success is"), "",
+          ("Table 5 — Hypotheses and success criteria" if en else
+           "Таблица 5 — Гипотезы и критерии успеха"), "",
+          "| Hypothesis | Verification method | Success criteria |", "|---|---|---|",
+          "| <!-- slot: гипотеза --> | <!-- slot: метод --> | <!-- slot: порог --> |", "",
+          ("Table 6 — Timeline to Gate 2" if en else "Таблица 6 — Таймлайн до Gate 2"), "",
+          "| Period | Key outputs |" if en else "| Период | Ключевые результаты |", "|---|---|",
+          "| <!-- slot --> | <!-- slot --> |", "",
+          f"**GATE2 date:** {gate2}", ""]
+    # FAQ 6
+    p += [f"## {gate_heading(6, lang, company)}", "",
+          slot("Запросы до Gate 2 (люди, бюджет без НДС, доступы) и ресурсы команды сейчас; что "
+               "будет, если запрос не удовлетворят: блокер или делаем текущими силами с "
+               "ограничениями (дольше, меньше объём).",
+               "requests until Gate 2 and current resources; impact if a request is not satisfied"), ""]
+    dec = None if en else ex._decision_block(pdir, lang)
+    if dec:
+        p += [dec, ""]
+    body = "\n".join(p)
+    foot = None
+    if not en:
+        body, foot = ex._footnote_plan(pdir, body, gost=True)
+    p = [body, "", f"## {H[8]}", ""]
+    if en:
+        p += [ex._en_pending("numbered references in order of first mention"), ""]
+    else:
+        p += [foot or "> Нет процитированных источников: проставьте теги [C###] и пересоберите.", ""]
+    # ПРИЛОЖЕНИЕ А — расчёты
+    p += [f"## {H[9]} {'Calculations' if en else 'Расчёты'}", ""]
+    ue = None if en else ex._unit_econ_block(pdir, lang)
+    if ue:
+        p += [ue, ""]
+    p += [slot("Трекшн-модель, юнит-экономика и сценарии «базовый / сдержанный / "
+               "неблагоприятный»: формула → подстановка → результат; числа совпадают с FAQ 2 и Excel.",
+               "traction model, unit economics, scenarios"), ""]
+    att = ex.attachments_table(pdir) if not en else None
+    p += [f"## {'APPENDIX B Excel models' if en else 'ПРИЛОЖЕНИЕ Б Excel-модели'}", "",
+          att or ("> Not yet: `pfs calc all`." if en else "> Ещё нет: `pfs calc all`."), ""]
+    path = pdir / "outputs" / ("SIX_PAGER_EN.md" if en else "SIX_PAGER.md")
+    core.atomic_write(path, "\n".join(p) + "\n")
+    refresh(path, lang)
+    core.log(pdir, "action", f"Собран outputs/{path.name} (6 Pager Gate 1) и пакет данных "
+                             "six_pager_pack", tool="pfs export --six-pager")
     return path

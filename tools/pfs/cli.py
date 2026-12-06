@@ -903,10 +903,11 @@ def build_parser() -> argparse.ArgumentParser:
     s = sp.add_parser("export", help="собрать REPORT.md, SIX_PAGER.md или deck.html")
     s.add_argument("--deck", action="store_true", help="HTML-дека 16:9 из SIX_PAGER.md")
     s.add_argument("--six-pager", action="store_true",
-                   help="six-pager + Excel-приложения: меморандум Amazon/Авито с оформлением по ГОСТ 7.32 "
-                        "(новые проекты) или прежний FAQ-1…6")
-    s.add_argument("--format", choices=["memo", "faq"],
-                   help="формат six-pager: memo — меморандум (Amazon/Авито, ГОСТ 7.32), faq — FAQ-1…6; "
+                   help="six-pager + Excel-приложения: 6 Pager Gate 1 (новые проекты), меморандум "
+                        "Amazon/Авито с оформлением по ГОСТ 7.32 или прежний FAQ-1…6")
+    s.add_argument("--format", choices=["gate", "memo", "faq"],
+                   help="формат six-pager: gate — 6 Pager защиты Gate 1 (Executive Summary, Press Release, "
+                        "FAQ 1–6), memo — меморандум (Amazon/Авито, ГОСТ 7.32), faq — FAQ-1…6; "
                         "запоминается в project.json")
     s.add_argument("--en", action="store_true",
                    help="вместе с --six-pager собрать EN-версию (SIX_PAGER_EN.md): каркас на английском, "

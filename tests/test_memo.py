@@ -27,10 +27,10 @@ def tearDownModule():
 
 
 class FormatTests(unittest.TestCase):
-    def test_new_project_defaults_to_memo(self):
+    def test_new_project_defaults_to_gate(self):
         pdir = project.create("Мемо по умолчанию", "Кому продавать?", slug="memo-default")
-        self.assertEqual(json.loads((pdir / "project.json").read_text("utf-8"))["six_pager_format"], "memo")
-        self.assertEqual(memo.fmt_of(pdir), "memo")
+        self.assertEqual(json.loads((pdir / "project.json").read_text("utf-8"))["six_pager_format"], "gate")
+        self.assertEqual(memo.fmt_of(pdir), "gate")
 
     def test_legacy_project_without_key_is_faq(self):
         pdir = project.create("Старый", "Что делать?", slug="memo-legacy")
@@ -53,6 +53,7 @@ class SkeletonTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.pdir = project.create("Мемо каркас", "Почему падает удержание?", slug="memo-skel")
+        memo.set_fmt(cls.pdir, "memo")
         cls.path = export.build_six_pager(cls.pdir, with_calcs=False)
         cls.text = cls.path.read_text("utf-8")
 
@@ -102,6 +103,7 @@ class SkeletonTests(unittest.TestCase):
 class LintMemoRulesTests(unittest.TestCase):
     def setUp(self):
         self.pdir = project.create("Мемо линтер", "Что делать?", slug=f"memo-lint-{self._testMethodName}")
+        memo.set_fmt(self.pdir, "memo")
         export.build_six_pager(self.pdir, with_calcs=False)
         self.p = self.pdir / "outputs" / "SIX_PAGER.md"
 

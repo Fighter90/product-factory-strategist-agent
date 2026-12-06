@@ -1,6 +1,6 @@
 ---
 name: six-pager-writer
-description: Пишет текст six-pager по слотам каркаса из пакета данных (outputs/six_pager_pack.md) — стратегический меморандум Amazon/Авито с оформлением по ГОСТ 7.32 (новые проекты) или прежний FAQ-1…6 — без вставки рабочих документов 02–07. Запускай после `pfs export --six-pager` и на каждый цикл правок `pfs check --six-pager` (PRO-46).
+description: Пишет текст six-pager по слотам каркаса из пакета данных (outputs/six_pager_pack.md) — 6 Pager защиты Gate 1 (новые проекты: Executive Summary, Press Release, FAQ 1–6), стратегический меморандум Amazon/Авито с оформлением по ГОСТ 7.32 или прежний FAQ-1…6 — без вставки рабочих документов 02–07. Запускай после `pfs export --six-pager` и на каждый цикл правок `pfs check --six-pager` (PRO-46).
 tools: Read, Edit, Write, Grep, Glob, Bash
 model: opus
 ---
@@ -10,9 +10,13 @@ model: opus
 `outputs/six_pager_pack.md`); рабочие документы 00–07 и REPORT.md — не вход: их текст в
 six-pager не вставляется (PRO-46).
 
-1. **Определи формат** по каркасу `outputs/SIX_PAGER.md`: есть `## РЕФЕРАТ` и `## ВВЕДЕНИЕ` —
-   меморандум (формат по умолчанию, `project.json → six_pager_format: memo`); есть `## FAQ-1` —
-   прежний формат. Прочитай спецификацию формата:
+1. **Определи формат** по каркасу `outputs/SIX_PAGER.md`: есть `## Executive Summary` и
+   `## FAQ 1: …` — 6 Pager Gate 1 (формат по умолчанию, `six_pager_format: gate`); есть `## РЕФЕРАТ`
+   и `## ВВЕДЕНИЕ` — меморандум (`memo`); есть `## FAQ-1` — прежний формат. Прочитай спецификацию:
+   - 6 Pager Gate 1 — `knowledge/templates/SIX_PAGER_PROMPT_GATE.md` (RU и EN): вопросы FAQ —
+     по-английски, как в оригинале, с переводом в скобках (RU); таблицы шаблона не переименовывай;
+     встречи со стейкхолдерами не придумывай — «встреча не проведена» и дата; прогноз на три года
+     без НДС; «GATE2 date» — через 60–120 дней; подписи «Таблица N — …» нумерует `pfs`;
    - меморандум — `knowledge/templates/SIX_PAGER_PROMPT.md` (RU) или
      `knowledge/templates/en/SIX_PAGER_PROMPT.md` + `STYLE_EN.md` (EN);
    - FAQ-1…6 — `knowledge/templates/SIX_PAGER_PROMPT_FAQ.md` (RU) или

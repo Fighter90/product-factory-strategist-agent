@@ -978,7 +978,10 @@ def build_six_pager(pdir: Path, with_calcs: bool = True, lang: str = "ru",
     числа — EN-формат (1,234.5) → outputs/SIX_PAGER_EN.md."""
     if with_calcs:
         calc.run(pdir, "all")
-    if (fmt or memo.fmt_of(pdir)) == "memo":  # меморандум Amazon/Авито + ГОСТ 7.32 (memo.py)
+    kind = fmt or memo.fmt_of(pdir)
+    if kind == "gate":  # 6 Pager защиты Gate 1: Executive Summary, Press Release, FAQ 1–6 (memo.py)
+        return memo.build_gate(pdir, lang)
+    if kind == "memo":  # меморандум Amazon/Авито + ГОСТ 7.32 (memo.py)
         return memo.build(pdir, lang)
     meta = core.read_json(pdir / "project.json", {})
     build_six_pager_pack(pdir)  # пакет данных — вход писателя (RU и EN — один пакет)
