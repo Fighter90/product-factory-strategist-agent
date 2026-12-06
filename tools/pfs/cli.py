@@ -687,6 +687,8 @@ def cmd_doctor(a):
     for line in install_lines():
         print(line)
     print(f"pdftotext: {'есть' if shutil.which('pdftotext') else 'нет (PDF: pip install pypdf или brew install poppler)'}")
+    from . import docx as _docx
+    print(f"LibreOffice (PDF six-pager): {'есть' if _docx.soffice_path() else 'нет или не запускается (brew install --cask libreoffice / apt install libreoffice-writer)'}")
     try:
         import pypdf  # type: ignore  # noqa: F401
         print("pypdf: есть")

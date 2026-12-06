@@ -222,6 +222,12 @@ class GostDocxTests(unittest.TestCase):
         line = memo._volume_line(self.MD, "ru", 7)
         self.assertTrue(line.startswith("Документ: 7 с., 2 табл."), line)  # титульная таблица не в счёт
 
+    def test_broken_soffice_reports_reason(self):
+        from unittest import mock
+        with mock.patch.object(docx, "soffice_path", return_value=None):
+            self.assertIsNone(docx.to_pdf(self.out))
+        self.assertIn("LibreOffice", docx.PDF_SKIP_REASON)
+
     def test_autodetect_gost_for_memo(self):
         d = Path(tempfile.mkdtemp(prefix="pfs-gost2-"))
         src = d / "SIX_PAGER.md"

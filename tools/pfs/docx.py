@@ -565,16 +565,46 @@ def to_pdf(docx_path: Path, timeout: int = 180) -> Path | None:
     PDF нужен для печати комитету; без LibreOffice шаг пропускается без ошибки."""
     import shutil
     import subprocess
-    exe = shutil.which("soffice") or shutil.which("libreoffice")
+    global PDF_SKIP_REASON
+    exe = soffice_path()
     if not exe:
+        PDF_SKIP_REASON = ("LibreOffice не найден или не запускается — PDF не собран "
+                           "(macOS: brew install --cask libreoffice; Linux: apt install libreoffice-writer)")
         return None
+    pdf = docx_path.with_suffix(".pdf")
+    before = pdf.stat().st_mtime if pdf.exists() else None
     try:
         subprocess.run([exe, "--headless", "--convert-to", "pdf", "--outdir", str(docx_path.parent),
                         str(docx_path)], check=True, capture_output=True, timeout=timeout)
-    except (subprocess.SubprocessError, OSError):
+    except (subprocess.SubprocessError, OSError) as exc:
+        PDF_SKIP_REASON = f"LibreOffice завершился с ошибкой — PDF не собран: {exc}"
         return None
-    pdf = docx_path.with_suffix(".pdf")
-    return pdf if pdf.exists() else None
+    if not pdf.exists() or (before is not None and pdf.stat().st_mtime == before):
+        PDF_SKIP_REASON = "LibreOffice не создал PDF (закройте открытый LibreOffice и повторите)"
+        return None  # старый PDF не выдаём за свежий
+    PDF_SKIP_REASON = ""
+    return pdf
+
+
+PDF_SKIP_REASON = ""
+
+
+def soffice_path() -> str | None:
+    """Путь к рабочему LibreOffice: shim Homebrew без самого приложения (битая ссылка
+    на /Applications/LibreOffice.app) считается отсутствующим."""
+    import shutil
+    import subprocess
+    for name in ("soffice", "libreoffice"):
+        exe = shutil.which(name)
+        if not exe:
+            continue
+        try:
+            subprocess.run([exe, "--version"], check=True, capture_output=True, timeout=60)
+            return exe
+        except (subprocess.SubprocessError, OSError):
+            continue
+    app = Path("/Applications/LibreOffice.app/Contents/MacOS/soffice")
+    return str(app) if app.exists() else None
 
 
 def pdf_pages(pdf: Path) -> int | None:

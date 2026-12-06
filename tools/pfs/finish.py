@@ -69,11 +69,13 @@ def run(pdir: Path, no_deck: bool = False, en: bool = True, no_pdf: bool = False
         artifacts += [en_path, en_docx]
         if core.EN_DRAFT_MARK not in en_path.read_text(encoding="utf-8"):
             pdfs.append(en_docx)
+    notes: list[str] = []
     if not (no_pdf or os.environ.get("PFS_NO_PDF")):  # PDF для печати комитету — через LibreOffice, если установлен
         for d in pdfs:
             pdf = docx.to_pdf(d)
             if not pdf:
-                continue
+                notes.append(docx.PDF_SKIP_REASON or "PDF не собран")
+                break  # тот же LibreOffice — для второго документа результат тот же
             # объём в реферате — фактический, по свёрстанному PDF; если изменился — пересборка
             md = d.with_suffix(".md")
             n_pages = docx.pdf_pages(pdf)
@@ -86,7 +88,7 @@ def run(pdir: Path, no_deck: bool = False, en: bool = True, no_pdf: bool = False
     missing = [name for name in export.ORDER if not (pdir / "outputs" / name).exists()]
     core.log(pdir, "action", "Собран финальный пакет: " + ", ".join(p.name for p in artifacts),
              tool="pfs finish")
-    return {"check": qc, "artifacts": artifacts, "missing_docs": missing, "stale_warnings": stale}
+    return {"check": qc, "artifacts": artifacts, "missing_docs": missing, "stale_warnings": stale, "notes": notes}
 
 
 def summary_text(res: dict, lang: str = "ru") -> str:
@@ -101,4 +103,6 @@ def summary_text(res: dict, lang: str = "ru") -> str:
         lines.append(tr("finish_all_docs"))
     if res["stale_warnings"]:
         lines.append(tr("finish_stale") + " ".join(res["stale_warnings"]))
+    for note in res.get("notes") or []:
+        lines.append("⚠ " + note)
     return "\n".join(lines)
