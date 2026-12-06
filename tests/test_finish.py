@@ -11,6 +11,9 @@ import io
 import os
 import tempfile
 import unittest
+
+# unittest discover -s tests не импортирует tests/__init__.py — флаг дублируем здесь
+os.environ.setdefault("PFS_NO_PDF", "1")
 from contextlib import redirect_stdout
 
 TMP = tempfile.mkdtemp(prefix="pfs-test-finish-")
@@ -22,6 +25,24 @@ from tools.pfs import claims, cli, core, export, finish, project, sources  # noq
 from tools.pfs.core import PfsError  # noqa: E402
 
 EXCEL = {"unit_economics.xlsx", "growth_model.xlsx", "cohort_retention.xlsx", "market_sizing.xlsx"}
+
+
+# Прежний формат six-pager (FAQ-1…6): эти тесты проверяют его каркас и линтер;
+# меморандум Amazon/Авито + ГОСТ 7.32 — tests/test_memo.py
+_PREV_FMT = None
+
+
+def setUpModule():
+    global _PREV_FMT
+    _PREV_FMT = os.environ.get("PFS_SIX_PAGER_FORMAT")
+    os.environ["PFS_SIX_PAGER_FORMAT"] = "faq"
+
+
+def tearDownModule():
+    if _PREV_FMT is None:
+        os.environ.pop("PFS_SIX_PAGER_FORMAT", None)
+    else:
+        os.environ["PFS_SIX_PAGER_FORMAT"] = _PREV_FMT
 
 
 def make_docs(pdir: Path) -> None:

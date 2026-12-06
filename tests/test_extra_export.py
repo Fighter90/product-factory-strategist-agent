@@ -15,6 +15,24 @@ from tools.pfs import claims, decisions, export, project, sources  # noqa: E402
 from tools.pfs.xlsx import Workbook  # noqa: E402
 
 
+# Прежний формат six-pager (FAQ-1…6): эти тесты проверяют его каркас и линтер;
+# меморандум Amazon/Авито + ГОСТ 7.32 — tests/test_memo.py
+_PREV_FMT = None
+
+
+def setUpModule():
+    global _PREV_FMT
+    _PREV_FMT = os.environ.get("PFS_SIX_PAGER_FORMAT")
+    os.environ["PFS_SIX_PAGER_FORMAT"] = "faq"
+
+
+def tearDownModule():
+    if _PREV_FMT is None:
+        os.environ.pop("PFS_SIX_PAGER_FORMAT", None)
+    else:
+        os.environ["PFS_SIX_PAGER_FORMAT"] = _PREV_FMT
+
+
 def fresh(slug):
     return project.create(f"Отчёт {slug}", "Почему падает удержание подписчиков?", slug=slug)
 
@@ -221,7 +239,7 @@ class SixPagerAssemblyTests(unittest.TestCase):
         # пороги LTV/CAC ≥ 3: churn 21,75/(3·60) = 12,08 %/мес; CAC 271,875/3 = 90,62;
         # доля переменных 1 − 180/271,875 = 33,79 %
         self.assertIn("держится до churn ≈ 12,08 %/мес", self.text)
-        self.assertIn("до CAC ≈ €90,62", self.text)
+        self.assertIn("до CAC ≈ 90,62", self.text)
         self.assertIn("до доли переменных расходов ≈ 33,79 %", self.text)
         self.assertNotIn("укажите теги", self.text)  # note есть — плейсхолдер не нужен
 

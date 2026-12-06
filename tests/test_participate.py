@@ -19,6 +19,8 @@ def fresh(slug):
 
 
 class GuideTests(unittest.TestCase):
+    @unittest.skipUnless((__import__("pathlib").Path(__file__).resolve().parents[1] / "knowledge" / "templates").is_dir(),
+                         "нет knowledge/ — материалы подтягивает scripts/install.sh из приватного репо base")
     def test_guide_created_and_idempotent(self):
         pdir = fresh(f"g1{id(self)}")
         path = participate.guide(pdir, "Мама двоих детей", "онлайн-покупки детской одежды")

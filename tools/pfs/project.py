@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import re
+import os
 from pathlib import Path
 
 from . import core, i18n
@@ -98,6 +99,10 @@ def create(title: str, question: str, slug: str | None = None, owner_role: str =
         "created": core.now(),
         "allowed_sources": {"domains": [], "deny_domains": [], "note": "пусто = любые открытые источники"},
         "stale_after_days": 180,
+        # формат six-pager: меморандум Amazon/Авито с оформлением по ГОСТ 7.32 (tools/pfs/memo.py);
+        # проекты без поля — прежний FAQ-1…6 (обратная совместимость)
+        "six_pager_format": (os.environ.get("PFS_SIX_PAGER_FORMAT")
+                             if os.environ.get("PFS_SIX_PAGER_FORMAT") in ("memo", "faq") else "memo"),
     })
     next_intake = ("Уточнить запрос: вопрос, решение, получатель, ограничения, данные (шаг intake)"
                    if lang == "ru" else

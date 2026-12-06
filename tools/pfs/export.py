@@ -8,7 +8,7 @@ import re
 from pathlib import Path
 from urllib.parse import urlparse
 
-from . import calc, check, claims as claims_mod, core, cost, decisions, i18n, sources as src_mod
+from . import calc, check, claims as claims_mod, core, cost, decisions, i18n, memo, sources as src_mod
 from .xlsx import sheet_names
 
 ORDER = ["00_brief.md", "01_research_plan.md", "02_situation.md", "03_options.md", "04_product_strategy.md",
@@ -364,7 +364,60 @@ def _footnote_line(n: int, s: dict, grade: str | None) -> str:
     return line
 
 
-def _footnote_plan(pdir: Path, body: str) -> tuple[str, str | None]:
+def _footnote_line_gost(n: int, s: dict, grade: str | None) -> str:
+    """Запись списка источников по ГОСТ 7.0.100 (электронный ресурс, упрощённо):
+    «Название / издатель. — Дата. — URL: … (дата обращения: ДД.ММ.ГГГГ). — S###, сила X».
+    S### остаётся в строке: линтер сверяет список с процитированным (PRO-49)."""
+    title = _flat(s.get("title")) or s.get("id", "S###")
+    pub = _publisher(s)
+    out = f"[^{n}]: {title}" + (f" / {pub}" if pub else "") + "."
+    pubdate = _flat(s.get("published"))[:10]
+    if re.match(r"\d{4}-\d{2}-\d{2}$", pubdate):  # ГОСТ 7.0.100: дата — ДД.ММ.ГГГГ
+        y, m, d = pubdate.split("-")
+        out += f" — {d}.{m}.{y}."
+    elif pubdate:
+        out += f" — {pubdate}."
+    url = _flat(s.get("url"))
+    if url:
+        out += " — [Электронный ресурс]. — URL: " + url
+        got = _flat(s.get("retrieved"))[:10]
+        if re.match(r"\d{4}-\d{2}-\d{2}$", got):
+            y, m, d = got.split("-")
+            out += f" (дата обращения: {d}.{m}.{y})"
+        out += "."
+    elif _flat(s.get("path")):
+        out += " — Неопубликованный материал заказчика."  # путь к файлу — внутренний, не для комитета
+    out += f" — **{s.get('id', 'S###')}**" + (f", сила доказательства {grade}" if grade else "") + "."
+    return out
+
+
+def _claim_sources(cid: str, claims: dict, srcs: dict, depth: int = 6) -> list[str]:
+    """Источники утверждения: прямые, а у вывода/прогноза/допущения без прямых — источники
+    его оснований (derived_from) по цепочке. Иначе тег вывода «[C043]» исчезал из документа
+    комитета без следа, хотя вывод опирается на процитированные факты."""
+    out: list[str] = []
+    seen: set[str] = set()
+    frontier = [cid]
+    for _ in range(depth):
+        nxt: list[str] = []
+        for x in frontier:
+            if x in seen or x not in claims:
+                continue
+            seen.add(x)
+            c = claims[x]
+            direct = [s for s in c.get("sources", []) if s in srcs]
+            for s in direct:
+                if s not in out:
+                    out.append(s)
+            if not direct:
+                nxt.extend(c.get("derived_from") or [])
+        if not nxt:
+            break
+        frontier = nxt
+    return out
+
+
+def _footnote_plan(pdir: Path, body: str, gost: bool = False) -> tuple[str, str | None]:
     """PRO-49: теги [C###]/[S###] в собранном six-pager → сквозные сноски [^N] в порядке
     первого упоминания. Связка C → S — реестр утверждений (поле sources); прямые теги
     [S###] цитируются напрямую. В сносках — только процитированные источники; синтетика
@@ -380,8 +433,7 @@ def _footnote_plan(pdir: Path, body: str) -> tuple[str, str | None]:
     for m in _FN_TAG.finditer(body):
         tid = m.group(1)
         if tid.startswith("C"):
-            c = claims.get(tid)
-            sids = [s for s in c.get("sources", []) if s in srcs] if c else []
+            sids = _claim_sources(tid, claims, srcs)
             claim_srcs[tid] = sids
         elif tid in srcs:
             sids = [tid]
@@ -403,18 +455,25 @@ def _footnote_plan(pdir: Path, body: str) -> tuple[str, str | None]:
     syn = [sid for sid in cited if srcs[sid].get("origin") == "synthetic"]
 
     def sub(m: re.Match) -> str:
-        tid = m.group(1)
-        sids = claim_srcs.get(tid) or ([tid] if tid in srcs else [])
-        markers = "".join(f"[^{num[sid]}]" for sid in sids if sid in num)
+        # группа соседних тегов «[C001][S002]» → один блок маркеров без повторов
+        order: list[str] = []
+        for tid in re.findall(r"[CS]\d{3,}", m.group(1)):
+            for sid in claim_srcs.get(tid) or ([tid] if tid in srcs else []):
+                if sid in num and sid not in order:
+                    order.append(sid)
+        markers = "".join(f"[^{num[sid]}]" for sid in sorted(order, key=num.get))
         return f" {markers}" if markers else ""  # пробел до тега возвращаем при маркерах
 
-    body = re.sub(r" ?\[([CS]\d{3,})\]", sub, body)
-    lines = [_footnote_line(num[sid], srcs[sid], worst.get(sid))
+    body = re.sub(r" ?((?:\[[CS]\d{3,}\])+)", sub, body)
+    # «[C046], [C047]» с общими источниками давали «[^1][^2], [^1][^2]» — повтор группы схлопываем
+    body = re.sub(r"((?:\[\^\d+\])+)(?:,?\s*\1)+", r"\1", body)
+    line = _footnote_line_gost if gost else _footnote_line
+    lines = [line(num[sid], srcs[sid], worst.get(sid))
              for sid in cited if sid not in syn]
     out = "\n".join(lines)
     if syn:
         out += ("\n\n" + _SYNTH_NOTE + "\n\n"
-                + "\n".join(_footnote_line(num[sid], srcs[sid], worst.get(sid)) for sid in syn))
+                + "\n".join(line(num[sid], srcs[sid], worst.get(sid)) for sid in syn))
     return body, out
 
 
@@ -561,10 +620,10 @@ _EN: dict[str, str] = {
     "**{x}** (критерий ≥ 3)": "**{x}** (target ≥ 3)",
     "Окупаемость CAC = CAC / CM": "CAC payback = CAC / CM",
     "**Вывод (умозаключение):** LTV/CAC ≥ 3 держится до churn ≈ {churn} %/мес, "
-    "до CAC ≈ €{cac}, до доли переменных расходов ≈ {vc} % "
+    "до CAC ≈ {cac}, до доли переменных расходов ≈ {vc} % "
     "(каждый порог — при прочих равных; сетка — лист «Чувствительность»).":
         "**Conclusion (inference):** LTV/CAC ≥ 3 holds up to churn ≈ {churn} %/mo, "
-        "CAC ≈ €{cac}, variable-cost share ≈ {vc} % "
+        "CAC ≈ {cac}, variable-cost share ≈ {vc} % "
         "(each threshold — all else equal; grid — the sensitivity sheet).",
     "**Вывод (умозаключение):** запас прочности модели — какой допуск выдерживает "
     "каждое допущение (см. лист «Чувствительность»).":
@@ -621,8 +680,11 @@ def _unit_econ_block(pdir: Path, lang: str = "ru") -> str | None:
         return None
 
     def n(x: float) -> str:
-        # RU: десятичная запятая; EN (PRO-53): 1,234.5 — точка-разделитель, запятая — тысячи
-        return f"{x:,.2f}" if lang == "en" else f"{x:.2f}".replace(".", ",")
+        # RU: десятичная запятая; EN (PRO-53): 1,234.5 — точка-разделитель, запятая — тысячи.
+        # Доли меньше 1 (churn 0,105, конверсия 0,035) — до 3 знаков: «1 / 0,10» при
+        # churn 0,105 давал неверную арифметику на странице (9,52 ≠ 1 / 0,10)
+        digits = 3 if 0 < abs(x) < 1 and round(x, 2) != round(x, 3) else 2
+        return f"{x:,.{digits}f}" if lang == "en" else f"{x:.{digits}f}".replace(".", ",")
 
     cr = m.get("cr_free_paid")
     cac_eff = m["cac_paying"] if cr else cac
@@ -669,7 +731,7 @@ def _unit_econ_block(pdir: Path, lang: str = "ru") -> str | None:
     # Чувствительность к критерию LTV/CAC ≥ 3: порог по каждому допущению при прочих равных.
     if cm > 0 and ltv > 0 and ratio is not None and ratio >= 3:
         sens = _t("**Вывод (умозаключение):** LTV/CAC ≥ 3 держится до churn ≈ {churn} %/мес, "
-                  "до CAC ≈ €{cac}, до доли переменных расходов ≈ {vc} % "
+                  "до CAC ≈ {cac}, до доли переменных расходов ≈ {vc} % "
                   "(каждый порог — при прочих равных; сетка — лист «Чувствительность»).",
                   lang).format(churn=n(cm / (3 * cac_eff) * 100), cac=n(ltv / 3),
                                vc=n((1 - 3 * cac_eff / ltv) * 100))
@@ -894,7 +956,8 @@ def _slot(what: str) -> str:
             "не вставляются.")
 
 
-def build_six_pager(pdir: Path, with_calcs: bool = True, lang: str = "ru") -> Path:
+def build_six_pager(pdir: Path, with_calcs: bool = True, lang: str = "ru",
+                    fmt: str | None = None) -> Path:
     """PRO-46: six-pager собирается в два шага. Шаг инструмента — пакет данных и каркас:
     `outputs/six_pager_pack.json` (читаемая версия `six_pager_pack.md`,
     build_six_pager_pack) — утверждения с силой A–D, источники, расчёты из calcs,
@@ -915,6 +978,8 @@ def build_six_pager(pdir: Path, with_calcs: bool = True, lang: str = "ru") -> Pa
     числа — EN-формат (1,234.5) → outputs/SIX_PAGER_EN.md."""
     if with_calcs:
         calc.run(pdir, "all")
+    if (fmt or memo.fmt_of(pdir)) == "memo":  # меморандум Amazon/Авито + ГОСТ 7.32 (memo.py)
+        return memo.build(pdir, lang)
     meta = core.read_json(pdir / "project.json", {})
     build_six_pager_pack(pdir)  # пакет данных — вход писателя (RU и EN — один пакет)
     parts = [_t("# {title}: six-pager", lang).format(title=meta.get("title")), "",

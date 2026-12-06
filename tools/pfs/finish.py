@@ -9,12 +9,13 @@ DOCX → deck (→ EN-черновик six-pager) → сводка «что со
 """
 from __future__ import annotations
 
+import os
 from pathlib import Path
 
-from . import calc, check, core, docx, export, i18n
+from . import calc, check, core, docx, export, i18n, memo
 
 
-def run(pdir: Path, no_deck: bool = False, en: bool = True) -> dict:
+def run(pdir: Path, no_deck: bool = False, en: bool = True, no_pdf: bool = False) -> dict:
     """Собрать финальный пакет в правильном порядке.
 
     Затвор строгий: перед сборкой выполняется pfs check (--strict: «серьёзное
@@ -50,20 +51,44 @@ def run(pdir: Path, no_deck: bool = False, en: bool = True) -> dict:
         artifacts.append(sp)  # не затираем: текст пишет six-pager-writer, не finish
     else:
         artifacts.append(export.build_six_pager(pdir, with_calcs=False))
+    lang = i18n.lang_of(pdir)
+    memo.refresh(sp, lang)  # меморандум: объём в реферате и СОДЕРЖАНИЕ — по написанному тексту
     export.save_state(pdir)  # 4. снимок реестра ПОСЛЕ сборки — свежесть считается от неё
-    for name in ("REPORT.md", "SIX_PAGER.md"):
-        artifacts.append(docx.convert(pdir / "outputs" / name))
+    # DOCX: меморандум — по ГОСТ 7.32 (автоопределение), REPORT — те же поля/шрифт/нумерация
+    artifacts.append(docx.convert(pdir / "outputs" / "REPORT.md",
+                                  gost=memo.detect(sp.read_text(encoding="utf-8")) == "memo"))
+    sp_docx = docx.convert(sp)
+    artifacts.append(sp_docx)
+    pdfs = [sp_docx]
     if en:  # 5. EN-версия six-pager — по умолчанию (PRO-54); PRO-46: написанный EN
         en_path = pdir / "outputs" / "SIX_PAGER_EN.md"  # не пересобираем, каркас-черновик — да
         if not en_path.exists() or core.EN_DRAFT_MARK in en_path.read_text(encoding="utf-8"):
             en_path = export.build_six_pager(pdir, with_calcs=False, lang="en")
-        artifacts += [en_path, docx.convert(en_path)]
+        memo.refresh(en_path, "en")
+        en_docx = docx.convert(en_path)
+        artifacts += [en_path, en_docx]
+        if core.EN_DRAFT_MARK not in en_path.read_text(encoding="utf-8"):
+            pdfs.append(en_docx)
+    notes: list[str] = []
+    if not (no_pdf or os.environ.get("PFS_NO_PDF")):  # PDF для печати комитету — через LibreOffice, если установлен
+        for d in pdfs:
+            pdf = docx.to_pdf(d)
+            if not pdf:
+                notes.append(docx.PDF_SKIP_REASON or "PDF не собран")
+                break  # тот же LibreOffice — для второго документа результат тот же
+            # объём в реферате — фактический, по свёрстанному PDF; если изменился — пересборка
+            md = d.with_suffix(".md")
+            n_pages = docx.pdf_pages(pdf)
+            if n_pages and memo.refresh(md, "en" if md.name.endswith("_EN.md") else lang, pages=n_pages):
+                docx.convert(md)
+                pdf = docx.to_pdf(d) or pdf
+            artifacts.append(pdf)
     if not no_deck:  # 6. дека из готового SIX_PAGER
         artifacts.append(export.build_deck(pdir))
     missing = [name for name in export.ORDER if not (pdir / "outputs" / name).exists()]
     core.log(pdir, "action", "Собран финальный пакет: " + ", ".join(p.name for p in artifacts),
              tool="pfs finish")
-    return {"check": qc, "artifacts": artifacts, "missing_docs": missing, "stale_warnings": stale}
+    return {"check": qc, "artifacts": artifacts, "missing_docs": missing, "stale_warnings": stale, "notes": notes}
 
 
 def summary_text(res: dict, lang: str = "ru") -> str:
@@ -78,4 +103,6 @@ def summary_text(res: dict, lang: str = "ru") -> str:
         lines.append(tr("finish_all_docs"))
     if res["stale_warnings"]:
         lines.append(tr("finish_stale") + " ".join(res["stale_warnings"]))
+    for note in res.get("notes") or []:
+        lines.append("⚠ " + note)
     return "\n".join(lines)

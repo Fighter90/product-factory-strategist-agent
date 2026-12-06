@@ -225,6 +225,8 @@ if __name__ == "__main__":
     unittest.main()
 
 
+@unittest.skipUnless((SITE / "site" / "demo.html").exists(),
+                     "сайт не установлен (scripts/install.sh подтягивает product-factory-strategist-site)")
 class Pro133ContentGate(unittest.TestCase):
     """PRO-133: EN-страницы без кириллицы (вне whitelist: пути/цитаты), RU без «100/100»."""
 

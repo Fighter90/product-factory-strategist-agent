@@ -93,6 +93,8 @@ class KbIndexTests(unittest.TestCase):
         self.assertIn("- M-x-two → M-x-missing: карты нет", written)
         self.assertIn("- m3.md: нет id во frontmatter", written)
 
+    @unittest.skipUnless((__import__("pathlib").Path(__file__).resolve().parents[1] / "knowledge" / "templates").is_dir(),
+                         "нет knowledge/ — материалы подтягивает scripts/install.sh из приватного репо base")
     def test_card_path_found_and_missing(self):
         p = kb.card_path("M-jtbd")
         self.assertTrue(p.exists())
