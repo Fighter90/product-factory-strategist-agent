@@ -8,7 +8,7 @@ import re
 from pathlib import Path
 from urllib.parse import urlparse
 
-from . import calc, check, claims as claims_mod, core, cost, decisions, i18n, sources as src_mod
+from . import calc, check, claims as claims_mod, core, cost, decisions, i18n, memo, sources as src_mod
 from .xlsx import sheet_names
 
 ORDER = ["00_brief.md", "01_research_plan.md", "02_situation.md", "03_options.md", "04_product_strategy.md",
@@ -364,7 +364,31 @@ def _footnote_line(n: int, s: dict, grade: str | None) -> str:
     return line
 
 
-def _footnote_plan(pdir: Path, body: str) -> tuple[str, str | None]:
+def _footnote_line_gost(n: int, s: dict, grade: str | None) -> str:
+    """Запись списка источников по ГОСТ 7.0.100 (электронный ресурс, упрощённо):
+    «Название / издатель. — Дата. — URL: … (дата обращения: ДД.ММ.ГГГГ). — S###, сила X».
+    S### остаётся в строке: линтер сверяет список с процитированным (PRO-49)."""
+    title = _flat(s.get("title")) or s.get("id", "S###")
+    pub = _publisher(s)
+    out = f"[^{n}]: {title}" + (f" / {pub}" if pub else "") + "."
+    pubdate = _flat(s.get("published"))[:10]
+    if pubdate:
+        out += f" — {pubdate}."
+    url = _flat(s.get("url"))
+    if url:
+        out += " — [Электронный ресурс]. — URL: " + url
+        got = _flat(s.get("retrieved"))[:10]
+        if re.match(r"\d{4}-\d{2}-\d{2}$", got):
+            y, m, d = got.split("-")
+            out += f" (дата обращения: {d}.{m}.{y})"
+        out += "."
+    elif _flat(s.get("path")):
+        out += " — Материал заказчика: " + _flat(s.get("path")) + "."
+    out += f" — **{s.get('id', 'S###')}**" + (f", сила доказательства {grade}" if grade else "") + "."
+    return out
+
+
+def _footnote_plan(pdir: Path, body: str, gost: bool = False) -> tuple[str, str | None]:
     """PRO-49: теги [C###]/[S###] в собранном six-pager → сквозные сноски [^N] в порядке
     первого упоминания. Связка C → S — реестр утверждений (поле sources); прямые теги
     [S###] цитируются напрямую. В сносках — только процитированные источники; синтетика
@@ -409,12 +433,13 @@ def _footnote_plan(pdir: Path, body: str) -> tuple[str, str | None]:
         return f" {markers}" if markers else ""  # пробел до тега возвращаем при маркерах
 
     body = re.sub(r" ?\[([CS]\d{3,})\]", sub, body)
-    lines = [_footnote_line(num[sid], srcs[sid], worst.get(sid))
+    line = _footnote_line_gost if gost else _footnote_line
+    lines = [line(num[sid], srcs[sid], worst.get(sid))
              for sid in cited if sid not in syn]
     out = "\n".join(lines)
     if syn:
         out += ("\n\n" + _SYNTH_NOTE + "\n\n"
-                + "\n".join(_footnote_line(num[sid], srcs[sid], worst.get(sid)) for sid in syn))
+                + "\n".join(line(num[sid], srcs[sid], worst.get(sid)) for sid in syn))
     return body, out
 
 
@@ -894,7 +919,8 @@ def _slot(what: str) -> str:
             "не вставляются.")
 
 
-def build_six_pager(pdir: Path, with_calcs: bool = True, lang: str = "ru") -> Path:
+def build_six_pager(pdir: Path, with_calcs: bool = True, lang: str = "ru",
+                    fmt: str | None = None) -> Path:
     """PRO-46: six-pager собирается в два шага. Шаг инструмента — пакет данных и каркас:
     `outputs/six_pager_pack.json` (читаемая версия `six_pager_pack.md`,
     build_six_pager_pack) — утверждения с силой A–D, источники, расчёты из calcs,
@@ -915,6 +941,8 @@ def build_six_pager(pdir: Path, with_calcs: bool = True, lang: str = "ru") -> Pa
     числа — EN-формат (1,234.5) → outputs/SIX_PAGER_EN.md."""
     if with_calcs:
         calc.run(pdir, "all")
+    if (fmt or memo.fmt_of(pdir)) == "memo":  # меморандум Amazon/Авито + ГОСТ 7.32 (memo.py)
+        return memo.build(pdir, lang)
     meta = core.read_json(pdir / "project.json", {})
     build_six_pager_pack(pdir)  # пакет данных — вход писателя (RU и EN — один пакет)
     parts = [_t("# {title}: six-pager", lang).format(title=meta.get("title")), "",

@@ -338,6 +338,11 @@ def run(pdir: Path, strict: bool = False, sixpager: bool = False) -> dict:
         for sec in rules.get("required_sections", []):
             if not _has_section(text, sec):
                 errors.append(tr("err_no_section", name=name, sec=sec))
+        # детализация стратегии: разделы, без которых стратегия неполна для комитета, но
+        # которые старые проекты могли не вести, — предупреждение, а не ошибка
+        for sec in rules.get("recommended_sections", []):
+            if not _has_section(text, sec):
+                warnings.append(tr("warn_no_section", name=name, sec=sec))
         for i, line in enumerate(text.splitlines(), 1):
             for m in TAG.finditer(line):
                 tid = m.group(1)

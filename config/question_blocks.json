@@ -202,6 +202,18 @@
   ],
   "strategy": [
     {
+      "id": "strategy-nsm",
+      "q": "Какая метрика «северная звезда» (NSM) отражает ценность для пользователя и бизнеса?",
+      "options": [
+        "активные пользователи, получившие ценность",
+        "повторные действия / удержание",
+        "оплаченные периоды / выручка",
+        "решить по дереву метрик"
+      ],
+      "recommended": 3,
+      "why": "Без одной целевой метрики инициативы нельзя сравнить, а вклад в 100 % — посчитать"
+    },
+    {
       "id": "strategy-promise",
       "q": "Какое ОДНО сообщение должно остаться в голове аудитории?",
       "options": [
@@ -217,10 +229,10 @@
       "id": "strategy-channels",
       "q": "Какие каналы обязательны?",
       "options": [
-        "пуш/SMS оператора",
-        "email",
-        "соцсети/реклама",
-        "точки продаж"
+        "собственные каналы продукта (в продукте, пуш, email)",
+        "платное привлечение",
+        "партнёры и интеграции",
+        "офлайн и продажи"
       ],
       "recommended": 0,
       "why": "Роль каналов должна соответствовать барьеру аудитории"
@@ -477,6 +489,18 @@
     ],
     "strategy": [
       {
+        "id": "strategy-nsm",
+        "q": "Which north-star metric (NSM) reflects value for both the user and the business?",
+        "options": [
+          "active users who got value",
+          "repeat actions / retention",
+          "paid periods / revenue",
+          "decide from the metric tree"
+        ],
+        "recommended": 3,
+        "why": "Without one target metric initiatives cannot be compared and the 100 % contribution cannot be computed"
+      },
+      {
         "id": "strategy-promise",
         "q": "What ONE message must stay in the audience's head?",
         "options": [
@@ -492,10 +516,10 @@
         "id": "strategy-channels",
         "q": "Which channels are mandatory?",
         "options": [
-          "carrier push/SMS",
-          "email",
-          "social/ads",
-          "points of sale"
+          "the product's own channels (in-product, push, email)",
+          "paid acquisition",
+          "partners and integrations",
+          "offline and sales"
         ],
         "recommended": 0,
         "why": "Channel roles must match the audience barrier"
@@ -554,14 +578,14 @@
         "id": "research/plan-questions",
         "q": "Which 3–5 questions could change the decision if answered yes/no?",
         "options": [
-          "cost/margin",
-          "deadlines",
-          "legal",
-          "technology",
-          "brand/tone"
+          "demand and segment size",
+          "willingness to pay and price",
+          "user barriers and behaviour",
+          "competitor and alternative response",
+          "constraints: legal, technology, resources"
         ],
         "recommended": 0,
-        "why": "The plan is built from decision-changing questions, not from 'gather everything'"
+        "why": "Options are the question types that most often flip the decision; the plan is built from them, not from 'gather everything'"
       },
       {
         "id": "research/data-sources",
@@ -640,14 +664,14 @@
       "id": "research/plan-questions",
       "q": "Какие 3–5 вопросов могут изменить решение, если ответ «да»/«нет»?",
       "options": [
-        "стоимость/маржа",
-        "сроки",
-        "юридические",
-        "технологические",
-        "бренд/тон"
+        "спрос и размер сегмента",
+        "готовность платить и цена",
+        "барьеры и поведение пользователей",
+        "реакция конкурентов и альтернатив",
+        "ограничения: право, технологии, ресурсы"
       ],
       "recommended": 0,
-      "why": "План строится от вопросов, а не от «собрать всё»"
+      "why": "Варианты — типы вопросов, которые чаще всего переворачивают решение; план строится от них, а не от «собрать всё»"
     },
     {
       "id": "research/data-sources",

@@ -10,7 +10,7 @@ import shutil
 import sys
 from pathlib import Path
 
-from . import (ab, calc, check, claims, core, cost, data, decisions, docx, export, extract, finish, gaps, i18n,
+from . import (ab, calc, check, claims, core, cost, data, decisions, docx, export, extract, finish, gaps, i18n, memo,
                impact, kb, models, participate, project, review, roadmap, route, sources)
 from .core import PfsError
 
@@ -234,8 +234,10 @@ def cmd_source(a):
                                note=a.note, published=a.published, force=a.force, text_path=text_path)
         flag = f" ⚠ подозрительных фраз: {len(rec['injection_flags'])}" if rec.get("injection_flags") else ""
         if rec.get("weak_content"):  # BUG B-01: пустая/навигационная выписка не несёт доказательств
-            flag += (" ⚠ контент почти пуст ({0} знаков) — сохраните содержимое страницы в файл и "
-                     "пересоздайте: pfs source add --text-file <файл>".format(rec.get('chars')))
+            _why = ("контент почти пуст" if (rec.get("chars") or 0) < 400
+                    else "похоже на меню/навигацию без связного текста")
+            flag += (" ⚠ {0} ({1} знаков) — сохраните содержимое страницы в файл и "
+                     "пересоздайте: pfs source add --text-file <файл>".format(_why, rec.get('chars')))
         _slang = i18n.lang_of(pdir)
         print(i18n.t(_slang, "source_added" if new else "source_dup",
                      sid=rec['id'], title=rec['title'], chars=rec['chars'], flag=flag))
@@ -337,6 +339,8 @@ def cmd_check(a):
     pdir = _p(a)
     # PRO-50: strict продвигает числовые расхождения в ошибки; PRO-47: --six-pager
     # включает линтер содержания six-pager (в --strict — автоматически, если файл есть)
+    if a.six_pager or a.strict:  # меморандум: объём в реферате и СОДЕРЖАНИЕ — по текущему тексту
+        memo.refresh(pdir / "outputs" / "SIX_PAGER.md", i18n.lang_of(pdir))
     res = check.run(pdir, strict=a.strict, sixpager=a.six_pager or a.strict)
     if a.six_pager and not res.get("sixpager_checked"):
         res["warnings"].append(i18n.t(i18n.lang_of(pdir), "warn_doc_missing", name="SIX_PAGER.md"))
@@ -566,6 +570,8 @@ def cmd_export(a):
         return
     if a.six_pager:
         lang = i18n.lang_of(pdir)  # PRO-79: язык six-pager = язык проекта
+        if a.format:  # формат запоминается в project.json → six_pager_format
+            memo.set_fmt(pdir, a.format)
         sp_out = export.build_six_pager(pdir, with_calcs=not a.no_calcs, lang=lang)
         if lang == "en":  # основной документ EN-проекта живёт в SIX_PAGER.md (его читает линтер и комитет)
             target = pdir / "outputs" / "SIX_PAGER.md"
@@ -607,7 +613,7 @@ def cmd_docx(a):
 def cmd_finish(a):
     pdir = _p(a)
     # PRO-54: six-pager RU и EN собираются всегда (без вопроса пользователя); --no-en отключает EN
-    res = finish.run(pdir, no_deck=a.no_deck, en=not a.no_en)
+    res = finish.run(pdir, no_deck=a.no_deck, en=not a.no_en, no_pdf=a.no_pdf)
     # предупреждения о несвежем реестре печатает summary_text (PRO-41: без дублей)
     print(check.report_text(res["check"], i18n.lang_of(pdir)))
     print(finish.summary_text(res, i18n.lang_of(pdir)))
@@ -894,7 +900,12 @@ def build_parser() -> argparse.ArgumentParser:
 
     s = sp.add_parser("export", help="собрать REPORT.md, SIX_PAGER.md или deck.html")
     s.add_argument("--deck", action="store_true", help="HTML-дека 16:9 из SIX_PAGER.md")
-    s.add_argument("--six-pager", action="store_true", help="six-pager FAQ-1…6 + Excel-приложения")
+    s.add_argument("--six-pager", action="store_true",
+                   help="six-pager + Excel-приложения: меморандум Amazon/Авито с оформлением по ГОСТ 7.32 "
+                        "(новые проекты) или прежний FAQ-1…6")
+    s.add_argument("--format", choices=["memo", "faq"],
+                   help="формат six-pager: memo — меморандум (Amazon/Авито, ГОСТ 7.32), faq — FAQ-1…6; "
+                        "запоминается в project.json")
     s.add_argument("--en", action="store_true",
                    help="вместе с --six-pager собрать EN-версию (SIX_PAGER_EN.md): каркас на английском, "
                         "секции пишет six-pager-writer из того же пакета данных (spec: SIX_PAGER_PROMPT_EN.md)")
@@ -921,6 +932,8 @@ def build_parser() -> argparse.ArgumentParser:
     s.set_defaults(f=cmd_questions)
     s = sp.add_parser("finish", help="собрать финальный пакет одной цепочкой: Excel → REPORT → six-pager RU и EN → DOCX → deck (конец прогона)")
     s.add_argument("--no-deck", action="store_true", help="не собирать HTML-деку")
+    s.add_argument("--no-pdf", action="store_true",
+                   help="не собирать PDF six-pager (по умолчанию — через LibreOffice, если установлен)")
     s.add_argument("--en", action="store_true",
                    help="устарел: EN-версия six-pager собирается всегда (PRO-54); оставлен для совместимости")
     s.add_argument("--no-en", action="store_true", help="не собирать EN-версию six-pager (SIX_PAGER_EN.md + DOCX)")

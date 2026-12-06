@@ -55,7 +55,7 @@ pfs --help
 git clone https://github.com/Fighter90/product-factory-strategist-agent.git
 cd product-factory-strategist-agent
 python3 -m tools.pfs doctor                    # установка и окружение: Python, pdftotext, база знаний
-python3 -m unittest discover -s tests          # 972 теста
+python3 -m unittest discover -s tests          # 986 тестов
 # в Claude Code (команда claude в папке) напишите задачу:
 # «Платная защита от спама теряет подписчиков. Что делать и что говорить абонентам?»
 ```
@@ -155,7 +155,7 @@ flowchart TB
     P["projects/&lt;slug&gt;<br/>state · outputs · calcs.json"] --> S["sources S###<br/>дедуп · SSRF · инъекции"]
     S --> CL["claims C###<br/>fact/hypothesis/forecast/assumption/inference · сила A–D"]
     CL --> CH["check --strict<br/>quality gate по рубрике"]
-    CAL["calc → 4 книги Excel<br/>лист «Ввод» + формулы"] --> EX["export<br/>REPORT.md · SIX_PAGER.md (FAQ-1…6)"]
+    CAL["calc → 4 книги Excel<br/>лист «Ввод» + формулы"] --> EX["export<br/>REPORT.md · SIX_PAGER.md (меморандум, ГОСТ)"]
     CH --> EX
     DEC["decisions D###<br/>основания · обязательства"] --> MON["decision due<br/>что решать сейчас"]
   end
@@ -264,9 +264,16 @@ C/S-тегом в `_notes`, ненайденные — null + подсказка
 
 ## Six-pager для комитета
 
-`pfs export --six-pager` собирает отчёт в структуре стратегического референса: FAQ-1 состояние ·
-FAQ-2 персоны · FAQ-3 инициативы и возражения · FAQ-4 тактики · FAQ-5 план и проверка · FAQ-6 метрики ·
-таблица Excel-приложений. Числа в тексте совпадают с книгами; полные доказательства — REPORT.md
+`pfs export --six-pager` собирает документ комитета в формате **стратегического меморандума**
+(повествовательный six-pager Amazon + элементы шести-пейджера Авито) с оформлением по **ГОСТ 7.32-2017**:
+титульный лист · РЕФЕРАТ с ключевыми словами · светофор согласований (считается по проверкам) · СОДЕРЖАНИЕ ·
+ВВЕДЕНИЕ · 1 Пресс-релиз · 2 Цели · 3 Принципы · 4 Состояние дел (рынок, конкуренты, сегменты, путь
+пользователя) · 5 Уроки · 6 Стратегические приоритеты (варианты, ценность, драйверы, возможности, дорожная
+карта) · 7 Трекшн-модель и экономика · 8 Метрики и план проверки · 9 Риски · 10 Что важно обсудить ·
+11 Следующая защита · ЗАКЛЮЧЕНИЕ · СПИСОК ИСПОЛЬЗОВАННЫХ ИСТОЧНИКОВ (ГОСТ 7.0.100) · ПРИЛОЖЕНИЕ А (FAQ) и
+Б (Excel). `pfs finish` выпускает DOCX и PDF с полями 30/15/20/20 мм, Times New Roman 12 пт, интервалом 1,5,
+нумерацией страниц и автоматическими подписями «Таблица N — …». Прежний формат FAQ-1…6 доступен как
+`pfs export --six-pager --format faq` (выбор сохраняется в `project.json → six_pager_format`). Числа в тексте совпадают с книгами; полные доказательства — REPORT.md
 (приложения A–E: реестр утверждений, источники, решения, стоимость, Excel). Презентация: навык `deck`
 (officecli → PPTX, HTML-fallback, визуалы Higgsfield, web-версия Lovable).
 
@@ -342,5 +349,5 @@ projects/<slug>/     sources/ · state.json · claims.jsonl · decisions.jsonl �
                      демо-проект: «связь для близких» (бриф заказчика · BRIEF_RESPONSE · six-pager RU/EN · Excel)
 docs/                HELP.md · HELP_EN.md · ARCHITECTURE · SKILLS · COMPLIANCE · SUBMISSION ·
                      VERIFICATION · docx/ · demo/ · lovable-brief…
-tests/               (972)
+tests/               (986)
 ```

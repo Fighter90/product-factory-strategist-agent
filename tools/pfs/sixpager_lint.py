@@ -29,7 +29,7 @@ import re
 from collections import Counter
 from pathlib import Path
 
-from . import core, i18n
+from . import core, i18n, memo
 
 _CYRILLIC = re.compile(r"[а-яёА-ЯЁ]")
 _CODE_SPAN = re.compile(r"`[^`]*`")
@@ -110,11 +110,14 @@ def run(pdir: Path) -> dict:
         return result
     lang = i18n.lang_of(pdir)
     tr = lambda key, **kw: i18n.t(lang, key, **kw)
-    sec = (cfg.get("sections") or {}).get(lang) \
-        or (cfg.get("sections") or {}).get("ru") or {}
+    text = path.read_text(encoding="utf-8")
+    # формат: по самому документу (FAQ-1 или РЕФЕРАТ+ВВЕДЕНИЕ), иначе — по project.json
+    fmt = memo.detect(text) or memo.fmt_of(pdir)
+    key = "sections_memo" if fmt == "memo" else "sections"
+    sec = (cfg.get(key) or {}).get(lang) or (cfg.get(key) or {}).get("ru") or {}
     if not sec:
         return result
-    text = path.read_text(encoding="utf-8")
+    result["format"] = fmt
     lines = text.splitlines()
     plain = [_CODE_SPAN.sub(" ", l) for l in lines]  # инлайн-код — не текст документа
     errs: list[tuple[int, str]] = []
@@ -124,9 +127,11 @@ def run(pdir: Path) -> dict:
         errs.append((point, msg))
 
     # ---------- 1. Структура по эталону ----------
+    if fmt == "memo":
+        _memo_structure(lines, sec, cfg, lang, err, warns, tr)
     faq_nums: list[int] = []
     faq_head: dict[int, int] = {}
-    for i, l in enumerate(lines, 1):
+    for i, l in enumerate(lines if fmt != "memo" else [], 1):
         m = re.match(r"^##\s+FAQ-(\d)", l)
         if m:
             n = int(m.group(1))
@@ -135,7 +140,7 @@ def run(pdir: Path) -> dict:
                 faq_head[n] = i
         elif re.match(r"^##\s+", l) and not any(a in l for a in (sec.get("extra_h2_allowed") or [])):
             err(1, tr("err_sp_extra_h2", i=i, head=l.lstrip("#").strip()[:60]))
-    for n in range(1, 7):
+    for n in (range(1, 7) if fmt != "memo" else []):
         if n not in faq_head:
             err(1, tr("err_sp_no_section", sec=f"FAQ-{n}"))
     if len(faq_nums) > 1 and faq_nums != sorted(faq_nums):
@@ -155,14 +160,17 @@ def run(pdir: Path) -> dict:
     # ---------- 2. Объём ----------
     # PRO-46: бюджет основного текста — БЕЗ таблиц и сносок (критерий приёмки):
     # таблицы (матрица тактик, KPI, конкуренты) — данные, не проза документа
-    cut = len(lines)
+    cut, begin = len(lines), 0
     for i, l in enumerate(lines, 1):
         if l.startswith("#") and any(w in l for w in (sec.get("exclude_from_words") or [])):
             cut = i - 1
             break
-    prose = [l for l in lines[:cut] if not l.lstrip().startswith("|")]
+    if sec.get("words_from"):  # меморандум: шесть страниц — от ВВЕДЕНИЯ до СПИСКА ИСТОЧНИКОВ
+        begin = next((i for i, l in enumerate(lines)
+                      if re.match(rf"^##\s+{re.escape(sec['words_from'])}\s*$", l)), 0)
+    prose = [l for l in lines[begin:cut] if not l.lstrip().startswith("|")]
     body_words = re.findall(r"[0-9A-Za-zА-Яа-яЁё][0-9A-Za-zА-Яа-яЁё'’-]*", "\n".join(prose))
-    max_words = cfg.get("max_words", 3500)
+    max_words = sec.get("max_words") or cfg.get("max_words", 3500)
     if len(body_words) > max_words:
         err(2, tr("err_sp_words", n=len(body_words), m=max_words))
 
@@ -315,7 +323,11 @@ def run(pdir: Path) -> dict:
         body_text = "\n".join(lines[:fn_idx])
         cited = set(re.findall(r"\[(S\d{3})\]", body_text)) \
             | set(re.findall(r"\[\^\d+\]:\s*\*{0,2}(S\d{3})\*{0,2}", text))
-        listed = set(re.findall(r"\bS\d{3}\b", "\n".join(lines[fn_idx:])))
+        fn_end = len(lines)
+        if fmt == "memo":  # список источников — до следующего H2 (дальше приложения)
+            fn_end = next((k for k in range(fn_idx + 1, len(lines))
+                           if lines[k].startswith("## ")), len(lines))
+        listed = set(re.findall(r"\bS\d{3}\b", "\n".join(lines[fn_idx:fn_end])))
         if cited - listed:
             err(7, tr("err_sp_footnote_not_listed", ids=", ".join(sorted(cited - listed))))
         if listed - cited:
@@ -356,3 +368,89 @@ def run(pdir: Path) -> dict:
     result["warnings"] = warns
     result["points"] = dict(Counter(str(p) for p, _ in errs))
     return result
+
+
+def _section_text(lines: list[str], head_re: str) -> tuple[int, str] | None:
+    """(номер строки заголовка, текст раздела H2 до следующего H2) или None."""
+    start = next((i for i, l in enumerate(lines) if re.match(head_re, l)), None)
+    if start is None:
+        return None
+    end = next((k for k in range(start + 1, len(lines)) if lines[k].startswith("## ")), len(lines))
+    return start + 1, "\n".join(lines[start + 1:end])
+
+
+def _memo_structure(lines: list[str], sec: dict, cfg: dict, lang: str, err, warns: list[str], tr) -> None:
+    """Структура меморандума (Amazon/Авито + ГОСТ 7.32): обязательные H2 по порядку,
+    подразделы 4.x/6.x/7.x, реферат (ключевые слова, ≤850 знаков), принципы, цели-таблица,
+    дата следующей защиты, FAQ в приложении А. Пороги — quality_gate.json → sixpager.memo."""
+    en = lang == "en"
+    heads = memo.H2_EN if en else memo.H2_RU
+    subs = memo.SUB_EN if en else memo.SUB_RU
+    allowed_extra = sec.get("extra_h2_allowed") or []
+    h2 = [(i, l[3:].strip()) for i, l in enumerate(lines, 1) if l.startswith("## ")]
+    pos: dict[str, int] = {}
+    for i, title in h2:
+        hit = next((h for h in heads if title == h or title.startswith(h + " ")), None)
+        if hit is None:
+            if not any(title.startswith(a) for a in allowed_extra):
+                err(1, tr("err_sp_extra_h2", i=i, head=title[:60]))
+            continue
+        pos.setdefault(hit, i)
+    for h in heads:
+        if h not in pos:
+            err(1, tr("err_sp_no_section", sec=h))
+    order = [h for h in heads if h in pos]
+    if [pos[h] for h in order] != sorted(pos[h] for h in order):
+        err(1, tr("err_sp_bad_order", order=", ".join(sorted(order, key=pos.get))))
+    for parent, items in subs.items():
+        got = _section_text(lines, rf"^##\s+{re.escape(parent)}\s*$")
+        if not got:
+            continue
+        for sub in items:
+            num = sub.split(" ", 1)[0]
+            if not re.search(rf"^###\s+{re.escape(num)}\s", got[1], re.M):
+                err(1, tr("err_sp_no_subpoint", faq=parent, sub=sub))
+    mc = cfg.get("memo") or {}
+    # реферат: ключевые слова и объём текста
+    ab = _section_text(lines, rf"^##\s+{heads[0]}\s*$")
+    if ab:
+        body = ab[1]
+        kw = re.search(r"(?im)^\s*\**(КЛЮЧЕВЫЕ СЛОВА|KEYWORDS)\**\s*[:—–-]?\s*\**\s*(.+)$", body)
+        lo, hi = mc.get("keywords", [5, 15])
+        if not kw:
+            err(1, tr("err_memo_keywords", n=0, lo=lo, hi=hi))
+        else:
+            words = [w for w in re.split(r"\s*,\s*", kw.group(2).strip(" .*")) if w]
+            if not lo <= len(words) <= hi:
+                err(1, tr("err_memo_keywords", n=len(words), lo=lo, hi=hi))
+        text_lines = [l for l in body.splitlines()
+                      if l.strip() and not l.lstrip().startswith((">", "<!--", "|"))
+                      and not re.match(r"(?i)^\s*\**(КЛЮЧЕВЫЕ СЛОВА|KEYWORDS)", l)]
+        chars = len(" ".join(t.strip() for t in text_lines))
+        limit = mc.get("abstract_chars", 850)
+        if chars > limit * 1.2:
+            err(1, tr("err_memo_abstract_long", n=chars, m=limit))
+        elif chars > limit:
+            warns.append(tr("err_memo_abstract_long", n=chars, m=limit))
+    # принципы: 3–7 пунктов
+    te = _section_text(lines, rf"^##\s+{re.escape(heads[6])}\s*$")
+    if te:
+        n = len(re.findall(r"^\s*(?:[-*]|\d+[.)])\s+", te[1], re.M))
+        lo, hi = mc.get("tenets", [3, 7])
+        if not lo <= n <= hi:
+            err(1, tr("err_memo_tenets", n=n, lo=lo, hi=hi))
+    # цели — таблицей
+    go = _section_text(lines, rf"^##\s+{re.escape(heads[5])}\s*$")
+    if go and not re.search(r"^\s*\|", go[1], re.M):
+        err(1, tr("err_memo_goals_table"))
+    # следующая защита — с датой
+    nx = _section_text(lines, rf"^##\s+{re.escape(heads[14])}\s*$")
+    if nx and not re.search(r"\d{4}-\d{2}-\d{2}|\d{2}\.\d{2}\.\d{4}", nx[1]):
+        err(1, tr("err_memo_next_date"))
+    # FAQ в приложении А — не меньше N вопросов
+    fq = _section_text(lines, rf"^##\s+{re.escape(heads[17])}\b")
+    if fq:
+        n = len(re.findall(r"^###\s+\S", fq[1], re.M))
+        need = mc.get("min_faq", 8)
+        if n < need:
+            err(1, tr("err_memo_faq", n=n, m=need))

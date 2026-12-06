@@ -280,9 +280,13 @@ def run_node(mode: str, extra_env: dict | None = None) -> dict:
 
 
 def pid_alive(pid: int) -> bool:
-    r = subprocess.run(["ps", "-p", str(pid), "-o", "pid="],
+    """Процесс жив: есть в ps и не зомби. Убитый процесс, которого ещё не «пожал»
+    родитель (в контейнере без init PID 1 — сироты не пожинаются), остаётся в ps
+    со статусом Z: ресурсов он не держит, поэтому считается мёртвым."""
+    r = subprocess.run(["ps", "-p", str(pid), "-o", "stat="],
                        capture_output=True, text=True)
-    return r.returncode == 0 and r.stdout.strip() != ""
+    stat = r.stdout.strip()
+    return r.returncode == 0 and stat != "" and not stat.startswith("Z")
 
 
 @unittest.skipIf(NODE is None or not POSIX, "node/ps недоступны — исполняемая проверка не может запуститься")
