@@ -47,6 +47,7 @@ GOOD = """# Школа: 6 Pager — Gate 1
 | Metrics | 2027 | 2028 | 2029 | Total |
 |---|---|---|---|---|
 | Output: выручка, млн руб. | 10 | 20 | 30 | 60 |
+| Input: ученики, чел. | 100 | 200 | 300 | — |
 
 ## FAQ 3: Which stakeholders have signed off? (Кто согласовал?)
 
@@ -122,6 +123,21 @@ class GateFormatTests(unittest.TestCase):
         self.assertEqual(structural, [], res["errors"])
         self.assertFalse([e for e in res["errors"] if "гейт" in e.casefold()])
 
+    def test_traffic_light_has_no_service_id(self):
+        self.assertNotRegex(memo.traffic_light(self.pdir), r"D\d{3}")
+
+    def test_pack_points_to_gate_spec(self):
+        export.build_six_pager(self.pdir, with_calcs=False)
+        pack = (self.pdir / "outputs" / "six_pager_pack.md").read_text("utf-8")
+        self.assertIn("SIX_PAGER_PROMPT_GATE.md", pack)
+
+    def test_forecast_needs_output_and_input_rows(self):
+        bad = GOOD.replace("| Input: ученики, чел. | 100 | 200 | 300 | — |\n", "")
+        sp = self.pdir / "outputs" / "SIX_PAGER.md"
+        sp.parent.mkdir(exist_ok=True)
+        sp.write_text(bad, "utf-8")
+        self.assertTrue(any("FAQ 2" in e for e in sixpager_lint.run(self.pdir)["errors"]))
+
     def test_lint_catches_missing_table_and_bad_gate2_date(self):
         bad = GOOD.replace("| Risks | Blocking/Non blocking* | Mitigation Plan |", "| Риск | Мера | Срок |") \
                   .replace("2027-03-06", "2027-09-01")
@@ -147,6 +163,11 @@ class CaptionAndDocxTests(unittest.TestCase):
         self.assertIn("Таблица 1 — Сегменты", out)
         self.assertIn("Таблица 2 — Прогноз", out)
         self.assertIn("Таблица А.1 — Модель", out)
+
+    def test_docx_italic_and_lone_asterisk(self):
+        xml = docx._runs("*Москва, 2027.* Примечание — * Blocking Risk")
+        self.assertIn("<w:i/>", xml)
+        self.assertIn("* Blocking Risk", xml)
 
     def test_docx_uses_author_captions_once(self):
         d = Path(TMP) / "gate.docx"

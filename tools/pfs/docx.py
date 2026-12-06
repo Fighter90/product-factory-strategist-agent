@@ -98,7 +98,7 @@ def _runs(text: str, fn_ids: set[int] | None = None) -> str:
     if fn_ids == "gost":  # ГОСТ 7.32: [1][2][3][5] → [1–3, 5]
         text = re.sub(r"(?:\[\^\d+\]\s*,?\s*){2,}", lambda m: "[" + _compact_refs(
             [int(x) for x in re.findall(r"\d+", m.group(0))]) + "]" + (" " if m.group(0)[-1:] == " " else ""), text)
-    for part in re.split(r"(\*\*.+?\*\*|`[^`]+`|\[\^\d+\])", text):
+    for part in re.split(r"(\*\*.+?\*\*|`[^`]+`|\[\^\d+\]|(?<![*\w])\*(?![\s*])[^*\n]+?(?<![\s*])\*(?![*\w]))", text):
         if not part:
             continue
         m_fn = _FN_REF_RE.fullmatch(part)
@@ -108,6 +108,8 @@ def _runs(text: str, fn_ids: set[int] | None = None) -> str:
             out.append(_fn_ref_run(m_fn.group(1)))
         elif part.startswith("**") and part.endswith("**") and len(part) > 4:
             out.append(f'<w:r><w:rPr><w:b/></w:rPr><w:t xml:space="preserve">{escape(part[2:-2])}</w:t></w:r>')
+        elif part.startswith("*") and part.endswith("*") and len(part) > 2:  # *курсив*
+            out.append(f'<w:r><w:rPr><w:i/></w:rPr><w:t xml:space="preserve">{escape(part[1:-1])}</w:t></w:r>')
         elif part.startswith("`") and part.endswith("`") and len(part) > 2:
             out.append(f'<w:r><w:rPr><w:rFonts w:ascii="Consolas" w:hAnsi="Consolas"/>'
                        f'<w:shd w:val="clear" w:fill="F2F2F2"/></w:rPr>'

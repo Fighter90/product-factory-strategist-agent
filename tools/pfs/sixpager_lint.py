@@ -518,7 +518,9 @@ def _gate_structure(lines: list[str], sec: dict, cfg: dict, lang: str, err, warn
         if body and not has_table(body, cols):
             err(1, tr("err_gate_table", sec=h, cols=" | ".join(cols)))
     f2 = section("FAQ 2")
-    if f2 and not re.search(r"^\s*\|.*(?:20\d\d|Y(?:ear)?\s*1|Год\s*1)", f2, re.M):
+    if f2 and not (re.search(r"^\s*\|.*(?:20\d\d|Y(?:ear)?\s*1|Год\s*1)", f2, re.M)
+                   and re.search(r"^\s*\|\s*Output", f2, re.M | re.I)
+                   and re.search(r"^\s*\|\s*Input", f2, re.M | re.I)):
         err(1, tr("err_gate_forecast"))
     f4 = section("FAQ 4")
     if f4 and not re.search(r"(?i)\bnon[- ]blocking\b|\bblocking\b", "\n".join(

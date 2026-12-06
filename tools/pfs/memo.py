@@ -198,7 +198,9 @@ def traffic_light(pdir: Path, lang: str = "ru") -> str:
         "Decision and commitments" if en else "Решение и обязательства",
         "decision owner" if en else "владелец решения",
         _light(st == "accepted", bool(last), lang),
-        (f"{last.get('id', '—')}: status {st}" if en else f"{last.get('id', '—')}: статус {st}")))
+        ({"accepted": "accepted by the decision owner", "proposed": "proposed, awaiting approval"}.get(st, f"status: {st}")
+         if en else {"accepted": "принято владельцем решения", "proposed": "предложено, ждёт утверждения"}
+         .get(st, f"статус: {st}"))))
     head = ("| Area | Who confirms | Status | Basis |" if en else
             "| Направление | Кто подтверждает | Статус | Основание |")
     return head + "\n|---|---|---|---|\n" + "\n".join(f"| {a} | {b} | {c} | {d} |" for a, b, c, d in rows)
@@ -646,6 +648,7 @@ def build_gate(pdir: Path, lang: str = "ru") -> Path:
     except ValueError:
         life = 0
     gate2 = (_dt.date.fromisoformat(today) + _dt.timedelta(days=90)).isoformat()
+    y1 = _dt.date.fromisoformat(today).year + 1  # горизонт прогноза: три года после ревью
     p: list[str] = [f"# {title}: 6 Pager — Gate 1", ""]
     if en:
         p += [f"{core.EN_DRAFT_MARK} Assembled {core.now()[:16]} by `pfs export --six-pager` "
@@ -703,10 +706,11 @@ def build_gate(pdir: Path, lang: str = "ru") -> Path:
                "benefit to the company, strategic fit, why now, cannibalisation"), "",
           ("Table 2 — Three-year impact forecast (excluding VAT, not a budget)" if en else
            "Таблица 2 — Прогноз эффекта на три года (без НДС, в бюджет не идёт)"), "",
-          slot("Таблица «Metrics | Год 1 | Год 2 | Год 3 | Total»: строки Output (прирост выручки, "
-               "млн руб.) и Input (аудитория, конверсия, чек, отток) — числа совпадают с трекшн-"
-               "моделью и Excel.",
-               "Metrics | Y1 | Y2 | Y3 | Total: Output rows and Input rows"), "",
+          f"| Metrics | {y1} | {y1 + 1} | {y1 + 2} | Total |", "|---|---|---|---|---|",
+          ("| Output: revenue uplift, RUB m | | | | |" if en else
+           "| Output: прирост выручки, млн руб. | <!-- slot: год 1 --> | <!-- slot --> | <!-- slot: или «оценка к Gate 2» --> | <!-- slot --> |"),
+          ("| Input: audience | | | | — |" if en else
+           "| Input: <!-- slot: аудитория, конверсия, чек, отток — по строке на драйвер --> | <!-- slot --> | <!-- slot --> | <!-- slot --> | — |"), "",
           slot("Затраты этапа discovery и известные затраты (команда, инфраструктура) без НДС.",
                "discovery-stage and other known costs, excluding VAT"), ""]
     # FAQ 3
@@ -770,8 +774,14 @@ def build_gate(pdir: Path, lang: str = "ru") -> Path:
                "неблагоприятный»: формула → подстановка → результат; числа совпадают с FAQ 2 и Excel.",
                "traction model, unit economics, scenarios"), ""]
     att = ex.attachments_table(pdir) if not en else None
-    p += [f"## {'APPENDIX B Excel models' if en else 'ПРИЛОЖЕНИЕ Б Excel-модели'}", "",
-          att or ("> Not yet: `pfs calc all`." if en else "> Ещё нет: `pfs calc all`."), ""]
+    p += [f"## {'APPENDIX B Excel models' if en else 'ПРИЛОЖЕНИЕ Б Excel-модели'}", ""]
+    if att:
+        p += [("Abbreviations in sheet names: MAU — monthly active users; LTV — lifetime value; CAC — "
+               "customer acquisition cost; ARPU — average revenue per user; AOV — average order value." if en else
+               "Сокращения в названиях листов: MAU — месячная активная аудитория (monthly active users); "
+               "LTV — пожизненная ценность клиента (lifetime value); CAC — стоимость привлечения клиента "
+               "(customer acquisition cost); ARPU — средняя выручка на пользователя; AOV — средний чек."), ""]
+    p += [att or ("> Not yet: `pfs calc all`." if en else "> Ещё нет: `pfs calc all`."), ""]
     path = pdir / "outputs" / ("SIX_PAGER_EN.md" if en else "SIX_PAGER.md")
     core.atomic_write(path, "\n".join(p) + "\n")
     refresh(path, lang)
