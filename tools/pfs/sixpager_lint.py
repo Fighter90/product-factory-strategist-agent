@@ -321,8 +321,17 @@ def run(pdir: Path) -> dict:
         # цитированные наравне с прямыми тегами [S###]: документ комитета проходит
         # пункт 7, когда список источников совпадает с процитированным.
         body_text = "\n".join(lines[:fn_idx])
+        # определение сноски: «[^N]: **S###** — …» (FAQ) или «[^N]: Название / издатель. — … —
+        # **S###**, сила X.» (ГОСТ 7.0.100, меморандум) — S### ищем в любом месте строки;
+        # процитирован источник, чей маркер [^N] стоит в тексте выше списка
+        defs: dict[str, str] = {}
+        for n, rest in re.findall(r"^\[\^(\d+)\]:(.*)$", text, re.M):
+            sm = re.search(r"\bS\d{3}\b", rest)
+            if sm:
+                defs[n] = sm.group(0)
+        used = set(re.findall(r"\[\^(\d+)\](?!:)", body_text))
         cited = set(re.findall(r"\[(S\d{3})\]", body_text)) \
-            | set(re.findall(r"\[\^\d+\]:\s*\*{0,2}(S\d{3})\*{0,2}", text))
+            | {sid for n, sid in defs.items() if n in used or fmt != "memo"}
         fn_end = len(lines)
         if fmt == "memo":  # список источников — до следующего H2 (дальше приложения)
             fn_end = next((k for k in range(fn_idx + 1, len(lines))
@@ -339,8 +348,11 @@ def run(pdir: Path) -> dict:
     for tp in lang_targets:
         if not tp.exists():
             continue
+        tp_text = tp.read_text(encoding="utf-8")
+        if lang == "ru" and core.EN_DRAFT_MARK in tp_text:
+            continue  # EN-каркас ждёт writer'а: название и запрос в нём ещё на языке проекта
         cyr = [(k, l.strip()[:70])
-               for k, l in enumerate(tp.read_text(encoding="utf-8").splitlines(), 1)
+               for k, l in enumerate(tp_text.splitlines(), 1)
                if _CYRILLIC.search(l)]
         if cyr:
             shown = ", ".join(str(k) for k, _ in cyr[:5]) + (", …" if len(cyr) > 5 else "")

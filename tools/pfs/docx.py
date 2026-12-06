@@ -56,6 +56,8 @@ _GOST_STYLES = """<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <w:style w:type="paragraph" w:styleId="Heading3"><w:name w:val="heading 3"/><w:basedOn w:val="Normal"/><w:pPr><w:keepNext/><w:ind w:firstLine="709"/><w:jc w:val="left"/><w:spacing w:before="120" w:after="60"/><w:outlineLvl w:val="2"/></w:pPr><w:rPr><w:b/></w:rPr></w:style>
 <w:style w:type="paragraph" w:styleId="Heading4"><w:name w:val="heading 4"/><w:basedOn w:val="Normal"/><w:pPr><w:keepNext/><w:outlineLvl w:val="3"/></w:pPr><w:rPr><w:b/><w:i/></w:rPr></w:style>
 <w:style w:type="paragraph" w:styleId="Caption"><w:name w:val="caption"/><w:basedOn w:val="Normal"/><w:pPr><w:keepNext/><w:ind w:firstLine="0"/><w:jc w:val="left"/><w:spacing w:before="120"/></w:pPr></w:style>
+<w:style w:type="paragraph" w:styleId="Bibliography"><w:name w:val="Bibliography"/><w:basedOn w:val="Normal"/><w:pPr><w:jc w:val="left"/></w:pPr></w:style>
+<w:style w:type="paragraph" w:styleId="TitleYear"><w:name w:val="Title Year"/><w:basedOn w:val="Normal"/><w:pPr><w:ind w:firstLine="0"/><w:jc w:val="center"/><w:spacing w:before="1200"/></w:pPr></w:style>
 <w:style w:type="paragraph" w:styleId="TableText"><w:name w:val="Table Text"/><w:basedOn w:val="Normal"/><w:pPr><w:ind w:firstLine="0"/><w:jc w:val="left"/><w:spacing w:line="240" w:lineRule="auto"/></w:pPr><w:rPr><w:sz w:val="20"/><w:szCs w:val="20"/></w:rPr></w:style>
 <w:style w:type="paragraph" w:styleId="ListPara"><w:name w:val="List Paragraph"/><w:basedOn w:val="Normal"/></w:style>
 <w:style w:type="paragraph" w:styleId="Quote"><w:name w:val="Quote"/><w:basedOn w:val="Normal"/><w:rPr><w:i/></w:rPr></w:style>
@@ -93,6 +95,9 @@ def _runs(text: str, fn_ids: set[int] | None = None) -> str:
     невалидным (Word предлагает «восстановить»)."""
     out = []
     text = _COMMENT_RE.sub("", text)
+    if fn_ids == "gost":  # ГОСТ 7.32: [1][2][3][5] → [1–3, 5]
+        text = re.sub(r"(?:\[\^\d+\]\s*,?\s*){2,}", lambda m: "[" + _compact_refs(
+            [int(x) for x in re.findall(r"\d+", m.group(0))]) + "]" + (" " if m.group(0)[-1:] == " " else ""), text)
     for part in re.split(r"(\*\*.+?\*\*|`[^`]+`|\[\^\d+\])", text):
         if not part:
             continue
@@ -110,6 +115,19 @@ def _runs(text: str, fn_ids: set[int] | None = None) -> str:
         else:
             out.append(f'<w:r><w:t xml:space="preserve">{escape(part)}</w:t></w:r>')
     return "".join(out)
+
+
+def _compact_refs(nums: list[int]) -> str:
+    """Номера источников по ГОСТ 7.32: по возрастанию, без повторов, подряд идущие — диапазоном."""
+    nums = sorted(set(nums))
+    out, i = [], 0
+    while i < len(nums):
+        j = i
+        while j + 1 < len(nums) and nums[j + 1] == nums[j] + 1:
+            j += 1
+        out.append(f"{nums[i]}–{nums[j]}" if j - i >= 2 else ", ".join(map(str, nums[i:j + 1])))
+        i = j + 1
+    return ", ".join(out)
 
 
 def _p(text: str, style: str | None = None, fn_ids: set[int] | None = None) -> str:
@@ -193,8 +211,26 @@ def _tbl_gost(rows: list[list[str]], fn_ids=None) -> str:
         cells = [r[j] if j < len(r) else "" for r in rows]
         word = max((len(w) for c in cells for w in re.findall(r"\S+", c.replace("*", ""))), default=4)
         return max(word * 1.1, min(max(len(c) for c in cells), 80) / 2.2, 5)
+
+    def floor(j: int) -> int:  # самое длинное слово колонки при 10 пт ≈ 105 twips на знак + поля
+        cells = [r[j] if j < len(r) else "" for r in rows]
+        word = max((len(w) for c in cells for w in re.findall(r"\S+", c.replace("*", ""))), default=4)
+        return min(int(word * 105 + 230), _GOST_TEXT_W // 2)
     lens = [need(j) for j in range(cols)]
     widths = [int(_GOST_TEXT_W * x / sum(lens)) for x in lens]
+    floors = [floor(j) for j in range(cols)]
+    if sum(floors) <= _GOST_TEXT_W:  # поднять узкие колонки до минимума за счёт широких
+        for _ in range(cols):
+            short = [j for j in range(cols) if widths[j] < floors[j]]
+            if not short:
+                break
+            deficit = sum(floors[j] - widths[j] for j in short)
+            for j in short:
+                widths[j] = floors[j]
+            rich = [j for j in range(cols) if j not in short and widths[j] > floors[j]]
+            spare = sum(widths[j] - floors[j] for j in rich) or 1
+            for j in rich:
+                widths[j] -= int(deficit * (widths[j] - floors[j]) / spare)
     widths[-1] += _GOST_TEXT_W - sum(widths)
     trs = []
     for ri, row in enumerate(rows):
@@ -288,6 +324,7 @@ def md_to_docx_xml(md_text: str, base_dir: Path | None = None,
         fn_ids, footnotes = "gost", None
     i, n = 0, len(lines)
     tbl_no, cur_head, in_refs, first_h2 = 0, "", False, True
+    app_letter, app_no = "", 0  # ГОСТ 7.32 п. 6.6.3: в приложении — «Таблица Б.1»
     while i < n:
         s = lines[i].strip()
         if gost:
@@ -308,7 +345,8 @@ def md_to_docx_xml(md_text: str, base_dir: Path | None = None,
             continue
         m_def = _FN_DEF_RE.match(s)
         if m_def and gost:  # ГОСТ 7.0.100: «N. Описание» с абзацного отступа
-            body.append(_p(f"{m_def.group(1)}. {m_def.group(2)}", fn_ids=fn_ids))
+            ref = re.sub(r"\s*—\s*\*\*S\d{3,}\*\*\.?\s*$", "", m_def.group(2)).rstrip(" .") + "."
+            body.append(_p(f"{m_def.group(1)}. {ref}", "Bibliography", fn_ids=fn_ids))  # S### — только в MD
             i += 1
             continue
         if m_def:  # определение [^N]: собрано проходом 1 → word/footnotes.xml, из тела прочь
@@ -337,9 +375,20 @@ def md_to_docx_xml(md_text: str, base_dir: Path | None = None,
         if m and gost:
             lvl, title = len(m.group(1)), m.group(2).strip()
             cur_head = re.sub(r"^\d+(\.\d+)*\s+", "", title)
+            if lvl == 2:
+                m_app = re.match(r"^(?:ПРИЛОЖЕНИЕ|APPENDIX)\s+([А-ЯA-Z])\b", title)
+                app_letter, app_no = (m_app.group(1), 0) if m_app else ("", app_no)
+                if m_app:
+                    cur_head = re.sub(r"^(?:ПРИЛОЖЕНИЕ|APPENDIX)\s+[А-ЯA-Z]\s*[.—–:-]*\s*", "", title)
+            if cur_head.isupper() and len(cur_head) > 3:  # подпись — с прописной, не капсом
+                cur_head = cur_head[0] + cur_head[1:].lower()
             if lvl == 1:
                 body.append(_p(title, "Title", fn_ids=fn_ids))
             elif lvl == 2 and _GOST_STRUCT.match(title):
+                if first_h2 and body:  # ГОСТ 7.32 п. 6.10: год составления — внизу титульного листа
+                    yr = re.search(r"\|\s*(?:Дата|Date)\s*\|\s*((?:19|20)\d\d)", md_text)
+                    if yr:
+                        body.append(_p(yr.group(1), "TitleYear"))
                 if body:
                     body.append(_PAGE_BREAK)  # структурный элемент — с новой страницы
                 body.append(_p(title.upper(), "Heading2Center", fn_ids=fn_ids))
@@ -375,8 +424,14 @@ def md_to_docx_xml(md_text: str, base_dir: Path | None = None,
                 if 'w:val="Caption"' in prev:
                     tbl_no += 1
                 elif not first_h2:  # таблица титульного листа — без подписи и номера
-                    tbl_no += 1
-                    cap = f"Таблица {tbl_no} — {cur_head}" if cur_head else f"Таблица {tbl_no}"
+                    if app_letter:
+                        app_no += 1
+                        num = f"{app_letter}.{app_no}"
+                    else:
+                        tbl_no += 1
+                        num = str(tbl_no)
+                    word = "Table" if re.search(r"[A-Za-z]", cur_head) and not re.search(r"[А-Яа-я]", cur_head) else "Таблица"
+                    cap = f"{word} {num} — {cur_head}" if cur_head else f"{word} {num}"
                     body.append(_p(cap, "Caption", fn_ids=fn_ids))
             body.append(_tbl(rows, fn_ids, gost=gost))
             if gost:
@@ -520,3 +575,17 @@ def to_pdf(docx_path: Path, timeout: int = 180) -> Path | None:
         return None
     pdf = docx_path.with_suffix(".pdf")
     return pdf if pdf.exists() else None
+
+
+def pdf_pages(pdf: Path) -> int | None:
+    """Число страниц PDF: pypdf, если установлен, иначе подсчёт объектов /Type /Page."""
+    try:
+        import pypdf  # type: ignore
+        return len(pypdf.PdfReader(str(pdf)).pages)
+    except Exception:  # noqa: BLE001 — нет pypdf или файл нестандартный: грубый подсчёт
+        pass
+    try:
+        n = len(re.findall(rb"/Type\s*/Page(?![s\w])", pdf.read_bytes()))
+    except OSError:
+        return None
+    return n or None

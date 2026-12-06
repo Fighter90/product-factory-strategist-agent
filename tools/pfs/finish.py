@@ -72,8 +72,15 @@ def run(pdir: Path, no_deck: bool = False, en: bool = True, no_pdf: bool = False
     if not (no_pdf or os.environ.get("PFS_NO_PDF")):  # PDF для печати комитету — через LibreOffice, если установлен
         for d in pdfs:
             pdf = docx.to_pdf(d)
-            if pdf:
-                artifacts.append(pdf)
+            if not pdf:
+                continue
+            # объём в реферате — фактический, по свёрстанному PDF; если изменился — пересборка
+            md = d.with_suffix(".md")
+            n_pages = docx.pdf_pages(pdf)
+            if n_pages and memo.refresh(md, "en" if md.name.endswith("_EN.md") else lang, pages=n_pages):
+                docx.convert(md)
+                pdf = docx.to_pdf(d) or pdf
+            artifacts.append(pdf)
     if not no_deck:  # 6. дека из готового SIX_PAGER
         artifacts.append(export.build_deck(pdir))
     missing = [name for name in export.ORDER if not (pdir / "outputs" / name).exists()]

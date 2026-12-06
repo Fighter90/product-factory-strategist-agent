@@ -127,12 +127,13 @@ class GostDocxTests(unittest.TestCase):
 | | |
 |---|---|
 | Автор | Руководитель продукта |
+| Дата | 2026-12-06 |
 
 ## РЕФЕРАТ
 
 КЛЮЧЕВЫЕ СЛОВА: УДЕРЖАНИЕ, КОГОРТА, ПОДПИСКА, ЦЕНА, СЕГМЕНТ
 
-Текст реферата со ссылкой[^1].
+Текст реферата со ссылкой[^1]. Группа ссылок [^1][^2][^3][^5].
 
 ## СОДЕРЖАНИЕ
 
@@ -153,7 +154,15 @@ class GostDocxTests(unittest.TestCase):
 
 ## СПИСОК ИСПОЛЬЗОВАННЫХ ИСТОЧНИКОВ
 
-[^1]: Отчёт / издатель. — 2026. — [Электронный ресурс]. — URL: https://example.com (дата обращения: 01.12.2026).
+[^1]: Отчёт / издатель. — 2026. — [Электронный ресурс]. — URL: https://example.com (дата обращения: 01.12.2026). — **S001**.
+
+## ПРИЛОЖЕНИЕ А Расчёты
+
+### Вопрос приложения?
+
+| Модель | Файл |
+|---|---|
+| Юнит-экономика | unit.xlsx |
 """
 
     @classmethod
@@ -187,6 +196,31 @@ class GostDocxTests(unittest.TestCase):
         self.assertIn("TOC", self.doc)
         self.assertIn("PAGE", "".join(self.names) + self.doc + "".join(
             zipfile.ZipFile(self.out).read(n).decode("utf-8") for n in self.names if "footer" in n))
+
+    def test_compact_ref_ranges(self):
+        self.assertEqual(docx._compact_refs([3, 1, 2, 5, 2]), "1–3, 5")
+        self.assertEqual(docx._compact_refs([1, 2]), "1, 2")
+        self.assertIn("[1–3, 5]", self.doc)
+
+    def test_bibliography_left_and_title_year(self):
+        self.assertIn('w:styleId="Bibliography"', self.styles)
+        self.assertNotIn("S001", self.doc)  # служебный ID источника — не в документ комитета
+        self.assertIn('<w:pStyle w:val="Bibliography"/>', self.doc)
+        self.assertIn('<w:pStyle w:val="TitleYear"/></w:pPr><w:r><w:t xml:space="preserve">2026<', self.doc)
+
+    def test_caption_case_and_appendix_numbering(self):
+        self.assertIn("Таблица 1 — Пресс-релиз", self.doc)
+        self.assertIn("Таблица А.1 — Вопрос приложения?", self.doc)
+        self.assertNotIn("Таблица 2 —", self.doc)
+
+    def test_toc_skips_appendix_subsections(self):
+        toc = memo._toc(self.MD)
+        self.assertIn("- ПРИЛОЖЕНИЕ А Расчёты", toc)
+        self.assertNotIn("Вопрос приложения", toc)
+
+    def test_volume_line_exact_pages(self):
+        line = memo._volume_line(self.MD, "ru", 7)
+        self.assertTrue(line.startswith("Документ: 7 с., 2 табл."), line)  # титульная таблица не в счёт
 
     def test_autodetect_gost_for_memo(self):
         d = Path(tempfile.mkdtemp(prefix="pfs-gost2-"))

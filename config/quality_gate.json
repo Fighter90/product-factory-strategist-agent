@@ -124,7 +124,8 @@
         "OKR": "цели и ключевые результаты (objectives and key results)",
         "CPL": "цена за лид (cost per lead)"
       }
-    }
+    },
+    "number_ignore_regex": "\\b(19|20)\\d\\d\\s*(год|гг?\\.)|\\b\\d+\\s*[–-]\\s*\\d+\\s*лет|(?:[≥≤<>]|\\b(?:ниже|выше|не ниже|не выше|не менее|не более)\\s)\\s*\\d[\\d\\s.,]*\\s?(%|п\\.п\\.|₽|руб|тыс)?"
   },
   "en": {
     "documents": {
@@ -206,7 +207,8 @@
       "|---",
       "Goal:",
       "Observation window:"
-    ]
+    ],
+    "number_ignore_regex": "\\b(19|20)\\d\\d\\s*(year|yr|y\\b)|\\b\\d+\\s*[–-]\\s*\\d+\\s*(years?\\s*old|y\\.o\\.)|(?:[≥≤<>]|\\b(?:below|above|under|over|at least|at most))\\s*\\d[\\d\\s.,]*\\s?(%|pp\\b|₽|RUB|k\\b)?"
   },
   "sixpager": {
     "_comment": "PRO-47: линтер содержания six-pager (outputs/SIX_PAGER.md) — pfs check --six-pager, автоматически в --strict и в затворе pfs finish, если файл существует. Проверяет документ комитета, а не теги: структуру эталона (FAQ-1…6, knowledge/templates/SIX_PAGER_PROMPT.md), объём, остатки шаблона, таблицы, служебные ID, арифметику, сноски и язык. Пороги, маркеры и паттерны меняйте здесь, не в коде. Блок sections выбирается по языку проекта.",

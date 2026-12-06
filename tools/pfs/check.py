@@ -206,6 +206,16 @@ _SCENARIO_LINE = re.compile(
     r"status quo|scenario|alternative", re.I)
 
 
+def _unit_scale(tail: str) -> float:
+    """Множитель единицы сразу после числа: «24 тыс. руб.» = 24 000, «1,2 млн» = 1 200 000."""
+    low = tail.lower()
+    if re.match(r"(тыс|k\b|thousand)", low):
+        return 1_000.0
+    if re.match(r"(млн|mln|m\b|million)", low):
+        return 1_000_000.0
+    return 1.0
+
+
 def calcs_mismatch_errors(pdir: Path) -> list[str]:
     """PRO-51: каждое производное число в 03/04/06 и six-pager должно сходиться с пересчётом
     из calcs.json (единая математика unit_metrics); расхождение — ошибка, а не предупреждение:
@@ -247,14 +257,21 @@ def calcs_mismatch_errors(pdir: Path) -> list[str]:
                     tail = line[mo.end() + nm.end():].lstrip()
                     if tail.startswith("/") or tail.startswith(")"):
                         continue  # operand формулы («= 60 / 0,055») или нумерация («; 2) Продукт»)
-                    got = calc_mod.parse_number(nm.group(0))
+                    num_txt = nm.group(0)
+                    # «LTV/CAC 1,8 → 2,4»: переход «было → стало» — calcs.json описывает целевое
+                    # состояние, сверяем число после стрелки, а не исходное
+                    arrow = re.match(r"(?:→|->|⇒)\s*(" + CALCS_NUM + ")", tail)
+                    if arrow:
+                        num_txt = arrow.group(1)
+                        tail = tail[arrow.end():].lstrip()
+                    got = calc_mod.parse_number(num_txt) * _unit_scale(tail)
                     if abs(got - want) > max(0.011, abs(want) * 0.005):
                         # BUG B-07: строка описывает другой сценарий (статус-кво, альтернативная
                         # конверсия) — её числа не обязаны сходиться с calcs.json одного расчёта
                         if _SCENARIO_LINE.search(line):
                             continue
                         out.append(tr("err_calcs_mismatch", name=name, i=i, metric=metric,
-                                      num=nm.group(0).strip(), expected=fmt(want)))
+                                      num=num_txt.strip(), expected=fmt(want)))
                         break  # одна ошибка на метрику в строке
     return out
 
@@ -293,6 +310,9 @@ def run(pdir: Path, strict: bool = False, sixpager: bool = False) -> dict:
     decisions = {d["id"] for d in core.read_jsonl(pdir / "decisions.jsonl")}
     num_re = re.compile(block.get("number_regex", r"\d+%"), re.IGNORECASE)
     exempt = block.get("exempt_line_markers", [])
+    # не факты, а метки и пороги: годы («2027 года»), возрасты («7–14 лет»), пороги решений
+    # («≥ 13%», «ниже 20%»), кварталы — вырезаются до поиска «числа без тега» (меньше шума в 03/06)
+    ignore_re = re.compile(block["number_ignore_regex"], re.IGNORECASE) if block.get("number_ignore_regex") else None
 
     # 1. Реестр утверждений
     for c in claims.values():
@@ -358,7 +378,8 @@ def run(pdir: Path, strict: bool = False, sixpager: bool = False) -> dict:
                     errors.append(tr("err_unknown_source", name=name, i=i, tid=tid))
                 elif tid.startswith("D") and tid not in decisions:
                     errors.append(tr("err_unknown_decision", name=name, i=i, tid=tid))
-            if rules.get("numbers_need_tags") and not line.startswith("#") and num_re.search(line) \
+            probe = ignore_re.sub(" ", line) if ignore_re else line
+            if rules.get("numbers_need_tags") and not line.startswith("#") and num_re.search(probe) \
                     and not TAG.search(line) and not any(mk in line for mk in exempt):
                 warnings.append(tr("warn_number_no_tag", name=name, i=i, line=line.strip()[:90]))
         if "min_options" in rules:

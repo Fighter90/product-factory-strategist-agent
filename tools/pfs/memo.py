@@ -203,14 +203,20 @@ def traffic_light(pdir: Path, lang: str = "ru") -> str:
 
 # ---------- служебные части, зависящие от текста: объём и содержание ----------
 
-def _volume_line(text: str, lang: str) -> str:
+def _volume_line(text: str, lang: str, pages_exact: int | None = None) -> str:
     lines = text.splitlines()
+    first = next((i for i, l in enumerate(lines) if l.startswith("## ")), 0)  # таблица титула не в счёт
     tables = sum(1 for i, l in enumerate(lines)
-                 if l.lstrip().startswith("|") and (i == 0 or not lines[i - 1].lstrip().startswith("|")))
+                 if i > first and l.lstrip().startswith("|") and not lines[i - 1].lstrip().startswith("|"))
     sources = len(re.findall(r"^\[\^\d+\]:", text, re.M))
     appendices = len(re.findall(r"^##\s+(ПРИЛОЖЕНИЕ|APPENDIX)\s+[A-ZА-Я]\b", text, re.M))
     words = len(re.findall(r"[0-9A-Za-zА-Яа-яЁё][0-9A-Za-zА-Яа-яЁё'’-]*", text))
     pages = max(1, round(words / WORDS_PER_PAGE))
+    if pages_exact:  # после сборки PDF — фактический объём (ГОСТ 7.32 п. 5.5.2)
+        if lang == "en":
+            return (f"Document: {pages_exact} pp., {tables} tables, {sources} sources, "
+                    f"{appendices} appendices.")
+        return f"Документ: {pages_exact} с., {tables} табл., {sources} источн., {appendices} прил."
     if lang == "en":
         return (f"Document: ~{pages} pp. (estimate for A4, 12 pt, 1.5 spacing), {tables} tables, "
                 f"{sources} sources, {appendices} appendices.")
@@ -219,29 +225,74 @@ def _volume_line(text: str, lang: str) -> str:
 
 
 def _toc(text: str) -> str:
-    out = []
+    out, in_app = [], False
     for l in text.splitlines():
         m = re.match(r"^(#{2,3})\s+(.+?)\s*$", l)
         if not m:
             continue
         title = m.group(2)
+        if len(m.group(1)) == 2:
+            in_app = bool(re.match(r"^(ПРИЛОЖЕНИЕ|APPENDIX)\b", title))
+        elif in_app:  # вопросы FAQ и подразделы приложений — не в содержание
+            continue
         if title in ("СОДЕРЖАНИЕ", "CONTENTS"):
             continue
         out.append(("  " if len(m.group(1)) == 3 else "") + f"- {title}")
     return "\n".join(out)
 
 
-def refresh(path: Path, lang: str = "ru") -> bool:
-    """Пересчитать объём (реферат) и СОДЕРЖАНИЕ по текущему тексту. True — файл изменён."""
+_FN_DEF = re.compile(r"^\[\^(\d+)\]:(.*)$", re.M)
+_FN_SID = re.compile(r"\*\*(S\d{3,})\*\*")
+_SENTINEL = "\u2063PFS-REFS\u2063"
+
+
+def renumber_footnotes(pdir: Path, text: str, lang: str = "ru") -> str:
+    """Сноски меморандума — по ГОСТ 7.32: сквозные [N] в порядке первого упоминания, в списке
+    только процитированные источники. Автор (six-pager-writer) пишет теги [C###]/[S###] прямо
+    в тексте или ставит [^N] из уже собранного списка — здесь всё сводится к одной нумерации:
+    [^N] → S### по текущему списку, затем общий проход _footnote_plan (теги → [^N], список
+    заново). Сноска без S### в определении (написана руками) — список не трогаем."""
+    from . import export as ex  # локально: export импортирует memo
+    heads = [h for h in (H2_EN if lang == "en" else H2_RU) if h.startswith(("СПИСОК", "REFERENCES"))]
+    if not heads or lang == "en":
+        return text  # EN-сноски пишет автор по-английски: формат ГОСТ 7.0.100 — русский
+    m = re.search(rf"^##\s+{re.escape(heads[0])}\s*$", text, re.M)
+    if not m:
+        return text
+    nxt = re.search(r"^##\s", text[m.end():], re.M)
+    end = m.end() + nxt.start() if nxt else len(text)
+    section = text[m.end():end]
+    nmap: dict[str, str] = {}
+    for n, rest in _FN_DEF.findall(section):
+        sid = _FN_SID.search(rest)
+        if not sid:
+            return text
+        nmap[n] = sid.group(1)
+    body = text[:m.start()] + _SENTINEL + text[end:]
+    if not nmap and not re.search(r"\[[CS]\d{3,}\]", body):
+        return text
+    body = re.sub(r"(?<!\])( ?)\[\^(\d+)\]|\[\^(\d+)\]",
+                  lambda x: (x.group(1) or "") + f"[{nmap[x.group(2) or x.group(3)]}]"
+                  if (x.group(2) or x.group(3)) in nmap else x.group(0), body)
+    body, foot = ex._footnote_plan(pdir, body, gost=True)
+    refs = (f"## {heads[0]}\n\n" + (foot or "> Нет процитированных источников: проставьте теги [C###] "
+                                             "в тексте и выполните pfs check --six-pager.") + "\n\n")
+    return body.replace(_SENTINEL, refs, 1)
+
+
+def refresh(path: Path, lang: str = "ru", pages: int | None = None) -> bool:
+    """Пересчитать сноски и список источников, объём (реферат) и СОДЕРЖАНИЕ по текущему тексту.
+    True — файл изменён."""
     if not path.exists():
         return False
     text = path.read_text(encoding="utf-8")
     if detect(text) != "memo":
         return False
-    new = text
+    new = renumber_footnotes(path.parent.parent, text, lang)
+    text_for_volume = new
     if VOLUME_MARK in new:
         new = re.sub(rf"^{re.escape(VOLUME_MARK)}.*$",
-                     lambda _m: f"{VOLUME_MARK} {_volume_line(text, lang)}", new, count=1, flags=re.M)
+                     lambda _m: f"{VOLUME_MARK} {_volume_line(text_for_volume, lang, pages)}", new, count=1, flags=re.M)
     if TOC_MARK in new:
         start = new.index(TOC_MARK)
         nxt = re.search(r"^##\s", new[start:], re.M)

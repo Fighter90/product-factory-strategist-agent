@@ -239,7 +239,7 @@ class SixPagerAssemblyTests(unittest.TestCase):
         # пороги LTV/CAC ≥ 3: churn 21,75/(3·60) = 12,08 %/мес; CAC 271,875/3 = 90,62;
         # доля переменных 1 − 180/271,875 = 33,79 %
         self.assertIn("держится до churn ≈ 12,08 %/мес", self.text)
-        self.assertIn("до CAC ≈ €90,62", self.text)
+        self.assertIn("до CAC ≈ 90,62", self.text)
         self.assertIn("до доли переменных расходов ≈ 33,79 %", self.text)
         self.assertNotIn("укажите теги", self.text)  # note есть — плейсхолдер не нужен
 
