@@ -829,6 +829,8 @@ class SubmissionEnCountersTests(unittest.TestCase):
             "docs/SUBMISSION_EN.md не в TARGETS scripts/update_skill_counts.py "
             "— счётчики EN-версии замораживаются при росте тестов/навыков")
 
+    @unittest.skipUnless((__import__("pathlib").Path(__file__).resolve().parents[1] / "knowledge" / "templates").is_dir(),
+                         "нет knowledge/ — материалы подтягивает scripts/install.sh из приватного репо base")
     def test_en_counter_patterns_recognized(self):
         """Скрипт распознаёт устаревшие EN-формулировки счётчиков: «N tool tests»,
         «… skills / N hooks / N subagents», «N RU maps + N EN mirrors»."""

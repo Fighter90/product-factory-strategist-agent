@@ -65,8 +65,8 @@
 
 
 > **Материалы агента** (`knowledge/` — карты, шаблоны, рубрики) не хранятся в этом репозитории:
-> они подтягиваются из публичного репозитория
-> [product-factory-strategist-base](https://github.com/Fighter90/product-factory-strategist-base)
+> они подтягиваются из приватного репозитория
+> [product-factory-strategist-base](https://github.com/Fighter90/product-factory-strategist-base) (нужен доступ)
 > при запуске `scripts/install.sh` — вместе с сайтом (site/), с автопроверкой.
 
 ## 2. Где что лежит (знания разделены)
@@ -217,7 +217,7 @@ pfs cost                                      # стоимость работы;
 pfs calc scaffold                             # каркас calcs.json из 02/04/06/07 (null-поля — дописать); затем pfs calc all
 pfs calc all                                  # Excel-приложения: unit-econ, growth, cohort, market → outputs/attachments/
 pfs export                                    # REPORT.md; --no-calcs — без Excel-приложений
-pfs export --six-pager                        # пакет данных (six_pager_pack.json/md) + каркас FAQ-1…6 со слотами; текст по слотам пишет субагент six-pager-writer, цикл «написать → pfs check --six-pager → 0 ошибок»
+pfs export --six-pager                        # пакет данных (six_pager_pack.json/md) + каркас меморандума (Amazon/Авито, ГОСТ 7.32; --format faq — прежний FAQ-1…6) со слотами; текст по слотам пишет субагент six-pager-writer, цикл «написать → pfs check --six-pager → 0 ошибок»
 pfs export --deck                             # HTML-дека 16:9 из SIX_PAGER.md
 pfs doctor
 ```

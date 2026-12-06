@@ -27,7 +27,9 @@ class InstallContractTests(unittest.TestCase):
         # ROOT/KNOWLEDGE/CONFIG derive from __file__ — не зависят от cwd
         from tools.pfs import core
         self.assertTrue((core.ROOT / "pyproject.toml").exists())
-        self.assertTrue((core.KNOWLEDGE / "INDEX.md").exists())
+        self.assertEqual(core.KNOWLEDGE, core.ROOT / "knowledge")
+        if core.KNOWLEDGE.is_dir():  # base подтягивает scripts/install.sh; в CI без токена её нет
+            self.assertTrue((core.KNOWLEDGE / "INDEX.md").exists())
         self.assertTrue((core.CONFIG / "models.json").exists())
 
     def test_pfs_module_importable_from_foreign_cwd(self):

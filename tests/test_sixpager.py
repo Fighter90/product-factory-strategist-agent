@@ -12,6 +12,24 @@ from tools.pfs import calc, claims, export, project  # noqa: E402
 from tools.pfs.xlsx import Workbook, sheet_names  # noqa: E402
 
 
+# Прежний формат six-pager (FAQ-1…6): эти тесты проверяют его каркас и линтер;
+# меморандум Amazon/Авито + ГОСТ 7.32 — tests/test_memo.py
+_PREV_FMT = None
+
+
+def setUpModule():
+    global _PREV_FMT
+    _PREV_FMT = os.environ.get("PFS_SIX_PAGER_FORMAT")
+    os.environ["PFS_SIX_PAGER_FORMAT"] = "faq"
+
+
+def tearDownModule():
+    if _PREV_FMT is None:
+        os.environ.pop("PFS_SIX_PAGER_FORMAT", None)
+    else:
+        os.environ["PFS_SIX_PAGER_FORMAT"] = _PREV_FMT
+
+
 class XlsxWriterTests(unittest.TestCase):
     def test_workbook_formulas_and_styles(self):
         wb = Workbook()
@@ -119,7 +137,7 @@ class CalcAndSixPagerTests(unittest.TestCase):
         # чувствительность к LTV/CAC ≥ 3: churn 21,75/(3·60) = 12,08 %; CAC 271,875/3 = 90,62;
         # доля переменных 1 − 180/271,875 = 33,79 %
         self.assertIn("держится до churn ≈ 12,08 %/мес", text)
-        self.assertIn("до CAC ≈ €90,62", text)
+        self.assertIn("до CAC ≈ 90,62", text)
         self.assertIn("до доли переменных расходов ≈ 33,79 %", text)
         # note в calcs.json нет — плейсхолдер допущений сохранён
         self.assertIn("Допущения [укажите теги]", text)

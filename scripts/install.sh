@@ -2,7 +2,7 @@
 # Установка Strategist CLI (pfs): подтягивает все три репозитория проекта
 # и ставит pfs как глобальную команду. Всё автоматически, с проверкой.
 #
-#   1. база знаний (публичная) → knowledge/   карты знаний, шаблоны, рубрики
+#   1. база знаний (приватная) → knowledge/   карты знаний, шаблоны, рубрики
 #   2. site (публичный)      → site/        стратегproduct.ru — локальная копия
 #   3. этот репозиторий (код) → pfs (uv tool install -e . или venv + symlink)
 #   4. проверка: pfs doctor + наличие INDEX.md/index.html
@@ -20,7 +20,7 @@ ok()   { printf "✓ %s\n" "$*"; }
 fail() { printf "✗ ОШИБКА: %s\n" "$*" >&2; exit 1; }
 
 # ---------- 1. База знаний (публичный репозиторий) ----------
-step "1/4 База знаний: product-factory-strategist-base (публичная)"
+step "1/4 База знаний: product-factory-strategist-base (приватная — нужен доступ на GitHub)"
 if [ -d knowledge/methods ] && [ -n "$(ls knowledge/methods/*.md 2>/dev/null | head -1)" ]; then
   ok "knowledge/ уже на месте (обновить: cd knowledge && git pull)"
 else
@@ -28,10 +28,16 @@ else
     echo "→ найдены пустые INDEX-оболочки без карт — докачиваю базу целиком"
     rm -rf knowledge
   fi
-  git clone --depth 1 "$BASE_REPO" knowledge 2>&1 | grep -v "^Cloning" || true
-  [ -f knowledge/INDEX.md ] || fail "база не подтянулась. Проверьте сеть и доступ к github.com:
-репозиторий product-factory-strategist-base публичный
-(git clone https://github.com/Fighter90/product-factory-strategist-base.git)."
+  # репозиторий базы приватный: git спросит учётные данные GitHub (или возьмёт их из gh/SSH);
+  # при наличии gh — клонируем через него, он использует сохранённый токен
+  if command -v gh >/dev/null 2>&1 && gh auth status >/dev/null 2>&1; then
+    gh repo clone Fighter90/product-factory-strategist-base knowledge -- --depth 1 2>&1 | grep -v "^Cloning" || true
+  else
+    git clone --depth 1 "$BASE_REPO" knowledge 2>&1 | grep -v "^Cloning" || true
+  fi
+  [ -f knowledge/INDEX.md ] || fail "база не подтянулась. Репозиторий product-factory-strategist-base
+приватный: нужен доступ к нему на GitHub. Войдите (gh auth login) или настройте SSH-ключ,
+попросите владельца добавить вас в репозиторий и запустите install.sh ещё раз."
   ok "knowledge/ подтянута (111 карт RU + 111 EN, шаблоны, рубрики)"
 fi
 

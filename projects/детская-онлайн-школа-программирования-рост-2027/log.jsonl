@@ -1,0 +1,150 @@
+{"ts": "2026-12-06T07:01:10+00:00", "kind": "action", "msg": "Создан проект «Детская онлайн-школа программирования: рост 2027»", "step": "intake"}
+{"ts": "2026-12-06T07:01:10+00:00", "kind": "route", "msg": "Сценарий: monetization (low); доп.: growth, go_to_market"}
+{"ts": "2026-12-06T07:01:13+00:00", "kind": "route", "msg": "Сценарий исправлен вручную: monetization → growth"}
+{"ts": "2026-12-06T07:01:13+00:00", "kind": "route", "msg": "Сценарий: growth (override); доп.: monetization, go_to_market"}
+{"ts": "2026-12-06T07:01:22+00:00", "kind": "autopilot", "msg": "Пауза (PFS_AUTOPILOT): Какое решение принимает комитет по итогам работы?", "step": "intake"}
+{"ts": "2026-12-06T07:01:22+00:00", "kind": "human", "msg": "Бриф заполнен по ответу руководителя: поле «Решение, которое будет принято по результату»"}
+{"ts": "2026-12-06T07:01:22+00:00", "kind": "autopilot", "msg": "Ответ принят автоматически (QA autopilot): Выбор одного приоритетного пути роста на 2027 с бюджетом и метриками (QA autopilot)", "step": "intake"}
+{"ts": "2026-12-06T07:01:22+00:00", "kind": "autopilot", "msg": "Пауза (PFS_AUTOPILOT): Какие внутренние данные школы доступны?", "step": "intake"}
+{"ts": "2026-12-06T07:01:22+00:00", "kind": "human", "msg": "Бриф заполнен по ответу руководителя: поле «Доступные данные и материалы»"}
+{"ts": "2026-12-06T07:01:22+00:00", "kind": "autopilot", "msg": "Ответ принят автоматически (QA autopilot): Нет выгрузок — строим на открытых данных и параметрической модели с явными допущениями (QA autopilot)", "step": "intake"}
+{"ts": "2026-12-06T07:01:34+00:00", "kind": "claim", "msg": "C001 [допущение] Внутренних выгрузок школы нет: средний чек, удержание и стоимость привлечения задаются как"}
+{"ts": "2026-12-06T07:01:34+00:00", "kind": "claim", "msg": "C002 [допущение] Основной рынок школы — Россия, платящая аудитория — родители детей 7–14 лет"}
+{"ts": "2026-12-06T07:01:35+00:00", "kind": "step", "msg": "intake → done", "step": "intake"}
+{"ts": "2026-12-06T07:04:47+00:00", "kind": "source", "msg": "S001 добавлен: Российский рынок онлайн-образования в I квартале 2026 составил 35,5 млрд руб. (S", "tool": "pfs source add", "url": "https://www.sostav.ru/publication/rossijskij-rynok-onlajn-obrazovaniya-v-pervom-kvartale-sostavil-35-5-mlrd-rublej-83635.html"}
+{"ts": "2026-12-06T07:04:47+00:00", "kind": "source", "msg": "S002 добавлен: В 2025 году российский EdTech вырос всего на 12% (Skillbox Media, Smart Ranking)", "tool": "pfs source add", "url": "https://skillbox.ru/media/edtech/v-2025-godu-rossiyskiy-edtech-vyros-vsego-na-12/"}
+{"ts": "2026-12-06T07:04:47+00:00", "kind": "source", "msg": "S003 добавлен: Домашнее обучение школьников стало драйвером детского сегмента edtech (Ведомости", "tool": "pfs source add", "url": "https://www.vedomosti.ru/media/articles/2025/11/17/1155358-domashnee-obuchenie-shkolnikov-stalo-draiverom-detskogo-segmenta-edtech-rinka"}
+{"ts": "2026-12-06T07:04:47+00:00", "kind": "source", "msg": "S004 добавлен: Почему рынок детского онлайн-образования сдаёт экзамен на выживание (Инк.)", "tool": "pfs source add", "url": "https://incrussia.ru/understand/rynok-detskogo-onlajn-obrazovaniya/"}
+{"ts": "2026-12-06T07:04:47+00:00", "kind": "source", "msg": "S005 добавлен: Сколько мы зарабатываем на школе программирования для детей (Инк., кейс)", "tool": "pfs source add", "url": "https://incrussia.ru/share/skolko-my-zarabatyvaem-na-shkole-programmirovaniya-dlya-detey/"}
+{"ts": "2026-12-06T07:04:47+00:00", "kind": "source", "msg": "S006 добавлен: Участники рынка масштабируются в СНГ (Smart Ranking)", "tool": "pfs source add", "url": "https://smartranking.ru/ru/analytics/edtechs/uchastniki-rynka-masshtabiruyutsya-v-sng"}
+{"ts": "2026-12-06T07:04:48+00:00", "kind": "source", "msg": "S007 добавлен: Рынок edtech Узбекистана в 2024 году (Spot.uz)", "tool": "pfs source add", "url": "https://www.spot.uz/ru/2025/07/01/edtech-rise/"}
+{"ts": "2026-12-06T07:04:48+00:00", "kind": "source", "msg": "S008 добавлен: Перспективы российского EdTech на рынках СНГ (Skillbox Media)", "tool": "pfs source add", "url": "https://skillbox.ru/media/edtech/kakovy-realnye-perspektivy-rossiyskogo-edtech-na-rynkah-stran-sng/"}
+{"ts": "2026-12-06T07:04:48+00:00", "kind": "source", "msg": "S009 добавлен: Налоговый вычет за обучение (Российская газета)", "tool": "pfs source add", "url": "https://www.rg.ru/post/nalogovyj-vychet-za-obuchenie.html"}
+{"ts": "2026-12-06T07:04:48+00:00", "kind": "source", "msg": "S010 добавлен: За 25 лет исчезла почти половина школ — «Образование в цифрах: 2026» НИУ ВШЭ (RT", "tool": "pfs source add", "url": "https://rtvi.com/news/v-rossii-za-25-let-ischezla-pochti-polovina-shkol-doklad-vshe-o-sisteme-obrazovaniya/"}
+{"ts": "2026-12-06T07:04:48+00:00", "kind": "source", "msg": "S011 добавлен: Ростелеком — провайдер программы «Код будущего» (ComNews)", "tool": "pfs source add", "url": "https://www.comnews.ru/content/246793/2026-08-07/2026-w32/1010/rostelekom-vpervye-stanet-provayderom-programmy-kod-buduschego-nacproekte-ekonomika-dannykh"}
+{"ts": "2026-12-06T07:04:48+00:00", "kind": "source", "msg": "S012 добавлен: Запрет рекламы в Instagram с 1 сентября 2025 (AdIndex)", "tool": "pfs source add", "url": "https://adindex.ru/news/right/2025/09/1/336637.phtml"}
+{"ts": "2026-12-06T07:04:48+00:00", "kind": "source", "msg": "S013 добавлен: Детский сегмент edtech впервые обогнал ДПО (ComNews, Smart Ranking)", "tool": "pfs source add", "url": "https://www.comnews.ru/content/239074/2025-05-05/2025-w19/1007/rossiyskom-rynke-edtech-detskiy-segment-vpervye-obognal-obemu-dopolnitelnoe-professionalnoe-obrazovanie"}
+{"ts": "2026-12-06T07:04:48+00:00", "kind": "source", "msg": "S014 добавлен: Самой быстрорастущей техкомпанией стала школа программирования для детей Easycod", "tool": "pfs source add", "url": "https://skillbox.ru/media/edtech/samoy-bystrorastushchey-tekhnologicheskoy-kompaniey-v-rf-stala-shkola-programmirovaniya-dlya-detey/"}
+{"ts": "2026-12-06T07:05:19+00:00", "kind": "step", "msg": "sources → done", "step": "sources"}
+{"ts": "2026-12-06T07:05:19+00:00", "kind": "claim", "msg": "add-batch: создано 28, дубликаты пропущены 0"}
+{"ts": "2026-12-06T07:05:47+00:00", "kind": "claim", "msg": "add-batch: создано 8, дубликаты пропущены 0"}
+{"ts": "2026-12-06T07:05:47+00:00", "kind": "claim", "msg": "C039 [вывод] Рост детского онлайн-образования идёт за счёт экзаменов и школьной программы, а дополнител"}
+{"ts": "2026-12-06T07:05:47+00:00", "kind": "claim", "msg": "C040 [вывод] Рост через покупку трафика дорожает: конверсия пробного урока падает, Instagram закрыт для"}
+{"ts": "2026-12-06T07:05:47+00:00", "kind": "claim", "msg": "C041 [вывод] Целевая база 7–14 лет — порядка 12–13 млн детей (около 8 из 11 классов от 17,7 млн школьни"}
+{"ts": "2026-12-06T07:05:47+00:00", "kind": "claim", "msg": "C042 [вывод] Выход в Казахстан и Узбекистан не даст существенного прироста выручки в 2027 году: российс"}
+{"ts": "2026-12-06T07:05:48+00:00", "kind": "claim", "msg": "C043 [прогноз] Подписка повышает LTV/CAC с 1,8 до 2,5 при неизменной цене: маржинальный LTV растёт с 17,9"}
+{"ts": "2026-12-06T07:06:45+00:00", "kind": "claim", "msg": "C044 [факт] По оценке эксперта ФРИИ, 80% детей продолжат учиться дополнительным навыкам офлайн", "sources": ["S004"]}
+{"ts": "2026-12-06T07:06:45+00:00", "kind": "claim", "msg": "C045 [факт] По данным ComNews, выручка топ-100 EdTech-компаний в I квартале 2025 года — 37,6 млрд руб.", "sources": ["S013"]}
+{"ts": "2026-12-06T07:06:57+00:00", "kind": "step", "msg": "research → done", "step": "research"}
+{"ts": "2026-12-06T07:06:57+00:00", "kind": "step", "msg": "discovery → done", "step": "discovery"}
+{"ts": "2026-12-06T07:06:57+00:00", "kind": "step", "msg": "situation → done", "step": "situation"}
+{"ts": "2026-12-06T07:07:23+00:00", "kind": "claim", "msg": "C046 [прогноз] Без изменений выручка 2027 года — 300–336 млн руб. (центр 319 млн, −5%): привлечение падае"}
+{"ts": "2026-12-06T07:07:23+00:00", "kind": "claim", "msg": "C047 [прогноз] Подписка с запуском во II квартале даёт выручку 2027 года 331–341 млн руб. (+12–22 млн к в"}
+{"ts": "2026-12-06T07:07:24+00:00", "kind": "claim", "msg": "C048 [прогноз] Продажи школам в 2027 году: выручка 3–5 млн руб. с сентября при затратах на отдел продаж о"}
+{"ts": "2026-12-06T07:07:24+00:00", "kind": "claim", "msg": "C049 [прогноз] Выход в Казахстан и Узбекистан в 2027 году: выручка 6–12 млн руб. при среднем чеке около 2"}
+{"ts": "2026-12-06T07:07:24+00:00", "kind": "claim", "msg": "C050 [прогноз] Новые возрасты (5–6 и 15–17 лет) в 2027 году: выручка 8–20 млн руб. при затратах на разраб"}
+{"ts": "2026-12-06T07:08:20+00:00", "kind": "claim", "msg": "C051 [допущение] Внедрение подписки (биллинг с автосписанием и паузой, кабинет прогресса для родителя, трек"}
+{"ts": "2026-12-06T07:08:25+00:00", "kind": "step", "msg": "options → done", "step": "options"}
+{"ts": "2026-12-06T07:08:25+00:00", "kind": "autopilot", "msg": "Пауза (PFS_AUTOPILOT): Какой путь роста выбираем на 2027 год?", "step": "choice"}
+{"ts": "2026-12-06T07:08:25+00:00", "kind": "autopilot", "msg": "Ответ принят автоматически (QA autopilot): B — Подписка вместо пакетов (QA autopilot)", "step": "choice"}
+{"ts": "2026-12-06T07:08:25+00:00", "kind": "step", "msg": "choice → done", "step": "choice"}
+{"ts": "2026-12-06T07:08:37+00:00", "kind": "claim", "msg": "C052 [прогноз] Трекшн подписки (базовый сценарий): выручка по кварталам 2027 года 82,9 / 81,4 / 84,1 / 88"}
+{"ts": "2026-12-06T07:08:37+00:00", "kind": "claim", "msg": "C053 [прогноз] Чувствительность: при падении привлечения на 20% подписка даёт выручку 2027 года около 305"}
+{"ts": "2026-12-06T07:10:01+00:00", "kind": "step", "msg": "strategy → done", "step": "strategy"}
+{"ts": "2026-12-06T07:10:01+00:00", "kind": "action", "msg": "Роудмап: outputs/roadmap-детская-онлайн-школа-программирования-рост-2027.xlsx (проектов: 4, фич: 12; источник: 04_product_strategy.md)", "tool": "pfs roadmap"}
+{"ts": "2026-12-06T07:10:01+00:00", "kind": "step", "msg": "validation → done", "step": "validation"}
+{"ts": "2026-12-06T07:10:22+00:00", "kind": "source", "msg": "S015 добавлен: Запрос руководителя и ответы intake", "tool": "pfs source add"}
+{"ts": "2026-12-06T07:10:32+00:00", "kind": "claim", "msg": "C054 [допущение] Внутренних выгрузок школы нет: средний чек, удержание и стоимость привлечения задаются как", "sources": ["S015"]}
+{"ts": "2026-12-06T07:10:32+00:00", "kind": "claim", "msg": "C001 замещено C054: добавлены основания (откуда допущение/гипотеза)"}
+{"ts": "2026-12-06T07:10:32+00:00", "kind": "claim", "msg": "C055 [допущение] Основной рынок школы — Россия, платящая аудитория — родители детей 7–14 лет", "sources": ["S015"]}
+{"ts": "2026-12-06T07:10:32+00:00", "kind": "claim", "msg": "C002 замещено C055: добавлены основания (откуда допущение/гипотеза)"}
+{"ts": "2026-12-06T07:10:32+00:00", "kind": "claim", "msg": "C056 [допущение] Модель школы (ПРИМЕР — заменить фактом): 5 000 платящих учеников, средний чек 5 600 руб. в"}
+{"ts": "2026-12-06T07:10:32+00:00", "kind": "claim", "msg": "C031 замещено C056: добавлены основания (откуда допущение/гипотеза)"}
+{"ts": "2026-12-06T07:10:32+00:00", "kind": "claim", "msg": "C057 [допущение] Модель школы (ПРИМЕР — заменить фактом): при пакетах уроков месячный отток 14%, средний ср"}
+{"ts": "2026-12-06T07:10:32+00:00", "kind": "claim", "msg": "C032 замещено C057: добавлены основания (откуда допущение/гипотеза)"}
+{"ts": "2026-12-06T07:10:32+00:00", "kind": "claim", "msg": "C058 [допущение] Модель школы (ПРИМЕР — заменить фактом): стоимость привлечения платящего ученика 10 000 ру"}
+{"ts": "2026-12-06T07:10:32+00:00", "kind": "claim", "msg": "C033 замещено C058: добавлены основания (откуда допущение/гипотеза)"}
+{"ts": "2026-12-06T07:10:32+00:00", "kind": "claim", "msg": "C059 [гипотеза] Подписка с ежемесячным списанием, паузой на каникулы и видимым прогрессом снизит месячный "}
+{"ts": "2026-12-06T07:10:32+00:00", "kind": "claim", "msg": "C034 замещено C059: добавлены основания (откуда допущение/гипотеза)"}
+{"ts": "2026-12-06T07:10:33+00:00", "kind": "claim", "msg": "C060 [гипотеза] Продажи школам (внеурочная деятельность, B2B) дают учеников дешевле розницы, но цикл сделк"}
+{"ts": "2026-12-06T07:10:33+00:00", "kind": "claim", "msg": "C035 замещено C060: добавлены основания (откуда допущение/гипотеза)"}
+{"ts": "2026-12-06T07:10:33+00:00", "kind": "claim", "msg": "C061 [гипотеза] В Казахстане и Узбекистане привлечение дешевле благодаря доступным соцсетям, но чек ниже н"}
+{"ts": "2026-12-06T07:10:33+00:00", "kind": "claim", "msg": "C036 замещено C061: добавлены основания (откуда допущение/гипотеза)"}
+{"ts": "2026-12-06T07:10:33+00:00", "kind": "claim", "msg": "C062 [гипотеза] Трек 13–14 лет с подготовкой к ОГЭ и ЕГЭ по информатике продлит жизнь ученика на 6–12 меся"}
+{"ts": "2026-12-06T07:10:33+00:00", "kind": "claim", "msg": "C037 замещено C062: добавлены основания (откуда допущение/гипотеза)"}
+{"ts": "2026-12-06T07:10:33+00:00", "kind": "claim", "msg": "C063 [гипотеза] Возврат вычета 13% (до 14,3 тыс. руб. в год) при оплате годового плана снижает для родител"}
+{"ts": "2026-12-06T07:10:33+00:00", "kind": "claim", "msg": "C038 замещено C063: добавлены основания (откуда допущение/гипотеза)"}
+{"ts": "2026-12-06T07:10:33+00:00", "kind": "claim", "msg": "C064 [допущение] Внедрение подписки (биллинг с автосписанием и паузой, кабинет прогресса для родителя, трек"}
+{"ts": "2026-12-06T07:10:33+00:00", "kind": "claim", "msg": "C051 замещено C064: добавлены основания (откуда допущение/гипотеза)"}
+{"ts": "2026-12-06T07:10:36+00:00", "kind": "claim", "msg": "retag: [C001] → [C054] — файлов 1, вхождений 1 (00_brief.md)"}
+{"ts": "2026-12-06T07:10:36+00:00", "kind": "claim", "msg": "retag: [C002] → [C055] — файлов 1, вхождений 1 (00_brief.md)"}
+{"ts": "2026-12-06T07:10:36+00:00", "kind": "claim", "msg": "retag: [C031] → [C056] — файлов 4, вхождений 7 (01_research_plan.md, 02_situation.md, 03_options.md, 04_product_strategy.md)"}
+{"ts": "2026-12-06T07:10:36+00:00", "kind": "claim", "msg": "retag: [C032] → [C057] — файлов 5, вхождений 5 (01_research_plan.md, 03_options.md, 04_product_strategy.md, 05_comms_strategy.md, 06_validation_plan.md)"}
+{"ts": "2026-12-06T07:10:36+00:00", "kind": "claim", "msg": "retag: [C033] → [C058] — файлов 3, вхождений 9 (02_situation.md, 03_options.md, 04_product_strategy.md)"}
+{"ts": "2026-12-06T07:10:36+00:00", "kind": "claim", "msg": "retag: [C034] → [C059] — файлов 6, вхождений 15 (01_research_plan.md, 02_situation.md, 03_options.md, 04_product_strategy.md, 05_comms_strategy.md, 06_validation_plan.md)"}
+{"ts": "2026-12-06T07:10:36+00:00", "kind": "claim", "msg": "retag: [C035] → [C060] — файлов 4, вхождений 6 (01_research_plan.md, 02_situation.md, 03_options.md, 04_product_strategy.md)"}
+{"ts": "2026-12-06T07:10:36+00:00", "kind": "claim", "msg": "retag: [C036] → [C061] — файлов 4, вхождений 4 (01_research_plan.md, 02_situation.md, 03_options.md, 04_product_strategy.md)"}
+{"ts": "2026-12-06T07:10:37+00:00", "kind": "claim", "msg": "retag: [C037] → [C062] — файлов 5, вхождений 7 (01_research_plan.md, 02_situation.md, 04_product_strategy.md, 05_comms_strategy.md, 06_validation_plan.md)"}
+{"ts": "2026-12-06T07:10:37+00:00", "kind": "claim", "msg": "retag: [C038] → [C063] — файлов 4, вхождений 5 (01_research_plan.md, 02_situation.md, 04_product_strategy.md, 06_validation_plan.md)"}
+{"ts": "2026-12-06T07:10:37+00:00", "kind": "claim", "msg": "retag: [C051] → [C064] — файлов 3, вхождений 5 (03_options.md, 04_product_strategy.md, 06_validation_plan.md)"}
+{"ts": "2026-12-06T07:10:37+00:00", "kind": "claim", "msg": "C043: основания перенаправлены C031→C056, C032→C057, C033→C058, C034→C059"}
+{"ts": "2026-12-06T07:10:37+00:00", "kind": "claim", "msg": "C046: основания перенаправлены C031→C056, C032→C057, C033→C058"}
+{"ts": "2026-12-06T07:10:37+00:00", "kind": "claim", "msg": "C047: основания перенаправлены C034→C059"}
+{"ts": "2026-12-06T07:10:37+00:00", "kind": "claim", "msg": "C048: основания перенаправлены C035→C060"}
+{"ts": "2026-12-06T07:10:37+00:00", "kind": "claim", "msg": "C049: основания перенаправлены C036→C061"}
+{"ts": "2026-12-06T07:10:37+00:00", "kind": "claim", "msg": "C050: основания перенаправлены C037→C062"}
+{"ts": "2026-12-06T07:10:37+00:00", "kind": "claim", "msg": "C052: основания перенаправлены C031→C056, C032→C057, C034→C059"}
+{"ts": "2026-12-06T07:10:37+00:00", "kind": "claim", "msg": "C053: основания перенаправлены C033→C058"}
+{"ts": "2026-12-06T07:10:45+00:00", "kind": "claim", "msg": "C065 [допущение] Параметры продукта подписки — решения команды, не факты: пауза до 2 месяцев, напоминание о"}
+{"ts": "2026-12-06T07:11:11+00:00", "kind": "action", "msg": "Вердикт review зафиксирован: снимок реестра в outputs/.review_state.json", "tool": "pfs review lock"}
+{"ts": "2026-12-06T07:11:11+00:00", "kind": "step", "msg": "review → done", "step": "review"}
+{"ts": "2026-12-06T07:11:18+00:00", "kind": "autopilot", "msg": "Пауза (PFS_AUTOPILOT): Утверждаете решение: подписка вместо пакетов, пилот в I кв. 2027, бюджет 6–8 млн руб., пересмотр 31.03.2027?", "step": "decision"}
+{"ts": "2026-12-06T07:11:18+00:00", "kind": "autopilot", "msg": "Ответ принят автоматически (QA autopilot): Утвердить (QA autopilot)", "step": "decision"}
+{"ts": "2026-12-06T07:11:18+00:00", "kind": "decision", "msg": "D001 принято: Путь роста 2027: подписка вместо пакетов (отв. Руководитель продукта)", "step": "decision"}
+{"ts": "2026-12-06T07:11:18+00:00", "kind": "step", "msg": "decision → done", "step": "decision"}
+{"ts": "2026-12-06T07:11:20+00:00", "kind": "action", "msg": "Каркас calcs.json: 4/17 чисел найдено в 02/04/06/07", "tool": "pfs calc scaffold"}
+{"ts": "2026-12-06T07:11:37+00:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/unit_economics.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-06T07:11:37+00:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/growth_model.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-06T07:11:37+00:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/cohort_retention.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-06T07:11:37+00:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/market_sizing.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-06T07:11:40+00:00", "kind": "action", "msg": "Скоринг вариантов: outputs/attachments/options_scoring.xlsx, options_scoring.md", "tool": "pfs calc options"}
+{"ts": "2026-12-06T07:11:40+00:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/unit_economics.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-06T07:11:40+00:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/growth_model.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-06T07:11:40+00:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/cohort_retention.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-06T07:11:40+00:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/market_sizing.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-06T07:11:40+00:00", "kind": "action", "msg": "Собран outputs/SIX_PAGER.md (меморандум Amazon/Авито, ГОСТ 7.32) и пакет данных six_pager_pack", "tool": "pfs export --six-pager"}
+{"ts": "2026-12-06T07:11:40+00:00", "kind": "action", "msg": "Роудмап: outputs/roadmap-детская-онлайн-школа-программирования-рост-2027.xlsx (проектов: 4, фич: 12; источник: 04_product_strategy.md)", "tool": "pfs roadmap"}
+{"ts": "2026-12-06T07:12:33+00:00", "kind": "claim", "msg": "C066 [прогноз] Подписка повышает LTV/CAC с 1,8 до 2,4 при неизменной цене: маржинальный LTV растёт с 17,9"}
+{"ts": "2026-12-06T07:12:33+00:00", "kind": "claim", "msg": "C043 замещено C066: сверка с calcs.json: отток 10,5% даёт срок 9,5 мес."}
+{"ts": "2026-12-06T07:12:35+00:00", "kind": "claim", "msg": "retag: [C043] → [C066] — файлов 4, вхождений 16 (02_situation.md, 03_options.md, 04_product_strategy.md, six_pager_pack.md)"}
+{"ts": "2026-12-06T07:12:43+00:00", "kind": "action", "msg": "Вердикт review зафиксирован: снимок реестра в outputs/.review_state.json", "tool": "pfs review lock"}
+{"ts": "2026-12-06T07:14:37+00:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/unit_economics.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-06T07:14:37+00:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/growth_model.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-06T07:14:37+00:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/cohort_retention.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-06T07:14:37+00:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/market_sizing.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-06T07:14:37+00:00", "kind": "action", "msg": "Собран outputs/SIX_PAGER.md (меморандум Amazon/Авито, ГОСТ 7.32) и пакет данных six_pager_pack", "tool": "pfs export --six-pager"}
+{"ts": "2026-12-06T07:14:37+00:00", "kind": "action", "msg": "Роудмап: outputs/roadmap-детская-онлайн-школа-программирования-рост-2027.xlsx (проектов: 4, фич: 12; источник: 04_product_strategy.md)", "tool": "pfs roadmap"}
+{"ts": "2026-12-06T07:18:19+00:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/unit_economics.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-06T07:18:19+00:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/growth_model.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-06T07:18:19+00:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/cohort_retention.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-06T07:18:19+00:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/market_sizing.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-06T07:18:19+00:00", "kind": "action", "msg": "Собран outputs/REPORT.md", "tool": "pfs export"}
+{"ts": "2026-12-06T07:18:19+00:00", "kind": "action", "msg": "Собран outputs/SIX_PAGER_EN.md (меморандум Amazon/Авито, ГОСТ 7.32) и пакет данных six_pager_pack", "tool": "pfs export --six-pager"}
+{"ts": "2026-12-06T07:18:19+00:00", "kind": "action", "msg": "Собран outputs/presentations/deck.html", "tool": "pfs export --deck"}
+{"ts": "2026-12-06T07:18:19+00:00", "kind": "action", "msg": "Собран финальный пакет: unit_economics.xlsx, growth_model.xlsx, cohort_retention.xlsx, market_sizing.xlsx, REPORT.md, SIX_PAGER.md, REPORT.docx, SIX_PAGER.docx, SIX_PAGER_EN.md, SIX_PAGER_EN.docx, SIX_PAGER.pdf, deck.html", "tool": "pfs finish"}
+{"ts": "2026-12-06T10:06:59+00:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/unit_economics.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-06T10:06:59+00:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/growth_model.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-06T10:06:59+00:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/cohort_retention.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-06T10:06:59+00:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/market_sizing.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-06T10:06:59+00:00", "kind": "action", "msg": "Собран outputs/REPORT.md", "tool": "pfs export"}
+{"ts": "2026-12-06T10:07:00+00:00", "kind": "action", "msg": "Собран outputs/SIX_PAGER_EN.md (меморандум Amazon/Авито, ГОСТ 7.32) и пакет данных six_pager_pack", "tool": "pfs export --six-pager"}
+{"ts": "2026-12-06T10:07:02+00:00", "kind": "action", "msg": "Собран outputs/presentations/deck.html", "tool": "pfs export --deck"}
+{"ts": "2026-12-06T10:07:02+00:00", "kind": "action", "msg": "Собран финальный пакет: unit_economics.xlsx, growth_model.xlsx, cohort_retention.xlsx, market_sizing.xlsx, REPORT.md, SIX_PAGER.md, REPORT.docx, SIX_PAGER.docx, SIX_PAGER_EN.md, SIX_PAGER_EN.docx, SIX_PAGER.pdf, deck.html", "tool": "pfs finish"}
+{"ts": "2026-12-06T10:08:47+00:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/unit_economics.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-06T10:08:47+00:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/growth_model.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-06T10:08:47+00:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/cohort_retention.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-06T10:08:47+00:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/market_sizing.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-06T10:08:47+00:00", "kind": "action", "msg": "Собран outputs/REPORT.md", "tool": "pfs export"}
+{"ts": "2026-12-06T10:08:47+00:00", "kind": "action", "msg": "Собран outputs/SIX_PAGER_EN.md (меморандум Amazon/Авито, ГОСТ 7.32) и пакет данных six_pager_pack", "tool": "pfs export --six-pager"}
+{"ts": "2026-12-06T10:08:48+00:00", "kind": "action", "msg": "Собран outputs/presentations/deck.html", "tool": "pfs export --deck"}
+{"ts": "2026-12-06T10:08:48+00:00", "kind": "action", "msg": "Собран финальный пакет: unit_economics.xlsx, growth_model.xlsx, cohort_retention.xlsx, market_sizing.xlsx, REPORT.md, SIX_PAGER.md, REPORT.docx, SIX_PAGER.docx, SIX_PAGER_EN.md, SIX_PAGER_EN.docx, SIX_PAGER.pdf, deck.html", "tool": "pfs finish"}

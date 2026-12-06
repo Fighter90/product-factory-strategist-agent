@@ -1,11 +1,17 @@
 ---
 name: six-pager
-description: Шести-страничный стратегический отчёт (FAQ-1…FAQ-6) с Excel-приложениями. Используй на шаге review или когда руководитель просит «собери six-pager», «отчёт для комитета», «как в примере стратегии».
+description: Шести-страничный стратегический меморандум (Amazon/Авито, оформление ГОСТ 7.32; прежний формат FAQ-1…6 — --format faq) с Excel-приложениями, DOCX и PDF. Используй на шаге review или когда руководитель просит «собери six-pager», «отчёт для комитета», «как в примере стратегии».
 ---
 
 # Six-pager с Excel-приложениями
 
-Цель — отчёт в структуре референса (см. `knowledge/templates/six_pager.md` и карту M-six-pager),
+Цель — отчёт в структуре референса (см. `knowledge/templates/six_pager.md` и карту M-six-pager).
+Формат по умолчанию для новых проектов — **меморандум**: повествование Amazon (введение, цели, принципы,
+состояние дел, уроки, приоритеты) + элементы Авито (пресс-релиз, светофор согласований, трекшн и
+финмодель, «что важно обсудить», следующая защита) + оформление ГОСТ 7.32-2017 (реферат, содержание,
+нумерованные разделы, список источников по ГОСТ 7.0.100, приложения А, Б…). Прежний формат FAQ-1…6 —
+`pfs export --six-pager --format faq`; выбор хранится в `project.json → six_pager_format`.
+В обоих форматах
 в котором числа считаются в Excel-приложениях на формулах. Инструмент собирает **пакет данных
 и каркас**, текст по слотам пишет субагент `six-pager-writer` по эталону — работа идёт в фоне,
 не блокируя диалог (PRO-46).
@@ -24,8 +30,9 @@ description: Шести-страничный стратегический отч
 4. **Пакет данных и каркас.** `python3 -m tools.pfs export --six-pager` соберёт:
    - `outputs/six_pager_pack.json` + читаемая версия `six_pager_pack.md` — утверждения с силой A–D,
      источники, расчёты из calcs, варианты, выбор руководителя, инициативы, KPI, решения;
-   - `outputs/SIX_PAGER.md` — каркас FAQ-1…6 со слотами `> **Слот (заполните):** …` и расчётными
-     артефактами (юнит-экономика, матрица тактик, KPI-таблицы, решение D###).
+   - `outputs/SIX_PAGER.md` — каркас меморандума (или FAQ-1…6) со слотами `> **Слот (заполните):** …`
+     и расчётными артефактами: светофор согласований, объём и СОДЕРЖАНИЕ, юнит-экономика, матрица
+     тактик, KPI-таблицы, решение D###, таблица Excel-приложений.
    Рабочие документы 02/03/04/06 **не вставляются** в six-pager: полная версия с доказательствами — REPORT.md.
 5. **Текст — субагентом six-pager-writer (модель уровня deep).** Запусти субагента `six-pager-writer`:
    он пишет каждый раздел по слотам ТОЛЬКО из пакета данных, без вставки рабочих документов,
@@ -36,9 +43,10 @@ description: Шести-страничный стратегический отч
    `python3 -m tools.pfs check --six-pager` → передать ошибки субагенту `six-pager-writer` на правку →
    повторять, пока **0 ошибок**. Каркас со слотами и недописанный текст линтер держит в ошибках —
    «готово» можно объявлять только при 0 ошибок (затем `pfs check` без новых ошибок).
-7. **Самопроверка.** В каждом FAQ-разделе есть содержимое (не заглушка и не слот); числа в тексте
+7. **Самопроверка.** В каждом разделе есть содержимое (не заглушка и не слот); числа в тексте
    совпадают с Excel-приложениями; таблица приложений заполнена.
-8. **Показ руководителю.** Путь к `SIX_PAGER.md`; список Excel с пояснением «лист Ввод — что редактировать»;
+8. **Показ руководителю.** Пути к `SIX_PAGER.md`, `SIX_PAGER.docx` и `SIX_PAGER.pdf` (ГОСТ-оформление
+   собирает `pfs finish` или `pfs docx outputs/SIX_PAGER.md`; PDF — при установленном LibreOffice); список Excel с пояснением «лист Ввод — что редактировать»;
    напомни: формулы пересчитываются при открытии (Excel / Numbers / LibreOffice), предпросмотр показывает
    кэш значения на момент генерации.
 
@@ -56,7 +64,9 @@ description: Шести-страничный стратегический отч
 # Six-pager with Excel appendices
 
 Goal — a report in the reference structure (see `knowledge/templates/six_pager.md` / `en/six_pager.md` and the
-M-six-pager map) where the numbers are computed in formula-driven Excel appendices. The tool assembles the
+M-six-pager map). Default for new projects — the **memo**: Amazon narrative + Avito elements (press release,
+approvals traffic light, traction/financial model, what to discuss, next review) + GOST 7.32-2017 layout.
+Legacy FAQ-1…6: `pfs export --six-pager --format faq`. In both formats the numbers are computed in formula-driven Excel appendices. The tool assembles the
 **data package and the skeleton**; the prose is written per the reference by the `six-pager-writer` subagent —
 in the background, without blocking the dialogue (PRO-46).
 
@@ -73,7 +83,7 @@ in the background, without blocking the dialogue (PRO-46).
 4. **Data package and skeleton.** `python3 -m tools.pfs export --six-pager` produces:
    - `outputs/six_pager_pack.json` (+ human-readable `six_pager_pack.md`) — claims with grades A–D, sources,
      calculations, options, the leader's choice, initiatives, KPI, decisions;
-   - `outputs/SIX_PAGER.md` — the FAQ-1…6 skeleton with `> **Слот (заполните):** …` slots plus the computed
+   - `outputs/SIX_PAGER.md` — the memo (or FAQ-1…6) skeleton with `> **Слот (заполните):** …` slots plus the computed
      artifacts (unit economics, tactics matrix, KPI tables, the D### decision).
    Working documents 02/03/04/06 are **never pasted** into the six-pager: the full evidence version lives in REPORT.md.
 5. **Prose — the `six-pager-writer` subagent (deep-tier model).** Launch it: it fills every slot from the
@@ -84,7 +94,7 @@ in the background, without blocking the dialogue (PRO-46).
    `python3 -m tools.pfs check --six-pager` → hand the errors back to `six-pager-writer` → repeat until
    **0 errors**. The skeleton and unfinished prose keep the linter red — "done" may only be declared at 0 errors
    (then `pfs check` with no new errors).
-7. **Self-check.** Every FAQ section has real content (no stubs, no slots left); numbers match the Excel
+7. **Self-check.** Every section has real content (no stubs, no slots left); numbers match the Excel
    appendices; the appendices table is filled.
 8. **Show the leader.** The path to `SIX_PAGER.md`; the Excel list with "the Input sheet — what to edit";
    remind them: formulas recompute on open (Excel / Numbers / LibreOffice), previews show cached values
