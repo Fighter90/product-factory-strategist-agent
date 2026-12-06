@@ -453,7 +453,15 @@ def language_warnings(pdir: Path, block: dict, tr) -> list[str]:
         return []
     text = re.sub(r"`[^`]*`", " ", page.read_text(encoding="utf-8"))
     out: list[str] = []
+    from . import memo  # локально: memo → check (светофор)
+    allow: set[str] = set()
+    if memo.detect(text) == "gate":  # «Гейт и дата ревью» — термин формы 6 Pager
+        sp = (core.read_json(core.CONFIG / "quality_gate.json", {}) or {}).get("sixpager") or {}
+        allow = {t.casefold() for t in ((sp.get("sections_gate") or {}).get("ru") or {})
+                 .get("banned_terms_allow", [])}
     for term, instead in (banned.get("replace") or {}).items():
+        if term.casefold() in allow:
+            continue
         if re.search(rf"(?<![\w-]){re.escape(term)}\w*", text, re.IGNORECASE):
             out.append(tr("warn_banned_term", name=page.name, term=term, instead=instead))
     for abbr, hint in (banned.get("decode") or {}).items():

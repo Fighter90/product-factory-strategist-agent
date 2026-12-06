@@ -98,7 +98,7 @@ def _runs(text: str, fn_ids: set[int] | None = None) -> str:
     if fn_ids == "gost":  # ГОСТ 7.32: [1][2][3][5] → [1–3, 5]
         text = re.sub(r"(?:\[\^\d+\]\s*,?\s*){2,}", lambda m: "[" + _compact_refs(
             [int(x) for x in re.findall(r"\d+", m.group(0))]) + "]" + (" " if m.group(0)[-1:] == " " else ""), text)
-    for part in re.split(r"(\*\*.+?\*\*|`[^`]+`|\[\^\d+\])", text):
+    for part in re.split(r"(\*\*.+?\*\*|`[^`]+`|\[\^\d+\]|(?<![*\w])\*(?![\s*])[^*\n]+?(?<![\s*])\*(?![*\w]))", text):
         if not part:
             continue
         m_fn = _FN_REF_RE.fullmatch(part)
@@ -108,6 +108,8 @@ def _runs(text: str, fn_ids: set[int] | None = None) -> str:
             out.append(_fn_ref_run(m_fn.group(1)))
         elif part.startswith("**") and part.endswith("**") and len(part) > 4:
             out.append(f'<w:r><w:rPr><w:b/></w:rPr><w:t xml:space="preserve">{escape(part[2:-2])}</w:t></w:r>')
+        elif part.startswith("*") and part.endswith("*") and len(part) > 2:  # *курсив*
+            out.append(f'<w:r><w:rPr><w:i/></w:rPr><w:t xml:space="preserve">{escape(part[1:-1])}</w:t></w:r>')
         elif part.startswith("`") and part.endswith("`") and len(part) > 2:
             out.append(f'<w:r><w:rPr><w:rFonts w:ascii="Consolas" w:hAnsi="Consolas"/>'
                        f'<w:shd w:val="clear" w:fill="F2F2F2"/></w:rPr>'
@@ -375,6 +377,7 @@ def md_to_docx_xml(md_text: str, base_dir: Path | None = None,
         if m and gost:
             lvl, title = len(m.group(1)), m.group(2).strip()
             cur_head = re.sub(r"^\d+(\.\d+)*\s+", "", title)
+            cur_head = re.sub(r"^(FAQ \d+):.*$", r"\1", cur_head)  # 6 Pager: подпись — «FAQ N»
             if lvl == 2:
                 m_app = re.match(r"^(?:ПРИЛОЖЕНИЕ|APPENDIX)\s+([А-ЯA-Z])\b", title)
                 app_letter, app_no = (m_app.group(1), 0) if m_app else ("", app_no)
@@ -421,8 +424,11 @@ def md_to_docx_xml(md_text: str, base_dir: Path | None = None,
                 i += 1
             if gost:  # ГОСТ 7.32 п. 6.6: «Таблица N — Наименование» над таблицей слева
                 prev = body[-1] if body else ""
-                if 'w:val="Caption"' in prev:
-                    tbl_no += 1
+                if 'w:val="Caption"' in prev:  # подпись написал автор: только счётчик
+                    if app_letter:
+                        app_no += 1
+                    else:
+                        tbl_no += 1
                 elif not first_h2:  # таблица титульного листа — без подписи и номера
                     if app_letter:
                         app_no += 1
@@ -437,7 +443,7 @@ def md_to_docx_xml(md_text: str, base_dir: Path | None = None,
             if gost:
                 body.append("<w:p/>")  # пустая строка после таблицы
             continue
-        if gost and re.match(r"^Таблица\s+\d+\s*[—–-]", s):  # подпись таблицы, написанная автором
+        if gost and re.match(r"^(?:Таблица|Table)\s+(?:\d+|[А-ЯA-Z]\.\d+)\s*[—–-]", s):  # подпись автора
             nxt = next((lines[k].strip() for k in range(i + 1, n) if lines[k].strip()), "")
             if nxt.startswith("|"):
                 body.append(_p(s, "Caption", fn_ids=fn_ids))
@@ -556,7 +562,7 @@ def convert(md_path: Path, out: Path | None = None, gost: bool | None = None) ->
     text = md_path.read_text(encoding="utf-8")
     if gost is None:
         from . import memo
-        gost = memo.detect(text) == "memo"
+        gost = memo.detect(text) in ("memo", "gate")
     return save(out, text, base_dir=md_path.parent, gost=gost)
 
 

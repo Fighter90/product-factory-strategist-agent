@@ -1,12 +1,16 @@
 ---
 name: six-pager
-description: Шести-страничный стратегический меморандум (Amazon/Авито, оформление ГОСТ 7.32; прежний формат FAQ-1…6 — --format faq) с Excel-приложениями, DOCX и PDF. Используй на шаге review или когда руководитель просит «собери six-pager», «отчёт для комитета», «как в примере стратегии».
+description: Six-pager для комитета: 6 Pager защиты Gate 1 (Executive Summary, Press Release, FAQ 1–6; по умолчанию), стратегический меморандум (Amazon/Авито, ГОСТ 7.32 — --format memo) или прежний FAQ-1…6 (--format faq) с Excel-приложениями, DOCX и PDF. Используй на шаге review или когда руководитель просит «собери six-pager», «отчёт для комитета», «как в примере стратегии».
 ---
 
 # Six-pager с Excel-приложениями
 
 Цель — отчёт в структуре референса (см. `knowledge/templates/six_pager.md` и карту M-six-pager).
-Формат по умолчанию для новых проектов — **меморандум**: повествование Amazon (введение, цели, принципы,
+Формат по умолчанию для новых проектов — **6 Pager защиты Gate 1** («6 вопросов, чтобы защитить новый
+проект»): шапка (проект, фронтмен, гейт и дата ревью), Executive Summary, Press Release и FAQ 1–6 с таблицами
+шаблона — сегменты / потребности / ценность, прогноз на три года без НДС, стейкхолдеры, риски Blocking /
+Non blocking, гипотезы и дата Gate 2, запросы и ресурсы; спецификация — `knowledge/templates/SIX_PAGER_PROMPT_GATE.md`.
+Меморандум — `pfs export --six-pager --format memo`: повествование Amazon (введение, цели, принципы,
 состояние дел, уроки, приоритеты) + элементы Авито (пресс-релиз, светофор согласований, трекшн и
 финмодель, «что важно обсудить», следующая защита) + оформление ГОСТ 7.32-2017 (реферат, содержание,
 нумерованные разделы, список источников по ГОСТ 7.0.100, приложения А, Б…). Прежний формат FAQ-1…6 —
@@ -64,7 +68,8 @@ description: Шести-страничный стратегический мем
 # Six-pager with Excel appendices
 
 Goal — a report in the reference structure (see `knowledge/templates/six_pager.md` / `en/six_pager.md` and the
-M-six-pager map). Default for new projects — the **memo**: Amazon narrative + Avito elements (press release,
+M-six-pager map). Default for new projects — the **Gate 1 6 Pager** (Executive Summary, Press Release, FAQ 1–6 with the template
+tables; spec `knowledge/templates/SIX_PAGER_PROMPT_GATE.md`). The memo (`--format memo`): Amazon narrative + Avito elements (press release,
 approvals traffic light, traction/financial model, what to discuss, next review) + GOST 7.32-2017 layout.
 Legacy FAQ-1…6: `pfs export --six-pager --format faq`. In both formats the numbers are computed in formula-driven Excel appendices. The tool assembles the
 **data package and the skeleton**; the prose is written per the reference by the `six-pager-writer` subagent —

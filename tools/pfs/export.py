@@ -236,7 +236,10 @@ def build_six_pager_pack(pdir: Path) -> dict:
             if not k.startswith("_") and v is not None}
     pack: dict = {
         "meta": {"title": meta.get("title"), "question": meta.get("question"),
-                 "spec": "knowledge/templates/SIX_PAGER_PROMPT.md", "generated": core.now()},
+                 "spec": {"gate": "knowledge/templates/SIX_PAGER_PROMPT_GATE.md",
+                          "faq": "knowledge/templates/SIX_PAGER_PROMPT_FAQ.md"}.get(
+                     memo.fmt_of(pdir), "knowledge/templates/SIX_PAGER_PROMPT.md"),
+                 "generated": core.now()},
         "situation": {"sections": _section_bodies(pdir / "outputs" / "02_situation.md"),
                       "user_barrier": _user_needs(pdir)},
         "claims": [{"id": c["id"], "kind": c["kind"], "grade": c.get("grade"),
@@ -267,7 +270,7 @@ def _pack_md(pack: dict, lang: str = "ru") -> str:
     p = [f"# Пакет данных six-pager — {pack['meta'].get('title')}", "",
          f"> Собран {pack['meta']['generated'][:16]}. Единственный вход текста six-pager-writer: "
          "пишите по слотам `outputs/SIX_PAGER.md` из этого пакета по спецификации "
-         "`knowledge/templates/SIX_PAGER_PROMPT.md`. Рабочие документы 02–07 не вставляются: "
+         f"`{pack['meta'].get('spec') or 'knowledge/templates/SIX_PAGER_PROMPT.md'}`. Рабочие документы 02–07 не вставляются: "
          "полная версия с доказательствами — REPORT.md. Чего в пакете нет — честный пробел.", ""]
     p += ["## Запрос", "", str(pack["meta"].get("question") or ""), ""]
     p += ["## Ситуация", ""]
@@ -978,7 +981,10 @@ def build_six_pager(pdir: Path, with_calcs: bool = True, lang: str = "ru",
     числа — EN-формат (1,234.5) → outputs/SIX_PAGER_EN.md."""
     if with_calcs:
         calc.run(pdir, "all")
-    if (fmt or memo.fmt_of(pdir)) == "memo":  # меморандум Amazon/Авито + ГОСТ 7.32 (memo.py)
+    kind = fmt or memo.fmt_of(pdir)
+    if kind == "gate":  # 6 Pager защиты Gate 1: Executive Summary, Press Release, FAQ 1–6 (memo.py)
+        return memo.build_gate(pdir, lang)
+    if kind == "memo":  # меморандум Amazon/Авито + ГОСТ 7.32 (memo.py)
         return memo.build(pdir, lang)
     meta = core.read_json(pdir / "project.json", {})
     build_six_pager_pack(pdir)  # пакет данных — вход писателя (RU и EN — один пакет)

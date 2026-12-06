@@ -374,7 +374,7 @@
       "решение D###": "D\\d{3}(?!\\s*\\**\\s*[—:–-])",
       "гипотеза H#": "H\\d{1,2}(?!\\s*\\**\\s*[.::—–-])",
       "веха M#": "M\\d{1,2}(?!\\s*\\**\\s*[.::—–-])",
-      "вопрос Q#": "Q\\d{1,2}(?!\\s*\\**\\s*[.::—–-])",
+      "вопрос Q#": "(?<!Q\\d[–-])Q\\d{1,2}(?!\\s*\\**\\s*[.::—–-])(?!\\s*(?:19|20)\\d\\d)(?![\\s–-]*Q\\d)",
       "пакет WBS P#": "WBS\\s+P\\d[\\d.]*",
       "ссылка «02, Q#» / «см. 06» / «из 02»": "\\[\\s*\\d{2}\\s*,\\s*Q\\d+\\s*\\]|\\d{2}\\s*,\\s*Q\\d+\\b|см\\.?\\s+0\\d\\b|из\\s+0\\d\\b",
       "имя файла 0x_*.md": "0\\d_[\\wа-яё-]+\\.md",
@@ -498,6 +498,131 @@
         "max_words": 3800
       }
     },
+    "sections_gate": {
+      "ru": {
+        "extra_h2_allowed": [
+          "ПРИЛОЖЕНИЕ"
+        ],
+        "exclude_from_words": [
+          "СПИСОК ИСПОЛЬЗОВАННЫХ ИСТОЧНИКОВ"
+        ],
+        "working_doc_headings": [
+          "^\\d{2} · ",
+          "^Варианты[ :]",
+          "^Вариант\\s+[A-ZА-Я0-9]",
+          "^Продуктовая стратегия",
+          "^План проверки",
+          "^Сравнение",
+          "^Возражения",
+          "^Рекомендация",
+          "^Скрытые допущения"
+        ],
+        "footnotes_heading": "СПИСОК ИСПОЛЬЗОВАННЫХ ИСТОЧНИКОВ",
+        "contrib_lead": "распределение вклада",
+        "calc_table_cols": [
+          "Расчёт",
+          "Результат"
+        ],
+        "needs_solutions_cols": [
+          "Потребности",
+          "Решения"
+        ],
+        "template_markers": [
+          "заполните",
+          "__%",
+          "укажите теги",
+          "KPI в двух направлениях",
+          "Сформулируйте 3–4 инициативы",
+          "<!-- slot",
+          "[Ваш ответ]"
+        ],
+        "template_regexes": [
+          "Сегмент\\s+\\d",
+          "Инициатива\\s+\\d"
+        ],
+        "metric_labels": [
+          "ARPU",
+          "CAC",
+          "LTV",
+          "MRR",
+          "churn",
+          "NSM"
+        ],
+        "metric_ignore": [
+          "до",
+          "порог",
+          "цель",
+          "критерий",
+          "окупаемость",
+          "payback",
+          "база"
+        ],
+        "words_from": "Executive Summary",
+        "max_words": 3300,
+        "banned_terms_allow": [
+          "гейт"
+        ]
+      },
+      "en": {
+        "extra_h2_allowed": [
+          "APPENDIX"
+        ],
+        "exclude_from_words": [
+          "REFERENCES"
+        ],
+        "working_doc_headings": [
+          "^\\d{2} · ",
+          "^Options[ :]",
+          "^Option\\s+[A-Z0-9]",
+          "^Product strategy",
+          "^Validation plan",
+          "^Comparison",
+          "^Objections",
+          "^Recommendation",
+          "^Hidden assumptions"
+        ],
+        "footnotes_heading": "REFERENCES",
+        "contrib_lead": "contribution",
+        "calc_table_cols": [
+          "Calculation",
+          "Result"
+        ],
+        "needs_solutions_cols": [
+          "Needs",
+          "Solutions"
+        ],
+        "template_markers": [
+          "fill in",
+          "__%",
+          "KPIs in two dimensions:",
+          "Formulate 3–4 initiatives",
+          "<!-- slot",
+          "[Your answer]"
+        ],
+        "template_regexes": [
+          "Segment\\s+\\d",
+          "Initiative\\s+\\d"
+        ],
+        "metric_labels": [
+          "ARPU",
+          "CAC",
+          "LTV",
+          "MRR",
+          "churn",
+          "NSM"
+        ],
+        "metric_ignore": [
+          "up to",
+          "threshold",
+          "target",
+          "criterion",
+          "payback",
+          "baseline"
+        ],
+        "words_from": "Executive Summary",
+        "max_words": 3300
+      }
+    },
     "memo": {
       "_comment": "Меморандум Amazon/Авито + ГОСТ 7.32 (tools/pfs/memo.py): ключевые слова реферата 5–15, текст реферата до 850 знаков (ГОСТ 7.32, п. 5.3), принципов 3–7, вопросов в FAQ (ПРИЛОЖЕНИЕ А) не меньше min_faq; объём основного текста (ВВЕДЕНИЕ…ЗАКЛЮЧЕНИЕ без таблиц) — sections_memo.<lang>.max_words.",
       "keywords": [
@@ -510,6 +635,35 @@
         7
       ],
       "min_faq": 8
+    },
+    "gate": {
+      "_comment": "6 Pager защиты Gate 1 (tools/pfs/memo.py → build_gate, lint → _gate_structure): таблицы шаблона по заголовкам столбцов, дата Gate 2 через gate2_days после Gate 1, Executive Summary до exec_summary_words слов; объём прозы (Executive Summary…приложения, без таблиц) — sections_gate.<lang>.max_words.",
+      "tables": {
+        "FAQ 1": [
+          "Segment",
+          "Needs",
+          "Value proposition"
+        ],
+        "FAQ 3": [
+          "Stakeholder department",
+          "spoken to"
+        ],
+        "FAQ 4": [
+          "Risks",
+          "Blocking",
+          "Mitigation"
+        ],
+        "FAQ 5": [
+          "Hypothesis",
+          "Verification method",
+          "Success criteria"
+        ]
+      },
+      "gate2_days": [
+        60,
+        120
+      ],
+      "exec_summary_words": 220
     }
   }
 }

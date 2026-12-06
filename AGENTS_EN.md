@@ -232,7 +232,7 @@ pfs cost                                      # cost of work; --transcript <json
 pfs calc scaffold                             # calcs.json skeleton from 02/04/06/07 (fill the nulls); then pfs calc all
 pfs calc all                                  # Excel appendices: unit-econ, growth, cohort, market → outputs/attachments/
 pfs export                                    # REPORT.md; --no-calcs — without Excel appendices
-pfs export --six-pager                        # the data package (six_pager_pack.json/md) + the memo slot skeleton (Amazon/Avito, GOST 7.32; --format faq — legacy FAQ-1…6); the prose is written by the six-pager-writer subagent, loop: write → pfs check --six-pager → 0 errors
+pfs export --six-pager                        # the data package (six_pager_pack.json/md) + the Gate 1 6 Pager skeleton (Executive Summary, Press Release, FAQ 1–6; --format memo — the Amazon/Avito memo with GOST 7.32 layout, --format faq — legacy FAQ-1…6); the prose is written by the six-pager-writer subagent, loop: write → pfs check --six-pager → 0 errors
 pfs export --deck                             # 16:9 HTML deck built from SIX_PAGER.md
 pfs doctor
 ```

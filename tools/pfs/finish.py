@@ -56,7 +56,7 @@ def run(pdir: Path, no_deck: bool = False, en: bool = True, no_pdf: bool = False
     export.save_state(pdir)  # 4. снимок реестра ПОСЛЕ сборки — свежесть считается от неё
     # DOCX: меморандум — по ГОСТ 7.32 (автоопределение), REPORT — те же поля/шрифт/нумерация
     artifacts.append(docx.convert(pdir / "outputs" / "REPORT.md",
-                                  gost=memo.detect(sp.read_text(encoding="utf-8")) == "memo"))
+                                  gost=memo.detect(sp.read_text(encoding="utf-8")) in ("memo", "gate")))
     sp_docx = docx.convert(sp)
     artifacts.append(sp_docx)
     pdfs = [sp_docx]

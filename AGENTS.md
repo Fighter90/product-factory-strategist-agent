@@ -217,7 +217,7 @@ pfs cost                                      # стоимость работы;
 pfs calc scaffold                             # каркас calcs.json из 02/04/06/07 (null-поля — дописать); затем pfs calc all
 pfs calc all                                  # Excel-приложения: unit-econ, growth, cohort, market → outputs/attachments/
 pfs export                                    # REPORT.md; --no-calcs — без Excel-приложений
-pfs export --six-pager                        # пакет данных (six_pager_pack.json/md) + каркас меморандума (Amazon/Авито, ГОСТ 7.32; --format faq — прежний FAQ-1…6) со слотами; текст по слотам пишет субагент six-pager-writer, цикл «написать → pfs check --six-pager → 0 ошибок»
+pfs export --six-pager                        # пакет данных (six_pager_pack.json/md) + каркас 6 Pager Gate 1 (Executive Summary, Press Release, FAQ 1–6; --format memo — меморандум Amazon/Авито по ГОСТ 7.32, --format faq — прежний FAQ-1…6) со слотами; текст по слотам пишет субагент six-pager-writer, цикл «написать → pfs check --six-pager → 0 ошибок»
 pfs export --deck                             # HTML-дека 16:9 из SIX_PAGER.md
 pfs doctor
 ```
