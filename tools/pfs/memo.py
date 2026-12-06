@@ -322,6 +322,7 @@ def build(pdir: Path, lang: str = "ru") -> Path:
     owner = (decs[-1].get("owner") if decs else None) or meta.get("owner_role", "")
     if en and re.search(r"[а-яё]", owner, re.I):  # EN-документ без кириллицы (BUG B-05)
         owner = "product lead"
+    owner = owner[:1].upper() + owner[1:]  # ячейка титульной таблицы — с прописной
     p: list[str] = []
     title = meta.get("title", "")
     p += [f"# {title}: {'strategy memo (six-pager)' if en else 'стратегический меморандум (six-pager)'}", ""]
