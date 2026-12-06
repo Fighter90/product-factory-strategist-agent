@@ -112,6 +112,8 @@ class ParticipateGuideLangTests(unittest.TestCase):
             participate.guide(self.ru, "  ", "тема")
         self.assertIn("персону", str(cm.exception))
 
+    @unittest.skipUnless((__import__("pathlib").Path(__file__).resolve().parents[1] / "knowledge" / "templates").is_dir(),
+                         "нет knowledge/ — материалы подтягивает scripts/install.sh из приватного репо base")
     def test_en_guide_wrapper_localized(self):
         text = participate.guide(self.en, "Ops lead", "churn").read_text(encoding="utf-8")
         self.assertIn("# Interview guide: churn", text)
@@ -119,6 +121,8 @@ class ParticipateGuideLangTests(unittest.TestCase):
         self.assertNotIn("Гайд интервью", text)
         self.assertNotIn("Персона:", text)
 
+    @unittest.skipUnless((__import__("pathlib").Path(__file__).resolve().parents[1] / "knowledge" / "templates").is_dir(),
+                         "нет knowledge/ — материалы подтягивает scripts/install.sh из приватного репо base")
     def test_ru_guide_wrapper_unchanged(self):
         text = participate.guide(self.ru, "Руководитель", "отток").read_text(encoding="utf-8")
         self.assertIn("# Гайд интервью: отток", text)

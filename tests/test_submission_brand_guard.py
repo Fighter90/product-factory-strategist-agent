@@ -79,6 +79,8 @@ class SubmissionBrandGuardTests(unittest.TestCase):
 class SubmissionLinksAliveTests(unittest.TestCase):
     """Относительные ссылки материалов подачи живы (PRO-128)."""
 
+    @unittest.skipUnless((__import__("pathlib").Path(__file__).resolve().parents[1] / "knowledge" / "templates").is_dir(),
+                         "нет knowledge/ — материалы подтягивает scripts/install.sh из приватного репо base")
     def test_relative_markdown_links_resolve(self):
         dead = []
         for doc in SUBMISSION_DOCS:

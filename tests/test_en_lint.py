@@ -171,6 +171,8 @@ class EnLintTests(unittest.TestCase):
 class EnDocsTests(unittest.TestCase):
     """Документы выпуска: STYLE_EN.md и EN-спецификация six-pager."""
 
+    @unittest.skipUnless((__import__("pathlib").Path(__file__).resolve().parents[1] / "knowledge" / "templates").is_dir(),
+                         "нет knowledge/ — материалы подтягивает scripts/install.sh из приватного репо base")
     def test_style_en_exists_with_required_anchors(self):
         p = REPO / "knowledge" / "templates" / "STYLE_EN.md"
         self.assertTrue(p.exists(), "нет knowledge/templates/STYLE_EN.md")
@@ -180,6 +182,8 @@ class EnDocsTests(unittest.TestCase):
         for anchor in ("1,234.5", "€24.95", "y/y", "[RU source — translate]", "4/5"):
             self.assertIn(anchor, text, f"в STYLE_EN.md нет «{anchor}»")
 
+    @unittest.skipUnless((__import__("pathlib").Path(__file__).resolve().parents[1] / "knowledge" / "templates").is_dir(),
+                         "нет knowledge/ — материалы подтягивает scripts/install.sh из приватного репо base")
     def test_prompt_en_authored_not_translated(self):
         p = REPO / "knowledge" / "templates" / "SIX_PAGER_PROMPT_EN.md"
         text = p.read_text(encoding="utf-8")

@@ -11,6 +11,9 @@ import io
 import os
 import tempfile
 import unittest
+
+# unittest discover -s tests не импортирует tests/__init__.py — флаг дублируем здесь
+os.environ.setdefault("PFS_NO_PDF", "1")
 from contextlib import redirect_stdout
 
 TMP = tempfile.mkdtemp(prefix="pfs-test-finish-")
