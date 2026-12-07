@@ -297,6 +297,8 @@ def refresh(path: Path, lang: str = "ru", pages: int | None = None) -> bool:
     new = renumber_footnotes(path.parent.parent, text, lang)
     if kind == "gate":
         new = renumber_captions(new)
+        new = _refresh_lights(path.parent.parent, new, lang)
+    new = _final_header_note(new, lang)
     text_for_volume = new
     if VOLUME_MARK in new:
         new = re.sub(rf"^{re.escape(VOLUME_MARK)}.*$",
@@ -311,6 +313,43 @@ def refresh(path: Path, lang: str = "ru", pages: int | None = None) -> bool:
         return True
     return False
 
+
+
+_LIGHT_CAPTION = re.compile(r"^(?:Таблица|Table) \d+ — (?:Светофор готовности|Readiness traffic light).*$", re.M)
+_FINAL_NOTE = {
+    "ru": "> Полная версия с доказательствами — REPORT.md. Теги [C###] ведут в реестр утверждений, "
+          "сноски [^N] — в список источников.",
+    "en": "> Full version with the evidence trail: REPORT.md. Tags [C###] point to the claim registry; "
+          "numbered notes [^N] point to the references.",
+}
+
+
+def _refresh_lights(pdir: Path, text: str, lang: str) -> str:
+    """Светофор — по текущему реестру: документ пишут до решения, а finish собирает его после
+    (находка сквозного прогона: «Решение — красный», хотя D001 уже принято)."""
+    m = _LIGHT_CAPTION.search(text)
+    if not m:
+        return text
+    rest = text[m.end():]
+    tm = re.search(r"(?:\n[ \t]*)*\n(\|[^\n]*(?:\n\|[^\n]*)*)", rest)
+    if not tm or tm.start() > 4:
+        return text
+    try:
+        fresh = traffic_light(pdir, lang)
+    except Exception:  # noqa: BLE001 — светофор не должен ронять сборку
+        return text
+    s, e = m.end() + tm.start(1), m.end() + tm.end(1)
+    return text[:s] + fresh + text[e:]
+
+
+def _final_header_note(text: str, lang: str) -> str:
+    """Служебная пометка каркаса («собраны командой pfs export…») в готовом документе не нужна:
+    когда слотов не осталось, она заменяется обычной сноской на REPORT.md."""
+    if core.SIX_PAGER_SLOT_MARK in text or core.EN_DRAFT_MARK in text:
+        return text
+    note = _FINAL_NOTE["en" if lang == "en" else "ru"]
+    return re.sub(r"^> Каркас и пакет данных собраны .*командой `pfs export --six-pager`.*$",
+                  lambda _m: note, text, count=1, flags=re.M)
 
 # ---------- каркас ----------
 
