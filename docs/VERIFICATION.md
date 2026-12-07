@@ -1,5 +1,7 @@
 # Вердикт проверки
 
+> **Актуальные демо-прогоны (версия 1.5.1, 7 декабря 2026):** `projects/удержание-подписки-домашних-тренировок` (RU) и `projects/trial-to-paid-decline-in-invoicing-saas` (EN) — разбор на [strategyproduct.ru/demo.html](https://strategyproduct.ru/demo.html), six-pager и отчёты — в [материалах](https://strategyproduct.ru/materials.html). Ниже «Связь для близких» описан как ответ на бриф заказчика, прогнанный версией 1.2.
+
 > Дата: 5 ноября 2026 · Версия: `main` после коммита «fix: address findings from full re-verification»
 > Как проверяли: свежий `git clone` с GitHub в чистую папку, прогон тестов и всех команд, новая задача (не демо),
 > проверка хуков и MCP-сервера, ссылок и чисел в документации, безопасности и персональных данных.

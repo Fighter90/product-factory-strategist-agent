@@ -16,6 +16,20 @@ pfs doctor                             # PATH, Python, TLS, 111 карт, про
 
 ✅ критерий: «Установка завершена», doctor без ошибок, `pfs --help` показывает все команды.
 
+## Демо-прогоны версии 1.5.1
+
+Чтобы увидеть результат агента до своего запуска, откройте два реальных прогона (7 декабря 2026 года, Claude Code,
+режим автопрогона):
+
+- **«Удержание подписки домашних тренировок»** (RU): `pfs use удержание-подписки-домашних-тренировок` —
+  [six-pager PDF](https://strategyproduct.ru/assets/docs/fitness/SIX_PAGER.pdf) · [EN](https://strategyproduct.ru/assets/docs/fitness/SIX_PAGER_EN.pdf) · [отчёт](https://strategyproduct.ru/assets/docs/fitness/REPORT.docx);
+  13 источников, 68 утверждений, ревью 78/100.
+- **«Trial-to-paid decline in invoicing SaaS»** (EN): `pfs use trial-to-paid-decline-in-invoicing-saas` —
+  [six-pager PDF](https://strategyproduct.ru/assets/docs/invoicing/SIX_PAGER.pdf) · [report](https://strategyproduct.ru/assets/docs/invoicing/REPORT.docx); 16 источников, 54 утверждения, ревью 70/100.
+
+Пошаговый разбор всех 12 шагов — [strategyproduct.ru/demo.html](https://strategyproduct.ru/demo.html),
+все файлы и реестры — [материалы](https://strategyproduct.ru/materials.html).
+
 ## Шаг 1. RU-прогон: полный 12-шаговый цикл с данными
 
 ```bash

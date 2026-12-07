@@ -1,5 +1,7 @@
 # Product Factory Strategist — work description
 
+> **Current demo runs (version 1.5.1, 7 December 2026):** `projects/trial-to-paid-decline-in-invoicing-saas` (EN) and `projects/удержание-подписки-домашних-тренировок` (RU) — walkthrough at [strategyproduct.ru/en/demo.html](https://strategyproduct.ru/en/demo.html), six-pagers and reports in the [materials](https://strategyproduct.ru/en/materials.html). Below, Connection for Loved Ones is described as the response to the client brief, run with version 1.2.
+
 > Document for the jury. Converts to PDF: `pandoc docs/SUBMISSION_EN.md -o submission_en.pdf` (or "Print → PDF" from GitHub).
 
 ![Architecture: 12 steps + knowledge layers](../assets/architecture.png)

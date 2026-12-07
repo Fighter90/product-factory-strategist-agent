@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trial-to-paid decline in invoicing SaaS: 6 Pager — Gate 1</title>
+<style>
+  :root { --bg: #070b13; --fg: #e8eef8; --a1: #4fd1c5; --a2: #8b7bff; --dim: #9aa7bd; }
+  * { box-sizing: border-box; }
+  html { scroll-snap-type: y mandatory; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+         font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  section.slide { width: 100vw; height: auto; aspect-ratio: 16/9; min-height: 100vh;
+                  max-height: 100vh; scroll-snap-align: start; scroll-snap-stop: always;
+                  display: flex; flex-direction: column; justify-content: center; gap: .6em;
+                  padding: clamp(24px, 6vw, 80px); overflow: hidden;
+                  border-bottom: 1px solid rgba(139, 123, 255, .18); }
+  h1, h2 { margin: 0; line-height: 1.15; font-weight: 700;
+           background: linear-gradient(90deg, var(--a1), var(--a2));
+           -webkit-background-clip: text; background-clip: text; color: transparent; }
+  h1 { font-size: clamp(28px, 5vw, 56px); }
+  h2 { font-size: clamp(22px, 3.6vw, 40px); }
+  ul { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: .45em;
+       font-size: clamp(15px, 2vw, 24px); }
+  li::marker { color: var(--a1); }
+  p { margin: 0; font-size: clamp(15px, 2vw, 24px); color: var(--fg); }
+  .query { color: var(--dim); font-size: clamp(16px, 2.2vw, 26px); }
+  .query b { color: var(--a1); }
+</style>
+</head>
+<body>
+<section class="slide title-slide">
+<h1>Trial-to-paid decline in invoicing SaaS: 6 Pager — Gate 1</h1>
+<p class="query"><b>Запрос:</b> A B2B invoicing SaaS for small creative agencies: fewer trial accounts convert to paid plans than a year ago. We need to understand why, decide what to change in the product and pricing, and what to tell prospects. The decision goes to the product committee in a month.</p>
+</section>
+<section class="slide">
+<h2>Executive Summary</h2>
+<ul><li>This document presents discovery results on one question: why fewer trials of our invoicing product for small creative agencies convert to paid plans than a ye…</li><li>Open sources do not support &quot;we got too expensive&quot;: incumbents raised prices in 2025–2026 [C022].</li><li>We redesign the trial around the agency&#x27;s billing moment.</li><li>Table 1 — Readiness traffic light (computed from the registry and checks)</li><li>Area</li><li>Evidence base</li></ul>
+</section>
+<section class="slide">
+<h2>Press Release</h2>
+<ul><li>**Creative agencies can now trial invoicing on their real billing cycle**</li><li>*The trial waits for the agency&#x27;s first retainer or milestone invoice instead of ending before it.*</li><li>1 July 2027 — Small creative agencies bill in months and milestones, not in days.</li><li>Starting today, a new agency trial asks one question first: retainer, milestone or hourly?</li><li>&quot;Agencies do not buy invoicing.</li><li>&quot;We used to run out of trial before our first retainer invoice even went out.</li></ul>
+</section>
+<section class="slide">
+<h2>FAQ 1: What customer problem are you going to address? What’s the problem scale? What is your product idea?</h2>
+<ul><li>The product serves small creative agencies of about 2–25 people that sell project and retainer work [C003].</li><li>The customer problem is a mismatch between the trial and the agency&#x27;s billing cycle.</li><li>Problem scale.</li><li>Expected effect: agency-segment trial-to-paid from 12% to 13.8–15.6% by 2027-07-01 [C050].</li><li>Table 2 — Target segments and value proposition</li><li>Segment</li></ul>
+</section>
+<section class="slide">
+<h2>FAQ 2: How does this product idea benefit the company? How does it align with the company’s strategic moves? Why now is the right time to do this?</h2>
+<ul><li>**Benefit.** The plan grows paid accounts without touching prices.</li><li>**Strategic fit.** We position as the agency billing layer that syncs into accounting suites instead of competing with them [C028].</li><li>**Why now.** Four things changed around the same 14-day trial [C038]:</li><li>Incumbents raised prices: FreshBooks Plus is $43 a month from March 2026 [C010], QuickBooks Online costs $38–$340 a month [C011] and its prices typically rise…</li><li>Harvest moved to seat plus usage pricing after its 2025 acquisition [C029].</li><li>E-invoicing mandates arrive: Belgium since January 2026 [C017], Germany sending from January 2027 for larger firms and January 2028 for all [C018].</li></ul>
+</section>
+<section class="slide">
+<h2>FAQ 3: Which stakeholders have signed off on your estimates and assumptions? Were there any concerns raised during these meetings? What commitments do you have from teams you need support from?</h2>
+<ul><li>No stakeholder meetings have been held.</li><li>Table 4 — Stakeholders and commitments</li><li>Stakeholder department</li><li>Other teams</li><li>Back office (Legal, finance)</li><li>Billing / Pricing</li></ul>
+</section>
+<section class="slide">
+<h2>FAQ 4: What are the risks (CX, T&amp;S, etc.) for the customers and the company?</h2>
+<ul><li>The main company risk is diagnostic: if the decline is mostly signup mix, the agency-segment lift will not show in the blended rate [C023].</li><li>Table 5 — Risks and mitigation</li><li>Risks</li><li>Decline is mostly signup mix; the agency lift does not show in the blended rate [C023]</li><li>Our product is not e-invoicing compliant in Belgium and Germany [C025]</li><li>A longer trial lowers urgency [C006]</li></ul>
+</section>
+<section class="slide">
+<h2>FAQ 5: What are the success criteria and estimated date for Gate 2?</h2>
+<ul><li>The simplest and fastest way to test problem-solution fit is to use data we already own.</li><li>Success means the cause is confirmed and the leading signal moves.</li><li>Table 6 — Hypotheses and success criteria</li><li>Hypothesis</li><li>Agencies do not reach a paid invoice inside 14 days [C024]</li><li>The decline is not only signup mix [C023]</li></ul>
+</section>
+<section class="slide">
+<h2>FAQ 6: Do you have any requests between Gate 1 and Gate 2? What are your available resources (team size, etc.)?</h2>
+<ul><li>We have three requests.</li><li>**Data access.** Read access to trial cohorts by channel, company size and product events.</li><li>**People for the gate.** About 0.5 person-month of an analyst and about 1 person-month of an engineer in January 2027.</li><li>**Finance inputs.** Real variable cost share and blended CAC to replace the example values [C046].</li><li>The build budget of about $150k–$220k [C051] is not requested now.</li><li>Current team size is not known from the data.</li></ul>
+</section>
+<section class="slide">
+<h2>REFERENCES</h2>
+
+</section>
+<section class="slide">
+<h2>APPENDIX A Calculations</h2>
+<ul><li>Assumptions: average revenue per paid account $40 a month and churn 3% a month are an illustrative baseline [C047]; variable cost share 20% and CAC $300 are ex…</li><li>Table A.1 — Unit economics</li><li>Formula</li><li>CM = ARPU × (1 − variable cost share)</li><li>Average paying lifetime = 1 / churn</li><li>LTV = CM / churn</li></ul>
+</section>
+<section class="slide">
+<h2>APPENDIX B Excel models</h2>
+<ul><li>Abbreviations in sheet names: MAU — monthly active users; LTV — lifetime value; CAC — customer acquisition cost; ARPU — average revenue per user; AOV — average…</li><li>Table B.1 — Excel workbooks</li><li>File</li><li>cohort_retention.xlsx</li><li>growth_model.xlsx</li><li>market_sizing.xlsx</li></ul>
+</section>
+<section class="slide">
+<h2>APPENDIX C Options considered and red-team objections</h2>
+<ul><li>Table C.1 — Options and verdicts</li><li>Option</li><li>Keep as is</li><li>Agency billing-cycle trial and positioning</li><li>Reverse trial with a free tier</li><li>Card-required trial</li></ul>
+</section>
+</body>
+</html>

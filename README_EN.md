@@ -28,6 +28,28 @@ the [Reports](https://strategyproduct.ru/en/#reports) section of the site.
 ---
 
 
+## Demo runs (version 1.5.1)
+
+Two real runs in Claude Code from a clean `install.sh` on 7 December 2026, in autopilot mode
+(`PFS_AUTOPILOT=1`: at each pause the agent accepts its own recommended option and logs it). The full projects are
+in `projects/`, the step-by-step walkthrough is on the [demo page](https://strategyproduct.ru/en/demo.html), and every file
+is in the [materials](https://strategyproduct.ru/en/materials.html).
+
+| Run | Language | Outcome | Gate 1 six-pager | More |
+|---|---|---|---|---|
+| **Trial-to-paid decline in invoicing SaaS** — `projects/trial-to-paid-decline-in-invoicing-saas` | EN | 16 sources, 54 claims, 6 options, 10 red-team objections; decision: an agency billing-cycle trial behind a two-week diagnostic gate (B); review 70/100, 0 errors; about 19 min | [PDF](https://strategyproduct.ru/assets/docs/invoicing/SIX_PAGER.pdf) · [DOCX](https://strategyproduct.ru/assets/docs/invoicing/SIX_PAGER.docx) | [Report](https://strategyproduct.ru/assets/docs/invoicing/REPORT.docx) · [Excel](https://strategyproduct.ru/assets/docs/invoicing/unit_economics.xlsx) · [Deck](https://strategyproduct.ru/assets/docs/invoicing/deck.html) |
+| **Home-workout subscription retention** — `projects/удержание-подписки-домашних-тренировок` | RU (+ EN six-pager) | 13 sources, 68 claims, 6 options, 7 red-team objections; decision: diagnostics first (B), then a "First 6 weeks" programme (C); review 78/100, 0 errors; about 25 min | [PDF EN](https://strategyproduct.ru/assets/docs/fitness/SIX_PAGER_EN.pdf) · [PDF RU](https://strategyproduct.ru/assets/docs/fitness/SIX_PAGER.pdf) · [DOCX EN](https://strategyproduct.ru/assets/docs/fitness/SIX_PAGER_EN.docx) | [Report](https://strategyproduct.ru/assets/docs/fitness/REPORT.docx) · [Excel](https://strategyproduct.ru/assets/docs/fitness/unit_economics.xlsx) · [Deck](https://strategyproduct.ru/assets/docs/fitness/deck.html) |
+| Online tutors — the run from the video overview (1.5.0) | RU and EN | EN run: 10 sources, 46 claims, 5 options | [PDF EN](https://strategyproduct.ru/assets/docs/tutors/SIX_PAGER_EN.pdf) · [PDF RU](https://strategyproduct.ru/assets/docs/tutors/SIX_PAGER.pdf) | [Video](https://youtu.be/hSKOalYlPNY) |
+
+```bash
+pfs use trial-to-paid-decline-in-invoicing-saas   # open the demo run
+pfs status && pfs check --strict                  # where it stopped and the quality check
+```
+
+Other projects in `projects/` are runs of earlier versions (FAQ-1…6 and memo forms), kept for history.
+
+---
+
 ## Quick start (5 minutes)
 
 > Full end-to-end agent testing guide: [QUICKSTART_EN.md](docs/QUICKSTART_EN.md)
@@ -312,5 +334,6 @@ projects/<slug>/
             outputs/ (00…07, REPORT, SIX_PAGER) · outputs/attachments/*.xlsx · outputs/presentations/
 site/ (deployed via site-repo, not stored here)
 docs/       HELP×2 · ARCHITECTURE · SKILLS · SUBMISSION · VERIFICATION · COMPLIANCE · docx/ · demo/
-tests/               (1004) · demo: "connection for loved ones" (customer brief · BRIEF_RESPONSE · six-pager RU/EN · Excel)
+            1.5.1 demo runs: trial-to-paid-decline-in-invoicing-saas (EN) · удержание-подписки-домашних-тренировок (RU)
+tests/      (1004)
 ```

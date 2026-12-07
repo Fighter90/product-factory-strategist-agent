@@ -1,0 +1,154 @@
+{"ts": "2026-12-07T07:25:11+01:00", "kind": "action", "msg": "Создан проект «Trial-to-paid decline in invoicing SaaS»", "step": "intake"}
+{"ts": "2026-12-07T07:25:11+01:00", "kind": "route", "msg": "Сценарий: monetization (medium); доп.: —"}
+{"ts": "2026-12-07T07:25:30+01:00", "kind": "tool", "msg": "Write: outputs/00_brief.md", "tool": "Write"}
+{"ts": "2026-12-07T07:25:37+01:00", "kind": "autopilot", "msg": "Пауза (PFS_AUTOPILOT): Confirm the brief: (1) decision-maker = product committee choosing one direction for 1–2 quarters; (2) recipient = committee, six-pager + Excel + deck; (3) no internal data shared — open sources now, internal metrics as gaps/first validation step. If no answer, I assume all three as written.", "step": "intake"}
+{"ts": "2026-12-07T07:25:37+01:00", "kind": "autopilot", "msg": "Ответ принят автоматически (QA autopilot): Confirm brief as drafted (recommended) — QA autopilot", "step": "intake"}
+{"ts": "2026-12-07T07:25:41+01:00", "kind": "claim", "msg": "C001 [допущение] The product committee will choose one primary direction for the next 1–2 quarters; enginee"}
+{"ts": "2026-12-07T07:25:41+01:00", "kind": "claim", "msg": "C002 [допущение] Internal product analytics (trial signups by channel, activation events, cohort conversion"}
+{"ts": "2026-12-07T07:25:41+01:00", "kind": "claim", "msg": "C003 [допущение] Target customers are small creative agencies of roughly 2–25 people selling project- and r"}
+{"ts": "2026-12-07T07:25:42+01:00", "kind": "claim", "msg": "C004 [допущение] Changes must not break pricing for existing paying customers (grandfathering is required f"}
+{"ts": "2026-12-07T07:25:42+01:00", "kind": "step", "msg": "intake → done", "step": "intake"}
+{"ts": "2026-12-07T07:25:55+01:00", "kind": "tool", "msg": "WebSearch: invoicing software free plan 2025 small business Zoho Invoice free Wave Invoice Ninja pricing", "tool": "WebSearch"}
+{"ts": "2026-12-07T07:25:56+01:00", "kind": "tool", "msg": "WebSearch: EU e-invoicing mandate 2026 Belgium Poland Germany B2B timeline", "tool": "WebSearch"}
+{"ts": "2026-12-07T07:25:56+01:00", "kind": "tool", "msg": "WebSearch: SaaS free trial to paid conversion rate benchmark 2025 B2B opt-in vs opt-out", "tool": "WebSearch"}
+{"ts": "2026-12-07T07:26:06+01:00", "kind": "tool", "msg": "WebSearch: FreshBooks pricing increase 2025 client limit plans Lite Plus Premium", "tool": "WebSearch"}
+{"ts": "2026-12-07T07:26:07+01:00", "kind": "tool", "msg": "WebSearch: Kyle Poyar 2025 product-led growth benchmarks free trial length 14 vs 30 days conversion time to value activation", "tool": "WebSearch"}
+{"ts": "2026-12-07T07:26:08+01:00", "kind": "tool", "msg": "WebSearch: agency management software invoicing Productive.io Harvest Bonsai pricing 2025 creative agencies", "tool": "WebSearch"}
+{"ts": "2026-12-07T07:26:09+01:00", "kind": "tool", "msg": "WebSearch: Xero QuickBooks 2025 price increase small business invoicing plan changes", "tool": "WebSearch"}
+{"ts": "2026-12-07T07:26:18+01:00", "kind": "tool", "msg": "WebSearch: Bonsai free plan 2026 OR \"free invoicing\" freelancers agencies Stripe Invoicing pricing 0.4%", "tool": "WebSearch"}
+{"ts": "2026-12-07T07:26:19+01:00", "kind": "tool", "msg": "WebSearch: reverse trial freemium conversion results B2B SaaS case study Elena Verna", "tool": "WebSearch"}
+{"ts": "2026-12-07T07:26:28+01:00", "kind": "source", "msg": "S001 добавлен: SaaS Free Trial Conversion Rate Benchmarks – First Page Sage", "tool": "pfs source add", "url": "https://firstpagesage.com/seo-blog/saas-free-trial-conversion-rate-benchmarks/"}
+{"ts": "2026-12-07T07:26:29+01:00", "kind": "source", "msg": "S002 добавлен: SaaS Conversion Rate Benchmarks 2026: Free Trial + 6 Fixes", "tool": "pfs source add", "url": "https://userpilot.com/blog/free-trial-conversion-rate/"}
+{"ts": "2026-12-07T07:26:29+01:00", "kind": "source", "msg": "S003 добавлен: The SaaS Conversion Report: A new look at free-to-paid conversion | ChartMogul", "tool": "pfs source add", "url": "https://chartmogul.com/reports/saas-conversion-report/"}
+{"ts": "2026-12-07T07:26:30+01:00", "kind": "source", "msg": "S004 добавлен: Price Change 2026 - FreshBooks", "tool": "pfs source add", "url": "https://www.freshbooks.com/faq-price-change"}
+{"ts": "2026-12-07T07:26:31+01:00", "kind": "source", "msg": "S005 добавлен: https://support.freshbooks.com/hc/en-us/articles/360006873232-What-is-the-pricin", "tool": "pfs source add", "url": "https://support.freshbooks.com/hc/en-us/articles/360006873232-What-is-the-pricing"}
+{"ts": "2026-12-07T07:26:32+01:00", "kind": "source", "msg": "S006 добавлен: Best Free Invoicing Software for Small Businesses - NerdWallet", "tool": "pfs source add", "url": "https://www.nerdwallet.com/business/software/best/free-invoice-software"}
+{"ts": "2026-12-07T07:26:34+01:00", "kind": "source", "msg": "S007 добавлен: Pricing Plans | Xero USXero homepageIncludedIncludedIncludedIncludedIncludedIncl", "tool": "pfs source add", "url": "https://www.xero.com/us/pricing-plans/update/"}
+{"ts": "2026-12-07T07:26:35+01:00", "kind": "source", "msg": "S008 добавлен: QuickBooks Pricing 2026: How Much Does QuickBooks Cost? - NerdWallet", "tool": "pfs source add", "url": "https://www.nerdwallet.com/business/software/learn/quickbooks-alternatives-signs"}
+{"ts": "2026-12-07T07:26:37+01:00", "kind": "source", "msg": "S009 добавлен: E-Invoicing in Europe 2026: Complete roadmap of mandates and deadlines", "tool": "pfs source add", "url": "https://www.fiskaly.com/blog/e-invoicing-mandates-in-europe-2026"}
+{"ts": "2026-12-07T07:26:38+01:00", "kind": "source", "msg": "S010 добавлен: Belgium B2B E-Invoicing Mandate: What Changes from January 2026", "tool": "pfs source add", "url": "https://www.fiskaly.com/blog/belgium-b2b-e-invoicing-mandate-2026-peppol"}
+{"ts": "2026-12-07T07:26:39+01:00", "kind": "source", "msg": "S011 добавлен: Best Invoicing Software for Agencies (2026) | Toolradar", "tool": "pfs source add", "url": "https://toolradar.com/guides/best-invoicing-software-for-agencies"}
+{"ts": "2026-12-07T07:26:40+01:00", "kind": "source", "msg": "S012 добавлен: Harvest Price Increase 2026 - What Changed + What to Do?", "tool": "pfs source add", "url": "https://productive.io/blog/harvest-price-increase/"}
+{"ts": "2026-12-07T07:26:41+01:00", "kind": "source", "msg": "S013 добавлен: Starting Users with Premium Trials can Boost Conversion", "tool": "pfs source add", "url": "https://cxl.com/blog/reverse-trial-strategy"}
+{"ts": "2026-12-07T07:26:42+01:00", "kind": "source", "msg": "S014 добавлен: Reverse Trials: Examples - by Elena Verna", "tool": "pfs source add", "url": "https://www.elenaverna.com/p/reverse-trials-examples"}
+{"ts": "2026-12-07T07:26:43+01:00", "kind": "source", "msg": "S015 добавлен: What is good free-to-paid conversion", "tool": "pfs source add", "url": "https://www.lennysnewsletter.com/p/what-is-a-good-free-to-paid-conversion"}
+{"ts": "2026-12-07T07:26:44+01:00", "kind": "source", "msg": "S016 добавлен: Bonsai Pricing: Basic, Essentials, Premium and Elite", "tool": "pfs source add", "url": "https://www.lilachbullock.com/bonsai-pricing/"}
+{"ts": "2026-12-07T07:27:17+01:00", "kind": "claim", "msg": "add-batch: создано 16, дубликаты пропущены 0"}
+{"ts": "2026-12-07T07:27:38+01:00", "kind": "step", "msg": "sources → done", "step": "sources"}
+{"ts": "2026-12-07T07:27:39+01:00", "kind": "claim", "msg": "C021 [вывод] Free tools now cover the basic 'send an invoice and get paid' job at zero cost (Zoho Invoi"}
+{"ts": "2026-12-07T07:27:39+01:00", "kind": "claim", "msg": "C022 [вывод] Price is unlikely to be the main cause relative to paid incumbents: FreshBooks, QuickBooks"}
+{"ts": "2026-12-07T07:27:39+01:00", "kind": "claim", "msg": "C023 [гипотеза] Trial-signup mix has shifted toward low-intent signups (solo freelancers and searchers for"}
+{"ts": "2026-12-07T07:27:39+01:00", "kind": "claim", "msg": "C024 [гипотеза] A 14-day trial is shorter than a typical agency billing cycle (monthly retainer or milesto"}
+{"ts": "2026-12-07T07:27:39+01:00", "kind": "claim", "msg": "C025 [гипотеза] In EU markets with B2B e-invoicing mandates (Belgium live, Germany sending from 2027), an "}
+{"ts": "2026-12-07T07:27:39+01:00", "kind": "claim", "msg": "C026 [вывод] Moving from no-card to card-required trial would raise trial-to-paid sharply but cut trial"}
+{"ts": "2026-12-07T07:27:39+01:00", "kind": "claim", "msg": "C027 [вывод] A reverse trial (full features during trial, then a limited free tier) could lift conversi"}
+{"ts": "2026-12-07T07:27:40+01:00", "kind": "claim", "msg": "C028 [вывод] Competing specialists sell the agency billing job (hours, retainers, proposal-to-invoice) "}
+{"ts": "2026-12-07T07:27:57+01:00", "kind": "tool", "msg": "Write: outputs/01_research_plan.md", "tool": "Write"}
+{"ts": "2026-12-07T07:28:01+01:00", "kind": "claim", "msg": "C029 [допущение] Harvest moved from flat per-seat pricing to seat fees plus usage charges after its 2025 ac", "sources": ["S012"]}
+{"ts": "2026-12-07T07:28:01+01:00", "kind": "claim", "msg": "C014 замещено C029: Grade D source cannot back a fact"}
+{"ts": "2026-12-07T07:28:01+01:00", "kind": "claim", "msg": "C030 [допущение] Reverse trials raise freemium-to-premium conversion by 10–40% (practitioner anecdote by El", "sources": ["S013"]}
+{"ts": "2026-12-07T07:28:01+01:00", "kind": "claim", "msg": "C019 замещено C030: Grade D source cannot back a fact"}
+{"ts": "2026-12-07T07:28:05+01:00", "kind": "claim", "msg": "C022: основания перенаправлены C014→C029"}
+{"ts": "2026-12-07T07:28:05+01:00", "kind": "claim", "msg": "C027: основания перенаправлены C019→C030"}
+{"ts": "2026-12-07T07:28:05+01:00", "kind": "claim", "msg": "retag: [C014] → [C029] — файлов 1, вхождений 1 (01_research_plan.md)"}
+{"ts": "2026-12-07T07:28:05+01:00", "kind": "claim", "msg": "retag: [C019] → [C030] — файлов 1, вхождений 1 (01_research_plan.md)"}
+{"ts": "2026-12-07T07:28:06+01:00", "kind": "step", "msg": "research → done", "step": "research"}
+{"ts": "2026-12-07T07:28:10+01:00", "kind": "questions-skip", "msg": "Discovery question block: recommended answers accepted under QA autopilot (decide segment from data; functional JTBD; free built-in tools as main alternative)"}
+{"ts": "2026-12-07T07:28:11+01:00", "kind": "claim", "msg": "C031 [гипотеза] Primary job of a small creative agency (2–25 people): turn retainers, project milestones a"}
+{"ts": "2026-12-07T07:28:11+01:00", "kind": "claim", "msg": "C032 [гипотеза] Secondary segment: solo freelancers who mainly need a free invoice template; they rarely n"}
+{"ts": "2026-12-07T07:28:42+01:00", "kind": "tool", "msg": "Write: outputs/02_situation.md", "tool": "Write"}
+{"ts": "2026-12-07T07:28:54+01:00", "kind": "step", "msg": "discovery → done", "step": "discovery"}
+{"ts": "2026-12-07T07:28:54+01:00", "kind": "step", "msg": "situation → done", "step": "situation"}
+{"ts": "2026-12-07T07:29:06+01:00", "kind": "claim", "msg": "C033 [прогноз] If nothing changes, trial-to-paid keeps drifting down over the next two quarters as free t"}
+{"ts": "2026-12-07T07:29:06+01:00", "kind": "claim", "msg": "C034 [прогноз] Agency-billing-cycle trial (trial lasts until the first client payment or 30 days, guided "}
+{"ts": "2026-12-07T07:29:06+01:00", "kind": "claim", "msg": "C035 [прогноз] Reverse trial with a limited free tier changes paid conversion of the trial cohort by roug"}
+{"ts": "2026-12-07T07:29:06+01:00", "kind": "claim", "msg": "C036 [прогноз] Switching to a card-required trial raises trial-to-paid roughly 3–5x but reduces trial sta"}
+{"ts": "2026-12-07T07:29:06+01:00", "kind": "claim", "msg": "C037 [вывод] Winding down or handing customers to an accounting-suite partner returns engineering capac"}
+{"ts": "2026-12-07T07:29:37+01:00", "kind": "tool", "msg": "Write: outputs/03_options.md", "tool": "Write"}
+{"ts": "2026-12-07T07:30:19+01:00", "kind": "claim", "msg": "C038 [вывод] The 14-day trial was likely the same length last year, so trial friction alone cannot expl"}
+{"ts": "2026-12-07T07:30:19+01:00", "kind": "claim", "msg": "C039 [допущение] Our own list price versus agency specialists (Productive, Bonsai, HoneyBook) is not known "}
+{"ts": "2026-12-07T07:30:19+01:00", "kind": "claim", "msg": "C040 [прогноз] Qualifying acquisition (cutting or re-targeting channels that bring freelancers and 'free "}
+{"ts": "2026-12-07T07:30:52+01:00", "kind": "review", "msg": "Red team reviewed 03_options: 5 objections folded in (YoY logic C038, trial mechanic, untested price C039, scoring labelled as judgement, new Option E acquisition)"}
+{"ts": "2026-12-07T07:30:52+01:00", "kind": "step", "msg": "options → done", "step": "options"}
+{"ts": "2026-12-07T07:30:52+01:00", "kind": "autopilot", "msg": "Пауза (PFS_AUTOPILOT): Which option goes into the strategy?", "step": "choice"}
+{"ts": "2026-12-07T07:30:53+01:00", "kind": "autopilot", "msg": "Ответ принят автоматически (QA autopilot): B: Agency billing-cycle trial + positioning with a 2-week diagnostic gate deciding B vs E (recommended) — QA autopilot", "step": "choice"}
+{"ts": "2026-12-07T07:30:53+01:00", "kind": "step", "msg": "choice → done", "step": "choice"}
+{"ts": "2026-12-07T07:31:04+01:00", "kind": "claim", "msg": "C041 [допущение] Illustrative planning baseline until internal data replaces it: 1,000 trial starts per mon"}
+{"ts": "2026-12-07T07:31:04+01:00", "kind": "claim", "msg": "C042 [прогноз] Under the illustrative baseline, a 15–30% relative lift in agency-segment conversion adds "}
+{"ts": "2026-12-07T07:31:04+01:00", "kind": "claim", "msg": "C043 [прогноз] Under the illustrative baseline (ARPA /month, 3% monthly churn) lifetime revenue per paid "}
+{"ts": "2026-12-07T07:31:04+01:00", "kind": "claim", "msg": "C044 [допущение] Delivering Option B takes about one quarter of one product squad (onboarding flow, trial-e"}
+{"ts": "2026-12-07T07:31:43+01:00", "kind": "tool", "msg": "Write: outputs/04_product_strategy.md", "tool": "Write"}
+{"ts": "2026-12-07T07:32:03+01:00", "kind": "tool", "msg": "Write: outputs/05_comms_strategy.md", "tool": "Write"}
+{"ts": "2026-12-07T07:32:08+01:00", "kind": "tool", "msg": "Edit: outputs/04_product_strategy.md", "tool": "Edit"}
+{"ts": "2026-12-07T07:32:09+01:00", "kind": "step", "msg": "strategy → done", "step": "strategy"}
+{"ts": "2026-12-07T07:32:27+01:00", "kind": "action", "msg": "Роудмап: outputs/roadmap-trial-to-paid-decline-in-invoicing-saas.xlsx (проектов: 4, фич: 10; источник: roadmap.json)", "tool": "pfs roadmap"}
+{"ts": "2026-12-07T07:32:35+01:00", "kind": "claim", "msg": "C045 [вывод] Under the illustrative baseline (about 600 agency trials per month, 12% conversion), a 50/"}
+{"ts": "2026-12-07T07:32:57+01:00", "kind": "tool", "msg": "Write: outputs/06_validation_plan.md", "tool": "Write"}
+{"ts": "2026-12-07T07:33:01+01:00", "kind": "step", "msg": "validation → done", "step": "validation"}
+{"ts": "2026-12-07T07:33:07+01:00", "kind": "action", "msg": "Каркас calcs.json: 1/17 чисел найдено в 02/04/06/07", "tool": "pfs calc scaffold"}
+{"ts": "2026-12-07T07:33:19+01:00", "kind": "claim", "msg": "C046 [допущение] Example unit-economics inputs to be replaced with internal finance data: variable costs ab"}
+{"ts": "2026-12-07T07:33:19+01:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/unit_economics.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-07T07:33:19+01:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/growth_model.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-07T07:33:19+01:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/cohort_retention.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-07T07:33:19+01:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/market_sizing.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-07T07:35:33+01:00", "kind": "claim", "msg": "C047 [допущение] Illustrative planning baseline until internal data replaces it: 1,000 trial starts per mon"}
+{"ts": "2026-12-07T07:35:33+01:00", "kind": "claim", "msg": "C041 замещено C047: Dollar amounts lost to shell expansion"}
+{"ts": "2026-12-07T07:35:33+01:00", "kind": "claim", "msg": "C048 [прогноз] Agency billing-cycle trial (trial extended from 14 to 30 days once the first real client i"}
+{"ts": "2026-12-07T07:35:33+01:00", "kind": "claim", "msg": "C034 замещено C048: Design changed after red team; C006 does not support the effect"}
+{"ts": "2026-12-07T07:35:33+01:00", "kind": "claim", "msg": "C049 [факт] Agency-focused tools position invoicing around the agency billing job — turning hours, a r", "sources": ["S011"]}
+{"ts": "2026-12-07T07:35:33+01:00", "kind": "claim", "msg": "C015 замещено C049: Removed mis-attributed Productive price"}
+{"ts": "2026-12-07T07:35:40+01:00", "kind": "claim", "msg": "C028: основания перенаправлены C015→C049"}
+{"ts": "2026-12-07T07:35:40+01:00", "kind": "claim", "msg": "C042: основания перенаправлены C041→C047, C034→C048"}
+{"ts": "2026-12-07T07:35:40+01:00", "kind": "claim", "msg": "C043: основания перенаправлены C041→C047"}
+{"ts": "2026-12-07T07:35:40+01:00", "kind": "claim", "msg": "C045: основания перенаправлены C041→C047, C034→C048"}
+{"ts": "2026-12-07T07:35:40+01:00", "kind": "claim", "msg": "C050 [прогноз] Under the illustrative baseline, a 15–30% relative lift in agency-segment conversion adds "}
+{"ts": "2026-12-07T07:35:40+01:00", "kind": "claim", "msg": "C042 замещено C050: Dollar amounts lost to shell expansion"}
+{"ts": "2026-12-07T07:35:40+01:00", "kind": "claim", "msg": "C051 [допущение] Delivering Option B takes about 1.5 squad-quarters (onboarding flow, trial-extension logic"}
+{"ts": "2026-12-07T07:35:40+01:00", "kind": "claim", "msg": "C044 замещено C051: Dollar amounts lost; cost now includes sync and retainer features per audit"}
+{"ts": "2026-12-07T07:35:41+01:00", "kind": "claim", "msg": "C043: основания перенаправлены C042→C050"}
+{"ts": "2026-12-07T07:35:47+01:00", "kind": "claim", "msg": "C052 [прогноз] Under the illustrative baseline (ARPA $40/month, 3% monthly churn, 80% gross margin) lifet"}
+{"ts": "2026-12-07T07:35:47+01:00", "kind": "claim", "msg": "C043 замещено C052: Restated on gross margin per audit; dollar amounts restored"}
+{"ts": "2026-12-07T07:35:47+01:00", "kind": "claim", "msg": "retag: [C041] → [C047] — файлов 2, вхождений 9 (04_product_strategy.md, 06_validation_plan.md)"}
+{"ts": "2026-12-07T07:35:47+01:00", "kind": "claim", "msg": "retag: [C034] → [C048] — файлов 4, вхождений 10 (03_options.md, 04_product_strategy.md, 05_comms_strategy.md, 06_validation_plan.md)"}
+{"ts": "2026-12-07T07:35:47+01:00", "kind": "claim", "msg": "retag: [C015] → [C049] — файлов 4, вхождений 10 (01_research_plan.md, 02_situation.md, 03_options.md, 04_product_strategy.md)"}
+{"ts": "2026-12-07T07:35:47+01:00", "kind": "claim", "msg": "retag: [C042] → [C050] — файлов 2, вхождений 6 (04_product_strategy.md, 06_validation_plan.md)"}
+{"ts": "2026-12-07T07:35:48+01:00", "kind": "claim", "msg": "retag: [C044] → [C051] — файлов 2, вхождений 3 (04_product_strategy.md, 06_validation_plan.md)"}
+{"ts": "2026-12-07T07:35:48+01:00", "kind": "claim", "msg": "retag: [C043] → [C052] — файлов 1, вхождений 2 (04_product_strategy.md)"}
+{"ts": "2026-12-07T07:36:25+01:00", "kind": "route", "msg": "Эскалация judge: claude-haiku-5-5 → claude-sonnet-5-5 (evidence-auditor scored 16/22, exactly at threshold (borderline))", "step": "judge"}
+{"ts": "2026-12-07T07:36:53+01:00", "kind": "tool", "msg": "ручная правка outputs (Bash): cd ./projects/trial-to-paid-decline-in-invoicing-saas/sources && grep -n -i -E \"increase|raised|price (hike|chan", "tool": "Bash"}
+{"ts": "2026-12-07T07:37:32+01:00", "kind": "claim", "msg": "C053 [прогноз] Under the illustrative baseline (ARPA $40/month, 3% monthly churn, 80% gross margin) lifet"}
+{"ts": "2026-12-07T07:37:32+01:00", "kind": "claim", "msg": "C052 замещено C053: Re-audit: payback was overstated; cash payback in months added"}
+{"ts": "2026-12-07T07:37:32+01:00", "kind": "claim", "msg": "C054 [факт] QuickBooks Online prices tend to increase once a year, typically in the summer (NerdWallet", "sources": ["S008"]}
+{"ts": "2026-12-07T07:37:32+01:00", "kind": "claim", "msg": "retag: [C052] → [C053] — файлов 1, вхождений 2 (04_product_strategy.md)"}
+{"ts": "2026-12-07T07:37:58+01:00", "kind": "tool", "msg": "Write: outputs/07_quality_review.md", "tool": "Write"}
+{"ts": "2026-12-07T07:38:00+01:00", "kind": "review", "msg": "evidence-auditor: pass 1 16/22 (borderline) → judge escalated, fixes applied; pass 2 20/22 ready"}
+{"ts": "2026-12-07T07:38:00+01:00", "kind": "action", "msg": "Вердикт review зафиксирован: снимок реестра в outputs/.review_state.json", "tool": "pfs review lock"}
+{"ts": "2026-12-07T07:38:01+01:00", "kind": "action", "msg": "Собран outputs/REPORT.md", "tool": "pfs export"}
+{"ts": "2026-12-07T07:38:01+01:00", "kind": "action", "msg": "Роудмап: outputs/roadmap-trial-to-paid-decline-in-invoicing-saas.xlsx (проектов: 4, фич: 10; источник: roadmap.json)", "tool": "pfs roadmap"}
+{"ts": "2026-12-07T07:38:01+01:00", "kind": "step", "msg": "review → done", "step": "review"}
+{"ts": "2026-12-07T07:38:13+01:00", "kind": "autopilot", "msg": "Пауза (PFS_AUTOPILOT): Approve decision D001: fund Option B (agency billing-cycle trial + agency positioning) behind a 2-week diagnostic gate that can switch to Option E; north-star = paid agency accounts per 1,000 trials; review 2027-07-01?", "step": "decision"}
+{"ts": "2026-12-07T07:38:13+01:00", "kind": "autopilot", "msg": "Ответ принят автоматически (QA autopilot): Approve as recorded (recommended) — QA autopilot", "step": "decision"}
+{"ts": "2026-12-07T07:38:13+01:00", "kind": "decision", "msg": "D001 принято: Trial-to-paid recovery: agency billing-cycle trial behind a diagnostic gate (отв. CPO)", "step": "decision"}
+{"ts": "2026-12-07T07:38:16+01:00", "kind": "step", "msg": "decision → done", "step": "decision"}
+{"ts": "2026-12-07T07:38:16+01:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/unit_economics.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-07T07:38:16+01:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/growth_model.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-07T07:38:16+01:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/cohort_retention.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-07T07:38:16+01:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/market_sizing.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-07T07:38:16+01:00", "kind": "action", "msg": "Собран outputs/REPORT.md", "tool": "pfs export"}
+{"ts": "2026-12-07T07:38:16+01:00", "kind": "action", "msg": "Собран outputs/SIX_PAGER.md (6 Pager Gate 1) и пакет данных six_pager_pack", "tool": "pfs export --six-pager"}
+{"ts": "2026-12-07T07:38:16+01:00", "kind": "action", "msg": "Собран outputs/SIX_PAGER_EN.md (6 Pager Gate 1) и пакет данных six_pager_pack", "tool": "pfs export --six-pager"}
+{"ts": "2026-12-07T07:38:21+01:00", "kind": "action", "msg": "Собран outputs/presentations/deck.html", "tool": "pfs export --deck"}
+{"ts": "2026-12-07T07:38:21+01:00", "kind": "action", "msg": "Собран финальный пакет: unit_economics.xlsx, growth_model.xlsx, cohort_retention.xlsx, market_sizing.xlsx, REPORT.md, SIX_PAGER.md, REPORT.docx, SIX_PAGER.docx, SIX_PAGER_EN.md, SIX_PAGER_EN.docx, SIX_PAGER.pdf, deck.html", "tool": "pfs finish"}
+{"ts": "2026-12-07T07:42:36+01:00", "kind": "tool", "msg": "Write: outputs/SIX_PAGER_EN.md", "tool": "Write"}
+{"ts": "2026-12-07T07:44:08+01:00", "kind": "tool", "msg": "Write: outputs/SIX_PAGER.md", "tool": "Write"}
+{"ts": "2026-12-07T07:44:25+01:00", "kind": "tool", "msg": "ручная правка outputs (Bash): cd ./projects/trial-to-paid-decline-in-invoicing-saas/outputs && python3 - <<'EOF'\np='SIX_PAGER.md'\nt=open(p).re", "tool": "Bash"}
+{"ts": "2026-12-07T07:45:17+01:00", "kind": "action", "msg": "Собран outputs/presentations/deck.html", "tool": "pfs export --deck"}
+{"ts": "2026-12-07T07:45:26+01:00", "kind": "action", "msg": "Собран outputs/presentations/deck.html", "tool": "pfs export --deck"}
+{"ts": "2026-12-07T07:45:38+01:00", "kind": "finish", "msg": "pfs finish done; six-pager prose by six-pager-writer (EN 0 errors; RU file flagged by EN linter rules — tool mismatch); deck rebuilt from EN six-pager; PDFs regenerated"}
+{"ts": "2026-12-07T12:25:13+01:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/unit_economics.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-07T12:25:13+01:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/growth_model.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-07T12:25:13+01:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/cohort_retention.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-07T12:25:13+01:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/market_sizing.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-07T12:25:13+01:00", "kind": "action", "msg": "Собран outputs/REPORT.md", "tool": "pfs export"}
+{"ts": "2026-12-07T12:25:20+01:00", "kind": "action", "msg": "Собран outputs/presentations/deck.html", "tool": "pfs export --deck"}
+{"ts": "2026-12-07T12:25:20+01:00", "kind": "action", "msg": "Собран финальный пакет: unit_economics.xlsx, growth_model.xlsx, cohort_retention.xlsx, market_sizing.xlsx, REPORT.md, SIX_PAGER.md, REPORT.docx, SIX_PAGER.docx, SIX_PAGER.pdf, deck.html", "tool": "pfs finish"}

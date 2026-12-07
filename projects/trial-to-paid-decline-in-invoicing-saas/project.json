@@ -1,0 +1,15 @@
+{
+  "slug": "trial-to-paid-decline-in-invoicing-saas",
+  "title": "Trial-to-paid decline in invoicing SaaS",
+  "question": "A B2B invoicing SaaS for small creative agencies: fewer trial accounts convert to paid plans than a year ago. We need to understand why, decide what to change in the product and pricing, and what to tell prospects. The decision goes to the product committee in a month.",
+  "owner_role": "руководитель продукта",
+  "lang": "en",
+  "created": "2026-12-07T07:25:11+01:00",
+  "allowed_sources": {
+    "domains": [],
+    "deny_domains": [],
+    "note": "пусто = любые открытые источники"
+  },
+  "stale_after_days": 180,
+  "six_pager_format": "gate"
+}

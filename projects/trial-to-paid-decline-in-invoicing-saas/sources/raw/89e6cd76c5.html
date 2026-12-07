@@ -1,0 +1,1022 @@
+<!doctype html>
+<html lang="en-US">
+
+<head><meta name="agent:instructions" content="Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown."><meta name="agent:endpoint" content="https://userpilot.com/.well-known/search?q={query}"><meta name="agent:method" content="GET"><meta name="agent:documentation" content="https://developers.cloudflare.com/ai-search/how-to/search-for-agents/"><script>if(navigator.userAgent.match(/MSIE|Internet Explorer/i)||navigator.userAgent.match(/Trident\/7\..*?rv:11/i)){var href=document.location.href;if(!href.match(/[?&]nowprocket/)){if(href.indexOf("?")==-1){if(href.indexOf("#")==-1){document.location.href=href+"?nowprocket=1"}else{document.location.href=href.replace("#","?nowprocket=1#")}}else{if(href.indexOf("#")==-1){document.location.href=href+"&nowprocket=1"}else{document.location.href=href.replace("#","&nowprocket=1#")}}}}</script><script>(()=>{class RocketLazyLoadScripts{constructor(){this.v="2.0.5",this.userEvents=["keydown","keyup","mousedown","mouseup","mousemove","mouseover","mouseout","touchmove","touchstart","touchend","touchcancel","wheel","click","dblclick","input"],this.attributeEvents=["onblur","onclick","oncontextmenu","ondblclick","onfocus","onmousedown","onmouseenter","onmouseleave","onmousemove","onmouseout","onmouseover","onmouseup","onmousewheel","onscroll","onsubmit"]}async t(){this.i(),this.o(),/iP(ad|hone)/.test(navigator.userAgent)&&this.h(),this.u(),this.l(this),this.m(),this.k(this),this.p(this),this._(),await Promise.all([this.R(),this.L()]),this.lastBreath=Date.now(),this.S(this),this.P(),this.D(),this.O(),this.M(),await this.C(this.delayedScripts.normal),await this.C(this.delayedScripts.defer),await this.C(this.delayedScripts.async),await this.T(),await this.F(),await this.j(),await this.A(),window.dispatchEvent(new Event("rocket-allScriptsLoaded")),this.everythingLoaded=!0,this.lastTouchEnd&&await new Promise(t=>setTimeout(t,500-Date.now()+this.lastTouchEnd)),this.I(),this.H(),this.U(),this.W()}i(){this.CSPIssue=sessionStorage.getItem("rocketCSPIssue"),document.addEventListener("securitypolicyviolation",t=>{this.CSPIssue||"script-src-elem"!==t.violatedDirective||"data"!==t.blockedURI||(this.CSPIssue=!0,sessionStorage.setItem("rocketCSPIssue",!0))},{isRocket:!0})}o(){window.addEventListener("pageshow",t=>{this.persisted=t.persisted,this.realWindowLoadedFired=!0},{isRocket:!0}),window.addEventListener("pagehide",()=>{this.onFirstUserAction=null},{isRocket:!0})}h(){let t;function e(e){t=e}window.addEventListener("touchstart",e,{isRocket:!0}),window.addEventListener("touchend",function i(o){o.changedTouches[0]&&t.changedTouches[0]&&Math.abs(o.changedTouches[0].pageX-t.changedTouches[0].pageX)<10&&Math.abs(o.changedTouches[0].pageY-t.changedTouches[0].pageY)<10&&o.timeStamp-t.timeStamp<200&&(window.removeEventListener("touchstart",e,{isRocket:!0}),window.removeEventListener("touchend",i,{isRocket:!0}),"INPUT"===o.target.tagName&&"text"===o.target.type||(o.target.dispatchEvent(new TouchEvent("touchend",{target:o.target,bubbles:!0})),o.target.dispatchEvent(new MouseEvent("mouseover",{target:o.target,bubbles:!0})),o.target.dispatchEvent(new PointerEvent("click",{target:o.target,bubbles:!0,cancelable:!0,detail:1,clientX:o.changedTouches[0].clientX,clientY:o.changedTouches[0].clientY})),event.preventDefault()))},{isRocket:!0})}q(t){this.userActionTriggered||("mousemove"!==t.type||this.firstMousemoveIgnored?"keyup"===t.type||"mouseover"===t.type||"mouseout"===t.type||(this.userActionTriggered=!0,this.onFirstUserAction&&this.onFirstUserAction()):this.firstMousemoveIgnored=!0),"click"===t.type&&t.preventDefault(),t.stopPropagation(),t.stopImmediatePropagation(),"touchstart"===this.lastEvent&&"touchend"===t.type&&(this.lastTouchEnd=Date.now()),"click"===t.type&&(this.lastTouchEnd=0),this.lastEvent=t.type,t.composedPath&&t.composedPath()[0].getRootNode()instanceof ShadowRoot&&(t.rocketTarget=t.composedPath()[0]),this.savedUserEvents.push(t)}u(){this.savedUserEvents=[],this.userEventHandler=this.q.bind(this),this.userEvents.forEach(t=>window.addEventListener(t,this.userEventHandler,{passive:!1,isRocket:!0})),document.addEventListener("visibilitychange",this.userEventHandler,{isRocket:!0})}U(){this.userEvents.forEach(t=>window.removeEventListener(t,this.userEventHandler,{passive:!1,isRocket:!0})),document.removeEventListener("visibilitychange",this.userEventHandler,{isRocket:!0}),this.savedUserEvents.forEach(t=>{(t.rocketTarget||t.target).dispatchEvent(new window[t.constructor.name](t.type,t))})}m(){const t="return false",e=Array.from(this.attributeEvents,t=>"data-rocket-"+t),i="["+this.attributeEvents.join("],[")+"]",o="[data-rocket-"+this.attributeEvents.join("],[data-rocket-")+"]",s=(e,i,o)=>{o&&o!==t&&(e.setAttribute("data-rocket-"+i,o),e["rocket"+i]=new Function("event",o),e.setAttribute(i,t))};new MutationObserver(t=>{for(const n of t)"attributes"===n.type&&(n.attributeName.startsWith("data-rocket-")||this.everythingLoaded?n.attributeName.startsWith("data-rocket-")&&this.everythingLoaded&&this.N(n.target,n.attributeName.substring(12)):s(n.target,n.attributeName,n.target.getAttribute(n.attributeName))),"childList"===n.type&&n.addedNodes.forEach(t=>{if(t.nodeType===Node.ELEMENT_NODE)if(this.everythingLoaded)for(const i of[t,...t.querySelectorAll(o)])for(const t of i.getAttributeNames())e.includes(t)&&this.N(i,t.substring(12));else for(const e of[t,...t.querySelectorAll(i)])for(const t of e.getAttributeNames())this.attributeEvents.includes(t)&&s(e,t,e.getAttribute(t))})}).observe(document,{subtree:!0,childList:!0,attributeFilter:[...this.attributeEvents,...e]})}I(){this.attributeEvents.forEach(t=>{document.querySelectorAll("[data-rocket-"+t+"]").forEach(e=>{this.N(e,t)})})}N(t,e){const i=t.getAttribute("data-rocket-"+e);i&&(t.setAttribute(e,i),t.removeAttribute("data-rocket-"+e))}k(t){Object.defineProperty(HTMLElement.prototype,"onclick",{get(){return this.rocketonclick||null},set(e){this.rocketonclick=e,this.setAttribute(t.everythingLoaded?"onclick":"data-rocket-onclick","this.rocketonclick(event)")}})}S(t){function e(e,i){let o=e[i];e[i]=null,Object.defineProperty(e,i,{get:()=>o,set(s){t.everythingLoaded?o=s:e["rocket"+i]=o=s}})}e(document,"onreadystatechange"),e(window,"onload"),e(window,"onpageshow");try{Object.defineProperty(document,"readyState",{get:()=>t.rocketReadyState,set(e){t.rocketReadyState=e},configurable:!0}),document.readyState="loading"}catch(t){console.log("WPRocket DJE readyState conflict, bypassing")}}l(t){this.originalAddEventListener=EventTarget.prototype.addEventListener,this.originalRemoveEventListener=EventTarget.prototype.removeEventListener,this.savedEventListeners=[],EventTarget.prototype.addEventListener=function(e,i,o){o&&o.isRocket||!t.B(e,this)&&!t.userEvents.includes(e)||t.B(e,this)&&!t.userActionTriggered||e.startsWith("rocket-")||t.everythingLoaded?t.originalAddEventListener.call(this,e,i,o):(t.savedEventListeners.push({target:this,remove:!1,type:e,func:i,options:o}),"mouseenter"!==e&&"mouseleave"!==e||t.originalAddEventListener.call(this,e,t.savedUserEvents.push,o))},EventTarget.prototype.removeEventListener=function(e,i,o){o&&o.isRocket||!t.B(e,this)&&!t.userEvents.includes(e)||t.B(e,this)&&!t.userActionTriggered||e.startsWith("rocket-")||t.everythingLoaded?t.originalRemoveEventListener.call(this,e,i,o):t.savedEventListeners.push({target:this,remove:!0,type:e,func:i,options:o})}}J(t,e){this.savedEventListeners=this.savedEventListeners.filter(i=>{let o=i.type,s=i.target||window;return e!==o||t!==s||(this.B(o,s)&&(i.type="rocket-"+o),this.$(i),!1)})}H(){EventTarget.prototype.addEventListener=this.originalAddEventListener,EventTarget.prototype.removeEventListener=this.originalRemoveEventListener,this.savedEventListeners.forEach(t=>this.$(t))}$(t){t.remove?this.originalRemoveEventListener.call(t.target,t.type,t.func,t.options):this.originalAddEventListener.call(t.target,t.type,t.func,t.options)}p(t){let e;function i(e){return t.everythingLoaded?e:e.split(" ").map(t=>"load"===t||t.startsWith("load.")?"rocket-jquery-load":t).join(" ")}function o(o){function s(e){const s=o.fn[e];o.fn[e]=o.fn.init.prototype[e]=function(){return this[0]===window&&t.userActionTriggered&&("string"==typeof arguments[0]||arguments[0]instanceof String?arguments[0]=i(arguments[0]):"object"==typeof arguments[0]&&Object.keys(arguments[0]).forEach(t=>{const e=arguments[0][t];delete arguments[0][t],arguments[0][i(t)]=e})),s.apply(this,arguments),this}}if(o&&o.fn&&!t.allJQueries.includes(o)){const e={DOMContentLoaded:[],"rocket-DOMContentLoaded":[]};for(const t in e)document.addEventListener(t,()=>{e[t].forEach(t=>t())},{isRocket:!0});o.fn.ready=o.fn.init.prototype.ready=function(i){function s(){parseInt(o.fn.jquery)>2?setTimeout(()=>i.bind(document)(o)):i.bind(document)(o)}return"function"==typeof i&&(t.realDomReadyFired?!t.userActionTriggered||t.fauxDomReadyFired?s():e["rocket-DOMContentLoaded"].push(s):e.DOMContentLoaded.push(s)),this},s("on"),s("one"),s("off"),t.allJQueries.push(o)}e=o}t.allJQueries=[],o(window.jQuery),Object.defineProperty(window,"jQuery",{get:()=>e,set(t){o(t)}})}P(){const t=new Map;document.write=document.writeln=function(e){const i=document.currentScript,o=document.createRange(),s=i.parentElement;let n=t.get(i);void 0===n&&(n=i.nextSibling,t.set(i,n));const c=document.createDocumentFragment();o.setStart(c,0),c.appendChild(o.createContextualFragment(e)),s.insertBefore(c,n)}}async R(){return new Promise(t=>{this.userActionTriggered?t():this.onFirstUserAction=t})}async L(){return new Promise(t=>{document.addEventListener("DOMContentLoaded",()=>{this.realDomReadyFired=!0,t()},{isRocket:!0})})}async j(){return this.realWindowLoadedFired?Promise.resolve():new Promise(t=>{window.addEventListener("load",t,{isRocket:!0})})}M(){this.pendingScripts=[];this.scriptsMutationObserver=new MutationObserver(t=>{for(const e of t)e.addedNodes.forEach(t=>{"SCRIPT"!==t.tagName||!t.src||t.noModule||t.isWPRocket||this.pendingScripts.push({script:t,promise:new Promise(e=>{const i=()=>{const i=this.pendingScripts.findIndex(e=>e.script===t);i>=0&&this.pendingScripts.splice(i,1),e()};t.addEventListener("load",i,{isRocket:!0}),t.addEventListener("error",i,{isRocket:!0}),setTimeout(i,1e3)})})})}),this.scriptsMutationObserver.observe(document,{childList:!0,subtree:!0})}async F(){await this.X(),this.pendingScripts.length?(await this.pendingScripts[0].promise,await this.F()):this.scriptsMutationObserver.disconnect()}D(){this.delayedScripts={normal:[],async:[],defer:[]},document.querySelectorAll("script[type$=rocketlazyloadscript]").forEach(t=>{t.hasAttribute("data-rocket-src")?t.hasAttribute("async")&&!1!==t.async?this.delayedScripts.async.push(t):t.hasAttribute("defer")&&!1!==t.defer||"module"===t.getAttribute("data-rocket-type")?this.delayedScripts.defer.push(t):this.delayedScripts.normal.push(t):this.delayedScripts.normal.push(t)})}async _(){await this.L();let t=[];document.querySelectorAll("script[type$=rocketlazyloadscript][data-rocket-src]").forEach(e=>{let i=e.getAttribute("data-rocket-src");if(i&&!i.startsWith("data:")){i.startsWith("//")&&(i=location.protocol+i);try{const o=new URL(i).origin;o!==location.origin&&t.push({src:o,crossOrigin:e.crossOrigin||"module"===e.getAttribute("data-rocket-type")})}catch(t){}}}),t=[...new Map(t.map(t=>[JSON.stringify(t),t])).values()],this.Y(t,"preconnect")}async G(t){if(await this.K(),!0!==t.noModule||!("noModule"in HTMLScriptElement.prototype))return new Promise(e=>{let i;function o(){(i||t).setAttribute("data-rocket-status","executed"),e()}try{if(navigator.userAgent.includes("Firefox/")||""===navigator.vendor||this.CSPIssue)i=document.createElement("script"),[...t.attributes].forEach(t=>{let e=t.nodeName;"type"!==e&&("data-rocket-type"===e&&(e="type"),"data-rocket-src"===e&&(e="src"),i.setAttribute(e,t.nodeValue))}),t.text&&(i.text=t.text),t.nonce&&(i.nonce=t.nonce),i.hasAttribute("src")?(i.addEventListener("load",o,{isRocket:!0}),i.addEventListener("error",()=>{i.setAttribute("data-rocket-status","failed-network"),e()},{isRocket:!0}),setTimeout(()=>{i.isConnected||e()},1)):(i.text=t.text,o()),i.isWPRocket=!0,t.parentNode.replaceChild(i,t);else{const i=t.getAttribute("data-rocket-type"),s=t.getAttribute("data-rocket-src");i?(t.type=i,t.removeAttribute("data-rocket-type")):t.removeAttribute("type"),t.addEventListener("load",o,{isRocket:!0}),t.addEventListener("error",i=>{this.CSPIssue&&i.target.src.startsWith("data:")?(console.log("WPRocket: CSP fallback activated"),t.removeAttribute("src"),this.G(t).then(e)):(t.setAttribute("data-rocket-status","failed-network"),e())},{isRocket:!0}),s?(t.fetchPriority="high",t.removeAttribute("data-rocket-src"),t.src=s):t.src="data:text/javascript;base64,"+window.btoa(unescape(encodeURIComponent(t.text)))}}catch(i){t.setAttribute("data-rocket-status","failed-transform"),e()}});t.setAttribute("data-rocket-status","skipped")}async C(t){const e=t.shift();return e?(e.isConnected&&await this.G(e),this.C(t)):Promise.resolve()}O(){this.Y([...this.delayedScripts.normal,...this.delayedScripts.defer,...this.delayedScripts.async],"preload")}Y(t,e){this.trash=this.trash||[];let i=!0;var o=document.createDocumentFragment();t.forEach(t=>{const s=t.getAttribute&&t.getAttribute("data-rocket-src")||t.src;if(s&&!s.startsWith("data:")){const n=document.createElement("link");n.href=s,n.rel=e,"preconnect"!==e&&(n.as="script",n.fetchPriority=i?"high":"low"),t.getAttribute&&"module"===t.getAttribute("data-rocket-type")&&(n.crossOrigin=!0),t.crossOrigin&&(n.crossOrigin=t.crossOrigin),t.integrity&&(n.integrity=t.integrity),t.nonce&&(n.nonce=t.nonce),o.appendChild(n),this.trash.push(n),i=!1}}),document.head.appendChild(o)}W(){this.trash.forEach(t=>t.remove())}async T(){try{document.readyState="interactive"}catch(t){}this.fauxDomReadyFired=!0;try{await this.K(),this.J(document,"readystatechange"),document.dispatchEvent(new Event("rocket-readystatechange")),await this.K(),document.rocketonreadystatechange&&document.rocketonreadystatechange(),await this.K(),this.J(document,"DOMContentLoaded"),document.dispatchEvent(new Event("rocket-DOMContentLoaded")),await this.K(),this.J(window,"DOMContentLoaded"),window.dispatchEvent(new Event("rocket-DOMContentLoaded"))}catch(t){console.error(t)}}async A(){try{document.readyState="complete"}catch(t){}try{await this.K(),this.J(document,"readystatechange"),document.dispatchEvent(new Event("rocket-readystatechange")),await this.K(),document.rocketonreadystatechange&&document.rocketonreadystatechange(),await this.K(),this.J(window,"load"),window.dispatchEvent(new Event("rocket-load")),await this.K(),window.rocketonload&&window.rocketonload(),await this.K(),this.allJQueries.forEach(t=>t(window).trigger("rocket-jquery-load")),await this.K(),this.J(window,"pageshow");const t=new Event("rocket-pageshow");t.persisted=this.persisted,window.dispatchEvent(t),await this.K(),window.rocketonpageshow&&window.rocketonpageshow({persisted:this.persisted})}catch(t){console.error(t)}}async K(){Date.now()-this.lastBreath>45&&(await this.X(),this.lastBreath=Date.now())}async X(){return document.hidden?new Promise(t=>setTimeout(t)):new Promise(t=>requestAnimationFrame(t))}B(t,e=window){return e===document&&"readystatechange"===t||(e===document&&"DOMContentLoaded"===t||(e===window&&"DOMContentLoaded"===t||(e===window&&"load"===t||e===window&&"pageshow"===t)))}static run(){(new RocketLazyLoadScripts).t()}}RocketLazyLoadScripts.run()})();
+</script>
+	<script data-minify="1" src="https://userpilot.com/blog/wp-content/cache/min/1/jquery-3.7.1.min.js?ver=1795176833" crossorigin="anonymous" data-rocket-defer defer></script>
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="apple-touch-icon" sizes="180x180" href="/wp-content/themes/userpilot-inc/favicon/apple-touch-icon.png">
+	<link rel="icon" type="image/png" sizes="32x32" href="/wp-content/themes/userpilot-inc/favicon/favicon-32x32.png">
+	<link rel="icon" type="image/png" sizes="16x16" href="/wp-content/themes/userpilot-inc/favicon/favicon-16x16.png">
+	<link rel="manifest" href="/wp-content/themes/userpilot-inc/favicon/site.webmanifest">
+
+	<meta name="msapplication-TileColor" content="#da532c">
+	<meta name="theme-color" content="#ffffff">
+    <script type="rocketlazyloadscript">window.userpilotSettings = {token: "NX-1dfcb21b"};</script>
+	<script type="rocketlazyloadscript" data-minify="1" data-rocket-src="https://userpilot.com/blog/wp-content/cache/min/1/sdk/latest.js?ver=1795176833" data-rocket-defer defer></script>
+	<script type="rocketlazyloadscript">(function(){var dbpr=100;if(Math.random()*100>100-dbpr){var d="dbbRum",w=window,o=document,a=addEventListener,scr=o.createElement("script");scr.async=!0;w[d]=w[d]||[];w[d].push(["presampling",dbpr]);["error","unhandledrejection"].forEach(function(t){a(t,function(e){w[d].push([t,e])});});scr.src="https://cdn.debugbear.com/Hu0wAFHFjmAv.js";o.head.appendChild(scr);}})()</script>
+	<meta name='robots' content='index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' />
+	<style></style>
+	<link rel="preload" as="image" href="https://blog-static.userpilot.com/blog/wp-content/uploads/2026/06/fi-saas-conversion-rate-benchmarks-2026-free-trial-6-fixes.webp" imagesrcset="https://blog-static.userpilot.com/blog/wp-content/uploads/2026/06/fi-saas-conversion-rate-benchmarks-2026-free-trial-6-fixes.webp 1800w, https://blog-static.userpilot.com/blog/wp-content/uploads/2026/06/fi-saas-conversion-rate-benchmarks-2026-free-trial-6-fixes-450x236.webp 450w, https://blog-static.userpilot.com/blog/wp-content/uploads/2026/06/fi-saas-conversion-rate-benchmarks-2026-free-trial-6-fixes-1024x538.webp 1024w, https://blog-static.userpilot.com/blog/wp-content/uploads/2026/06/fi-saas-conversion-rate-benchmarks-2026-free-trial-6-fixes-768x403.webp 768w, https://blog-static.userpilot.com/blog/wp-content/uploads/2026/06/fi-saas-conversion-rate-benchmarks-2026-free-trial-6-fixes-1536x806.webp 1536w" imagesizes="(max-width: 1800px) 100vw, 1800px" fetchpriority="high">
+	<!-- This site is optimized with the Yoast SEO Premium plugin v27.2 (Yoast SEO v27.2) - https://yoast.com/product/yoast-seo-premium-wordpress/ -->
+	<title>SaaS Conversion Rate Benchmarks 2026: Free Trial + 6 Fixes</title>
+<link data-rocket-prefetch href="https://snap.licdn.com" rel="dns-prefetch">
+<link data-rocket-prefetch href="https://www.googletagmanager.com" rel="dns-prefetch">
+<link data-rocket-prefetch href="https://js.hs-banner.com" rel="dns-prefetch">
+<link data-rocket-prefetch href="https://js.usemessages.com" rel="dns-prefetch">
+<link data-rocket-prefetch href="https://js.hsadspixel.net" rel="dns-prefetch">
+<link data-rocket-prefetch href="https://js.hscollectedforms.net" rel="dns-prefetch">
+<link data-rocket-prefetch href="https://js.hubspot.com" rel="dns-prefetch">
+<link data-rocket-prefetch href="https://js.hs-analytics.net" rel="dns-prefetch">
+<link data-rocket-prefetch href="https://scripts.clarity.ms" rel="dns-prefetch">
+<link data-rocket-prefetch href="https://www.clarity.ms" rel="dns-prefetch">
+<link data-rocket-prefetch href="https://blog-static.userpilot.com" rel="dns-prefetch">
+<link data-rocket-prefetch href="https://plausible.io" rel="dns-prefetch">
+<link data-rocket-prefetch href="https://cdn.debugbear.com" rel="dns-prefetch">
+<link data-rocket-prefetch href="https://cdn.jsdelivr.net" rel="dns-prefetch">
+<link data-rocket-prefetch href="https://googleads.g.doubleclick.net" rel="dns-prefetch">
+<link data-rocket-prefetch href="https://js.hs-scripts.com" rel="dns-prefetch">
+<link crossorigin data-rocket-preload as="font" href="https://userpilot.com/blog/wp-content/themes/userpilot-inc/fonts/Inter-Medium.woff2" rel="preload">
+<link crossorigin data-rocket-preload as="font" href="https://userpilot.com/blog/wp-content/themes/userpilot-inc/fonts/EudoxusSans-Bold.woff2" rel="preload">
+<style id="wpr-usedcss">img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}img.emoji{display:inline!important;border:none!important;box-shadow:none!important;height:1em!important;width:1em!important;margin:0 .07em!important;vertical-align:-.1em!important;background:0 0!important;padding:0!important}@font-face{font-family:"Eudoxus Sans";font-display:swap;src:url("https://userpilot.com/blog/wp-content/themes/userpilot-inc/fonts/EudoxusSans-Bold.woff2") format("woff2"),url("https://userpilot.com/blog/wp-content/themes/userpilot-inc/fonts/EudoxusSans-Bold.woff") format("woff");font-weight:700;font-style:normal}@font-face{font-family:"Eudoxus Sans";font-display:swap;src:url("https://userpilot.com/blog/wp-content/themes/userpilot-inc/fonts/EudoxusSans-Regular.woff2") format("woff2"),url("https://userpilot.com/blog/wp-content/themes/userpilot-inc/fonts/EudoxusSans-Regular.woff") format("woff");font-weight:400;font-style:normal}@font-face{font-family:Inter;font-display:swap;src:url("https://userpilot.com/blog/wp-content/themes/userpilot-inc/fonts/Inter-Medium.woff2") format("woff2"),url("https://userpilot.com/blog/wp-content/themes/userpilot-inc/fonts/Inter-Medium.woff") format("woff");font-weight:500;font-style:normal}@font-face{font-family:Inter;font-display:swap;src:url("https://userpilot.com/blog/wp-content/themes/userpilot-inc/fonts/Inter-Regular.woff2") format("woff2"),url("https://userpilot.com/blog/wp-content/themes/userpilot-inc/fonts/Inter-Regular.woff") format("woff");font-weight:400;font-style:normal}@font-face{font-family:Inter;font-display:swap;src:url("https://userpilot.com/blog/wp-content/themes/userpilot-inc/fonts/Inter-Light.woff2") format("woff2"),url("https://userpilot.com/blog/wp-content/themes/userpilot-inc/fonts/Inter-Light.woff") format("woff");font-weight:300;font-style:normal}@-ms-viewport{width:device-width}html{-webkit-box-sizing:border-box;box-sizing:border-box;-ms-overflow-style:scrollbar}*,::after,::before{-webkit-box-sizing:inherit;box-sizing:inherit}.container{width:100%;padding-right:15px;padding-left:15px;margin-right:auto;margin-left:auto}@media (min-width:576px){.container{max-width:540px}}@media (min-width:768px){.container{max-width:720px}}@media (min-width:992px){.container{max-width:960px}}@media (min-width:1200px){.container{max-width:1200px}}@media (min-width:1440px){.container{max-width:1340px}}@media (min-width:1990px){.container{max-width:1520px}}@media (min-width:1920px) and (max-width:2560px){.container{max-width:1460px}}.container-fluid{width:100%;padding-right:15px;padding-left:15px;margin-right:auto;margin-left:auto}.row{display:-ms-flexbox;display:-webkit-box;display:flex;-ms-flex-wrap:wrap;flex-wrap:wrap;margin-right:-15px;margin-left:-15px}.col-1,.col-12,.col-4,.col-6,.col-lg-12,.col-lg-2,.col-lg-3,.col-lg-4,.col-lg-6,.col-lg-7,.col-lg-8,.col-md-12,.col-md-2,.col-md-3,.col-md-4,.col-md-6,.col-sm-6,.col-xl-2,.col-xl-3,.col-xl-4,.col-xl-6,.col-xl-7,.col-xl-8{position:relative;width:100%;min-height:1px;padding-right:15px;padding-left:15px}.col-1{-ms-flex:0 0 8.333333%;-webkit-box-flex:0;flex:0 0 8.333333%;max-width:8.333333%}.col-4{-ms-flex:0 0 33.333333%;-webkit-box-flex:0;flex:0 0 33.333333%;max-width:33.333333%}.col-6{-ms-flex:0 0 50%;-webkit-box-flex:0;flex:0 0 50%;max-width:50%}.col-12{-ms-flex:0 0 100%;-webkit-box-flex:0;flex:0 0 100%;max-width:100%}@media (min-width:576px){.col-sm-6{-ms-flex:0 0 50%;-webkit-box-flex:0;flex:0 0 50%;max-width:50%}}@media (min-width:768px){.col-md-2{-ms-flex:0 0 16.666667%;-webkit-box-flex:0;flex:0 0 16.666667%;max-width:16.666667%}.col-md-3{-ms-flex:0 0 25%;-webkit-box-flex:0;flex:0 0 25%;max-width:25%}.col-md-4{-ms-flex:0 0 33.333333%;-webkit-box-flex:0;flex:0 0 33.333333%;max-width:33.333333%}.col-md-6{-ms-flex:0 0 50%;-webkit-box-flex:0;flex:0 0 50%;max-width:50%}.col-md-12{-ms-flex:0 0 100%;-webkit-box-flex:0;flex:0 0 100%;max-width:100%}}@media (min-width:992px){.col-lg-2{-ms-flex:0 0 16.666667%;-webkit-box-flex:0;flex:0 0 16.666667%;max-width:16.666667%}.col-lg-3{-ms-flex:0 0 25%;-webkit-box-flex:0;flex:0 0 25%;max-width:25%}.col-lg-4{-ms-flex:0 0 33.333333%;-webkit-box-flex:0;flex:0 0 33.333333%;max-width:33.333333%}.col-lg-6{-ms-flex:0 0 50%;-webkit-box-flex:0;flex:0 0 50%;max-width:50%}.col-lg-7{-ms-flex:0 0 58.333333%;-webkit-box-flex:0;flex:0 0 58.333333%;max-width:58.333333%}.col-lg-8{-ms-flex:0 0 66.666667%;-webkit-box-flex:0;flex:0 0 66.666667%;max-width:66.666667%}.col-lg-12{-ms-flex:0 0 100%;-webkit-box-flex:0;flex:0 0 100%;max-width:100%}}@media (min-width:1360px){.col-xl-2{-ms-flex:0 0 16.666667%;-webkit-box-flex:0;flex:0 0 16.666667%;max-width:16.666667%}.col-xl-3{-ms-flex:0 0 25%;-webkit-box-flex:0;flex:0 0 25%;max-width:25%}.col-xl-4{-ms-flex:0 0 33.333333%;-webkit-box-flex:0;flex:0 0 33.333333%;max-width:33.333333%}.col-xl-6{-ms-flex:0 0 50%;-webkit-box-flex:0;flex:0 0 50%;max-width:50%}.col-xl-7{-ms-flex:0 0 58.333333%;-webkit-box-flex:0;flex:0 0 58.333333%;max-width:58.333333%}.col-xl-8{-ms-flex:0 0 66.666667%;-webkit-box-flex:0;flex:0 0 66.666667%;max-width:66.666667%}}.align-items-center{-ms-flex-align:center!important;-webkit-box-align:center!important;align-items:center!important}html{line-height:1.15;-webkit-text-size-adjust:100%;scroll-behavior:smooth}body{margin:0}body::-webkit-scrollbar{width:1em}body::-webkit-scrollbar-track{-webkit-box-shadow:inset 0 0 6px rgba(0,0,0,.3);box-shadow:inset 0 0 6px rgba(0,0,0,.3)}body::-webkit-scrollbar-thumb{background-color:#d2d2d2;outline:#1F1F24 solid 1px;border-radius:8px}main{display:block}h1{font-size:2em;margin:.67em 0}a{background-color:transparent}strong{font-weight:bolder}img{border-style:none}button,input,optgroup,select,textarea{font-family:inherit;font-size:100%;line-height:1.15;margin:0}button,input{overflow:visible}button,select{text-transform:none}[type=button],[type=reset],[type=submit],button{-webkit-appearance:button}[type=button]::-moz-focus-inner,[type=reset]::-moz-focus-inner,[type=submit]::-moz-focus-inner,button::-moz-focus-inner{border-style:none;padding:0}[type=button]:-moz-focusring,[type=reset]:-moz-focusring,[type=submit]:-moz-focusring,button:-moz-focusring{outline:ButtonText dotted 1px}fieldset{padding:.35em .75em .625em}legend{-webkit-box-sizing:border-box;box-sizing:border-box;color:inherit;display:table;max-width:100%;padding:0;white-space:normal}progress{vertical-align:baseline}textarea{overflow:auto}[type=checkbox],[type=radio]{-webkit-box-sizing:border-box;box-sizing:border-box;padding:0}[type=number]::-webkit-inner-spin-button,[type=number]::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}[type=search]::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}template{display:none}[hidden]{display:none}a{text-decoration:none}body{font-family:Inter,sans-serif;font-size:14px;line-height:1.4;word-spacing:-0.3px;font-weight:400;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;margin:0}h1,h2,h3,h4,h6{color:#15142e;font-weight:700;line-height:1.25em;margin-top:0;font-family:"Eudoxus Sans",system-ui,sans-serif}p{margin-top:0;font-weight:300;color:#474747}a{text-decoration:none;color:#15142e;-webkit-transition:.2s ease-in-out;transition:all .2s ease-in-out}ol.reset,ul.reset{list-style:none;margin:0 0 20px;padding:0}h1{font-size:1.75rem}h2{font-size:1.625rem}h3{font-size:1.5rem}h4{font-size:1.375rem}h6{font-size:1rem}ol,ul{margin-top:0;margin-bottom:1rem}ol ol,ol ul,ul ol,ul ul{margin-bottom:0}table{width:100%;max-width:100%;border-spacing:0;border-collapse:collapse;border-color:gray;background-color:transparent}blockquote{margin:30px 0;border-left:10px solid #b6b6b6;background-color:#ebebeb;padding:15px 30px}blockquote:first-of-type{margin-top:0}blockquote p{margin:0}.Get-a-demo a{padding:12px 25px;border-radius:8px;border:1px solid #6765e8;color:#fff;background-image:-webkit-gradient(linear,left top,right top,from(#6765e8),color-stop(#4f4cef),color-stop(#4c49e9),to(#6765e8));background-image:linear-gradient(to right,#6765e8,#4f4cef,#4c49e9,#6765e8);-webkit-transition:.5s;transition:.5s;word-spacing:normal;background-size:300% 100%;moz-transition:background 0.4s ease-in-out;-webkit-transition:background .4s ease-in-out;transition:background .4s ease-in-out}.Get-a-demo a:hover{background-color:transparent;color:#fff;-webkit-box-shadow:0 5px 15px rgba(81,78,238,.4);box-shadow:0 5px 15px rgba(81,78,238,.4);background-position:100% 0}@media (min-width:991.98px) and (max-width:1199.98px){.main-navigation .Get-a-demo a{padding:7px}}.btn{padding:12px 25px;border-radius:8px;border:1px solid #6765e8;color:#fff;background-image:-webkit-gradient(linear,left top,right top,from(#6765e8),color-stop(#4f4cef),color-stop(#4c49e9),to(#6765e8));background-image:linear-gradient(to right,#6765e8,#4f4cef,#4c49e9,#6765e8);-webkit-transition:.5s;transition:.5s;text-decoration:none;position:relative;font-weight:500;word-spacing:normal;font-size:16px;background-size:300% 100%;moz-transition:all 0.4s ease-in-out;-webkit-transition:.4s ease-in-out;transition:all .4s ease-in-out}.btn:hover{background-color:transparent;color:#fff;-webkit-box-shadow:0 5px 15px rgba(81,78,238,.4);box-shadow:0 5px 15px rgba(81,78,238,.4);background-position:100% 0;moz-transition:all 0.4s ease-in-out;-webkit-transition:.4s ease-in-out;transition:all .4s ease-in-out}.inline-block{display:inline-block}.swiper{position:relative;width:80%;height:300px}@media (max-width:991px){.swiper{height:100%}}.swiper-button-prev{position:absolute;right:120px!important;top:82%!important;left:auto!important;-webkit-transition:.4s;transition:.4s}.swiper-button-prev:hover{right:125px!important}.swiper-button-next{position:absolute;right:20px!important;top:80%!important;left:auto!important;-webkit-transition:.4s;transition:.4s}.swiper-button-next:hover{right:15px!important}.swiper-button-prev{background-image:var(--wpr-bg-ed06bf3e-3c4b-4dfb-b06c-7a8aaacfb0b0)!important;width:100%;width:48px!important;height:48px!important;background-repeat:no-repeat}.swiper-button-next{background-image:url("https://userpilot.com/wp-content/uploads/2024/01/next-button-usp.svg")!important;width:62px!important;height:62px!important;background-repeat:no-repeat;-webkit-transition:.4s;transition:.4s}.swiper-button-next:hover{margin-left:100px;-webkit-transition:.4s;transition:.4s}.swiper-button-next::after,.swiper-button-prev::after{content:""!important}@media (max-width:414px){.swiper-button-prev{z-index:999;right:65px!important;top:80%!important;width:24px!important;height:24px!important;background-repeat:round}.swiper-button-next{top:80%!important;width:24px!important;height:24px!important;background-repeat:round}}.category-name:first-child{padding:0}.author-name{padding-left:10px;font-family:Inter;font-size:16px;font-style:normal;font-weight:300;line-height:1;letter-spacing:-.176px}.custom-author-name .custom-name p{color:#15142e;font-weight:600}.screen-reader-text{border:0;clip:rect(1px,1px,1px,1px);clip-path:inset(50%);height:1px;margin:-1px;overflow:hidden;padding:0;position:absolute!important;width:1px;word-wrap:normal!important}:root{--white:#FFF;--primary-color:#15142E;--secondary-color:#282829;--body-color:#434345;--bg-grey:#EEEEEE;--accent:#6765E8;--semi:500;--very-small:12px;--bg-color:#F5F2FE}.custom-loop .custom-loop-featured{margin-bottom:24px}.custom-loop .custom-loop-featured a{display:-webkit-box;display:-ms-flexbox;display:flex}.custom-loop .custom-loop-featured a img{width:100%;height:auto;aspect-ratio:16/10;-o-object-fit:contain;object-fit:contain;border:1px solid #dddcff}.custom-loop .custom-loop-post-meta{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-align:center;-ms-flex-align:center;align-items:center;gap:12px;margin-bottom:16px}.custom-loop .custom-loop-post-meta .custom-loop-post-date{font-size:var(--small);line-height:18px;color:#727376}.custom-loop .custom-post-loop-title{font-size:18px;font-weight:700;line-height:26px;margin-bottom:16px}.custom-loop .custom-loop-details{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-align:center;-ms-flex-align:center;align-items:center;-webkit-box-pack:justify;-ms-flex-pack:justify;justify-content:space-between;gap:10px}.custom-loop .custom-loop-details .custom-author-info{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-align:center;-ms-flex-align:center;align-items:center;gap:10px}.custom-loop .custom-loop-details .custom-author-info .custom-author-avatar a{display:-webkit-box;display:-ms-flexbox;display:flex}.custom-loop .custom-loop-details .custom-author-info .custom-author-avatar a img{border-radius:50%}.custom-loop .custom-loop-details .custom-author-info .custom-author-name .custom-name{font-size:16px;font-style:normal;font-weight:600;line-height:1;letter-spacing:-.176px;margin-bottom:4px;margin-top:0;color:var(--secondary-color)}.custom-loop .custom-loop-details .custom-author-info .custom-author-name .custom-description{font-size:var(--very-small);line-height:1;margin:0;color:var(--body-color)}.custom-loop.row{display:-ms-grid;display:grid;-ms-grid-columns:minmax(0,1fr) 32px minmax(0,1fr) 32px minmax(0,1fr);grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;-webkit-box-align:start;-ms-flex-align:start;align-items:start;margin-left:0;margin-right:0}.custom-loop.row>.custom-column{width:100%;max-width:100%;-webkit-box-flex:0;-ms-flex:none;flex:none;padding-left:0;padding-right:0;margin-bottom:0}.custom-author-info .custom-author-avatar a img{max-width:50px}.category-name a{display:-webkit-inline-box;display:-ms-inline-flexbox;display:inline-flex;padding:5px 8px;-webkit-box-pack:center;-ms-flex-pack:center;justify-content:center;-webkit-box-align:center;-ms-flex-align:center;align-items:center;border-radius:6px;border:1px solid #dedede;background:var(--bg-grey);color:var(--primary-color);font-size:14px;font-weight:var(--semi);line-height:150%;text-transform:uppercase}@media (max-width:1440px){h1,h2,h3,h4,h6{margin-bottom:14px}h1{font-size:1.75rem}.category-name a{font-size:12px}}.category-name a:hover{background-color:var(--accent);color:var(--white)}.category-name.active a{background-color:var(--accent);color:var(--white)}.related-posts{padding-top:75px;padding-bottom:75px;background-color:#f8f6ff}.related-posts .related-posts-title{text-align:center;margin-bottom:60px}body.no-scroll{overflow:hidden}#masthead{z-index:990}@media (max-width:767px){.searchbar-nav{display:none}}.searchbar-nav input{max-width:150px;border:1px solid #dedede;background:#fff;padding:8px 16px;border-radius:5px;-webkit-box-pack:center;-ms-flex-pack:center;justify-content:center;-webkit-box-align:center;-ms-flex-align:center;align-items:center;margin-left:20px;font-size:14px}a.custom-logo-link{display:-webkit-box;display:-ms-flexbox;display:flex}.menu-toggle{position:relative;width:34px;height:25px;padding:0;border:none!important;outline:0;background-color:transparent!important}.menu-toggle span,.menu-toggle::after,.menu-toggle::before{position:absolute;content:"";background-color:#fff;width:100%;height:1px;left:50%;-webkit-transform:translateX(-50%);transform:translateX(-50%);-webkit-transition:.3s;transition:.3s}.menu-toggle span{top:50%}.menu-toggle::before{top:0}.menu-toggle::after{top:calc(100% - 1px)}.menu-toggle.active span{opacity:0}.menu-toggle.active::before{top:50%;-webkit-transform:translateX(-50%) rotate(45deg);transform:translateX(-50%) rotate(45deg)}.menu-toggle.active::after{top:50%;-webkit-transform:translateX(-50%) rotate(-45deg);transform:translateX(-50%) rotate(-45deg)}@media (min-width:991.98px){.menu-toggle{display:none}.main-navigation .sub-menu-wrapper{display:none;position:absolute;left:50%;z-index:999;width:130%;-webkit-transform:translateX(-50%);transform:translateX(-50%);min-width:650px}}@media (max-width:991.98px){.menu-toggle{display:inline-block;font-size:clamp(14px, 2.2vw, 23px)}#primary-menu>li{display:block}#primary-menu>li:not(:first-child){margin-top:25px}}.site-header{position:absolute;top:0;width:100%;padding:30px 0}.main-navigation-middle,.second-navigation-side,.site-branding{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-orient:horizontal;-webkit-box-direction:normal;-ms-flex-direction:row;flex-direction:row;-webkit-box-pack:center;-ms-flex-pack:center;justify-content:center;height:100%}@media (max-width:1440px){.site-branding{width:111%}}@media (max-width:1024px){img.light-logo{max-width:120px}}.blog-link{margin-left:8px;color:#e1e0fa;font-family:'Eudoxus Sans';font-size:15px;font-weight:700;line-height:1.9;word-spacing:0;min-width:60px;text-transform:capitalize}.blog-link a{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-align:center;-ms-flex-align:center;align-items:center;-webkit-box-pack:center;-ms-flex-pack:center;justify-content:center}.second-navigation-side{-webkit-box-align:end;-ms-flex-align:end;align-items:flex-end;-webkit-box-pack:end;-ms-flex-pack:end;justify-content:end}.second-navigation-side .log-in a{font-weight:500}.main-navigation-middle{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-orient:horizontal;-webkit-box-direction:normal;-ms-flex-direction:row;flex-direction:row;-webkit-box-align:center;-ms-flex-align:center;align-items:center}.menu,.sub-menu{list-style:none;margin:0;padding:0}.main-navigation a:nth-child(0){margin:0}.main-navigation-middle li a{line-height:inherit;text-decoration:none;color:#fff;font-weight:500;font-size:16px;margin:0 12px}@media (max-width:1360px){.main-navigation-middle li a{font-size:10px}}#primary-menu{position:relative}@media (min-width:991.98px) and (max-width:1199px){#primary-menu{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-pack:justify;-ms-flex-pack:justify;justify-content:space-between;-webkit-box-align:center;-ms-flex-align:center;align-items:center}}#primary-menu>li>a{position:relative}#primary-menu>li>a::after{position:absolute;content:"";left:-6px;bottom:-10px;width:0;background-color:var(--menu-color-var);height:3px;border-radius:1px;-webkit-transition:width .3s;transition:width .3s}#primary-menu>li:focus>a::after,#primary-menu>li:hover>a::after{width:calc(100% + 12px)}.menu-item :not(.sub-menu-wrapper) a.menu-item-has-children{text-decoration:underline!important}#primary-menu .menu-item-has-children>a{cursor:default}.main-navigation{font-family:"Eudoxus Sans"}.main-navigation li{line-height:1;display:inline-block}.main-navigation li a{line-height:inherit;text-decoration:none;color:#fff;font-weight:400;font-size:14px}.main-navigation li a:hover{text-decoration:none;color:#e1e0fa}@media (min-width:768px){.main-navigation li.menu-item-has-children:hover>.sub-menu-wrapper{display:block}}@media (min-width:991.98px) and (max-width:1439.98px){.main-navigation .sub-menu-wrapper{width:125%}}.main-navigation .sub-menu__inner{margin-top:26px;padding:10px 12px 14px;background:#15142e;border:1px solid rgba(103,101,232,.3);-webkit-box-shadow:2px 2px 6px rgba(0,0,0,.25);box-shadow:2px 2px 6px rgba(0,0,0,.25);border-radius:10px}.main-navigation ul.sub-menu{position:relative}@media (min-width:575.98px){.main-navigation ul.sub-menu{display:-webkit-box;display:-ms-flexbox;display:flex;-ms-flex-wrap:wrap;flex-wrap:wrap}.main-navigation ul.sub-menu--single.count-3 .menu-item{min-width:33.333%;max-width:33.333%}}.main-navigation ul.sub-menu li a{display:-webkit-box;display:-ms-flexbox;display:flex;padding:17px;font-weight:400;margin:0}.main-navigation ul.sub-menu li:first-child a{margin-top:0}.main-navigation ul.sub-menu .menu-item__content{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-orient:vertical;-webkit-box-direction:normal;-ms-flex-direction:column;flex-direction:column}.main-navigation ul.sub-menu .menu-item__icon{min-width:26px;max-width:26px;line-height:0}.main-navigation ul.sub-menu .menu-item__icon img{height:16px;width:auto;display:block;margin-right:auto}.main-navigation ul.sub-menu .menu-item__content-title{font-family:Inter;font-weight:500;line-height:1.25}@media (min-width:1399.98px){.main-navigation ul.sub-menu .menu-item__content-title{font-size:14px}}@media (max-width:1399.98px){.main-navigation ul.sub-menu .menu-item__content-title{font-size:clamp(12px, 2vw, 14px);font-size:12px}}.main-navigation ul.sub-menu .menu-item__content-description{margin-top:5px;font-family:Inter;font-weight:300;line-height:1.25;color:#e1e0fa}@media (min-width:1399.98px){.main-navigation ul.sub-menu .menu-item__content-description{font-size:12px}}@media (max-width:1399.98px){.main-navigation ul.sub-menu .menu-item__content-description{font-size:clamp(8px, 2vw, 10px)}}@media (max-width:575.98px){.main-navigation li{display:block}.main-navigation ul.sub-menu li a{padding:10px}.main-navigation ul.sub-menu .menu-item__content-description{display:none}}.main-navigation ul.sub-menu--single li a{border-radius:6px;overflow:hidden;-webkit-transition:background-color .3s ease-in-out;transition:background-color .3s ease-in-out}.main-navigation ul.sub-menu--single li:hover a{-webkit-transition:.3s;transition:.3s;opacity:.9}@media (min-width:575.98px){.main-navigation ul.sub-menu--single.count-2 .menu-item{min-width:50%;max-width:50%}.main-navigation ul.sub-menu--single:nth-child(n+5){margin-top:20px}}@media (min-width:427.98px){.main-navigation ul.sub-menu--multiple{display:-webkit-box;display:-ms-flexbox;display:flex}.main-navigation ul.sub-menu--multiple.count-3>.menu-item{min-width:33.333%;max-width:33.333%}.main-navigation ul.sub-menu--multiple.count-2>.menu-item{min-width:50%;max-width:50%}}.main-navigation ul.sub-menu--multiple>.menu-item>a{font-family:"Eudoxus Sans";font-weight:400}.main-navigation ul.sub-menu--multiple>.menu-item>a:focus,.main-navigation ul.sub-menu--multiple>.menu-item>a:hover{text-decoration:underline;text-decoration:none;cursor:default}.main-navigation ul.sub-menu--multiple>.menu-item .sub-menu{display:block}.main-navigation ul.sub-menu--multiple>.menu-item .sub-menu .menu-item__content-title{font-family:Inter;font-weight:400}.main-navigation ul.sub-menu--multiple>.menu-item .sub-menu li{display:block}.main-navigation ul.sub-menu--multiple>.menu-item .sub-menu li>a{border-radius:6px;overflow:hidden;-webkit-transition:background-color .3s ease-in-out;transition:background-color .3s ease-in-out}.main-navigation ul.sub-menu--multiple>.menu-item .sub-menu li:hover>a{-webkit-transition:.3s;transition:.3s;opacity:.9}.second-navigation-side li a{margin-left:20px;font-size:14px;font-weight:700}@media (min-width:991.98px){.main-navigation .sub-menu-wrapper.count-2{width:100%}.mobile-top-line{display:none}}@media (max-width:1199.98px){#primary-menu>li>a{font-size:15px}.main-menu{width:100%}}@media (max-width:991.98px){#primary-menu>li>a{font-size:clamp(14px, 2vw, 18px)}#site-navigation{display:none}.main-menu{position:fixed;top:0;left:0;height:100%;background-color:#15142e;z-index:999;-webkit-transform:translateX(110%);transform:translateX(110%)}.main-menu.transition{-webkit-transition:-webkit-transform .5s;transition:-webkit-transform .5s;transition:transform .5s;transition:transform .5s,-webkit-transform .5s}.main-menu.active{-webkit-transform:translateX(0);transform:translateX(0)}.main-menu .menu{padding-right:10px;position:relative;height:100%;overflow-y:scroll;scrollbar-width:thin;scrollbar-color:#a5a5a5 #444}.main-menu .menu::-webkit-scrollbar{width:10px}.main-menu .menu::-webkit-scrollbar-track{background:#444}.main-menu .menu::-webkit-scrollbar-thumb{background-color:#a5a5a5;border-radius:6px;border:3px solid #444}.menu-primary-menu-container{width:80%;margin:0 auto;padding-bottom:40px;display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-orient:vertical;-webkit-box-direction:normal;-ms-flex-direction:column;flex-direction:column;height:100%}.mobile-top-line{position:fixed;top:0;display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-pack:justify;-ms-flex-pack:justify;justify-content:space-between;-webkit-box-align:center;-ms-flex-align:center;align-items:center;margin-top:50px;margin-bottom:35px;padding:0 10px 20px;position:relative}.mobile-top-line::after{position:absolute;content:"";left:0;width:100%;bottom:0;height:1px;background-color:#757272}button.mobile-close-btn{width:35px;height:35px;padding:0;position:relative;background-color:transparent!important;outline:0;border:none!important}button.mobile-close-btn::after,button.mobile-close-btn::before{position:absolute;content:"";background-color:#fff;left:50%;top:50%;width:100%;height:1px}button.mobile-close-btn::before{-webkit-transform:translate(-50%,-50%) rotate(45deg);transform:translate(-50%,-50%) rotate(45deg)}button.mobile-close-btn::after{-webkit-transform:translate(-50%,-50%) rotate(-45deg);transform:translate(-50%,-50%) rotate(-45deg)}}@media (max-width:992px){.menu-primary-menu-container{width:calc(100% - 30px)}}.entry-header{display:none}.head-wrap{-webkit-transition:padding .3s ease-in-out;transition:padding .3s ease-in-out;margin:0 auto;padding:0 20px}@media (min-width:1440px){.head-wrap{padding:0}}.sticky{-webkit-transition:.5s ease-in;transition:.5s ease-in;backdrop-filter:blur(32px);background:#15142e;position:fixed;top:10px;left:0;right:0;z-index:9999;padding:25px 0;width:100%;border-radius:6px;border:1px solid rgba(103,101,232,.3);-webkit-transition:padding .3s ease-in-out;transition:padding .3s ease-in-out;height:80px;display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-orient:vertical;-webkit-box-direction:normal;-ms-flex-direction:column;flex-direction:column;-webkit-box-align:center;-ms-flex-align:center;align-items:center;-webkit-box-pack:center;-ms-flex-pack:center;justify-content:center;padding:0 20px}@media (max-width:1366px){.main-navigation li a{font-size:14px}.second-navigation-side li a{font-size:14px}.sticky{padding:15px 0}}@media (max-width:991px){.custom-loop.row{-ms-grid-columns:1fr;grid-template-columns:1fr}.sticky{backdrop-filter:none}}.main-product-menu .active a{color:#6765e8}.main-solution-menu .active a{color:#1cbc97!important}#colophon{background-color:#15142e;position:relative;z-index:600}#colophon .footer-top{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-align:start;-ms-flex-align:start;align-items:flex-start;-webkit-box-pack:justify;-ms-flex-pack:justify;justify-content:space-between;padding:64px 0 56px;border-bottom:1px solid rgba(158,158,158,.18)}@media (max-width:767px){#colophon .footer-top{-webkit-box-orient:vertical;-webkit-box-direction:normal;-ms-flex-direction:column;flex-direction:column;gap:24px;padding:40px 0 36px}}#colophon .footer-brand .footer-logo-link{display:inline-block;margin-bottom:12px}#colophon .footer-tagline{font-size:14px;color:rgba(191,201,255,.6);margin:0;max-width:320px;line-height:1.5}#colophon .btn{-ms-flex-negative:0;flex-shrink:0;-ms-flex-item-align:start;align-self:flex-start}#colophon .footer-nav-row{padding:56px 0 64px;row-gap:40px}@media (max-width:767px){#colophon .footer-nav-row{padding:36px 0 48px}}@media (min-width:1200px){.sticky .sub-menu__inner{margin-top:42px}#colophon .footer-nav-row>.footer-nav-col{-webkit-box-flex:0;-ms-flex:0 0 20%;flex:0 0 20%;max-width:20%}}@media (max-width:575px){#colophon .footer-nav-col{padding:0 15px}}#colophon .footer-nav-group{margin-bottom:32px}#colophon .footer-nav-group:last-child{margin-bottom:0}#colophon .footer-nav-heading{font-size:14px;color:#fff;margin-bottom:14px}#colophon .footer-nav-list{list-style:none;margin:0;padding:0}#colophon .footer-nav-list li{line-height:1;margin-bottom:11px}#colophon .footer-nav-list li:last-child{margin-bottom:0}#colophon .footer-nav-list a{font-size:13px;color:rgba(191,201,255,.7);-webkit-transition:color .2s;transition:color .2s;display:-webkit-inline-box;display:-ms-inline-flexbox;display:inline-flex;-webkit-box-align:center;-ms-flex-align:center;align-items:center;gap:6px}#colophon .footer-nav-list a:hover{color:#fff}#colophon .footer-nav-pill{display:-webkit-inline-box;display:-ms-inline-flexbox;display:inline-flex;-webkit-box-align:center;-ms-flex-align:center;align-items:center;gap:5px;padding:3px 12px;border-radius:6px;background:#5553b7;color:#fff!important;font-size:12px;white-space:nowrap;-webkit-box-shadow:0 4px 12px 0 rgba(103,101,232,.4);box-shadow:0 4px 12px 0 rgba(103,101,232,.4);-webkit-transition:background .2s,-webkit-box-shadow .2s;transition:background .2s,-webkit-box-shadow .2s;transition:background .2s,box-shadow .2s;transition:background .2s,box-shadow .2s,-webkit-box-shadow .2s}#colophon .footer-nav-pill svg{-ms-flex-negative:0;flex-shrink:0;-webkit-transform:rotate(-135deg);transform:rotate(-135deg)}#colophon .footer-nav-pill:hover{background:#6a69c0;-webkit-box-shadow:0 4px 16px 0 rgba(103,101,232,.55);box-shadow:0 4px 16px 0 rgba(103,101,232,.55)}#colophon .footer-careers-item{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-align:center;-ms-flex-align:center;align-items:center;gap:8px;-ms-flex-wrap:wrap;flex-wrap:wrap}#colophon .site-info{position:relative;z-index:2;background-color:#15142e}#colophon .sub-footer{font-size:12px;color:rgba(191,201,255,.5);border-top:1px solid rgba(158,158,158,.18)}#colophon .sub-footer .container{padding-top:28px;padding-bottom:28px}#colophon .sub-footer .row{-webkit-box-align:center;-ms-flex-align:center;align-items:center}@media (max-width:767px){#colophon .sub-footer .row{text-align:center;-webkit-box-orient:vertical;-webkit-box-direction:normal;-ms-flex-direction:column;flex-direction:column;gap:16px}}#colophon .sub-footer span{color:rgba(191,201,255,.5)}#colophon .sub-footer ul{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-orient:horizontal;-webkit-box-direction:normal;-ms-flex-direction:row;flex-direction:row;list-style:none;margin:0;padding:0;gap:0}#colophon .sub-footer ul a{color:rgba(191,201,255,.5);-webkit-transition:color .2s;transition:color .2s}#colophon .sub-footer ul a:hover{color:#fff}#colophon .sub-footer li{margin-left:24px}#colophon .copy-right{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-orient:vertical;-webkit-box-direction:normal;-ms-flex-direction:column;flex-direction:column;-webkit-box-align:start;-ms-flex-align:start;align-items:flex-start}@media (max-width:767px){#colophon .sub-footer li{margin-left:12px;margin-right:12px}#colophon .copy-right{-webkit-box-align:center;-ms-flex-align:center;align-items:center}}#colophon .copy-right-legal{display:-webkit-box;display:-ms-flexbox;display:flex;-ms-flex-wrap:wrap;flex-wrap:wrap;-webkit-box-pack:start;-ms-flex-pack:start;justify-content:flex-start;-webkit-box-align:center;-ms-flex-align:center;align-items:center;gap:8px 16px;margin:8px 0 0;padding:0;list-style:none}@media (max-width:767px){#colophon .copy-right-legal{-webkit-box-pack:center;-ms-flex-pack:center;justify-content:center}}#colophon .copy-right-legal li{margin:0}#colophon .copy-right-legal a{font-size:11px}#colophon .social-media-footer ul{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-orient:horizontal;-webkit-box-direction:normal;-ms-flex-direction:row;flex-direction:row;-webkit-box-align:center;-ms-flex-align:center;align-items:center;-webkit-box-pack:center;-ms-flex-pack:center;justify-content:center;gap:20px;max-width:none;margin:0 auto}#colophon .social-media-footer a{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-align:center;-ms-flex-align:center;align-items:center;opacity:.8;-webkit-transition:opacity .2s,-webkit-filter .2s;transition:opacity .2s,-webkit-filter .2s;transition:opacity .2s,filter .2s;transition:opacity .2s,filter .2s,-webkit-filter .2s}#colophon .social-media-footer a:hover{opacity:1;-webkit-filter:drop-shadow(0 0 8px rgba(103,101,232,.6));filter:drop-shadow(0 0 8px rgba(103, 101, 232, .6))}#colophon .terms-privacy{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-orient:vertical;-webkit-box-direction:normal;-ms-flex-direction:column;flex-direction:column;-webkit-box-align:end;-ms-flex-align:end;align-items:flex-end}@media (max-width:767px){#colophon .terms-privacy{-webkit-box-align:center;-ms-flex-align:center;align-items:center}}#colophon .terms-privacy ul{-webkit-box-orient:horizontal;-webkit-box-direction:normal;-ms-flex-direction:row;flex-direction:row;-ms-flex-wrap:wrap;flex-wrap:wrap;-webkit-box-pack:end;-ms-flex-pack:end;justify-content:flex-end;gap:8px 16px}#colophon .terms-privacy ul li{margin:0}body{background-color:#15142e}body:not(.page-template-template-homepage) .gb-2{display:none}.gb-1{position:absolute;width:200px;height:300px;background:linear-gradient(197.37deg,#6765e8 -.38%,#6765e8 101.89%),linear-gradient(115.93deg,#6765e8 4.86%,#6765e8 38.05%,rgba(62,235,246,0) 74.14%),radial-gradient(56.47% 76.87% at 6.92% 7.55%,rgba(62,136,246,.7) 0,rgba(62,158,246,.182) 52.16%,rgba(62,246,246,0) 100%),linear-gradient(306.53deg,#2ee4e3 19.83%,rgba(46,228,227,0) 97.33%);background-blend-mode:normal,normal,normal,normal,normal,normal;opacity:1;-webkit-filter:blur(90px);filter:blur(90px);z-index:500;top:-120px;left:-50px;overflow:hidden;z-index:500;backdrop-filter:unset}.site-main-body{background-color:#f8f6ff;max-width:1440px;margin:0 auto;border-radius:12px;padding:40px 16px 16px}@media (min-width:1920px) and (max-width:2560px){.site-main-body{max-width:1640px}}@media (min-width:1160px) and (max-width:1430px){.site-main-body{max-width:1340px}}.custom-column{margin-bottom:0}.site-main{position:relative;z-index:510}.single .container-fluid{margin-top:130px!important}.container-fluid.related-posts{margin-top:0!important}.column-body{padding:0 10px}@media screen and (min-width:1360px){.column-body{padding-left:30px}}body.single{background-color:#f8f6ff}.single article{background-color:#f8f6ff}.single .site-main-body{-webkit-box-shadow:none;box-shadow:none}.single .gb-1{display:none}.featured-image{width:100%;height:100%;border-radius:20px}.single .site-header{background-color:#15142e}.article-info{padding:80px;margin-bottom:60px;border-radius:10px;background:#15142e;border:1px solid #6765e8}.article-info .title h1{color:#fff;font-size:44px;padding-top:24px}@media (max-width:978px){.article-info{padding:40px 30px;margin:10px;margin-bottom:60px}.article-info .title h1{font-size:36px}}.article-info .date-published{color:#fff!important;opacity:.6}.article-info .breadcrumbs p{color:#fff;opacity:.8}.article-info .category-name a{background:0 0;color:#6765e8;font-weight:600;border:none;padding:0;font-size:18px;margin-top:30px}.article-info .custom-author-info{margin-top:40px}.article-info .custom-description{color:#e8e5ff!important}.article-info .custom-author-info .custom-author-name .custom-name{font-weight:700;line-height:1}.article-info .custom-author-info .custom-author-avatar a img{border-radius:10px}.article-info .breadcrumb-home{color:#6765e8;font-weight:600;text-transform:uppercase;font-size:18px}.article-info .breadcrumb-category{color:#d3d3f8;font-weight:600;text-transform:uppercase;font-size:18px}.article-info .breadcrumb-category svg{margin-right:5px}.article-info .breadcrumb-sep{margin:0 12px 0 8px}.tldr-sidebar{padding-left:65px}@media (max-width:767px){#colophon .terms-privacy ul{-webkit-box-pack:center;-ms-flex-pack:center;justify-content:center}.tldr-sidebar{padding:0;margin-top:30px}}.sidebar-cta{background-color:#6765e8;border-radius:10px;position:relative;left:15%;width:70%}@media (min-width:1921px){.sidebar-cta{left:0;width:100%}}.sidebar-cta img{-webkit-transform:scale(.85);transform:scale(.85)}.article-header{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-orient:vertical;-webkit-box-direction:normal;-ms-flex-direction:column;flex-direction:column;-webkit-box-pack:center;-ms-flex-pack:center;justify-content:center}.column-body p{color:#474747;font-family:Inter,sans-serif;font-size:16px;font-style:normal;font-weight:400;line-height:1.5em;margin-bottom:24px}.column-body p:has(+ h2),.column-body p:has(+ h3),.column-body p:has(+ h4){margin-bottom:36px}.column-body p:has(img){margin:26px 0 36px}.column-body p:empty{display:none}.column-body p:empty:before{display:none}.column-body figure{margin:26px 0 36px}.column-body figure figcaption{margin:16px 0 0}.column-body h2,.column-body h3,.column-body h4{margin-bottom:12px}.column-body h2:has(+ ul),.column-body h3:has(+ ul),.column-body h4:has(+ ul){margin-bottom:9px}.column-body ol,.column-body ul{display:-ms-grid;display:grid;gap:12px;padding-left:20px;margin-bottom:36px}.column-body ol li,.column-body ul li{color:#474747;font-family:Inter,sans-serif;font-size:16px;font-style:normal;font-weight:400;line-height:1.5em}.column-body ol li ol,.column-body ol li ul,.column-body ul li ol,.column-body ul li ul{margin-top:16px;margin-bottom:0}.column-body ol{gap:0}.column-body a{color:#5553b7;font-weight:500;text-underline-offset:3px;text-decoration:underline}.column-body a:hover{color:#15142e}.column-body img{max-width:100%;height:auto}.column-body figure{max-width:100%;height:100%}.column-body blockquote{background-color:var(--bg-color);border-left:3px solid var(--accent);padding:16px;font-size:22px;line-height:1;font-weight:500;font-style:italic;display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-align:center;-ms-flex-align:center;align-items:center;gap:12px}.column-body blockquote:before{content:"";display:-webkit-inline-box;display:-ms-inline-flexbox;display:inline-flex;width:50px;min-width:50px;height:45px;background-repeat:no-repeat;background-image:url("data:image/svg+xml,%0A%3Csvg width='45' height='45' viewBox='0 0 45 45' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 25.7143H9.64285L3.21423 38.5714H12.8571L19.2857 25.7143V6.42862H0V25.7143Z' fill='%236765E8'/%3E%3Cpath d='M25.7143 6.42862V25.7143H35.3571L28.9285 38.5714H38.5714L45 25.7143V6.42862H25.7143Z' fill='%236765E8'/%3E%3C/svg%3E%0A")}.column-body blockquote p{font-style:italic;font-size:18px;line-height:24px;margin:0;font-weight:500;color:#474747}.custom-author-info{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-align:center;-ms-flex-align:center;align-items:center;gap:10px}.custom-author-info .custom-author-avatar a{display:-webkit-box;display:-ms-flexbox;display:flex}.custom-author-info .custom-author-avatar a img{border-radius:50%}.custom-author-info .custom-author-name .custom-name{font-size:16px;font-style:normal;font-weight:500!important;line-height:1;letter-spacing:-.176px;margin-bottom:4px;margin-top:0}.custom-author-info .custom-author-name .custom-name a{color:#15142e}.custom-author-info .custom-author-name .custom-description{font-size:var(--very-small);line-height:1;margin:0;color:#fff}.article-info .custom-author-name .custom-name a{color:#fff}.author .custom-author-info .custom-author-name .custom-name{font-size:26px;font-weight:600;color:#e1e0fa;margin-bottom:15px;line-height:1}.author p{margin:0;color:#e1e0fa}.author .custom-author-info{gap:35px}#tldr-section span{display:block;font-family:Inter;font-size:16px;margin-bottom:30px;font-style:normal;font-weight:600;line-height:20px;letter-spacing:3px;text-transform:uppercase}#tldr-section ul{list-style:none;padding:0;padding-left:5px}#tldr-section ul li{padding-top:0;margin-bottom:8px;padding-bottom:8px;padding-right:8px;position:relative}#tldr-section ul li a{color:#474747;font-family:"Eudoxus Sans",system-ui,sans-serif;font-weight:400;font-size:14 px}#tldr-section ul li a:hover{color:#6765e8}#tldr-section ul li:first-letter{text-transform:capitalize}#tldr-section ul li a.is-active{font-weight:600;color:#5553b7}.tldr-list a.is-active::before{background:#5553b7;content:"";display:block;height:80%;left:-1rem;position:absolute;top:0;width:3px}.sticky-bar{position:sticky;top:120px}@media (min-width:1025px){html:has(:target){scroll-padding-top:160px!important}}@media (min-width:768px) and (max-width:1024px){html:has(:target){scroll-padding-top:140px!important}}@media (max-width:767px){.sidebar-contents{-webkit-box-ordinal-group:3;-ms-flex-order:2;order:2}.tldr-section{display:none}html:has(:target){scroll-padding-top:120px!important}}.body-intro table{width:100%;border-collapse:collapse;font-size:14px;margin:1.5em 0}@media (max-width:512px){.sidebar-container{margin-bottom:30px}.body-intro table{overflow-x:auto;display:block}}.body-intro td,.body-intro th{border:1px solid #ddd;padding:8px;text-align:left;vertical-align:top;word-wrap:break-word}@media (max-width:768px){h1{font-size:28px}h2{font-size:26px}h3{font-size:18px}h4{font-size:14px}h6{font-size:14px}.body-intro table{font-size:12px}.body-intro td,.body-intro th{padding:6px}}.body-intro th{background-color:#f4f4f4;font-weight:700;color:#6765e8;position:sticky;top:0;z-index:1}.body-intro tbody tr:nth-child(2n){background-color:#f9f9f9}.body-intro tbody tr:hover{background-color:#f1f1f1}.body-intro th{background-color:#6765e8}.custom-loop .custom-loop-featured a img{object-fit:contain}.single-post img,article img{max-width:100%;height:auto}.single-post .wp-caption,.single-post figure,article .wp-caption,article figure{max-width:100%!important;width:auto!important}article embed,article object{max-width:100%}@media(max-width:767px){.sidebar-contents{order:2}.tldr-section{display:none}}div:has(> iframe[src*="userpilot.com"]){display:none!important}.faq-item h4{margin-top:1em}.column-body ol{gap:12px}#colophon .footer-cta p{margin-bottom:20px}.searchbar-nav{margin-left:20px}form.custom_ajax_search{display:flex;flex-wrap:nowrap;align-items:center;position:relative;width:150px;transition:width .25s}form.custom_ajax_search:focus-within{width:197px}form.custom_ajax_search::before{content:'';display:flex;width:12px;height:12px;position:absolute;z-index:1;left:0;top:50%;transform:translateY(-50%);background-image:url('data:image/svg+xml,%0A%3Csvg width="13" height="12" viewBox="0 0 13 12" fill="none" xmlns="http://www.w3.org/2000/svg"%3E%3Cpath d="M12.0589 11.1465L8.64647 7.734C9.30747 6.91751 9.70545 5.88 9.70545 4.75001C9.70545 2.13101 7.57447 0 4.9555 0C2.33653 0 0.205566 2.13098 0.205566 4.74998C0.205566 7.36898 2.33655 9.49999 4.95552 9.49999C6.0855 9.49999 7.123 9.102 7.93948 8.44099L11.3519 11.8535C11.4494 11.951 11.5774 12 11.7054 12C11.8335 12 11.9615 11.951 12.059 11.8535C12.2544 11.658 12.2544 11.342 12.0589 11.1465ZM4.95552 8.49998C2.88754 8.49998 1.20556 6.81799 1.20556 4.74998C1.20556 2.68198 2.88754 0.999984 4.95552 0.999984C7.02351 0.999984 8.70548 2.68198 8.70548 4.74998C8.70548 6.81799 7.02348 8.49998 4.95552 8.49998Z" fill="%23CBCBCB"/%3E%3C/svg%3E%0A');background-repeat:no-repeat}form.custom_ajax_search input#keyword{border:none;padding:0 16px 0 20px;width:100%;max-width:none;flex:1 1 auto;min-width:0;margin-left:0;font-size:14px;line-height:2;transition:all .25s;color:#fff;background:0 0;font-weight:500;font-family:"Eudoxus Sans",system-ui,sans-serif;border-radius:0;border-bottom:1px dashed #ffffff57}form.custom_ajax_search input#keyword:focus,form.custom_ajax_search input#keyword:focus-within{outline:0;box-shadow:none;border-bottom:1px solid #fff}form.custom_ajax_search input#keyword:focus-within::placeholder,form.custom_ajax_search input#keyword:focus::placeholder{color:var(--white);line-height:1}form.custom_ajax_search input#keyword::placeholder{color:#cbcbcb;transition:color .25s}div.search_bar{position:relative;width:100%}.searchbar-nav input#keyword{max-width:none}.faq-wrapper{margin-top:36px;background-color:var(--bg-color);padding:16px;border-left:3px solid var(--accent)}.faq-title{margin-bottom:10px}.faq-item{padding:12px 0;border-bottom:1px solid rgba(0,0,0,.1)}.faq-item h3{color:#474747;line-height:22px;margin-bottom:12px}.faq-item p{margin:0;font-size:16px}.about-the-author-wrapper .outside-article-title{margin:36px 0 12px;font-size:18px;line-height:40px}.about-the-author-wrapper .inside-article{background-color:var(--bg-color);padding:24px 28px;border-left:3px solid var(--accent);margin-block:36px}.author:is(.about-the-author-wrapper .inside-article){margin:0}.author:is(.about-the-author-wrapper .inside-article) .inside-article-inner{gap:22px}:is(.author:is(.about-the-author-wrapper .inside-article) .inside-article-inner) .inside-article-featured{width:80px}:is(:is(.author:is(.about-the-author-wrapper .inside-article) .inside-article-inner) .inside-article-featured) img{border-radius:50%}:is(.author:is(.about-the-author-wrapper .inside-article) .inside-article-inner) .author-name{font-size:16px;line-height:26px;letter-spacing:1.1%;font-weight:500;color:#464648;margin:0;padding:0}:is(.author:is(.about-the-author-wrapper .inside-article) .inside-article-inner) .author-job-title{font-size:10px;line-height:20px;color:#727376}:is(.author:is(.about-the-author-wrapper .inside-article) .inside-article-inner) .author-bio{color:#474747;font-size:12px;line-height:18px;margin-bottom:24px}:is(.author:is(.about-the-author-wrapper .inside-article) .inside-article-inner) .inside-article-content-links{display:flex;gap:10px}:is(:is(.author:is(.about-the-author-wrapper .inside-article) .inside-article-inner) .inside-article-content-links) a{font-size:10px;line-height:16px;position:relative;display:flex;align-items:center;text-decoration:none}:is(:is(:is(.author:is(.about-the-author-wrapper .inside-article) .inside-article-inner) .inside-article-content-links) a):after{content:'●';font-size:4px;display:inline-flex;margin-left:10px}:is(:is(:is(.author:is(.about-the-author-wrapper .inside-article) .inside-article-inner) .inside-article-content-links) a):last-child:after{display:none}:is(.about-the-author-wrapper .inside-article) .inside-article-title{font-size:16px;line-height:1;color:var(--purple);letter-spacing:3px;text-transform:uppercase;margin-bottom:24px;font-weight:600}:is(.about-the-author-wrapper .inside-article) .inside-article-inner{display:flex;gap:24px}@media(max-width:768px){:is(:is(.about-the-author-wrapper .inside-article) .inside-article-inner){flex-direction:column}}:is(:is(:is(.about-the-author-wrapper .inside-article) .inside-article-inner) .inside-article-featured) img{height:auto}:is(:is(.about-the-author-wrapper .inside-article) .inside-article-inner) .inside-article-content{width:calc(100% - 80px)}@media(max-width:480px){:is(:is(:is(.about-the-author-wrapper .inside-article) .inside-article-inner) .inside-article-content){width:100%}}:is(:is(:is(:is(.about-the-author-wrapper .inside-article) .inside-article-inner) .inside-article-content) h3) a{font-size:22px;font-weight:700;color:var(--text-color-dark)}:is(:is(:is(.about-the-author-wrapper .inside-article) .inside-article-inner) .inside-article-content) p{font-size:12px;line-height:18px;margin-bottom:14px}:is(:is(:is(.about-the-author-wrapper .inside-article) .inside-article-inner) .inside-article-content) a.readmore{font-size:14px;line-height:21px;color:var(--purple);font-weight:400}@media all and (min-width:1px){.tns-mq-test{position:absolute}}</style><link rel="preload" data-rocket-preload as="image" href="https://blog-static.userpilot.com/blog/wp-content/uploads/2026/06/fi-saas-conversion-rate-benchmarks-2026-free-trial-6-fixes-1024x538.webp" imagesrcset="https://blog-static.userpilot.com/blog/wp-content/uploads/2026/06/fi-saas-conversion-rate-benchmarks-2026-free-trial-6-fixes-1024x538.webp 1024w, https://blog-static.userpilot.com/blog/wp-content/uploads/2026/06/fi-saas-conversion-rate-benchmarks-2026-free-trial-6-fixes-450x236.webp 450w, https://blog-static.userpilot.com/blog/wp-content/uploads/2026/06/fi-saas-conversion-rate-benchmarks-2026-free-trial-6-fixes-768x403.webp 768w, https://blog-static.userpilot.com/blog/wp-content/uploads/2026/06/fi-saas-conversion-rate-benchmarks-2026-free-trial-6-fixes-1536x806.webp 1536w, https://blog-static.userpilot.com/blog/wp-content/uploads/2026/06/fi-saas-conversion-rate-benchmarks-2026-free-trial-6-fixes.webp 1800w" imagesizes="(max-width: 640px) 100vw, 640px" fetchpriority="high">
+	<meta name="description" content="The median SaaS average conversion rate for free trials is 8%. But is this benchmark still useful? This is how you truly increase conversions" />
+	<link rel="canonical" href="https://userpilot.com/blog/saas-average-conversion-rate/" />
+	<meta property="og:locale" content="en_US" />
+	<meta property="og:type" content="article" />
+	<meta property="og:title" content="SaaS Conversion Rate Benchmarks 2026: Free Trial + 6 Fixes" />
+	<meta property="og:description" content="The median SaaS average conversion rate for free trials is 8%. But is this benchmark still useful? This is how you truly increase conversions" />
+	<meta property="og:url" content="https://userpilot.com/blog/saas-average-conversion-rate/" />
+	<meta property="og:site_name" content="Userpilot" />
+	<meta property="article:published_time" content="2026-06-10T03:00:07+00:00" />
+	<meta property="article:modified_time" content="2026-11-02T23:41:22+00:00" />
+	<meta property="og:image" content="https://blog-static.userpilot.com/blog/wp-content/uploads/2026/06/fi-saas-conversion-rate-benchmarks-2026-free-trial-6-fixes.webp" />
+	<meta property="og:image:width" content="1800" />
+	<meta property="og:image:height" content="945" />
+	<meta property="og:image:type" content="image/webp" />
+	<meta name="author" content="Natália Kimličková" />
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:label1" content="Written by" />
+	<meta name="twitter:data1" content="Natália Kimličková" />
+	<meta name="twitter:label2" content="Est. reading time" />
+	<meta name="twitter:data2" content="14 minutes" />
+	<script type="application/ld+json" class="yoast-schema-graph">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://userpilot.com/blog/saas-average-conversion-rate/#article","isPartOf":{"@id":"https://userpilot.com/blog/saas-average-conversion-rate/"},"author":{"name":"Natália Kimličková","@id":"https://userpilot.com/blog/#/schema/person/fcf0589d0f896b365adeb8a395009259"},"headline":"SaaS Conversion Rate Benchmarks 2026: Free Trial + 6 Fixes","datePublished":"2026-06-10T03:00:07+00:00","dateModified":"2026-11-02T23:41:22+00:00","mainEntityOfPage":{"@id":"https://userpilot.com/blog/saas-average-conversion-rate/"},"wordCount":2745,"commentCount":0,"image":{"@id":"https://userpilot.com/blog/saas-average-conversion-rate/#primaryimage"},"thumbnailUrl":"https://blog-static.userpilot.com/blog/wp-content/uploads/2026/06/fi-saas-conversion-rate-benchmarks-2026-free-trial-6-fixes.webp","keywords":["Conversion Rate","Free Trial","Free Trial Conversion Rate","Free Trial Guide","limited trial","opt in trial","trial to conversion rate","trial to paid conversion rate","unlimited free trial","User Onboarding","user onboarding tools"],"articleSection":["Conversion &amp; Monetization"],"inLanguage":"en-US","potentialAction":[{"@type":"CommentAction","name":"Comment","target":["https://userpilot.com/blog/saas-average-conversion-rate/#respond"]}],"publisher":{"@id":"https://userpilot.com/#organization"}},{"@type":"WebPage","@id":"https://userpilot.com/blog/saas-average-conversion-rate/","url":"https://userpilot.com/blog/saas-average-conversion-rate/","name":"SaaS Conversion Rate Benchmarks 2026: Free Trial + 6 Fixes","isPartOf":{"@id":"https://userpilot.com/blog/#website"},"primaryImageOfPage":{"@id":"https://userpilot.com/blog/saas-average-conversion-rate/#primaryimage"},"image":{"@id":"https://userpilot.com/blog/saas-average-conversion-rate/#primaryimage"},"thumbnailUrl":"https://blog-static.userpilot.com/blog/wp-content/uploads/2026/06/fi-saas-conversion-rate-benchmarks-2026-free-trial-6-fixes.webp","datePublished":"2026-06-10T03:00:07+00:00","dateModified":"2026-11-02T23:41:22+00:00","author":{"@id":"https://userpilot.com/blog/#/schema/person/fcf0589d0f896b365adeb8a395009259"},"description":"The median SaaS average conversion rate for free trials is 8%. But is this benchmark still useful? This is how you truly increase conversions","inLanguage":"en-US","potentialAction":[{"@type":"ReadAction","target":["https://userpilot.com/blog/saas-average-conversion-rate/"]}]},{"@type":"ImageObject","inLanguage":"en-US","@id":"https://userpilot.com/blog/saas-average-conversion-rate/#primaryimage","url":"https://blog-static.userpilot.com/blog/wp-content/uploads/2026/06/fi-saas-conversion-rate-benchmarks-2026-free-trial-6-fixes.webp","contentUrl":"https://blog-static.userpilot.com/blog/wp-content/uploads/2026/06/fi-saas-conversion-rate-benchmarks-2026-free-trial-6-fixes.webp","width":1800,"height":945,"caption":"SaaS Conversion Rate Benchmarks 2026: Free Trial + 6 Fixes"},{"@type":"WebSite","@id":"https://userpilot.com/blog/#website","url":"https://userpilot.com/blog/","name":"Userpilot","description":"","potentialAction":[{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://userpilot.com/blog/?s={search_term_string}"},"query-input":{"@type":"PropertyValueSpecification","valueRequired":true,"valueName":"search_term_string"}}],"inLanguage":"en-US","publisher":{"@id":"https://userpilot.com/#organization"}},{"@type":"Person","@id":"https://userpilot.com/blog/#/schema/person/fcf0589d0f896b365adeb8a395009259","name":"Natália Kimličková","description":"I'm a B2B SaaS marketer who's passionate about a PLG (Product-Led Growth). Which means I'm always looking for creative ways to get our product in front of more users. Let's connect and chat about how we can make our products shine.","sameAs":["https://www.linkedin.com/in/nataliakimlickova/"],"url":"https://userpilot.com/blog/author/nataliauserpilot-co/","jobTitle":"Sr. Product Marketing Manager","image":{"@type":"ImageObject","url":"https://userpilot.com/blog/wp-content/uploads/2025/01/T2CTLGBF1-U08349V9JKE-7e3ba26788af-512.jpeg"}},{"@type":"Organization","@id":"https://userpilot.com/#organization","name":"Userpilot","legalName":"Userpilot, Inc.","url":"https://userpilot.com","logo":{"@type":"ImageObject","url":"https://userpilot.com/wp-content/uploads/2026/04/userpilot-logo-2026-dark.svg"},"sameAs":["https://www.linkedin.com/company/teamuserpilot/","https://twitter.com/teamuserpilot","https://www.youtube.com/@userpilot","https://www.facebook.com/userpilot","https://www.g2.com/products/userpilot/reviews","https://www.crunchbase.com/organization/userpilot"]}]}</script>
+	<!-- / Yoast SEO Premium plugin. -->
+
+
+<link rel='dns-prefetch' href='//js.hs-scripts.com' />
+<link rel='dns-prefetch' href='//plausible.io' />
+
+<style id='wp-emoji-styles-inline-css'></style>
+<style id='classic-theme-styles-inline-css'></style>
+
+<script type="rocketlazyloadscript" defer data-domain='userpilot.com' data-api='https://plausible.io/api/event' data-cfasync='false' event-author='Natália Kimličková' event-category="Conversion &amp; Monetization" event-post_tag="Conversion Rate" event-post_tag="Free Trial" event-post_tag="Free Trial Conversion Rate" event-post_tag="Free Trial Guide" event-post_tag="limited trial" event-post_tag="opt in trial" event-post_tag="trial to conversion rate" event-post_tag="trial to paid conversion rate" event-post_tag="unlimited free trial" event-post_tag="User Onboarding" event-post_tag="user onboarding tools" event-user_logged_in='no' data-rocket-src="https://plausible.io/js/plausible.outbound-links.file-downloads.pageview-props.js?ver=2.3.1" id="plausible-analytics-js"></script>
+<script id="plausible-analytics-js-after">
+window.plausible = window.plausible || function() { (window.plausible.q = window.plausible.q || []).push(arguments) }
+</script>
+<script id="plausible-form-submit-integration-js-extra">
+var plausible_analytics_i18n = {"form_completions":"WP Form Completions"};
+</script>
+<script type="rocketlazyloadscript" data-minify="1" data-rocket-src="https://userpilot.com/blog/wp-content/cache/min/1/blog/wp-content/plugins/plausible-analytics/assets/dist/js/plausible-form-submit-integration.js?ver=1795176833" id="plausible-form-submit-integration-js" data-rocket-defer defer></script>
+<script src="https://userpilot.com/blog/wp-includes/js/jquery/jquery.min.js?ver=3.7.1" id="jquery-core-js" data-rocket-defer defer></script>
+<script src="https://userpilot.com/blog/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1" id="jquery-migrate-js" data-rocket-defer defer></script>
+<link rel="https://api.w.org/" href="https://userpilot.com/blog/wp-json/" /><link rel="alternate" title="JSON" type="application/json" href="https://userpilot.com/blog/wp-json/wp/v2/posts/7791" /><link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://userpilot.com/blog/xmlrpc.php?rsd" />
+
+<link rel='shortlink' href='https://userpilot.com/blog/?p=7791' />
+<link rel="alternate" title="oEmbed (JSON)" type="application/json+oembed" href="https://userpilot.com/blog/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fuserpilot.com%2Fblog%2Fsaas-average-conversion-rate%2F" />
+<link rel="alternate" title="oEmbed (XML)" type="text/xml+oembed" href="https://userpilot.com/blog/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fuserpilot.com%2Fblog%2Fsaas-average-conversion-rate%2F&#038;format=xml" />
+<!-- LEAVE EMPTY --> 			<!-- DO NOT COPY THIS SNIPPET! Start of Page Analytics Tracking for HubSpot WordPress plugin v11.3.21-->
+			<script type="rocketlazyloadscript" class="hsq-set-content-id" data-content-id="blog-post">
+				var _hsq = _hsq || [];
+				_hsq.push(["setContentType", "blog-post"]);
+			</script>
+			<!-- DO NOT COPY THIS SNIPPET! End of Page Analytics Tracking for HubSpot WordPress plugin -->
+			<meta property="fb:pages" content="" />
+<meta name='plausible-analytics-version' content='2.3.1' />
+<link rel="pingback" href="https://userpilot.com/blog/xmlrpc.php"><style class="wpcode-css-snippet"></style><link rel="icon" href="https://blog-static.userpilot.com/blog/wp-content/uploads/2025/08/cropped-favicon-dark-512x512-1-32x32.png" sizes="32x32" />
+<link rel="icon" href="https://blog-static.userpilot.com/blog/wp-content/uploads/2025/08/cropped-favicon-dark-512x512-1-192x192.png" sizes="192x192" />
+<link rel="apple-touch-icon" href="https://blog-static.userpilot.com/blog/wp-content/uploads/2025/08/cropped-favicon-dark-512x512-1-180x180.png" />
+<meta name="msapplication-TileImage" content="https://blog-static.userpilot.com/blog/wp-content/uploads/2025/08/cropped-favicon-dark-512x512-1-270x270.png" />
+		<style id="wp-custom-css"></style>
+		<noscript><style id="rocket-lazyload-nojs-css">.rll-youtube-player, [data-lazy-src]{display:none !important;}</style></noscript>	
+<!-- Google Tag Manager -->
+<script type="rocketlazyloadscript">(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-P4V4JBLM');</script>
+<!-- End Google Tag Manager -->
+
+<!-- MS Clarity -->
+<script type="rocketlazyloadscript" data-rocket-type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "jqerzp0w0b");
+</script>
+<!-- End MS Clarity -->
+
+<style id="rocket-lazyrender-inline-css">[data-wpr-lazyrender] {content-visibility: auto;}</style><style id="wpr-lazyload-bg-container"></style><style id="wpr-lazyload-bg-exclusion"></style>
+<noscript>
+<style id="wpr-lazyload-bg-nostyle">.swiper-button-prev{--wpr-bg-ed06bf3e-3c4b-4dfb-b06c-7a8aaacfb0b0: url('https://userpilot.com/wp-content/uploads/2024/01/back-button-usp.svg');}.swiper-button-next{--wpr-bg-1326429c-fdd4-47a8-9d8a-7df28b916b3f: url('https://userpilot.com/wp-content/uploads/2024/01/next-button-usp.svg');}</style>
+</noscript>
+<script type="application/javascript">const rocket_pairs = [{"selector":".swiper-button-prev","style":".swiper-button-prev{--wpr-bg-ed06bf3e-3c4b-4dfb-b06c-7a8aaacfb0b0: url('https:\/\/userpilot.com\/wp-content\/uploads\/2024\/01\/back-button-usp.svg');}","hash":"ed06bf3e-3c4b-4dfb-b06c-7a8aaacfb0b0","url":"https:\/\/userpilot.com\/wp-content\/uploads\/2024\/01\/back-button-usp.svg"},{"selector":".swiper-button-next","style":".swiper-button-next{--wpr-bg-1326429c-fdd4-47a8-9d8a-7df28b916b3f: url('https:\/\/userpilot.com\/wp-content\/uploads\/2024\/01\/next-button-usp.svg');}","hash":"1326429c-fdd4-47a8-9d8a-7df28b916b3f","url":"https:\/\/userpilot.com\/wp-content\/uploads\/2024\/01\/next-button-usp.svg"}]; const rocket_excluded_pairs = [];</script><meta name="generator" content="WP Rocket 3.20.4" data-wpr-features="wpr_lazyload_css_bg_img wpr_remove_unused_css wpr_delay_js wpr_defer_js wpr_minify_js wpr_lazyload_images wpr_preconnect_external_domains wpr_auto_preload_fonts wpr_automatic_lazy_rendering wpr_oci wpr_minify_css wpr_preload_links wpr_host_fonts_locally wpr_desktop" /></head>
+
+<body class="wp-singular post-template-default single single-post postid-7791 single-format-standard wp-theme-userpilot-inc no-sidebar">
+	<div  class="gb-1"></div>
+	<div  class="gb-2"></div>
+	<div  class="gb-2"></div>
+	<!-- LEAVE EMPTY --> 	<div  id="page" class="site">
+		<a class="skip-link screen-reader-text" href="#primary">Skip to content</a>
+
+		<header  id="masthead" class="site-header">
+			<div  id="head-wrap" class="head-wrap container clearHeader">
+				<div class="container">
+					<div class="row align-items-center">
+						<div class="col-xl-2 col-lg-2 col-md-2 col-6">
+							<div class="site-branding">
+								<a href="https://userpilot.com/" id="light-logo" class="custom-logo-link light-logo" rel="home" aria-current="page"><img src="https://website-assets.userpilot.com/wp-content/uploads/2022/11/white-logo.svg" class="light-logo" alt="Userpilot"></a> <a href="/blog" class="blog-link">| <span> BLOG</span></a>
+															</div><!-- .site-branding -->
+						</div>
+						<div class="col-xl-7 col-lg-7 col-md-6 col-1 main-navigation-middle">
+														<nav id="main-menu" class="main-navigation main-menu">
+
+								<div class="menu-primary-menu-container">
+									<div class="mobile-top-line">
+										<a href="/" class="custom-logo-link light-logo mobile-logo" rel="home" aria-current="page"><img src="/wp-content/uploads/2022/11/white-logo.svg" class="light-logo" alt="Userpilot"></a>
+										<button class="mobile-close-btn"></button>
+									</div>
+
+									<ul id="primary-menu" class="menu"><li style="--menu-color-var: #fc527e;" class="main-product-menu menu-item menu-item-has-children"><a style=""  >Platform</a><div class="sub-menu-wrapper"><div class="sub-menu__inner"><ul id="" class="sub-menu sub-menu--single"><li class=" menu-item"><a href="https://userpilot.com/product/product-analytics/" target="_self" ><span class="menu-item__icon"><img width="14" height="14" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2014%2014'%3E%3C/svg%3E" class="attachment-14x14 size-14x14" alt="" decoding="async" data-lazy-src="https://blog-static.userpilot.com/blog/wp-content/uploads/2024/12/product-analytics-icon-userpilot-23.svg" /><noscript><img width="14" height="14" src="https://blog-static.userpilot.com/blog/wp-content/uploads/2024/12/product-analytics-icon-userpilot-23.svg" class="attachment-14x14 size-14x14" alt="" decoding="async" /></noscript></span><span class="menu-item__content"><span class="menu-item__content-title">Product Analytics</span><span class="menu-item__content-description">Track and Analyze Your Product’s Growth</span></span></a></li></li><li class=" menu-item"><a href="https://userpilot.com/product/product-engagement/" target="_self" ><span class="menu-item__icon"><img width="14" height="14" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2014%2014'%3E%3C/svg%3E" class="attachment-14x14 size-14x14" alt="" decoding="async" data-lazy-src="https://blog-static.userpilot.com/blog/wp-content/uploads/2024/12/user-engage-icon-userpilot.svg" /><noscript><img width="14" height="14" src="https://blog-static.userpilot.com/blog/wp-content/uploads/2024/12/user-engage-icon-userpilot.svg" class="attachment-14x14 size-14x14" alt="" decoding="async" /></noscript></span><span class="menu-item__content"><span class="menu-item__content-title">User Engagement</span><span class="menu-item__content-description">Help New and Existing Users Discover More Value</span></span></a></li></li><li class=" menu-item"><a href="https://userpilot.com/product/user-feedback/" target="_self" ><span class="menu-item__icon"><img width="14" height="14" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2014%2014'%3E%3C/svg%3E" class="attachment-14x14 size-14x14" alt="" decoding="async" data-lazy-src="https://blog-static.userpilot.com/blog/wp-content/uploads/2024/12/user-feedback-icon-userpilot.svg" /><noscript><img width="14" height="14" src="https://blog-static.userpilot.com/blog/wp-content/uploads/2024/12/user-feedback-icon-userpilot.svg" class="attachment-14x14 size-14x14" alt="" decoding="async" /></noscript></span><span class="menu-item__content"><span class="menu-item__content-title">User Feedback</span><span class="menu-item__content-description">Get Qualitative User Feedback, At Scale</span></span></a></li></li><li class=" menu-item"><a href="https://userpilot.com/product/session-recording/" target="_self" ><span class="menu-item__icon"><img width="16" height="16" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2016%2016'%3E%3C/svg%3E" class="attachment-16x16 size-16x16" alt="" decoding="async" data-lazy-src="https://blog-static.userpilot.com/blog/wp-content/uploads/2024/12/userpilot-session-recording-icon-1.svg" /><noscript><img width="16" height="16" src="https://blog-static.userpilot.com/blog/wp-content/uploads/2024/12/userpilot-session-recording-icon-1.svg" class="attachment-16x16 size-16x16" alt="" decoding="async" /></noscript></span><span class="menu-item__content"><span class="menu-item__content-title">Session Recording</span><span class="menu-item__content-description">Understand users better, find bugs, and spot friction points</span></span></a></li></li><li class=" menu-item"><a href="https://userpilot.com/product/mobile/" target="_self" ><span class="menu-item__icon"><img width="16" height="16" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2016%2016'%3E%3C/svg%3E" class="attachment-16x16 size-16x16" alt="" decoding="async" data-lazy-src="https://blog-static.userpilot.com/blog/wp-content/uploads/2024/12/userpilot-mobile-icon-1.svg" /><noscript><img width="16" height="16" src="https://blog-static.userpilot.com/blog/wp-content/uploads/2024/12/userpilot-mobile-icon-1.svg" class="attachment-16x16 size-16x16" alt="" decoding="async" /></noscript></span><span class="menu-item__content"><span class="menu-item__content-title">Mobile</span><span class="menu-item__content-description">Onboard users and make announcements with mobile-first UI patterns</span></span></a></li></li><li class=" menu-item"><a href="https://userpilot.com/product/data-sync/" target="_self" ><span class="menu-item__icon"><img width="14" height="16" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2014%2016'%3E%3C/svg%3E" class="attachment-14x16 size-14x16" alt="" decoding="async" data-lazy-src="https://blog-static.userpilot.com/blog/wp-content/uploads/2024/12/data-sync-uderpilot-2.svg" /><noscript><img width="14" height="16" src="https://blog-static.userpilot.com/blog/wp-content/uploads/2024/12/data-sync-uderpilot-2.svg" class="attachment-14x16 size-14x16" alt="" decoding="async" /></noscript></span><span class="menu-item__content"><span class="menu-item__content-title">Data Sync</span><span class="menu-item__content-description">Export Userpilot data to BI tools for deeper analysis</span></span></a></li></li></ul></div></div></li><li style="--menu-color-var: #1cbc97;" class="main-solution-menu menu-item menu-item-has-children"><a style=""  >Solutions</a><div class="sub-menu-wrapper"><div class="sub-menu__inner"><ul id="" class="sub-menu sub-menu--single"><li class="user-onboarding-menu-item menu-item"><a href="https://userpilot.com/solutions/user-onboarding-software/" target="_self" ><span class="menu-item__icon"><img width="14" height="14" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2014%2014'%3E%3C/svg%3E" class="attachment-14x14 size-14x14" alt="" decoding="async" data-lazy-src="https://blog-static.userpilot.com/blog/wp-content/uploads/2024/12/UserOnboarding-icon-userpilot.svg" /><noscript><img width="14" height="14" src="https://blog-static.userpilot.com/blog/wp-content/uploads/2024/12/UserOnboarding-icon-userpilot.svg" class="attachment-14x14 size-14x14" alt="" decoding="async" /></noscript></span><span class="menu-item__content"><span class="menu-item__content-title">User Onboarding</span><span class="menu-item__content-description">Reduce Time to Value with a Personalized User Onboarding Experience</span></span></a></li></li><li class=" menu-item"><a href="https://userpilot.com/solutions/churn-prevention/" target="_self" ><span class="menu-item__icon"><img width="14" height="14" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2014%2014'%3E%3C/svg%3E" class="attachment-14x14 size-14x14" alt="" decoding="async" data-lazy-src="https://blog-static.userpilot.com/blog/wp-content/uploads/2024/12/reduce-churn-menu-icon.svg" /><noscript><img width="14" height="14" src="https://blog-static.userpilot.com/blog/wp-content/uploads/2024/12/reduce-churn-menu-icon.svg" class="attachment-14x14 size-14x14" alt="" decoding="async" /></noscript></span><span class="menu-item__content"><span class="menu-item__content-title">Churn Prevention</span><span class="menu-item__content-description">Predict and Prevent Churn with Customer Insights and In-App Guidance</span></span></a></li></li><li class="Inapp-support-menu-item menu-item"><a href="https://userpilot.com/solutions/in-app-support/" target="_self" ><span class="menu-item__icon"><img width="14" height="14" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2014%2014'%3E%3C/svg%3E" class="attachment-14x14 size-14x14" alt="" decoding="async" data-lazy-src="https://blog-static.userpilot.com/blog/wp-content/uploads/2024/12/in-app-support-icon-userpilot.svg" /><noscript><img width="14" height="14" src="https://blog-static.userpilot.com/blog/wp-content/uploads/2024/12/in-app-support-icon-userpilot.svg" class="attachment-14x14 size-14x14" alt="" decoding="async" /></noscript></span><span class="menu-item__content"><span class="menu-item__content-title">In-app Support</span><span class="menu-item__content-description">Scale Self-Support with On-Demand Help and Resources</span></span></a></li></li><li class=" menu-item"><a href="https://userpilot.com/solutions/product-launch/" target="_self" ><span class="menu-item__icon"><img width="14" height="14" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2014%2014'%3E%3C/svg%3E" class="attachment-14x14 size-14x14" alt="" decoding="async" data-lazy-src="https://blog-static.userpilot.com/blog/wp-content/uploads/2024/12/product-lunch-menu-icon.svg" /><noscript><img width="14" height="14" src="https://blog-static.userpilot.com/blog/wp-content/uploads/2024/12/product-lunch-menu-icon.svg" class="attachment-14x14 size-14x14" alt="" decoding="async" /></noscript></span><span class="menu-item__content"><span class="menu-item__content-title">Product Launches</span><span class="menu-item__content-description">Announce New Features &#038; Measure Product Launch Impact</span></span></a></li></li><li class=" menu-item"><a href="https://userpilot.com/solutions/expansion-revenue/" target="_self" ><span class="menu-item__icon"><img width="14" height="14" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2014%2014'%3E%3C/svg%3E" class="attachment-14x14 size-14x14" alt="" decoding="async" data-lazy-src="https://blog-static.userpilot.com/blog/wp-content/uploads/2024/12/expansion-revenue-menu-icon.svg" /><noscript><img width="14" height="14" src="https://blog-static.userpilot.com/blog/wp-content/uploads/2024/12/expansion-revenue-menu-icon.svg" class="attachment-14x14 size-14x14" alt="" decoding="async" /></noscript></span><span class="menu-item__content"><span class="menu-item__content-title">Expansion Revenue</span><span class="menu-item__content-description">Boost Expansion Revenue by Promoting Add-Ons and Upgrades</span></span></a></li></li><li class="prevent-churn-menu-item menu-item"><a href="https://userpilot.com/solutions/product-adoption/" target="_self" ><span class="menu-item__icon"><img width="14" height="14" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2014%2014'%3E%3C/svg%3E" class="attachment-14x14 size-14x14" alt="" decoding="async" data-lazy-src="https://blog-static.userpilot.com/blog/wp-content/uploads/2024/12/Product-adoption-icon-userpilot.svg" /><noscript><img width="14" height="14" src="https://blog-static.userpilot.com/blog/wp-content/uploads/2024/12/Product-adoption-icon-userpilot.svg" class="attachment-14x14 size-14x14" alt="" decoding="async" /></noscript></span><span class="menu-item__content"><span class="menu-item__content-title">Product Adoption</span><span class="menu-item__content-description">Improve Product Adoption with Contextual In-App Experiences</span></span></a></li></li></ul></div></div></li><li  class=" menu-item"><a style="" href="https://userpilot.com/pricing/"target="_self" >Pricing</a></li><li style="--menu-color-var: #6765e8;" class="main-resources-menu menu-item menu-item-has-children"><a style=""  >Resources</a><div class="sub-menu-wrapper"><div class="sub-menu__inner"><ul id="" class="sub-menu sub-menu--multiple"><li  class=" menu-item menu-item-has-children"><a style=""  >Read</a><ul id="" class="sub-menu"><li class=" menu-item"><a href="https://userpilot.com/blog/" target="_self" ><span class="menu-item__icon"><img width="14" height="14" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2014%2014'%3E%3C/svg%3E" class="attachment-14x14 size-14x14" alt="" decoding="async" data-lazy-src="https://blog-static.userpilot.com/blog/wp-content/uploads/2025/01/blog-icon-userpilot-1.svg" /><noscript><img width="14" height="14" src="https://blog-static.userpilot.com/blog/wp-content/uploads/2025/01/blog-icon-userpilot-1.svg" class="attachment-14x14 size-14x14" alt="" decoding="async" /></noscript></span><span class="menu-item__content"><span class="menu-item__content-title">Blog</span><span class="menu-item__content-description">The best way to stay ahead of the curve with Product Trends &#038; Big Ideas</span></span></a></li></li><li class="adoption-dictionary-nav menu-item"><a href="https://pages.userpilot.com/product-adoption-dictionary/" target="_blank" ><span class="menu-item__icon"><img width="14" height="14" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2014%2014'%3E%3C/svg%3E" class="attachment-14x14 size-14x14" alt="" decoding="async" data-lazy-src="https://blog-static.userpilot.com/blog/wp-content/uploads/2024/12/product-adoption-dictionary-icon-userpilot-1.svg" /><noscript><img width="14" height="14" src="https://blog-static.userpilot.com/blog/wp-content/uploads/2024/12/product-adoption-dictionary-icon-userpilot-1.svg" class="attachment-14x14 size-14x14" alt="" decoding="async" /></noscript></span><span class="menu-item__content"><span class="menu-item__content-title">Product Adoption Dictionary</span><span class="menu-item__content-description">A framework to help you create delightful onboarding experiences</span></span></a></li></li><li class="soso-nav menu-item"><a href="https://userpilot.com/saas-product-metrics/" target="_blank" ><span class="menu-item__icon"><img width="14" height="14" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2014%2014'%3E%3C/svg%3E" class="attachment-14x14 size-14x14" alt="" decoding="async" data-lazy-src="https://blog-static.userpilot.com/blog/wp-content/uploads/2024/12/soso-icon-userpilot-1-1.svg" /><noscript><img width="14" height="14" src="https://blog-static.userpilot.com/blog/wp-content/uploads/2024/12/soso-icon-userpilot-1-1.svg" class="attachment-14x14 size-14x14" alt="" decoding="async" /></noscript></span><span class="menu-item__content"><span class="menu-item__content-title">SaaS Product Metrics Benchmark Report</span><span class="menu-item__content-description">Benchmark your top 6 product metrics against 547 SaaS companies</span></span></a></li></li></ul></li><li  class=" menu-item menu-item-has-children"><a style=""  >Watch</a><ul id="" class="sub-menu"><li class="events-webinars-nav menu-item"><a href="https://pages.userpilot.com/events/" target="_blank" ><span class="menu-item__icon"><img width="14" height="14" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2014%2014'%3E%3C/svg%3E" class="attachment-14x14 size-14x14" alt="" decoding="async" data-lazy-src="https://blog-static.userpilot.com/blog/wp-content/uploads/2024/12/webinars-icon-userpilot1.svg" /><noscript><img width="14" height="14" src="https://blog-static.userpilot.com/blog/wp-content/uploads/2024/12/webinars-icon-userpilot1.svg" class="attachment-14x14 size-14x14" alt="" decoding="async" /></noscript></span><span class="menu-item__content"><span class="menu-item__content-title">Upcoming Webinars</span><span class="menu-item__content-description">All upcoming live webinars or on-demand webcasts</span></span></a></li></li><li class="adoption-school-nav menu-item"><a href="/product-adoption-school" target="_self" ><span class="menu-item__icon"><img width="14" height="14" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2014%2014'%3E%3C/svg%3E" class="attachment-14x14 size-14x14" alt="" decoding="async" data-lazy-src="https://blog-static.userpilot.com/blog/wp-content/uploads/2024/12/pa-school-userpilot-icon1.svg" /><noscript><img width="14" height="14" src="https://blog-static.userpilot.com/blog/wp-content/uploads/2024/12/pa-school-userpilot-icon1.svg" class="attachment-14x14 size-14x14" alt="" decoding="async" /></noscript></span><span class="menu-item__content"><span class="menu-item__content-title">Product Adoption  School</span><span class="menu-item__content-description">A framework to help you create delightful onboarding experiences</span></span></a></li></li><li class="getting-started-nav menu-item"><a href="https://docs.userpilot.com/welcome-to-userpilot/get-started-with-userpilot" target="_blank" ><span class="menu-item__icon"><img width="14" height="14" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2014%2014'%3E%3C/svg%3E" class="attachment-14x14 size-14x14" alt="" decoding="async" data-lazy-src="https://blog-static.userpilot.com/blog/wp-content/uploads/2024/12/getting-started-with-userpilot-icon1.svg" /><noscript><img width="14" height="14" src="https://blog-static.userpilot.com/blog/wp-content/uploads/2024/12/getting-started-with-userpilot-icon1.svg" class="attachment-14x14 size-14x14" alt="" decoding="async" /></noscript></span><span class="menu-item__content"><span class="menu-item__content-title">Getting Started With Userpilot Series</span><span class="menu-item__content-description">Build interactive onboarding and make more of your users successful.</span></span></a></li></li></ul></li><li  class=" menu-item menu-item-has-children"><a style=""  >Connect</a><ul id="" class="sub-menu"><li class="community-nav menu-item"><a href="https://www.facebook.com/groups/productmarketingandgrowth/" target="_blank" ><span class="menu-item__icon"><img width="14" height="14" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2014%2014'%3E%3C/svg%3E" class="attachment-14x14 size-14x14" alt="" decoding="async" data-lazy-src="https://blog-static.userpilot.com/blog/wp-content/uploads/2024/12/product-community-icon-userpilot-1.svg" /><noscript><img width="14" height="14" src="https://blog-static.userpilot.com/blog/wp-content/uploads/2024/12/product-community-icon-userpilot-1.svg" class="attachment-14x14 size-14x14" alt="" decoding="async" /></noscript></span><span class="menu-item__content"><span class="menu-item__content-title">Product Marketing Community</span><span class="menu-item__content-description">Join our PM community on Facebook &#038; LinkedIn</span></span></a></li></li><li class="product-drive-nav menu-item"><a href="https://productdrive.userpilot.com/" target="_blank" ><span class="menu-item__icon"><img width="14" height="14" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2014%2014'%3E%3C/svg%3E" class="attachment-14x14 size-14x14" alt="" decoding="async" data-lazy-src="https://blog-static.userpilot.com/blog/wp-content/uploads/2024/12/product-drive-world-userpilot.svg" /><noscript><img width="14" height="14" src="https://blog-static.userpilot.com/blog/wp-content/uploads/2024/12/product-drive-world-userpilot.svg" class="attachment-14x14 size-14x14" alt="" decoding="async" /></noscript></span><span class="menu-item__content"><span class="menu-item__content-title">Product Drive Conference</span><span class="menu-item__content-description">Latest trends in the product world</span></span></a></li></li></ul></li></ul></div></div></li><li  class="free-trial-header menu-item"><a style="" href="https://run.userpilot.io/signup?__hstc=119483606.7b0dd17c12ddc4339ca5f003ee9aa8d9.1663062717231.1664805176866.1664894339120.26&__hssc=119483606.1.1664894339120&__hsfp=2137172691"target="_blank" >Free Trial</a></li><li  class=" menu-item"><a style="" href="https://userpilot.com/customers/"target="_self" >Customers</a></li></ul>								</div>
+							</nav>
+							<div class="searchbar-nav">
+
+								<div class="search_bar">
+    <form class="custom_ajax_search" role="search" method="get" action="https://userpilot.com/blog/">
+        <input type="search" name="s" placeholder="Search Blog" id="keyword" class="input_search" aria-label="Search Blog">
+    </form>
+</div>
+<style></style>
+							</div>
+						</div>
+						<div class="col-xl-3 col-lg-3 col-md-4 col-4 second-navigation-side">
+							<button class="menu-toggle" aria-controls="primary-menu" aria-expanded="false"><span></span></button>
+							<!-- <button class="menu-toggle" aria-controls="primary-menu" aria-expanded="false">Primary Menu</button> -->
+							<nav id="site-navigation" class="main-navigation">
+
+								<div class="menu-secondary-container"><ul id="secondary-menu" class="menu"><li id="menu-item-251922" class="log-in menu-item menu-item-type-custom menu-item-object-custom menu-item-251922"><a target="_blank" href="https://userpilot.com/log-in/">Log in</a></li>
+<li id="menu-item-251923" class="Get-a-demo get-a-demo-header menu-item menu-item-type-custom menu-item-object-custom menu-item-251923"><a href="/userpilot-demo/">Get a Demo</a></li>
+</ul></div>							</nav><!-- #site-navigation -->
+						</div>
+					</div>
+				</div>
+			</div>
+		</header><!-- #masthead -->
+<div  id="primary" class="content-area">
+    <main  id="main" class="site-main site-main-body">
+        <header class="entry-header"></header>
+
+                    <article id="post-7791" class="post-7791 post type-post status-publish format-standard has-post-thumbnail hentry category-conversion-monetization tag-conversion-rate tag-free-trial tag-free-trial-conversion-rate tag-free-trial-guide tag-limited-trial tag-opt-in-trial tag-trial-to-conversion-rate tag-trial-to-paid-conversion-rate tag-unlimited-free-trial tag-user-onboarding tag-user-onboarding-tools">
+                <div class="container-fluid" style="margin-top:130px;">
+                    <div class="row article-info">
+                        <div class="col-xl-6 col-lg-6 col-md-12 article-header">
+                            
+                            <div class="date-published" style="margin-bottom:12px; color:#434345; font-size:12px;">
+                                <time class="entry-date" datetime="2026-11-02T23:41:22+00:00">Last Updated: November 2, 2026</time>                            </div>
+                            <div class="breadcrumbs">
+                                <p id="breadcrumbs">
+                                    <a class="breadcrumb-home" href="https://userpilot.com/blog/">Home</a>
+                                    <span class="breadcrumb-sep">|</span><a class="breadcrumb-category breadcrumb-category--conversion-monetization" href="https://userpilot.com/blog/category/conversion-monetization/">Conversion &amp; Monetization</a>                                </p>
+                            </div>
+
+                            <div class="title">
+                                <h1>SaaS Conversion Rate Benchmarks 2026: Free Trial + 6 Fixes</h1>                            </div>
+
+                            <div class="custom-author-info">
+                                
+                                <div class="custom-author-avatar">
+                                    <a href="https://userpilot.com/blog/author/nataliauserpilot-co/">
+                                        <img src="https://userpilot.com/blog/wp-content/uploads/2025/01/T2CTLGBF1-U08349V9JKE-7e3ba26788af-512.jpeg" class="custom-avatar" alt="Natália Kimličková">                                    </a>
+                                </div>
+
+                                <div class="custom-author-name">
+                                    <p class="custom-name">
+                                        <a href="https://userpilot.com/blog/author/nataliauserpilot-co/">
+                                            Natália Kimličková                                        </a>
+                                    </p>
+
+                                                                            <p class="custom-description">
+                                            Sr. Product Marketing Manager                                        </p>
+                                                                    </div>
+                            </div>
+
+                        </div>
+
+                        <div class="col-xl-6 col-lg-6 col-md-12 col-xs-12 featured-image fi-column">
+                            <img loading="eager" fetchpriority="high" width="640" height="336" src="https://blog-static.userpilot.com/blog/wp-content/uploads/2026/06/fi-saas-conversion-rate-benchmarks-2026-free-trial-6-fixes-1024x538.webp" class="featured-image wp-post-image" alt="SaaS Conversion Rate Benchmarks 2026: Free Trial + 6 Fixes" decoding="async" fetchpriority="high" srcset="https://blog-static.userpilot.com/blog/wp-content/uploads/2026/06/fi-saas-conversion-rate-benchmarks-2026-free-trial-6-fixes-1024x538.webp 1024w, https://blog-static.userpilot.com/blog/wp-content/uploads/2026/06/fi-saas-conversion-rate-benchmarks-2026-free-trial-6-fixes-450x236.webp 450w, https://blog-static.userpilot.com/blog/wp-content/uploads/2026/06/fi-saas-conversion-rate-benchmarks-2026-free-trial-6-fixes-768x403.webp 768w, https://blog-static.userpilot.com/blog/wp-content/uploads/2026/06/fi-saas-conversion-rate-benchmarks-2026-free-trial-6-fixes-1536x806.webp 1536w, https://blog-static.userpilot.com/blog/wp-content/uploads/2026/06/fi-saas-conversion-rate-benchmarks-2026-free-trial-6-fixes.webp 1800w" sizes="(max-width: 640px) 100vw, 640px" />                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-xl-4 col-lg-4 col-md-12 sidebar-contents sidebar-relative">
+                            <div class="sidebar-container sticky-bar">
+                                <div class="tldr-sidebar">
+                                    <div id="tldr-section" class="tldr-section">
+                                        <span>CONTENTS</span>
+                                        <ul class="tldr-list"></ul>
+                                    </div>
+
+                                    <div class="sidebar-cta">
+                                        <a href="https://userpilot.com/userpilot-demo/" target="_blank" rel="noopener">
+                                            <img
+                                                src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%200%200'%3E%3C/svg%3E"
+                                                alt="See Userpilot in Action"
+                                                style="width:100%;height:auto;display:block;"
+                                            data-lazy-src="https://blog-static.userpilot.com/blog/wp-content/uploads/2026/06/Userpilot-CTA-Sidebar-39.svg" ><noscript><img
+                                                src="https://blog-static.userpilot.com/blog/wp-content/uploads/2026/06/Userpilot-CTA-Sidebar-39.svg"
+                                                alt="See Userpilot in Action"
+                                                style="width:100%;height:auto;display:block;"
+                                            ></noscript>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-xl-8 col-lg-8 col-md-12">
+                            <div class="column-body">
+                                <div class="body-intro">
+                                    <p><!-- DO NOT AUTO-UPDATE PUBLISH DATE ON EDIT/SAVE --></p>
+<p>The median SaaS average conversion rate for free trials is 8%.</p>
+<p>That number comes from Kyle Poyar, <a href="https://chartmogul.com/reports/saas-conversion-report/">who analyzed 200 B2B software products</a> in January 2026 alongside the teams at ProductLed and ChartMogul.</p>
+<p>But according to the same report, this distribution is bimodal. Twenty percent of free trial products convert below 2.5%. Another 23% convert above 25%. Almost nobody actually sits at 8%. As Poyar&#8217;s conversion report puts it: &#8220;There&#8217;s a 10x conversion difference between the top 20% of self-serve products and the bottom 20%.&#8221; Comparing your conversions to the average number is grading yourself against no one.</p>
+<p>Plus, with the constant structural shifts reshaping how SaaS products acquire and convert users, the old benchmarks are becoming increasingly irrelevant to your strategy.</p>
+<p>So I want to do something more useful than another list of benchmarks:</p>
+<ol>
+<li>Collect the most recent and valid sources of conversion benchmarks.</li>
+<li>Evaluate the usefulness of these benchmarks.</li>
+<li>Look at how AI-era trends are actually affecting conversion rates (or not).</li>
+<li>Outline practical strategies to improve your conversions regardless of what the benchmarks say.</li>
+</ol>
+<p><a href="https://userpilot.com/userpilot-demo/"><img decoding="async" class="size-full " src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%200%200'%3E%3C/svg%3E" alt="demo CTA" data-lazy-src="https://blog-static.userpilot.com/blog/wp-content/uploads/2026/06/CTA-blog-banner-1-1.png" /><noscript><img decoding="async" class="size-full " src="https://blog-static.userpilot.com/blog/wp-content/uploads/2026/06/CTA-blog-banner-1-1.png" alt="demo CTA" /></noscript></a></p>
+<h2>What the SaaS conversion rate data actually says</h2>
+<p>Let&#8217;s look at the data first.</p>
+<table>
+<thead>
+<tr>
+<th>Trial model</th>
+<th>Good (50th percentile)</th>
+<th>Great (75th percentile)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Freemium (standard)</td>
+<td>3-5%</td>
+<td>8-12%</td>
+</tr>
+<tr>
+<td>Freemium (ungated, no account required)</td>
+<td>7-9%</td>
+<td>8-12%</td>
+</tr>
+<tr>
+<td>Free trial (no credit card)</td>
+<td>4-6%</td>
+<td>10-15%</td>
+</tr>
+<tr>
+<td>Reverse trial</td>
+<td>4-6%</td>
+<td>8-12%</td>
+</tr>
+<tr>
+<td>Free trial (credit card required)</td>
+<td>25-35%</td>
+<td>50-60%</td>
+</tr>
+<tr>
+<td>AI-native products</td>
+<td>6-8%</td>
+<td>15-20%</td>
+</tr>
+<tr>
+<td>B2B-focused products</td>
+<td>6-10%</td>
+<td>15-20%</td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://chartmogul.com/reports/saas-conversion-report/" target="_blank" rel="noopener">The ChartMogul 2026 benchmarks</a> break down free-to-paid conversion rates by trial model. As we see, despite being 50th and 75th percentile numbers that should be specific, they&#8217;re shown in wide ranges (possibly due to their variance in the companies that are immediately below and above the exact number), and the results vary wildly depending on the trial model and the percentile position (with opt-out free trials having the higher performance by far, even with the drop in signups that it might cause).</p>
+<figure style="width: 1800px" class="wp-caption alignnone"><img decoding="async" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201800%201300'%3E%3C/svg%3E" alt="SaaS average conversion rates benchmarks." width="1800" height="1300" data-lazy-src="https://blog-static.userpilot.com/blog/wp-content/uploads/2026/05/image-2-benchmarks-v2.png" /><noscript><img decoding="async" src="https://blog-static.userpilot.com/blog/wp-content/uploads/2026/05/image-2-benchmarks-v2.png" alt="SaaS average conversion rates benchmarks." width="1800" height="1300" /></noscript><figcaption class="wp-caption-text">Source: <a href="https://chartmogul.com/reports/saas-conversion-report/">ChartMogul/Growth Unhinged/ProductLed SaaS Conversion Report</a>, January 2026.</figcaption></figure>
+<p>In contrast, First Page Sage, which <a href="https://firstpagesage.com/seo-blog/saas-free-trial-conversion-rate-benchmarks/">tracks conversion data across 50+ B2B SaaS clients</a>, puts the organic free trial to paid rate at 18.2% for opt-in trials and 48.8% for opt-out (credit card required). Their numbers are much higher than ChartMogul&#8217;s, maybe because they only analyze their client&#8217;s data.</p>
+<p>According to <a href="https://firstpagesage.com/seo-blog/average-saas-conversion-rates/">other of their reports</a>, industry also matters. It shows CRM tools convert free trials to paid at 29% on average, while Cybersecurity sits at 21.9% and Enterprise software at 18.6%. The full funnel by industry, from visitor to close, tells an equally varied story. IoT tools see trial-to-paid rates of 25.2%, Healthcare/Medtech at 21.5%, Edtech at 24.8%. These are meaningful differences driven by product complexity, sales cycle length, and buyer type (which you should consider when grading yourself against them).</p>
+<p>Finally, <a href="https://productled.com/blog/product-led-growth-benchmarks">ProductLed&#8217;s survey of 600+ B2B SaaS companies</a> adds one more useful benchmark: free-to-paid conversion averages 9% across models, but companies that use Product Qualified Leads to identify high-intent trial users convert at roughly 3x that rate. PQL-driven conversion runs around 25%, and for products in the $1k-$5k ACV range, it reaches 30-39%. Only 24% of companies actually use PQLs, which suggests most teams are leaving significant conversion gains on the table by not tracking the right in-product signals.</p>
+<div style="background-color: #e9e5fe; padding: 20px; color: black; margin-bottom: 24px;">💡 <strong>Read related blog posts:</strong> <a href="https://userpilot.com/blog/free-trial-conversion-rate/">Free Trial Conversion Rate: How to Calculate and Improve It</a></div>
+<h3>Are these SaaS conversion rate benchmarks still a useful guide?</h3>
+<p>Most SaaS conversion rate benchmarks are built the same way: survey a pool of software products, ask each team what percentage of their free signups became paying customers within a set window (usually 3 to 6 months), then report the distribution.</p>
+<p>For instance, the <a href="https://chartmogul.com/reports/saas-conversion-report/">ChartMogul 2026 report</a> surveyed 200 B2B products in January 2026, defining conversion as any free signup that became a paying customer within six months. First Page Sage derives its numbers from 50+ clients it directly manages, using full-funnel analytics data. <a href="https://productled.com/blog/product-led-growth-benchmarks">ProductLed surveyed 600+ companies</a>, pulling free-to-paid conversion from self-reported responses across trial models.</p>
+<p>The issue is what gets lost in aggregation.</p>
+<p>The average benchmark doesn&#8217;t control for everything. A company attracting trial users from high-intent organic search will have a fundamentally different base conversion rate than one running broad paid campaigns, where the traffic quality is lower. They don&#8217;t weigh for all the factors, <a href="https://userpilot.com/blog/free-trial-length-saas/">free trial length for saas products</a>, sales-assisted vs. self-serve, niche, size, organic vs paid share of traffic, regulations, because it&#8217;d be impossible. This makes comparison very superficial.</p>
+<p>The 8% median isn&#8217;t just unhelpfully positioned in a bimodal distribution. It also blurs across trial models, product types, <a href="https://userpilot.com/blog/saas-pricing-models/">pricing models</a>, and traffic sources that have wildly different conversion economics.</p>
+<p>Another issue is looking at conversion rates in isolation. Kyle Poyar&#8217;s 2026 report makes this concrete with a &#8220;1,000 visitors&#8221; thought experiment. For every 1,000 website visitors, products moving users from <a href="https://userpilot.com/blog/freemium-to-premium/">freemium to premium</a> produce 90 free signups and about 5 paying customers. Standard free trial products produce 45 signups and 3.6 paying customers, which is actually worse overall conversion than freemium, despite higher per-signup conversion rates. Ungated freemium experiences (where users try before creating an account, like Lovable or Perplexity) produce 70 signups and 5.6 paying customers. Credit card required trials produce 35 signups and 10.5 paying customers.</p>
+<figure style="width: 1800px" class="wp-caption alignnone"><img decoding="async" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201800%20860'%3E%3C/svg%3E" alt="SaaS average conversion rates by pricing model." width="1800" height="860" data-lazy-src="https://blog-static.userpilot.com/blog/wp-content/uploads/2026/05/image-3-funnel-v9.png" /><noscript><img decoding="async" src="https://blog-static.userpilot.com/blog/wp-content/uploads/2026/05/image-3-funnel-v9.png" alt="SaaS average conversion rates by pricing model." width="1800" height="860" /></noscript><figcaption class="wp-caption-text">Source: ChartMogul/Growth Unhinged/ProductLed SaaS Conversion Report, January 2026.</figcaption></figure>
+<p>As <a href="https://chartmogul.com/reports/saas-conversion-report/">Wes Bush, founder and CEO of ProductLed</a>, put it in the same report:</p>
+<blockquote><p>&#8220;There is no single correct model. Instead of debating whether you should have a free trial vs. freemium model, focus on your user&#8217;s desired outcome and their challenges, then arm them with everything they need to succeed. Align your model with those solutions.&#8221;</p></blockquote>
+<p>In short, these benchmarks are very far from being perfect studies. And instead of following what outperforms in the benchmarks (otherwise everyone would just use opt-out trials), talk with your users and <a href="https://userpilot.com/blog/collect-customer-feedback/">collect customer feedback</a> to understand their pain points and let them guide your next strategy.</p>
+<h3>How post-AI trends are reshaping the picture</h3>
+<p>Another case against taking conversion benchmarks at face value is the rapid disruption of <a href="https://userpilot.com/blog/customer-journey-touchpoints/">customer journey touchpoints</a>. The way users convert into customers is getting more nuanced, and there&#8217;s no way to measure all of it. Some of those shifts include:</p>
+<ul>
+<li><strong>The great decoupling:</strong> For the past two years, search impressions have gone up while organic click-through rates have fallen. <a href="https://thedigitalbloom.com/learn/organic-traffic-crisis-report-2026-update/">The Digital Bloom&#8217;s 2026 organic traffic report</a> showed that AI Overviews appear at 13.14% of queries (up from 6.49% last year), with category-level presence reaching as high as 32.76% in some verticals. When AI Overviews are present, fewer visitors reach your website from informational queries, leading to a drop in conversion rate.</li>
+<li><strong>LLM-influenced buyer decisions:</strong> Buyers are increasingly asking ChatGPT, Claude, or Perplexity to evaluate SaaS alternatives before visiting any product website. At Webflow, <a href="https://chartmogul.com/reports/saas-conversion-report-2/">ChatGPT-sourced traffic</a> converts at 24%, which is six times higher than Google-sourced traffic. Teams with strong AI visibility might be seeing inflated conversion rates from LLM-referred traffic.</li>
+<li><strong>Changing budget conversations:</strong> As <a href="https://userpilot.com/blog/ai-in-saas/">AI in SaaS</a> matures, more engineering and product teams are evaluating whether to build internal tools using AI coding assistants (like Claude Code or Cursor) instead of buying SaaS subscriptions. <a href="https://www.deloitte.com/us/en/insights/industry/technology/technology-media-and-telecom-predictions/2026/saas-ai-agents.html">Deloitte&#8217;s Center for Technology, Media &amp; Telecommunications</a> notes that &#8220;as it becomes easier and easier for anyone to write code through generative AI tools, the cost of producing code approaches zero,&#8221; which they predict will &#8220;create greater competition with AI-native companies and even customers themselves.&#8221; Now, the cost behind replacing a SaaS with a self-built solution isn&#8217;t anywhere close to zero (token usage, engineering time, ongoing maintenance), but the conversation is happening. Decision makers (i.e., those who convert) will start comparing &#8220;buy vs. build&#8221; rather than &#8220;your product vs. competitor.&#8221;</li>
+<li><strong>Agent behavior:</strong> AI agents evaluating SaaS products on behalf of human decision-makers would interact with trials differently from human users: high feature exploration rates, no emotional engagement with the product, and no natural path to <a href="https://userpilot.com/blog/user-activation-for-saas/">SaaS activation</a>. If agents can use your product via MCP integration, you&#8217;re completely blind to their journey and how they might affect free-to-pay conversions.</li>
+</ul>
+<h2>How to improve your SaaS conversion rate (regardless of the benchmarks)</h2>
+<p>The following strategies work across trial models and product types. I&#8217;ve organized them from top-of-funnel to bottom, starting with the <a href="https://userpilot.com/blog/best-user-onboarding-experience/">user onboarding experience</a> and ending with structural experiments that drive the biggest conversion gains.</p>
+<h3>1. Personalize onboarding from the first screen</h3>
+<p>The fastest path to conversion is showing each user the specific value relevant to their use case, as quickly as possible. Generic onboarding assumes a single user type, whereas personalized <a href="https://userpilot.com/blog/in-app-guidance-saas/">in-app guidance</a> uses what you learn at signup to route different users toward different activation paths. A product manager evaluating your tool for team workflows needs a different first five minutes than a solo founder exploring it for their own process.</p>
+<p>A <a href="https://userpilot.com/blog/welcome-screen-saas/">welcome screen</a> with two or three segmentation questions is the simplest starting point. Ask about role, use case, and team size. Use the answers to route users into relevant onboarding flows and to pre-configure the first view they see. We did this for Userpilot&#8217;s own email feature onboarding, and found that personalizing the setup steps to specific user roles significantly reduced drop-off during the first session.</p>
+<figure id="attachment_XXXXX" aria-describedby="caption-attachment-XXXXX" style="width: 2880px" class="wp-caption alignnone"><img decoding="async" class="size-full wp-image-XXXXX" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%202880%201620'%3E%3C/svg%3E" alt="Welcome screen example built with Userpilot" width="2880" height="1620" data-lazy-src="https://blog-static.userpilot.com/blog/wp-content/uploads/2025/10/b9b7354e-6f68-4a6d-836f-86530a9b5cad-scaled.png" /><noscript><img decoding="async" class="size-full wp-image-XXXXX" src="https://blog-static.userpilot.com/blog/wp-content/uploads/2025/10/b9b7354e-6f68-4a6d-836f-86530a9b5cad-scaled.png" alt="Welcome screen example built with Userpilot" width="2880" height="1620" /></noscript><figcaption id="caption-attachment-XXXXX" class="wp-caption-text">A segmented welcome screen collects use case and role information before a user sees their first dashboard, enabling personalized onboarding from the first interaction.</figcaption></figure>
+<h3>2. Guide free trial users with interactive walkthroughs</h3>
+<p>Unlike product tours, an <a href="https://userpilot.com/blog/interactive-walkthroughs-improve-onboarding/">interactive walkthrough</a> guides a specific user type toward a specific activation moment, specifically the action that, once completed, correlates most strongly with eventual conversion to paid.</p>
+<p>In my experience, knowing the activation point for each segment is a prerequisite for building walkthroughs that work. Users who experience their &#8220;aha moment&#8221; within the first minutes of a trial are significantly more likely to convert. <a href="https://newsletter.beyondthebuild.ai/p/plg-is-dead-long-live-plg">James Colgan</a>, who built growth at Microsoft (Outlook mobile) and Slack, describes the shift bluntly: &#8220;The best products reveal functionality through user intent, not tours. And each user gets a unique experience personalized to their needs.&#8221; The move is to make them shorter, more contextual, and tied to the specific outcome the user signed up to achieve.</p>
+<p>For example, when Rocketbots added an interactive walkthrough tied to their specific activation point (see the <a href="https://userpilot.com/blog/rocketbots-aha-moment-case-study-userpilot/">Rocketbots case study</a>) their activation rate doubled from 15% to 30%. The walkthrough wasn&#8217;t a full featur tour. It was targeted to one workflow that mattered for their primary user segment.</p>
+<figure id="attachment_XXXXX" aria-describedby="caption-attachment-XXXXX" style="width: 800px" class="wp-caption alignnone"><img decoding="async" class="size-full wp-image-XXXXX" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20800%20415'%3E%3C/svg%3E" alt="Rocketbot's interactive walkthrough built using Userpilot" width="800" height="415" data-lazy-src="https://blog-static.userpilot.com/blog/wp-content/uploads/2025/10/interactive_walkthroughs_rocketbots_3_800_47ce405c258d5243ffea113d09ed1ceb_800.png" /><noscript><img decoding="async" class="size-full wp-image-XXXXX" src="https://blog-static.userpilot.com/blog/wp-content/uploads/2025/10/interactive_walkthroughs_rocketbots_3_800_47ce405c258d5243ffea113d09ed1ceb_800.png" alt="Rocketbot's interactive walkthrough built using Userpilot" width="800" height="415" /></noscript><figcaption id="caption-attachment-XXXXX" class="wp-caption-text">Rocketbots&#8217; interactive walkthrough, built with Userpilot, focused on the activation steps most correlated with conversion rather than a full product overview, and doubled their activation rate.</figcaption></figure>
+<h3>3. Add a checklist to close the gap to activation</h3>
+<p>Activation checklists work for the same reason to-do lists work: they create a visible gap between where a user is and where they need to be. When a user can see that they&#8217;ve completed 3 of 5 steps in your <a href="https://userpilot.com/blog/user-onboarding-checklist-tips/">user onboarding checklist</a>, the pull toward completing the remaining two steps is real. Checklists reduce the cognitive load of figuring out &#8220;what should I do next?&#8221; during a trial.</p>
+<p>The key design decision is which steps go on the checklist. Each step should represent an action that moves the user toward your activation point. A checklist step like &#8220;invite a team member&#8221; is useful if team collaboration drives retention. A checklist step like &#8220;explore our analytics dashboard&#8221; is not useful if analytics aren&#8217;t part of what converts users to paid. Simplifying the activation flow can significantly impact trial conversion rates, because every extra step between signup and value realization increases the <a href="https://userpilot.com/blog/drop-off-rate/">drop off rate</a>.</p>
+<figure id="attachment_XXXXX" aria-describedby="caption-attachment-XXXXX" style="width: 800px" class="wp-caption alignnone"><img decoding="async" class="size-full wp-image-XXXXX" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20800%20415'%3E%3C/svg%3E" alt="Rocketbot's onboarding checklist" width="800" height="415" data-lazy-src="https://blog-static.userpilot.com/blog/wp-content/uploads/2025/10/interactive_walkthroughs_rocketbots_2_800_878fde049672026a9690ac1569454bef_800.png" /><noscript><img decoding="async" class="size-full wp-image-XXXXX" src="https://blog-static.userpilot.com/blog/wp-content/uploads/2025/10/interactive_walkthroughs_rocketbots_2_800_878fde049672026a9690ac1569454bef_800.png" alt="Rocketbot's onboarding checklist" width="800" height="415" /></noscript><figcaption id="caption-attachment-XXXXX" class="wp-caption-text">Rocketbots&#8217; onboarding checklist, built with Userpilot, surfaces the specific steps that move trial users toward their activation point, not a full feature walkthrough.</figcaption></figure>
+<h3>4. Use in-app surveys to uncover friction before the trial ends</h3>
+<p>One of the second most valuable insights you can get is to ask trial users why they don&#8217;t upgrade. A well-timed <a href="https://userpilot.com/blog/in-app-surveys/">in-app survey</a> (typically at the 60-70% mark of the trial window) can surface the real objections: price, lack of manager approval, still evaluating, doesn&#8217;t understand a specific feature, or found a competitor they prefer.</p>
+<p><a href="https://userpilot.com/blog/microsurveys-saas-product/">Microsurveys</a> are the best format for this. A one-question survey asking &#8220;What&#8217;s your biggest hesitation about upgrading?&#8221; can be shown to trial users 3-4 days before expiry. The responses will show objections you might be able to address with in-app content, a sales touchpoint, or a pricing page change.</p>
+<figure id="attachment_XXXXX" aria-describedby="caption-attachment-XXXXX" style="width: 2880px" class="wp-caption alignnone"><img decoding="async" class="size-full wp-image-XXXXX" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%202880%201622'%3E%3C/svg%3E" alt="Creating microsurveys with Userpilot to collect pre-expiry upgrade objections" width="2880" height="1622" data-lazy-src="https://blog-static.userpilot.com/blog/wp-content/uploads/2025/10/7750a059-48f8-493c-9542-e911b486c673-scaled.png" /><noscript><img decoding="async" class="size-full wp-image-XXXXX" src="https://blog-static.userpilot.com/blog/wp-content/uploads/2025/10/7750a059-48f8-493c-9542-e911b486c673-scaled.png" alt="Creating microsurveys with Userpilot to collect pre-expiry upgrade objections" width="2880" height="1622" /></noscript><figcaption id="caption-attachment-XXXXX" class="wp-caption-text">An in-app microsurvey built with Userpilot, timed to appear before trial expiry, collects the specific objections stopping users from upgrading, creating a direct feedback loop for conversion rate improvement.</figcaption></figure>
+<h3>5. Segment users and trigger upgrade messages based on behavior</h3>
+<p>Not every trial user has the same conversion potential. A user who has logged in 12 times, completed the activation checklist, and invited two colleagues is a fundamentally different prospect from someone who logged in once at signup. High-activity users should get a message focused on plan limits and team features. The passive user who logged in once needs a <a href="https://userpilot.com/blog/reengage-inactive-users-saas/">customer reactivation</a> prompt to finish setup before the trial expires.</p>
+<p>Behavioral segmentation is the foundation of targeted upgrade messaging. You first group trial users by <a href="https://userpilot.com/blog/product-usage-metrics/">product usage metrics</a> (feature usage, activation status), survey responses (use case, team size), and time remaining in the trial. Then build upgrade messages that address the specific situation of each segment. You can also include security badges, customer logos, and social proof in upgrade prompts to increase buyer confidence, because enterprise clients still need trust signals before committing to the budget.</p>
+<h3>6. Analyze your funnel and use session recordings to find the real friction points</h3>
+<p>Conversion rate optimization is fundamentally a diagnostic process. You find where users drop off, form a hypothesis about why, test a fix, and measure the result. My favorite method is to use funnel analysis to spot where the drop-off is happening. Then watch <a href="https://userpilot.com/blog/session-recordings/">session recordings</a> to see what users actually do in the moments before they abandon.</p>
+<figure id="attachment_XXXXX" aria-describedby="caption-attachment-XXXXX" style="width: 2880px" class="wp-caption alignnone"><img decoding="async" class="size-full wp-image-XXXXX" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%202880%201624'%3E%3C/svg%3E" alt="Funnel analysis in Userpilot showing drop-off points in the free trial conversion funnel" width="2880" height="1624" data-lazy-src="https://blog-static.userpilot.com/blog/wp-content/uploads/2025/10/67fa5267-7532-423a-9ff1-e1f69e8d69fe-scaled.png" /><noscript><img decoding="async" class="size-full wp-image-XXXXX" src="https://blog-static.userpilot.com/blog/wp-content/uploads/2025/10/67fa5267-7532-423a-9ff1-e1f69e8d69fe-scaled.png" alt="Funnel analysis in Userpilot showing drop-off points in the free trial conversion funnel" width="2880" height="1624" /></noscript><figcaption id="caption-attachment-XXXXX" class="wp-caption-text">Funnel analysis in Userpilot reveals exactly where trial users drop off, at each step and by what percentage, giving you a prioritized list of friction points to investigate and fix.</figcaption></figure>
+<p>This combo of <a href="https://userpilot.com/blog/conversion-funnel-analysis/">conversion funnel analysis</a> and watching session recordings is what allows me to understand the &#8220;why&#8221;: not just which step users abandon, but what they were trying to do before they left. Sometimes, you find users get confused with things that have nothing to do with the product itself, such as a domain verification step with unclear instructions, an import flow that silently fails, a pricing page that doesn&#8217;t explain what&#8217;s included in each tier, etc.</p>
+<figure id="attachment_XXXXX" aria-describedby="caption-attachment-XXXXX" style="width: 2880px" class="wp-caption alignnone"><img decoding="async" class="size-full wp-image-XXXXX" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%202880%201620'%3E%3C/svg%3E" alt="Features &amp; Events Dashboard in Userpilot showing in-app feature usage during free trials" width="2880" height="1620" data-lazy-src="https://blog-static.userpilot.com/blog/wp-content/uploads/2025/10/ed19fc7a-bcc3-41b5-b0ab-7d49a448a395-scaled.png" /><noscript><img decoding="async" class="size-full wp-image-XXXXX" src="https://blog-static.userpilot.com/blog/wp-content/uploads/2025/10/ed19fc7a-bcc3-41b5-b0ab-7d49a448a395-scaled.png" alt="Features &amp; Events Dashboard in Userpilot showing in-app feature usage during free trials" width="2880" height="1620" /></noscript><figcaption id="caption-attachment-XXXXX" class="wp-caption-text">The Features &amp; Events Dashboard in Userpilot shows which features trial users engage with most, and which they never touch, helping teams identify the in-product actions most correlated with conversion.</figcaption></figure>
+<div style="background-color: #e9e5fe; padding: 20px; color: black; margin-bottom: 24px;">💡 <strong>Read related blog posts:</strong> <a href="https://userpilot.com/blog/free-trial-vs-demo-saas/">Free Trial vs Demo in SaaS: What&#8217;s Right for You?</a></div>
+<h2>How to actually think about your conversion rate</h2>
+<p>Given all of this, the most useful question isn&#8217;t &#8220;what&#8217;s the SaaS average conversion rate?&#8221; It&#8217;s &#8220;Did my conversion rate improve from last quarter, and do I know why?&#8221; The CRO mindset has always been about improving your own funnel over time, not about reaching an external number. In 2026, with buyer behaviors shifting quarter to quarter, internal benchmarking matters more than industry benchmarks, because the industry benchmarks are measuring a context that&#8217;s changing underneath them.</p>
+<p>Going back to the ChartMogul report, Poyar puts it like this: &#8220;What hasn&#8217;t changed: improving free-to-paid conversion remains one of the highest-impact ways to grow revenue, without adding headcount or increasing marketing spend. Even a modest 1 percentage point improvement in free-to-paid conversion equates to a roughly 15% increase in new revenue per trial.&#8221; That math holds regardless of what AI is doing to the SERP, regardless of whether your traffic mix is shifting, and regardless of what the &#8220;SaaSpocalypse&#8221; does to budget conversations upstream.</p>
+<p>The economics of a successful SaaS business haven&#8217;t changed. And at Userpilot, we help product and growth teams do exactly this: identify where in the trial experience users drop off, build in-app experiences that guide them toward activation, and measure the conversion impact of every change. If your free trial conversion rate isn&#8217;t moving, <a href="https://userpilot.com/userpilot-demo/">get a demo</a> and let&#8217;s look at what&#8217;s actually happening inside your product.<br />
+<!-- cta userpilot 1 --><br />
+<a href="https://userpilot.com/userpilot-demo/"><img decoding="async" class="size-full " src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%200%200'%3E%3C/svg%3E" alt="demo CTA" data-lazy-src="https://blog-static.userpilot.com/blog/wp-content/uploads/2026/06/CTA-blog-banner-1-1.png" /><noscript><img decoding="async" class="size-full " src="https://blog-static.userpilot.com/blog/wp-content/uploads/2026/06/CTA-blog-banner-1-1.png" alt="demo CTA" /></noscript></a></p>
+
+                                    <style></style><div class="faq-wrapper"><h2 class="faq-title">FAQ</h2><div class="faq-inner"><div class="faq-item"><h3>What is a free trial conversion rate?</h3><p><p>A free trial gives users free access to your product for a limited time, with the goal of demonstrating enough value that they pay once the trial expires. The free trial conversion rate is the percentage of trial users who become paying customers. It&#8217;s a key indicator of <a href="https://userpilot.com/blog/product-market-fit/">product-market fit</a> and onboarding effectiveness: a low rate suggests users aren&#8217;t reaching the value that makes your product worth paying for.</p>
+</p></div><div class="faq-item"><h3>How do you calculate the SaaS free trial conversion rate?</h3><p><p>The formula is straightforward. Divide the number of trial users who became paying customers by the total number of trial users who started in the same cohort, then multiply by 100.</p>
+<p>For example, if you had 500 trial users and 90 of them converted to paid, your trial conversion rate is 18%. The ChartMogul report defines conversion as becoming a paying customer within 6 months of the trial start, a generous window that captures delayed conversions from outbound follow-up or annual plan negotiations. Segment this calculation by user persona, acquisition source, and plan type to get the signal that matters, rather than a single averaged number.</p>
+</p></div></div></div><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a free trial conversion rate?","acceptedAnswer":{"@type":"Answer","text":"A free trial gives users free access to your product for a limited time, with the goal of demonstrating enough value that they pay once the trial expires. The free trial conversion rate is the percentage of trial users who become paying customers. It&#8217;s a key indicator of product-market fit and onboarding effectiveness: a low rate suggests users aren&#8217;t reaching the value that makes your product worth paying for."}},{"@type":"Question","name":"How do you calculate the SaaS free trial conversion rate?","acceptedAnswer":{"@type":"Answer","text":"The formula is straightforward. Divide the number of trial users who became paying customers by the total number of trial users who started in the same cohort, then multiply by 100.\nFor example, if you had 500 trial users and 90 of them converted to paid, your trial conversion rate is 18%. The ChartMogul report defines conversion as becoming a paying customer within 6 months of the trial start, a generous window that captures delayed conversions from outbound follow-up or annual plan negotiations. Segment this calculation by user persona, acquisition source, and plan type to get the signal that matters, rather than a single averaged number."}}]}</script>                                        <div class="about-the-author-wrapper">
+        <style></style>
+        <h6 class="outside-article-title">About the author</h6>
+
+        <div class="inside-article author">
+            <div class="inside-article-inner">
+                                    <div class="inside-article-featured">
+                        <img width="80" height="80" src="https://userpilot.com/blog/wp-content/uploads/2025/01/T2CTLGBF1-U08349V9JKE-7e3ba26788af-512.jpeg" alt="Natália Kimličková">
+                    </div>
+                                <div class="inside-article-content">
+                    <p class="author-name">
+                        Natália Kimličková                    </p>
+                                            <p class="author-job-title">Sr. Product Marketing Manager</p>
+                                                                <p class="author-bio">I'm a B2B SaaS marketer who's passionate about a PLG (Product-Led Growth). Which means I'm always looking for creative ways to get our product in front of more users. Let's connect and chat about how we can make our products shine.</p>
+                    
+                    <div class="inside-article-content-links">
+                        <a href="https://userpilot.com/blog/author/nataliauserpilot-co/">All posts</a>
+                                        </div>
+                    
+                </div>
+            </div>
+            
+        </div>
+    </div>
+                                    </div>
+                            </div>
+                        </div>
+
+                                            </div>
+                </div>
+            </article>
+        
+            <div class="container-fluid related-posts">
+        <h3 class="related-posts-title">You might also be interested in ...</h3>
+                            <div class="custom-loop row">
+                                    <div class="custom-column col-xl-4 col-lg-4 col-md-12">
+                                                    <div class="custom-loop-featured">
+                                <a href="https://userpilot.com/blog/conversion-funnel-analysis/">
+                                    <img loading="eager" fetchpriority="high" width="640" height="336" src="https://blog-static.userpilot.com/blog/wp-content/uploads/2026/07/fi-conversion-funnel-analysis-in-2026-how-to-find-and-fix-drop--1024x538.webp" class="attachment-large size-large wp-post-image" alt="Conversion Funnel Analysis in 2026: How to Find and Fix Drop-Offs With AI" decoding="async" srcset="https://blog-static.userpilot.com/blog/wp-content/uploads/2026/07/fi-conversion-funnel-analysis-in-2026-how-to-find-and-fix-drop--1024x538.webp 1024w, https://blog-static.userpilot.com/blog/wp-content/uploads/2026/07/fi-conversion-funnel-analysis-in-2026-how-to-find-and-fix-drop--450x236.webp 450w, https://blog-static.userpilot.com/blog/wp-content/uploads/2026/07/fi-conversion-funnel-analysis-in-2026-how-to-find-and-fix-drop--768x403.webp 768w, https://blog-static.userpilot.com/blog/wp-content/uploads/2026/07/fi-conversion-funnel-analysis-in-2026-how-to-find-and-fix-drop--1536x806.webp 1536w, https://blog-static.userpilot.com/blog/wp-content/uploads/2026/07/fi-conversion-funnel-analysis-in-2026-how-to-find-and-fix-drop-.webp 1800w" sizes="(max-width: 640px) 100vw, 640px" />                                </a>
+                            </div>
+                                                <div class="custom-loop-post-meta">
+                            <span class="category-name">
+                                                                    <a href="https://userpilot.com/blog/category/analytics-data/">Analytics &amp; Data</a>
+                                                            </span>
+                            <span class="custom-loop-post-date">November 6, 2026</span>
+                        </div>
+                        <h3 class="custom-post-loop-title">
+                            <a href="https://userpilot.com/blog/conversion-funnel-analysis/" rel="bookmark" title="Permanent Link to Conversion Funnel Analysis in 2026: How to Find and Fix Drop-Offs With AI">Conversion Funnel Analysis in 2026: How to Find and Fix Drop-Offs With AI</a>
+                        </h3>
+                        <div class="custom-loop-details">
+                            <div class="custom-author-info">
+                                                                <div class="custom-author-avatar">
+                                    <a href="https://userpilot.com/blog/author/abraruserpilot-co/">
+                                    <img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%200%200'%3E%3C/svg%3E" class="custom-avatar" alt="Abrar Abutouq" data-lazy-src="https://userpilot.com/blog/wp-content/uploads/2026/03/Abrar-Product-Manager-Userpilot.webp"><noscript><img src="https://userpilot.com/blog/wp-content/uploads/2026/03/Abrar-Product-Manager-Userpilot.webp" class="custom-avatar" alt="Abrar Abutouq"></noscript>                                        </a>
+                                </div>
+                                <div class="custom-author-name">
+                                    <p class="custom-name"> Abrar Abutouq</p>
+
+                                                                            <p class="custom-description">Product Manager</p> <!-- Display job title if available -->
+                                                                    </div>
+                            </div>
+                        </div>
+                    </div>
+                                    <div class="custom-column col-xl-4 col-lg-4 col-md-12">
+                                                    <div class="custom-loop-featured">
+                                <a href="https://userpilot.com/blog/app-monetization-strategies/">
+                                    <img loading="eager" fetchpriority="high" width="640" height="336" src="https://blog-static.userpilot.com/blog/wp-content/uploads/2026/07/fi-app-monetization-strategies-in-2026-6-models-that-work-1024x538.webp" class="attachment-large size-large wp-post-image" alt="App Monetization Strategies in 2026: 6 Models That Work" decoding="async" srcset="https://blog-static.userpilot.com/blog/wp-content/uploads/2026/07/fi-app-monetization-strategies-in-2026-6-models-that-work-1024x538.webp 1024w, https://blog-static.userpilot.com/blog/wp-content/uploads/2026/07/fi-app-monetization-strategies-in-2026-6-models-that-work-450x236.webp 450w, https://blog-static.userpilot.com/blog/wp-content/uploads/2026/07/fi-app-monetization-strategies-in-2026-6-models-that-work-768x403.webp 768w, https://blog-static.userpilot.com/blog/wp-content/uploads/2026/07/fi-app-monetization-strategies-in-2026-6-models-that-work-1536x806.webp 1536w, https://blog-static.userpilot.com/blog/wp-content/uploads/2026/07/fi-app-monetization-strategies-in-2026-6-models-that-work.webp 1800w" sizes="(max-width: 640px) 100vw, 640px" />                                </a>
+                            </div>
+                                                <div class="custom-loop-post-meta">
+                            <span class="category-name">
+                                                                    <a href="https://userpilot.com/blog/category/conversion-monetization/">Conversion &amp; Monetization</a>
+                                                            </span>
+                            <span class="custom-loop-post-date">November 8, 2026</span>
+                        </div>
+                        <h3 class="custom-post-loop-title">
+                            <a href="https://userpilot.com/blog/app-monetization-strategies/" rel="bookmark" title="Permanent Link to App Monetization Strategies in 2026: 6 Models That Work">App Monetization Strategies in 2026: 6 Models That Work</a>
+                        </h3>
+                        <div class="custom-loop-details">
+                            <div class="custom-author-info">
+                                                                <div class="custom-author-avatar">
+                                    <a href="https://userpilot.com/blog/author/_up_marketing/">
+                                    <img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%200%200'%3E%3C/svg%3E" class="custom-avatar" alt="Userpilot Team" data-lazy-src="https://blog-static.userpilot.com/blog/wp-content/uploads/2024/12/userpilot-author.png"><noscript><img src="https://blog-static.userpilot.com/blog/wp-content/uploads/2024/12/userpilot-author.png" class="custom-avatar" alt="Userpilot Team"></noscript>                                        </a>
+                                </div>
+                                <div class="custom-author-name">
+                                    <p class="custom-name"> Userpilot Team</p>
+
+                                                                    </div>
+                            </div>
+                        </div>
+                    </div>
+                                    <div class="custom-column col-xl-4 col-lg-4 col-md-12">
+                                                    <div class="custom-loop-featured">
+                                <a href="https://userpilot.com/blog/how-does-a-free-trial-work/">
+                                    <img loading="eager" fetchpriority="high" width="640" height="336" src="https://blog-static.userpilot.com/blog/wp-content/uploads/2026/06/fi-how-does-a-free-trial-work-4-trial-models-and-how-to-make-th-1024x538.webp" class="attachment-large size-large wp-post-image" alt="How Does a Free Trial Work? 4 Trial Models and How to Make Them Convert" decoding="async" srcset="https://blog-static.userpilot.com/blog/wp-content/uploads/2026/06/fi-how-does-a-free-trial-work-4-trial-models-and-how-to-make-th-1024x538.webp 1024w, https://blog-static.userpilot.com/blog/wp-content/uploads/2026/06/fi-how-does-a-free-trial-work-4-trial-models-and-how-to-make-th-450x236.webp 450w, https://blog-static.userpilot.com/blog/wp-content/uploads/2026/06/fi-how-does-a-free-trial-work-4-trial-models-and-how-to-make-th-768x403.webp 768w, https://blog-static.userpilot.com/blog/wp-content/uploads/2026/06/fi-how-does-a-free-trial-work-4-trial-models-and-how-to-make-th-1536x806.webp 1536w, https://blog-static.userpilot.com/blog/wp-content/uploads/2026/06/fi-how-does-a-free-trial-work-4-trial-models-and-how-to-make-th.webp 1800w" sizes="(max-width: 640px) 100vw, 640px" />                                </a>
+                            </div>
+                                                <div class="custom-loop-post-meta">
+                            <span class="category-name">
+                                                                    <a href="https://userpilot.com/blog/category/conversion-monetization/">Conversion &amp; Monetization</a>
+                                                            </span>
+                            <span class="custom-loop-post-date">November 5, 2026</span>
+                        </div>
+                        <h3 class="custom-post-loop-title">
+                            <a href="https://userpilot.com/blog/how-does-a-free-trial-work/" rel="bookmark" title="Permanent Link to How Does a Free Trial Work? 4 Trial Models and How to Make Them Convert">How Does a Free Trial Work? 4 Trial Models and How to Make Them Convert</a>
+                        </h3>
+                        <div class="custom-loop-details">
+                            <div class="custom-author-info">
+                                                                <div class="custom-author-avatar">
+                                    <a href="https://userpilot.com/blog/author/abraruserpilot-co/">
+                                    <img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%200%200'%3E%3C/svg%3E" class="custom-avatar" alt="Abrar Abutouq" data-lazy-src="https://userpilot.com/blog/wp-content/uploads/2026/03/Abrar-Product-Manager-Userpilot.webp"><noscript><img src="https://userpilot.com/blog/wp-content/uploads/2026/03/Abrar-Product-Manager-Userpilot.webp" class="custom-avatar" alt="Abrar Abutouq"></noscript>                                        </a>
+                                </div>
+                                <div class="custom-author-name">
+                                    <p class="custom-name"> Abrar Abutouq</p>
+
+                                                                            <p class="custom-description">Product Manager</p> <!-- Display job title if available -->
+                                                                    </div>
+                            </div>
+                        </div>
+                    </div>
+                                            </div>
+            </div>
+
+        
+        <script type="rocketlazyloadscript">window.addEventListener('DOMContentLoaded', function() {
+            jQuery(document).ready(function($) {
+                var $headings      = $('.body-intro h2:not(:has(img))');
+                var $tocLinks      = $('.tldr-list');
+                var headingTops    = [];
+                var ticking        = false;
+                var tocClickLock   = false;
+                var tocClickTimer  = null;
+
+                $headings.each(function() {
+                    var headingText = $(this).text().trim();
+                    var headingId   = headingText.toLowerCase().replace(/[^\w\s]/gi, '').replace(/\s+/g, '-');
+
+                    $(this).attr('id', headingId);
+                    $tocLinks.append('<li><a href="#' + headingId + '">' + headingText + '</a></li>');
+                });
+
+                function cacheHeadingPositions() {
+                    headingTops = [];
+
+                    $headings.each(function() {
+                        headingTops.push($(this).offset().top);
+                    });
+                }
+
+                function getHeaderOffset() {
+                    return ($('#masthead').outerHeight() || 100) + 20;
+                }
+
+                function updateActiveToc() {
+                    if (tocClickLock) {
+                        return;
+                    }
+
+                    var scrollPosition = $(window).scrollTop();
+                    var offset         = getHeaderOffset();
+                    var activeSet      = false;
+
+                    for (var i = 0; i < headingTops.length; i++) {
+                        var sectionTop    = headingTops[i] - offset;
+                        var sectionBottom = (i + 1 < headingTops.length) ? headingTops[i + 1] - offset : $(document).height();
+                        var sectionId     = $headings.eq(i).attr('id');
+
+                        if (scrollPosition >= sectionTop && scrollPosition < sectionBottom) {
+                            $tocLinks.find('a').removeClass('is-active');
+                            $tocLinks.find('a[href="#' + sectionId + '"]').addClass('is-active');
+                            activeSet = true;
+                            break;
+                        }
+                    }
+
+                    if (!activeSet) {
+                        $tocLinks.find('a').removeClass('is-active');
+                    }
+                }
+
+                $tocLinks.on('click', 'a', function() {
+                    $tocLinks.find('a').removeClass('is-active');
+                    $(this).addClass('is-active');
+
+                    tocClickLock = true;
+                    clearTimeout(tocClickTimer);
+
+                    tocClickTimer = setTimeout(function() {
+                        tocClickLock = false;
+                    }, 600);
+                });
+
+                $(window).on('scroll', function() {
+                    if (!ticking) {
+                        requestAnimationFrame(function() {
+                            updateActiveToc();
+                            ticking = false;
+                        });
+
+                        ticking = true;
+                    }
+                });
+
+                $(window).on('resize', function() {
+                    cacheHeadingPositions();
+                    updateActiveToc();
+                });
+
+                if (window.location.hash) {
+                    var $target = $(window.location.hash);
+
+                    if ($target.length) {
+                        setTimeout(function() {
+                            $('html, body').animate(
+                                {
+                                    scrollTop: $target.offset().top - getHeaderOffset()
+                                },
+                                200
+                            );
+                        }, 100);
+                    }
+                }
+
+                cacheHeadingPositions();
+                updateActiveToc();
+            });
+        });</script>
+
+        <script type="rocketlazyloadscript">
+            jQuery(document).ready(function($) {
+                $('.sticky-bar').each(function() {
+                    var $this        = $(this);
+                    var stickyTop    = $this.offset().top;
+                    var stickyHeight = $this.outerHeight();
+                    var parent       = $this.parent();
+                    var parentTop    = parent.offset().top;
+                    var parentHeight = parent.outerHeight();
+
+                    $(window).scroll(function() {
+                        var windowTop = $(window).scrollTop();
+
+                        if (stickyTop < windowTop && parentTop + parentHeight > stickyTop + stickyHeight) {
+                            $this.addClass('fixed').removeAttr('style');
+                        } else {
+                            $this.removeClass('fixed');
+                        }
+                    });
+                });
+            });
+
+            document.addEventListener('DOMContentLoaded', function() {
+                document.querySelectorAll('p').forEach(function(p) {
+                    if (p.innerHTML.trim() === '&nbsp;') {
+                        p.style.display = 'none';
+                    }
+                });
+            });
+        </script>
+
+        <script type="rocketlazyloadscript" data-minify="1" data-rocket-src="https://userpilot.com/blog/wp-content/cache/min/1/scripts/v0/strchf.js?ver=1795176836" data-rocket-defer defer></script>
+    </main>
+</div>
+
+
+
+<footer data-wpr-lazyrender="1" id="colophon" class="site-footer dark-section">
+	<div  class="site-info">
+
+		<div class="main-footer-info">
+			<div class="container">
+
+				<!-- Top bar: logo + tagline + CTA -->
+				<div class="footer-top">
+					<div class="footer-brand">
+						<a href="https://userpilot.com/" class="footer-logo-link">
+							<img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20130%2032'%3E%3C/svg%3E" width="130" height="32" alt="Userpilot" data-lazy-src="https://userpilot-website-assets.s3.us-west-2.amazonaws.com/wp-content/uploads/2023/10/30151323/Userpilot-logo-light.svg"><noscript><img src="https://userpilot-website-assets.s3.us-west-2.amazonaws.com/wp-content/uploads/2023/10/30151323/Userpilot-logo-light.svg" width="130" height="32" alt="Userpilot" loading="lazy"></noscript>
+						</a>
+						<p class="footer-tagline">Try Userpilot and Take Your Product Marketing to the Next Level</p>
+					</div>
+					<a href="https://userpilot.com/userpilot-demo/" class="btn">Get Started</a>
+				</div>
+
+				<!-- Main nav grid -->
+				<div class="row footer-nav-row">
+
+					<!-- Column 1: Platform + AI + Data -->
+					<div class="col-xl-2 col-lg-3 col-sm-6 col-12 footer-nav-col">
+
+						<div class="footer-nav-group">
+							<h4 class="footer-nav-heading">Platform</h4>
+							<ul class="footer-nav-list">
+								<li><a href="https://userpilot.com/product/product-analytics/">Product Analytics</a></li>
+								<li><a href="https://userpilot.com/product/user-engagement/">In-App Engagement</a></li>
+								<li><a href="https://userpilot.com/product/user-feedback/">User Feedback</a></li>
+								<li><a href="https://userpilot.com/product/session-replay/">Session Replay</a></li>
+								<li><a href="https://userpilot.com/product/workflows/">Workflows</a></li>
+								<li><a href="https://userpilot.com/product/email/">Email</a></li>
+								<li><a href="https://userpilot.com/product/mobile/">Mobile</a></li>
+								<li>
+									<a href="https://userpilot.com/pricing/" class="footer-nav-pill">
+										Pricing
+										<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 26 26" fill="none"><path d="M11.9774 16.2228L11.9774 7.09366L13.4771 7.09366L13.4777 16.2222L17.5002 12.1997L18.5609 13.2603L12.7273 19.094L6.89363 13.2603L7.95429 12.1997L11.9774 16.2228Z" fill="currentColor"/></svg>
+									</a>
+								</li>
+							</ul>
+						</div>
+
+						<div class="footer-nav-group">
+							<h4 class="footer-nav-heading">AI</h4>
+							<ul class="footer-nav-list">
+								<li><a href="https://userpilot.com/ai/">Userpilot AI</a></li>
+								<li><a href="https://userpilot.com/ai/userpilot-ai-agent/">Lia Agent</a></li>
+								<li><a href="https://userpilot.com/ai/agent-analytics/">Agent Analytics</a></li>
+							</ul>
+						</div>
+
+						<div class="footer-nav-group">
+							<h4 class="footer-nav-heading">Data</h4>
+							<ul class="footer-nav-list">
+								<li><a href="https://userpilot.com/product/data-sync/">Data Sync</a></li>
+								<li><a href="https://userpilot.com/integrations/">Integrations</a></li>
+								<li><a href="https://userpilot.com/ai/mcp-server/">Userpilot MCP</a></li>
+							</ul>
+						</div>
+
+					</div>
+
+					<!-- Column 2: Roles + Company -->
+					<div class="col-xl-2 col-lg-3 col-sm-6 col-12 footer-nav-col">
+
+						<div class="footer-nav-group">
+							<h4 class="footer-nav-heading">Roles</h4>
+							<ul class="footer-nav-list">
+								<li><a href="https://userpilot.com/role/product-growth/">Product Growth</a></li>
+								<li><a href="https://userpilot.com/role/product-marketing/">Product Marketing</a></li>
+								<li><a href="https://userpilot.com/role/product-management/">Product Management</a></li>
+								<li><a href="https://userpilot.com/role/ux-design/">UX Design</a></li>
+								<li><a href="https://userpilot.com/role/engineering/">Engineers</a></li>
+								<li><a href="https://userpilot.com/role/marketing/">Marketing</a></li>
+							</ul>
+						</div>
+
+						<div class="footer-nav-group">
+							<h4 class="footer-nav-heading">Company</h4>
+							<ul class="footer-nav-list">
+								<li><a href="https://userpilot.com/product/enterprise/">Userpilot for Enterprise</a></li>
+								<li><a href="https://userpilot.com/security/">Security</a></li>
+								<li><a href="https://userpilot.com/customers/">Customers</a></li>
+								<li><a href="https://pages.userpilot.com/events/" target="_blank" rel="noopener">Events</a></li>
+								<li class="footer-careers-item">
+									<a href="https://userpilot.bamboohr.com/careers" target="_blank" rel="noopener">Careers</a>
+									<a href="https://userpilot.bamboohr.com/careers" target="_blank" rel="noopener" class="footer-nav-pill">
+										we are hiring
+										<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 26 26" fill="none"><path d="M11.9774 16.2228L11.9774 7.09366L13.4771 7.09366L13.4777 16.2222L17.5002 12.1997L18.5609 13.2603L12.7273 19.094L6.89363 13.2603L7.95429 12.1997L11.9774 16.2228Z" fill="currentColor"/></svg>
+									</a>
+								</li>
+								<li><a href="https://userpilot.com/contact-us/">Contact us</a></li>
+								<li><a href="https://userpilot.com/about/">About us</a></li>
+							</ul>
+						</div>
+
+					</div>
+
+					<!-- Column 3: Resources + Product + Support -->
+					<div class="col-xl-2 col-lg-3 col-sm-6 col-12 footer-nav-col">
+
+						<div class="footer-nav-group">
+							<h4 class="footer-nav-heading">Resources</h4>
+							<ul class="footer-nav-list">
+								<li><a href="https://userpilot.com/blog/">Blog</a></li>
+								<li><a href="https://userpilot.com/blog/category/case-studies/">Case Studies</a></li>
+								<li><a href="https://www.youtube.com/@userpilot" target="_blank" rel="noopener">YouTube Channel</a></li>
+								<li><a href="https://userpilot.com/saas-product-metrics/">Benchmark Report</a></li>
+								<li><a href="https://userpilot.com/html-sitemap/">Sitemap</a></li>
+							</ul>
+						</div>
+
+						<div class="footer-nav-group">
+							<h4 class="footer-nav-heading">Product</h4>
+							<ul class="footer-nav-list">
+								<li><a href="https://userpilot.com/product-news/">Product News</a></li>
+								<li><a href="https://docs.userpilot.com/" target="_blank" rel="noopener">Knowledge Base</a></li>
+								<li><a href="https://userpilot.com/getting-started-videos/">Getting Started Videos</a></li>
+							</ul>
+						</div>
+
+						<div class="footer-nav-group">
+							<h4 class="footer-nav-heading">Support</h4>
+							<ul class="footer-nav-list">
+								<li><a href="https://docs.userpilot.com/" target="_blank" rel="noopener">Help Center</a></li>
+								<li><a href="https://status.userpilot.io/" target="_blank" rel="noopener">System Status</a></li>
+								<li><a href="https://trust.userpilot.com/" target="_blank" rel="noopener">Trust Center</a></li>
+							</ul>
+						</div>
+
+					</div>
+
+					<!-- Column 4: Read More -->
+					<div class="col-xl-3 col-lg-3 col-sm-6 col-12 footer-nav-col">
+
+						<div class="footer-nav-group">
+							<h4 class="footer-nav-heading">Read More</h4>
+							<ul class="footer-nav-list">
+								<li><a href="https://userpilot.com/blog/in-app-surveys/">In-App Surveys</a></li>
+								<li><a href="https://userpilot.com/blog/user-feedback/">User Feedback</a></li>
+								<li><a href="https://userpilot.com/blog/product-analytics/">Product Analytics</a></li>
+								<li><a href="https://userpilot.com/blog/product-strategy/">Product Strategy</a></li>
+								<li><a href="https://userpilot.com/blog/customer-churn/">Customer Churn</a></li>
+								<li><a href="https://userpilot.com/blog/user-retention/">User Retention</a></li>
+								<li><a href="https://userpilot.com/blog/product-marketing/">Product Marketing</a></li>
+								<li><a href="https://userpilot.com/blog/strategic-product-management/">Product Management</a></li>
+								<li><a href="https://userpilot.com/blog/user-onboarding/">User Onboarding</a></li>
+								<li><a href="https://userpilot.com/blog/user-journey-map-examples/">User Journey Map</a></li>
+								<li><a href="https://userpilot.com/blog/knowledge-base/">Knowledge Base</a></li>
+								<li><a href="https://userpilot.com/blog/product-adoption/">Product Adoption</a></li>
+								<li><a href="https://userpilot.com/blog/user-research-questions/">UX Research</a></li>
+								<li><a href="https://userpilot.com/blog/user-engagement/">User Engagement</a></li>
+								<li><a href="https://userpilot.com/blog/saas-products/">SaaS Products</a></li>
+								<li><a href="https://userpilot.com/blog/in-app-messaging/">In-App Messaging</a></li>
+								<li><a href="https://userpilot.com/blog/product-launch-plan/">Product Launch Plan</a></li>
+								<li><a href="https://userpilot.com/blog/what-is-session-replay/">Session Replay</a></li>
+								<li><a href="https://userpilot.com/blog/app-monetization-strategies/">App Monetization Strategies</a></li>
+								<li><a href="https://userpilot.com/blog/userpilot-product-experience/">Product Experience</a></li>
+								<li><a href="https://userpilot.com/blog/ai-in-saas/">AI in SaaS</a></li>
+							</ul>
+						</div>
+
+					</div>
+
+					<!-- Column 5: Userpilot vs Alternative Solutions -->
+					<div class="col-xl-3 col-lg-12 col-12 footer-nav-col">
+
+						<div class="footer-nav-group">
+							<h4 class="footer-nav-heading">Userpilot vs Alternative Solutions</h4>
+							<ul class="footer-nav-list footer-nav-list--vs">
+								<li><a href="https://userpilot.com/solution/userpilot-vs-pendo/">Userpilot vs Pendo</a></li>
+								<li><a href="https://userpilot.com/solution/userpilot-vs-appcues/">Userpilot vs Appcues</a></li>
+								<li><a href="https://userpilot.com/solution/userpilot-vs-chameleon/">Userpilot vs Chameleon</a></li>
+								<li><a href="https://userpilot.com/solution/userpilot-vs-userguiding/">Userpilot vs UserGuiding</a></li>
+								<li><a href="https://userpilot.com/solution/userpilot-vs-userflow/">Userpilot vs Userflow</a></li>
+								<li><a href="https://userpilot.com/solution/userpilot-vs-product-fruits/">Userpilot vs Product Fruits</a></li>
+								<li><a href="https://userpilot.com/solution/userpilot-vs-walkme/">Userpilot vs WalkMe</a></li>
+								<li><a href="https://userpilot.com/solution/userpilot-vs-whatfix/">Userpilot vs Whatfix</a></li>
+								<li><a href="https://userpilot.com/solution/userpilot-vs-amplitude/">Userpilot vs Amplitude</a></li>
+								<li><a href="https://userpilot.com/solution/userpilot-vs-mixpanel/">Userpilot vs Mixpanel</a></li>
+								<li><a href="https://userpilot.com/solution/userpilot-vs-heap/">Userpilot vs Heap</a></li>
+								<li><a href="https://userpilot.com/solution/userpilot-vs-posthog/">Userpilot vs PostHog</a></li>
+								<li><a href="https://userpilot.com/solution/userpilot-vs-fullstory/">Userpilot vs FullStory</a></li>
+								<li><a href="https://userpilot.com/solution/userpilot-vs-hotjar/">Userpilot vs Hotjar</a></li>
+								<li><a href="https://userpilot.com/solution/userpilot-vs-logrocket/">Userpilot vs LogRocket</a></li>
+								<li><a href="https://userpilot.com/solution/userpilot-vs-intercom/">Userpilot vs Intercom</a></li>
+							</ul>
+						</div>
+
+					</div>
+
+				</div><!-- .footer-nav-row -->
+
+			</div>
+		</div><!-- .main-footer-info -->
+
+		<div class="sub-footer">
+			<div class="container">
+				<div class="row align-items-center">
+					<div class="col-md-3 col-12 copy-right">
+						<span>© 2026 Userpilot. All rights reserved</span>
+						<ul class="copy-right-legal">
+							<li><a href="https://userpilot.com/terms-of-use/">Terms of Use</a></li>
+							<li><a href="https://userpilot.com/privacy-policy/">Privacy Policy</a></li>
+						</ul>
+					</div>
+					<div class="col-md-6 col-12">
+						<div class="social-media-footer">
+							<ul>
+								<li><a href="https://www.facebook.com/userpilot" target="_blank" rel="noopener" aria-label="Facebook">
+									<svg xmlns="http://www.w3.org/2000/svg" width="23" height="22" viewBox="0 0 23 22" fill="none">
+									<path d="M20.4444 0H2.55556C1.15 0 0 1.1 0 2.44444V19.5556C0 20.9012 1.15 22 2.55556 22H11.5V13.4444H8.94444V10.4194H11.5V7.91389C11.5 5.269 13.0487 3.41122 16.3121 3.41122L18.6159 3.41367V6.59756H17.0864C15.8163 6.59756 15.3333 7.50933 15.3333 8.35511V10.4207H18.6147L17.8889 13.4444H15.3333V22H20.4444C21.85 22 23 20.9012 23 19.5556V2.44444C23 1.1 21.85 0 20.4444 0Z" fill="#BFC9FF" fill-opacity="0.5"/>
+									</svg>
+								</a></li>
+								<li><a href="https://twitter.com/teamuserpilot" target="_blank" rel="noopener" aria-label="X (Twitter)">
+									<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22" fill="none">
+									<g clip-path="url(#clip0_612_17249)">
+									<path d="M11.7357 10.6244L16.6865 17.7058H14.6547L10.6147 11.9274V11.927L10.0216 11.0787L5.30225 4.32812H7.33406L11.1426 9.77613L11.7357 10.6244Z" fill="#BFC9FF" fill-opacity="0.5"/>
+									<path d="M19.6229 0H2.37715C1.06432 0 0 1.06432 0 2.37715V19.6229C0 20.9357 1.06432 22 2.37715 22H19.6229C20.9357 22 22 20.9357 22 19.6229V2.37715C22 1.06432 20.9357 0 19.6229 0ZM14.0323 18.6564L9.94411 12.7066L4.82566 18.6564H3.50279L9.35672 11.852L3.50279 3.33227H7.96769L11.8389 8.96639L16.6858 3.33227H18.0086L12.4265 9.82111H12.4261L18.4972 18.6564H14.0323Z" fill="#BFC9FF" fill-opacity="0.5"/>
+									</g>
+									<defs><clipPath id="clip0_612_17249"><rect width="22" height="22" fill="white"/></clipPath></defs>
+									</svg>
+								</a></li>
+								<li><a href="https://www.linkedin.com/company/teamuserpilot/" target="_blank" rel="noopener" aria-label="LinkedIn">
+									<svg xmlns="http://www.w3.org/2000/svg" width="23" height="23" viewBox="0 0 23 23" fill="none">
+									<path d="M4.9647 2.48235C4.9647 3.80048 4.08347 4.93491 2.48111 4.93491C0.973081 4.93491 0 3.86502 0 2.54689C0 1.19401 0.943293 0 2.48235 0C4.02141 0 4.93491 1.12947 4.9647 2.48235ZM0 22.3412V6.20588H4.9647V22.3412H0Z" fill="#BFC9FF" fill-opacity="0.5"/>
+									<path d="M7.44734 11.7213C7.44734 9.80371 7.38404 8.20135 7.32074 6.81744H11.7815L12.0025 8.95598H12.0968C12.7248 7.94939 14.2639 6.47363 16.8406 6.47363C19.9832 6.47363 22.3414 8.57742 22.3414 13.104V22.3408H17.3767V13.8251C17.3767 11.8467 16.6233 10.3374 14.8944 10.3374C13.5763 10.3374 12.916 11.4048 12.5697 12.2848C12.4431 12.6001 12.412 13.0395 12.412 13.4801V22.3408H7.44734V11.7213Z" fill="#BFC9FF" fill-opacity="0.5"/>
+									</svg>
+								</a></li>
+								<li><a href="https://www.youtube.com/@userpilot" target="_blank" rel="noopener" aria-label="YouTube">
+									<svg xmlns="http://www.w3.org/2000/svg" width="22" height="16" viewBox="0 0 22 16" fill="none">
+									<path d="M21.5408 2.49936C21.4156 2.01538 21.1701 1.57402 20.8288 1.21945C20.4875 0.864885 20.0625 0.609542 19.5962 0.478981C17.8799 9.71897e-08 11 0 11 0C11 0 4.12009 -9.71897e-08 2.40379 0.476433C1.93733 0.606571 1.51207 0.861772 1.17073 1.21641C0.829388 1.57104 0.58398 2.01263 0.459152 2.49682C-9.36644e-08 4.28025 0 8 0 8C0 8 -9.36644e-08 11.7197 0.459152 13.5006C0.712053 14.4841 1.45848 15.2586 2.40379 15.521C4.12009 16 11 16 11 16C11 16 17.8799 16 19.5962 15.521C20.544 15.2586 21.2879 14.4841 21.5408 13.5006C22 11.7197 22 8 22 8C22 8 22 4.28026 21.5408 2.49936ZM8.81473 11.414V4.58599L14.5112 7.97452L8.81473 11.414Z" fill="#BFC9FF" fill-opacity="0.5"/>
+									</svg>
+								</a></li>
+							</ul>
+						</div>
+					</div>
+					<div class="col-md-3 col-12 terms-privacy">
+						<ul>
+							<li><a href="https://userpilot.com/blog/all-articles/">All Articles</a></li>
+						</ul>
+					</div>
+				</div>
+			</div>
+		</div><!-- .sub-footer -->
+
+	</div><!-- .site-info -->
+</footer><!-- #colophon -->
+</div><!-- #page -->
+
+
+<script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"\/blog\/*"},{"not":{"href_matches":["\/blog\/wp-*.php","\/blog\/wp-admin\/*","\/blog\/wp-content\/uploads\/*","\/blog\/wp-content\/*","\/blog\/wp-content\/plugins\/*","\/blog\/wp-content\/themes\/userpilot-inc\/*","\/blog\/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+<script type="rocketlazyloadscript">window.addEventListener('DOMContentLoaded', function() {
+var $u = jQuery;
+$u(document).on("click", '[href="https://userpilot.com/get-a-demo"]', function(e){
+  
+  e.preventDefault();
+        gtag_report_conversion("https://userpilot.com/get-a-demo");
+
+   ga('send', 'event', 'Demo', 'blog_get_a_demo_link');
+  window.location.href = $u(this).attr("href");
+  
+});
+
+$u(document).on( "click", "a[href*='#leadbot']", function( e ) {
+	e.preventDefault();
+  	drift.api.startInteraction({ interactionId: 94402 });
+});	
+
+
+$u(document).on("click", "a[href='https://userpilot.com/blog/freetrial']", function(e){
+  e.preventDefault();
+  drift.api.startInteraction({ interactionId: 94402 });
+});
+$u(document).on("click", ".sub-btn, .footer-cta .btn", function(){
+  
+  var email = $u(this).parent().find("input").val();
+
+  $u(this).parent().removeClass("error");
+  if(!validateEmail(email))
+  {
+    $u(this).parent().addClass("error");
+  }else{
+    
+    _dcq.push(["identify", {
+      email: email,
+      tags: ["blog subscriber"],
+      success: function(response) {
+        createCookie("email", email, 999);
+        window.location.hash = 'thanks';
+        ga('send', 'pageview', {'page': location.pathname+location.search+location.hash});
+		//$u(".subscripe-container").html("Thanks for the subscription!"); 
+        $u(".subscripe-container, .footer-cta").addClass("subscribed");
+      }
+    }]);
+
+  }
+  	
+  
+});
+
+
+function validateEmail(email) {
+    var re = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+    return re.test(String(email).toLowerCase());
+}
+    function readCookie(name) {
+        var ca = document.cookie.split(';');
+        for (var i = 0; i < ca.length; i++) {
+            var c = ca[i];
+            while (c.charAt(0) == ' ') c = c.substring(1, c.length);
+            if (c.indexOf(name) == 0) return c.substring(name.length, c.length);
+        }
+        return null;
+    }
+
+    function createCookie(name, value, days) {
+        if (days) {
+            var date = new Date();
+            date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
+            var expires = "; expires=" + date.toGMTString();
+        } else var expires = "";
+        document.cookie = name + "=" + value + expires + "; path=/";
+    }
+});</script>
+
+
+
+<!-- USED TO BE IN BODY -->
+
+
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TNX7TTJ"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+
+
+
+
+<!-- USED TO BE IN HEADER -->
+
+
+
+
+	<!-- End Google Analytics -->
+
+
+
+
+
+
+
+<script type="rocketlazyloadscript" data-minify="1" data-rocket-src="https://userpilot.com/blog/wp-content/cache/min/1/init.v1.js?ver=1795176833" data-rocket-defer defer></script><script id="leadin-script-loader-js-js-extra">
+var leadin_wordpress = {"userRole":"visitor","pageType":"post","leadinPluginVersion":"11.3.21"};
+</script>
+<script type="rocketlazyloadscript" data-minify="1" data-rocket-src="https://userpilot.com/blog/wp-content/cache/min/1/4160154.js?ver=1795176833" id="leadin-script-loader-js-js" data-rocket-defer defer></script>
+<script type="rocketlazyloadscript" id="rocket-browser-checker-js-after">
+"use strict";var _createClass=function(){function defineProperties(target,props){for(var i=0;i<props.length;i++){var descriptor=props[i];descriptor.enumerable=descriptor.enumerable||!1,descriptor.configurable=!0,"value"in descriptor&&(descriptor.writable=!0),Object.defineProperty(target,descriptor.key,descriptor)}}return function(Constructor,protoProps,staticProps){return protoProps&&defineProperties(Constructor.prototype,protoProps),staticProps&&defineProperties(Constructor,staticProps),Constructor}}();function _classCallCheck(instance,Constructor){if(!(instance instanceof Constructor))throw new TypeError("Cannot call a class as a function")}var RocketBrowserCompatibilityChecker=function(){function RocketBrowserCompatibilityChecker(options){_classCallCheck(this,RocketBrowserCompatibilityChecker),this.passiveSupported=!1,this._checkPassiveOption(this),this.options=!!this.passiveSupported&&options}return _createClass(RocketBrowserCompatibilityChecker,[{key:"_checkPassiveOption",value:function(self){try{var options={get passive(){return!(self.passiveSupported=!0)}};window.addEventListener("test",null,options),window.removeEventListener("test",null,options)}catch(err){self.passiveSupported=!1}}},{key:"initRequestIdleCallback",value:function(){!1 in window&&(window.requestIdleCallback=function(cb){var start=Date.now();return setTimeout(function(){cb({didTimeout:!1,timeRemaining:function(){return Math.max(0,50-(Date.now()-start))}})},1)}),!1 in window&&(window.cancelIdleCallback=function(id){return clearTimeout(id)})}},{key:"isDataSaverModeOn",value:function(){return"connection"in navigator&&!0===navigator.connection.saveData}},{key:"supportsLinkPrefetch",value:function(){var elem=document.createElement("link");return elem.relList&&elem.relList.supports&&elem.relList.supports("prefetch")&&window.IntersectionObserver&&"isIntersecting"in IntersectionObserverEntry.prototype}},{key:"isSlowConnection",value:function(){return"connection"in navigator&&"effectiveType"in navigator.connection&&("2g"===navigator.connection.effectiveType||"slow-2g"===navigator.connection.effectiveType)}}]),RocketBrowserCompatibilityChecker}();
+</script>
+<script id="rocket-preload-links-js-extra">
+var RocketPreloadLinksConfig = {"excludeUris":"\/blog(\/product-tours-tools-software\/|\/(?:.+\/)?feed(?:\/(?:.+\/?)?)?$|\/(?:.+\/)?embed\/|\/(index.php\/)?(.*)wp-json(\/.*|$))|\/refer\/|\/go\/|\/recommend\/|\/recommends\/","usesTrailingSlash":"1","imageExt":"jpg|jpeg|gif|png|tiff|bmp|webp|avif|pdf|doc|docx|xls|xlsx|php","fileExt":"jpg|jpeg|gif|png|tiff|bmp|webp|avif|pdf|doc|docx|xls|xlsx|php|html|htm","siteUrl":"https:\/\/userpilot.com\/blog","onHoverDelay":"100","rateThrottle":"3"};
+</script>
+<script type="rocketlazyloadscript" id="rocket-preload-links-js-after">
+(function() {
+"use strict";var r="function"==typeof Symbol&&"symbol"==typeof Symbol.iterator?function(e){return typeof e}:function(e){return e&&"function"==typeof Symbol&&e.constructor===Symbol&&e!==Symbol.prototype?"symbol":typeof e},e=function(){function i(e,t){for(var n=0;n<t.length;n++){var i=t[n];i.enumerable=i.enumerable||!1,i.configurable=!0,"value"in i&&(i.writable=!0),Object.defineProperty(e,i.key,i)}}return function(e,t,n){return t&&i(e.prototype,t),n&&i(e,n),e}}();function i(e,t){if(!(e instanceof t))throw new TypeError("Cannot call a class as a function")}var t=function(){function n(e,t){i(this,n),this.browser=e,this.config=t,this.options=this.browser.options,this.prefetched=new Set,this.eventTime=null,this.threshold=1111,this.numOnHover=0}return e(n,[{key:"init",value:function(){!this.browser.supportsLinkPrefetch()||this.browser.isDataSaverModeOn()||this.browser.isSlowConnection()||(this.regex={excludeUris:RegExp(this.config.excludeUris,"i"),images:RegExp(".("+this.config.imageExt+")$","i"),fileExt:RegExp(".("+this.config.fileExt+")$","i")},this._initListeners(this))}},{key:"_initListeners",value:function(e){-1<this.config.onHoverDelay&&document.addEventListener("mouseover",e.listener.bind(e),e.listenerOptions),document.addEventListener("mousedown",e.listener.bind(e),e.listenerOptions),document.addEventListener("touchstart",e.listener.bind(e),e.listenerOptions)}},{key:"listener",value:function(e){var t=e.target.closest("a"),n=this._prepareUrl(t);if(null!==n)switch(e.type){case"mousedown":case"touchstart":this._addPrefetchLink(n);break;case"mouseover":this._earlyPrefetch(t,n,"mouseout")}}},{key:"_earlyPrefetch",value:function(t,e,n){var i=this,r=setTimeout(function(){if(r=null,0===i.numOnHover)setTimeout(function(){return i.numOnHover=0},1e3);else if(i.numOnHover>i.config.rateThrottle)return;i.numOnHover++,i._addPrefetchLink(e)},this.config.onHoverDelay);t.addEventListener(n,function e(){t.removeEventListener(n,e,{passive:!0}),null!==r&&(clearTimeout(r),r=null)},{passive:!0})}},{key:"_addPrefetchLink",value:function(i){return this.prefetched.add(i.href),new Promise(function(e,t){var n=document.createElement("link");n.rel="prefetch",n.href=i.href,n.onload=e,n.onerror=t,document.head.appendChild(n)}).catch(function(){})}},{key:"_prepareUrl",value:function(e){if(null===e||"object"!==(void 0===e?"undefined":r(e))||!1 in e||-1===["http:","https:"].indexOf(e.protocol))return null;var t=e.href.substring(0,this.config.siteUrl.length),n=this._getPathname(e.href,t),i={original:e.href,protocol:e.protocol,origin:t,pathname:n,href:t+n};return this._isLinkOk(i)?i:null}},{key:"_getPathname",value:function(e,t){var n=t?e.substring(this.config.siteUrl.length):e;return n.startsWith("/")||(n="/"+n),this._shouldAddTrailingSlash(n)?n+"/":n}},{key:"_shouldAddTrailingSlash",value:function(e){return this.config.usesTrailingSlash&&!e.endsWith("/")&&!this.regex.fileExt.test(e)}},{key:"_isLinkOk",value:function(e){return null!==e&&"object"===(void 0===e?"undefined":r(e))&&(!this.prefetched.has(e.href)&&e.origin===this.config.siteUrl&&-1===e.href.indexOf("?")&&-1===e.href.indexOf("#")&&!this.regex.excludeUris.test(e.href)&&!this.regex.images.test(e.href))}}],[{key:"run",value:function(){"undefined"!=typeof RocketPreloadLinksConfig&&new n(new RocketBrowserCompatibilityChecker({capture:!0,passive:!0}),RocketPreloadLinksConfig).init()}}]),n}();t.run();
+}());
+</script>
+<script id="rocket_lazyload_css-js-extra">
+var rocket_lazyload_css_data = {"threshold":"300"};
+</script>
+<script id="rocket_lazyload_css-js-after">
+!function o(n,c,a){function u(t,e){if(!c[t]){if(!n[t]){var r="function"==typeof require&&require;if(!e&&r)return r(t,!0);if(s)return s(t,!0);throw(e=new Error("Cannot find module '"+t+"'")).code="MODULE_NOT_FOUND",e}r=c[t]={exports:{}},n[t][0].call(r.exports,function(e){return u(n[t][1][e]||e)},r,r.exports,o,n,c,a)}return c[t].exports}for(var s="function"==typeof require&&require,e=0;e<a.length;e++)u(a[e]);return u}({1:[function(e,t,r){"use strict";{const c="undefined"==typeof rocket_pairs?[]:rocket_pairs,a=(("undefined"==typeof rocket_excluded_pairs?[]:rocket_excluded_pairs).map(t=>{var e=t.selector;document.querySelectorAll(e).forEach(e=>{e.setAttribute("data-rocket-lazy-bg-"+t.hash,"excluded")})}),document.querySelector("#wpr-lazyload-bg-container"));var o=rocket_lazyload_css_data.threshold||300;const u=new IntersectionObserver(e=>{e.forEach(t=>{t.isIntersecting&&c.filter(e=>t.target.matches(e.selector)).map(t=>{var e;t&&((e=document.createElement("style")).textContent=t.style,a.insertAdjacentElement("afterend",e),t.elements.forEach(e=>{u.unobserve(e),e.setAttribute("data-rocket-lazy-bg-"+t.hash,"loaded")}))})})},{rootMargin:o+"px"});function n(){0<(0<arguments.length&&void 0!==arguments[0]?arguments[0]:[]).length&&c.forEach(t=>{try{document.querySelectorAll(t.selector).forEach(e=>{"loaded"!==e.getAttribute("data-rocket-lazy-bg-"+t.hash)&&"excluded"!==e.getAttribute("data-rocket-lazy-bg-"+t.hash)&&(u.observe(e),(t.elements||=[]).push(e))})}catch(e){console.error(e)}})}n(),function(){const r=window.MutationObserver;return function(e,t){if(e&&1===e.nodeType)return(t=new r(t)).observe(e,{attributes:!0,childList:!0,subtree:!0}),t}}()(document.querySelector("body"),n)}},{}]},{},[1]);
+</script>
+<script type="rocketlazyloadscript" data-minify="1" data-rocket-src="https://userpilot.com/blog/wp-content/cache/min/1/blog/wp-content/themes/userpilot-inc/js/navigation.js?ver=1795176834" id="userpilot-inc-navigation-js" data-rocket-defer defer></script>
+<script type="rocketlazyloadscript" data-rocket-src="https://userpilot.com/blog/wp-content/themes/userpilot-inc/js/main.js?ver=0fe75b236df1a14ea7efa6a8f3c5d58b" id="userpilot-main-js-js"></script>
+<script type="rocketlazyloadscript" data-rocket-src="https://userpilot.com/blog/wp-includes/js/comment-reply.min.js?ver=0fe75b236df1a14ea7efa6a8f3c5d58b" id="comment-reply-js" async data-wp-strategy="async"></script>
+<script>window.lazyLoadOptions=[{elements_selector:"img[data-lazy-src],.rocket-lazyload",data_src:"lazy-src",data_srcset:"lazy-srcset",data_sizes:"lazy-sizes",class_loading:"lazyloading",class_loaded:"lazyloaded",threshold:300,callback_loaded:function(element){if(element.tagName==="IFRAME"&&element.dataset.rocketLazyload=="fitvidscompatible"){if(element.classList.contains("lazyloaded")){if(typeof window.jQuery!="undefined"){if(jQuery.fn.fitVids){jQuery(element).parent().fitVids()}}}}}},{elements_selector:".rocket-lazyload",data_src:"lazy-src",data_srcset:"lazy-srcset",data_sizes:"lazy-sizes",class_loading:"lazyloading",class_loaded:"lazyloaded",threshold:300,}];window.addEventListener('LazyLoad::Initialized',function(e){var lazyLoadInstance=e.detail.instance;if(window.MutationObserver){var observer=new MutationObserver(function(mutations){var image_count=0;var iframe_count=0;var rocketlazy_count=0;mutations.forEach(function(mutation){for(var i=0;i<mutation.addedNodes.length;i++){if(typeof mutation.addedNodes[i].getElementsByTagName!=='function'){continue}
+if(typeof mutation.addedNodes[i].getElementsByClassName!=='function'){continue}
+images=mutation.addedNodes[i].getElementsByTagName('img');is_image=mutation.addedNodes[i].tagName=="IMG";iframes=mutation.addedNodes[i].getElementsByTagName('iframe');is_iframe=mutation.addedNodes[i].tagName=="IFRAME";rocket_lazy=mutation.addedNodes[i].getElementsByClassName('rocket-lazyload');image_count+=images.length;iframe_count+=iframes.length;rocketlazy_count+=rocket_lazy.length;if(is_image){image_count+=1}
+if(is_iframe){iframe_count+=1}}});if(image_count>0||iframe_count>0||rocketlazy_count>0){lazyLoadInstance.update()}});var b=document.getElementsByTagName("body")[0];var config={childList:!0,subtree:!0};observer.observe(b,config)}},!1)</script><script data-no-minify="1" async src="https://userpilot.com/blog/wp-content/plugins/wp-rocket/assets/js/lazyload/17.8.3/lazyload.min.js"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"6917197e6c9c4293ab48aa0e1ed09481","spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
+
+<!-- This website is like a Rocket, isn't it? Performance optimized by WP Rocket. Learn more: https://wp-rocket.me - Debug: cached@1796623365 -->

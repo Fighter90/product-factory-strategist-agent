@@ -1,0 +1,80 @@
+{
+  "unit_econ": {
+    "arpu": 40,
+    "vc_share": 0.2,
+    "cac": 300,
+    "churn_month": 0.03,
+    "note": "ARPA $40/month and churn 3%/month — illustrative baseline [C041]; variable cost share 20% and CAC $300 — EXAMPLE, replace with finance data [C046]",
+    "_notes": {
+      "arpu": "[C041]",
+      "churn_month": "[C041]",
+      "vc_share": "[C046] EXAMPLE",
+      "cac": "[C046] EXAMPLE"
+    },
+    "_hints": {
+      "arpu": "ARPU с C-тегом из «Экономики» 04, напр.: «ARPU 350 ₽/мес [C001]»",
+      "vc_share": "доля переменных затрат, % — «переменные затраты 25% [C001]»; коридор → середина",
+      "cac": "CAC с валютой — «CAC 700 ₽ [C001]»; LTV/CAC и окупаемость CAC не подходят"
+    }
+  },
+  "growth": {
+    "mau_start": 1000,
+    "mau_growth_month": 0.0,
+    "conv_order": 0.08,
+    "orders_per_active": 1,
+    "aov": 40,
+    "take_rate": 1.0,
+    "margin": 0.8,
+    "_hints": {
+      "mau_start": "MAU на старте — «MAU на старте 50 000 [C001]»",
+      "mau_growth_month": "рост MAU, %/мес — «рост MAU 8%/мес [C001]»; коридор → середина",
+      "conv_order": "конверсия активного в заказ, %/мес — «конверсия 4%/мес [C001]»; базлайны из «С чем сравниваем» 06 не план (пропускаются); коридор → середина",
+      "orders_per_active": "заказов на активного, шт/мес — «заказов на активного 1,5 [C001]»",
+      "aov": "средний чек с валютой — «средний чек 1 200 ₽ [C001]»",
+      "take_rate": "take rate платформы, % — «take rate 12% [C001]»; коридор → середина",
+      "margin": "валовая маржа, % — «валовая маржа 70% [C001]»; коридор → середина"
+    },
+    "note": "Mapped to trials: 1,000 trial starts/month, blended 8% conversion, $40 per paid account [C041]; margin 80% = 1 − variable cost share [C046]. EXAMPLE mapping of the generic growth model."
+  },
+  "cohort": {
+    "sizes": [
+      80,
+      85,
+      91,
+      96,
+      102,
+      102
+    ],
+    "retention": [
+      1.0,
+      0.97,
+      0.941,
+      0.913,
+      0.885,
+      0.859,
+      0.833,
+      0.808,
+      0.784,
+      0.76,
+      0.737,
+      0.715
+    ],
+    "_hints": {
+      "sizes": "размеры когорт по месяцам входа — перенесите из воронки 06 вручную, напр.: [150, 200, 260]",
+      "retention": "кривая удержания M0–M11 — цели M1/M3/M6 из 06 заполняют свои слоты, остальное допишите"
+    },
+    "note": "Monthly paid-account cohorts ramping from 80 to the forecast 102 per 1,000 trials [C042]; retention from 3% monthly churn [C041]"
+  },
+  "market": {
+    "pam": null,
+    "tam_share": null,
+    "sam_share": null,
+    "som_share": null,
+    "_hints": {
+      "pam": "рынок-родитель (PAM) — «рынок — 1,2–2,4 млрд ₽/год [S001]»; коридор → середина",
+      "tam_share": "доля TAM от PAM, % — «TAM 60% [C001]»; коридор → середина",
+      "sam_share": "доля SAM от TAM, % — «SAM 40% [C001]»; коридор → середина",
+      "som_share": "доля SOM от SAM, % — «SOM 5% [C001]»; коридор → середина"
+    }
+  }
+}

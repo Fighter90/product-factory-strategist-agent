@@ -1,0 +1,16 @@
+{
+  "at": "2026-12-07T12:25:13+01:00",
+  "claims": 54,
+  "sources": 16,
+  "claims_sha": "30a4d3ccfeaa4f50d6216b1f5b0d2e016ebf38c137b1fa04ca06b72e2be51ff4",
+  "sources_sha": "e18bd3ac25a79643273e59ef75d4e311f50cf59829557bb162fec9dbcf7b2035",
+  "calcs_sha": "0bce45158000b4fa4c45f650385686f76ac73ed58c8caaa5f252616e0f670228",
+  "att_shas": {
+    "cohort_retention.xlsx": "e37c9f5f779216fc3a3136880f5a2417e1ca621531aabfb71a6650cdafc6c221",
+    "growth_model.xlsx": "544332ab74d288e26384bd6de985624500f4f6a2e0178be8981596069ac1c2ae",
+    "market_sizing.xlsx": "7a2e70e16ec04cc8bee11fa766777ef1635e08c3557e6f9f40258101c9cca8f7",
+    "unit_economics.xlsx": "0fce6fb65bad8686267478d142f8795cadb7db9ca909b82c66a07bce6880c9d9"
+  },
+  "calcs_mtime": 1796625199.4525638,
+  "attachments_mtime": 1796642713.0706847
+}

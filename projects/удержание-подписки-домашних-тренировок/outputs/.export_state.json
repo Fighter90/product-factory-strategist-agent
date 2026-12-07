@@ -1,0 +1,14 @@
+{
+  "at": "2026-12-07T12:32:33+01:00",
+  "claims": 68,
+  "sources": 13,
+  "claims_sha": "cd7145f4b15c3a65137c7f6dd2710d51b8d9ce31cd8b85ec68efec8634cb988f",
+  "sources_sha": "23fc75eb523d8bd5e66d1184d3c7cc2f3db9fe0a4d217428bed207d1523f3db2",
+  "calcs_sha": "356edfe24c8b4bca2e915b9fdf384fb3f5e59a357d5657bee526f5214c1f6d98",
+  "att_shas": {
+    "cohort_retention.xlsx": "e83150dd3bbab9c57cac03d7550bdebe71a9585e99f16578a0af2b51bd3aa4ca",
+    "unit_economics.xlsx": "042cb5d01254d29596727c62fd397e7acc8dbfed1c34ba41d8639e3a0ee3096f"
+  },
+  "calcs_mtime": 1796625738.2779388,
+  "attachments_mtime": 1796643153.5065846
+}

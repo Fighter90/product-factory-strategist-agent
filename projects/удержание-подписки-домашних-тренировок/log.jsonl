@@ -1,0 +1,236 @@
+{"ts": "2026-12-07T07:25:11+01:00", "kind": "action", "msg": "Создан проект «Удержание подписки домашних тренировок»", "step": "intake"}
+{"ts": "2026-12-07T07:25:11+01:00", "kind": "route", "msg": "Сценарий: messaging (low); доп.: monetization"}
+{"ts": "2026-12-07T07:25:15+01:00", "kind": "route", "msg": "Сценарий исправлен вручную: messaging → retention"}
+{"ts": "2026-12-07T07:25:15+01:00", "kind": "route", "msg": "Сценарий: retention (override); доп.: messaging, monetization"}
+{"ts": "2026-12-07T07:25:24+01:00", "kind": "autopilot", "msg": "Пауза (PFS_AUTOPILOT): 1) Какое решение примет комитет: выбор направления продуктовых изменений и сообщения пользователям для удержания (рекомендую) / изменение монетизации / сохранить курс. 2) Критерий успеха: доля продлений после 1-го месяца (M1→M2) без падения выручки на пользователя (рекомендую) / выручка / LTV. 3) Данные и ограничения: внутренних выгрузок нет — работаем по открытым источникам и бенчмаркам, решение за 1 месяц, без изменения цены как единственного рычага (рекомендую) / есть выгрузки когорт.", "step": "intake"}
+{"ts": "2026-12-07T07:25:25+01:00", "kind": "human", "msg": "Бриф заполнен по ответу руководителя: поле «Решение, которое будет принято по результату»"}
+{"ts": "2026-12-07T07:25:25+01:00", "kind": "autopilot", "msg": "Ответ принят автоматически (QA autopilot): Направление продукта + коммуникации; успех = продление M1→M2 без падения ARPU; открытые данные, срок 1 месяц (QA autopilot)", "step": "intake"}
+{"ts": "2026-12-07T07:25:36+01:00", "kind": "tool", "msg": "Write: outputs/00_brief.md", "tool": "Write"}
+{"ts": "2026-12-07T07:25:47+01:00", "kind": "claim", "msg": "C001 [допущение] Внутренние когортные выгрузки сервиса не переданы; анализ строится на открытых источниках "}
+{"ts": "2026-12-07T07:25:48+01:00", "kind": "claim", "msg": "C002 [допущение] Цена подписки за последние 6 месяцев не менялась существенно; падение продлений не объясня"}
+{"ts": "2026-12-07T07:25:48+01:00", "kind": "claim", "msg": "C003 [допущение] Модель монетизации — пробный период и затем месячная (и/или годовая) подписка через магази"}
+{"ts": "2026-12-07T07:25:48+01:00", "kind": "autopilot", "msg": "Пауза (PFS_AUTOPILOT): Бриф готов (00_brief.md). Подтверждаете?", "step": "intake"}
+{"ts": "2026-12-07T07:25:48+01:00", "kind": "autopilot", "msg": "Ответ принят автоматически (QA autopilot): Подтверждаю (QA autopilot)", "step": "intake"}
+{"ts": "2026-12-07T07:25:48+01:00", "kind": "step", "msg": "intake → done", "step": "intake"}
+{"ts": "2026-12-07T07:25:56+01:00", "kind": "questions-skip", "msg": "Вопросный блок research: ответы следуют из брифа — только открытые источники, ИИ-респонденты допустимы для гипотез, вопросы плана — в 01"}
+{"ts": "2026-12-07T07:25:56+01:00", "kind": "step", "msg": "sources → in_progress", "step": "sources"}
+{"ts": "2026-12-07T07:26:05+01:00", "kind": "tool", "msg": "WebSearch: RevenueCat State of Subscription Apps 2025 health fitness retention monthly renewal rate", "tool": "WebSearch"}
+{"ts": "2026-12-07T07:26:06+01:00", "kind": "tool", "msg": "WebSearch: fitness app subscription churn reasons study first month cancellation home workout", "tool": "WebSearch"}
+{"ts": "2026-12-07T07:26:07+01:00", "kind": "tool", "msg": "WebSearch: involuntary churn subscription apps failed payments share billing retry recovery percentage", "tool": "WebSearch"}
+{"ts": "2026-12-07T07:26:15+01:00", "kind": "tool", "msg": "WebSearch: habit formation exercise time to automaticity study Lally 2010 OR Buabang 2024 gym habit days", "tool": "WebSearch"}
+{"ts": "2026-12-07T07:26:17+01:00", "kind": "tool", "msg": "WebSearch: fitness app engagement attrition systematic review mHealth physical activity app retention first weeks", "tool": "WebSearch"}
+{"ts": "2026-12-07T07:26:18+01:00", "kind": "tool", "msg": "WebSearch: fitness app downloads January seasonality new year resolution churn February subscription", "tool": "WebSearch"}
+{"ts": "2026-12-07T07:26:26+01:00", "kind": "source", "msg": "S001 добавлен: Churn in subscription apps: top 5 cancelation reasons (and what to do about them", "tool": "pfs source add", "url": "https://www.revenuecat.com/blog/growth/subscription-app-churn-reasons-how-to-fix"}
+{"ts": "2026-12-07T07:26:27+01:00", "kind": "source", "msg": "S002 добавлен: Curse of the first renewal: how to cure churn for each subscription duration | R", "tool": "pfs source add", "url": "https://www.revenuecat.com/blog/growth/first-renewal-churn"}
+{"ts": "2026-12-07T07:26:28+01:00", "kind": "source", "msg": "S003 добавлен: 'Not Enough Usage' vs. Price: How to Diagnose Subscription Churn | RevenueCat", "tool": "pfs source add", "url": "https://www.revenuecat.com/blog/growth/not-enough-usage-churn"}
+{"ts": "2026-12-07T07:26:29+01:00", "kind": "source", "msg": "S004 добавлен: State of Subscription Apps 2025 | RevenueCat", "tool": "pfs source add", "url": "https://www.revenuecat.com/state-of-subscription-apps-2025/"}
+{"ts": "2026-12-07T07:26:30+01:00", "kind": "source", "msg": "S005 добавлен: Google Play's billion-dollar billing leak: How to recover the subscribers you're", "tool": "pfs source add", "url": "https://www.revenuecat.com/blog/growth/google-play-billing-error-churn-how-to-fix"}
+{"ts": "2026-12-07T07:26:32+01:00", "kind": "source", "msg": "S006 добавлен: Failed Payment Recovery: What the Data Shows", "tool": "pfs source add", "url": "https://recurly.com/blog/failed-payment-recovery-data-based-strategy/"}
+{"ts": "2026-12-07T07:26:34+01:00", "kind": "source", "msg": "S007 добавлен: How to tackle New Year’s subscription churn | RevenueCat", "tool": "pfs source add", "url": "https://www.revenuecat.com/blog/growth/how-to-tackle-new-year-subscription-churn"}
+{"ts": "2026-12-07T07:26:57+01:00", "kind": "source", "msg": "S008 добавлен: How to form a habit | BPSThe British Psychological SocietyThe British Psychologi", "tool": "pfs source add", "url": "https://bps.org.uk/research-digest/how-form-habit"}
+{"ts": "2026-12-07T07:26:58+01:00", "kind": "source", "msg": "S009 добавлен: Challenges in Participant Engagement and Retention Using Mobile Health Apps: Lit", "tool": "pfs source add", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9092233/"}
+{"ts": "2026-12-07T07:26:59+01:00", "kind": "source", "msg": "S010 добавлен: How Long Does It Really Take to Form a Habit? | Scientific American", "tool": "pfs source add", "url": "https://www.scientificamerican.com/article/how-long-does-it-really-take-to-form-a-habit/"}
+{"ts": "2026-12-07T07:27:18+01:00", "kind": "tool", "msg": "WebSearch: free YouTube workouts competition paid fitness apps 2025 survey consumers home workout alternatives", "tool": "WebSearch"}
+{"ts": "2026-12-07T07:27:18+01:00", "kind": "tool", "msg": "WebSearch: subscription pause option reduces churn data apps Google Play pause feature percent users resume", "tool": "WebSearch"}
+{"ts": "2026-12-07T07:27:24+01:00", "kind": "source", "msg": "S011 добавлен: Pause Subscription: A Powerful Retention Tactic", "tool": "pfs source add", "url": "https://recurly.com/blog/why-pausing-a-subscription-can-be-a-powerful-retention-tactic"}
+{"ts": "2026-12-07T07:27:25+01:00", "kind": "source", "msg": "S012 добавлен: Three completely free fitness services that are actually worth using | TechRadar", "tool": "pfs source add", "url": "https://www.techradar.com/features/3-free-fitness-apps-and-software-actually-worth-your-time", "injection_flags": 1}
+{"ts": "2026-12-07T07:27:27+01:00", "kind": "source", "msg": "S013 добавлен: State of Subscription Apps 2026 | RevenueCat", "tool": "pfs source add", "url": "https://www.revenuecat.com/state-of-subscription-apps-2026/"}
+{"ts": "2026-12-07T07:27:52+01:00", "kind": "claim", "msg": "C004 [факт] По данным RevenueCat (State of Subscription Apps 2025), главная причина отмены подписок в ", "sources": ["S001"]}
+{"ts": "2026-12-07T07:27:52+01:00", "kind": "claim", "msg": "C005 [факт] Переход к лучшему приложению-альтернативе — 9,54% отмен, технические проблемы — 7,12% (Rev", "sources": ["S001"]}
+{"ts": "2026-12-07T07:27:52+01:00", "kind": "claim", "msg": "C006 [факт] На первом продлении месячные подписки теряют 39–58% подписчиков (RevenueCat, State of Subs", "sources": ["S002"]}
+{"ts": "2026-12-07T07:27:52+01:00", "kind": "claim", "msg": "C007 [факт] Окно активации для месячной подписки — первые две недели; после него шанс продления резко ", "sources": ["S002"]}
+{"ts": "2026-12-07T07:27:52+01:00", "kind": "claim", "msg": "C008 [факт] Причина отмены на первом продлении обычно в том, что пользователь не получил ценность в ок", "sources": ["S002"]}
+{"ts": "2026-12-07T07:27:52+01:00", "kind": "claim", "msg": "C009 [факт] «Недостаточное использование» — следствие сломанной петли привычки; скидки на него не дейс", "sources": ["S003"]}
+{"ts": "2026-12-07T07:27:52+01:00", "kind": "claim", "msg": "C010 [факт] В отчёте 2026 года чувствительность к цене выросла, но «недостаточное использование» остаё", "sources": ["S003"]}
+{"ts": "2026-12-07T07:27:52+01:00", "kind": "claim", "msg": "C011 [факт] Почти 30% годовых подписок отменяются в первый месяц (RevenueCat, 2025)", "sources": ["S004"]}
+{"ts": "2026-12-07T07:27:53+01:00", "kind": "claim", "msg": "C012 [факт] Дешёвые годовые планы удерживают до 36% подписчиков через год, дорогие месячные — 6,7% (Re", "sources": ["S004"]}
+{"ts": "2026-12-07T07:27:53+01:00", "kind": "claim", "msg": "C013 [факт] Приложения с сильным привычным сценарием использования, в т.ч. Health & Fitness, лучше кон", "sources": ["S004"]}
+{"ts": "2026-12-07T07:27:53+01:00", "kind": "claim", "msg": "C014 [факт] 32,3% всех отмен подписок в Google Play — недобровольные, из-за ошибок оплаты (RevenueCat,", "sources": ["S005"]}
+{"ts": "2026-12-07T07:27:53+01:00", "kind": "claim", "msg": "C015 [факт] Большинство неуспешных платежей — «мягкие» отказы (нехватка средств, истёкшая карта), кото", "sources": ["S005"]}
+{"ts": "2026-12-07T07:27:53+01:00", "kind": "claim", "msg": "C016 [факт] Оптимизированные стратегии повторных списаний подняли долю восстановленных платежей пример", "sources": ["S006"]}
+{"ts": "2026-12-07T07:27:53+01:00", "kind": "claim", "msg": "C017 [факт] 90% восстановленных платежей приходится на первые 10 дней после неуспешного списания (Recu", "sources": ["S006"]}
+{"ts": "2026-12-07T07:27:54+01:00", "kind": "claim", "msg": "C018 [факт] Средний срок выхода нового поведения на плато автоматизма — 66 дней, разброс 18–254 дня (L", "sources": ["S008"]}
+{"ts": "2026-12-07T07:27:54+01:00", "kind": "claim", "msg": "C019 [факт] Упражнения становились привычкой примерно в 1,5 раза дольше, чем новые пищевые привычки (L", "sources": ["S008"]}
+{"ts": "2026-12-07T07:27:54+01:00", "kind": "claim", "msg": "C020 [факт] Новым посетителям спортзала требовалось не менее 4 тренировок в неделю в течение 6 недель,", "sources": ["S010"]}
+{"ts": "2026-12-07T07:27:54+01:00", "kind": "claim", "msg": "C021 [факт] Около 71% пользователей приложений перестают пользоваться ими в течение 90 дней (обзор лит", "sources": ["S009"]}
+{"ts": "2026-12-07T07:27:54+01:00", "kind": "claim", "msg": "C022 [факт] В категории здоровья и фитнеса возвраты платежей резко растут в январе: часть пользователе", "sources": ["S007"]}
+{"ts": "2026-12-07T07:27:54+01:00", "kind": "claim", "msg": "C023 [факт] Паузы подписок выросли на 66% год к году в 2024 году (Recurly, State of Subscriptions)", "sources": ["S011"]}
+{"ts": "2026-12-07T07:27:55+01:00", "kind": "claim", "msg": "C024 [факт] Сильные бесплатные альтернативы (FitOn, YouTube) доступны и рекомендуются обзорщиками вмес", "sources": ["S012"]}
+{"ts": "2026-12-07T07:27:55+01:00", "kind": "claim", "msg": "C025 [факт] Первое продление — место, где расходятся ожидания и полученная ценность; рычаг — ускорить ", "sources": ["S013"]}
+{"ts": "2026-12-07T07:28:11+01:00", "kind": "claim", "msg": "C026 [вывод] Первое продление месячной подписки (день 30) наступает раньше, чем у большинства людей фор"}
+{"ts": "2026-12-07T07:28:12+01:00", "kind": "claim", "msg": "C027 [вывод] Главный рычаг продлений M1→M2 — активация и привычка в первые 2 недели, а не скидка: ведущ"}
+{"ts": "2026-12-07T07:28:12+01:00", "kind": "claim", "msg": "C028 [вывод] Часть падения продлений может быть недобровольной (ошибки оплаты) и возвращается настройко"}
+{"ts": "2026-12-07T07:28:12+01:00", "kind": "claim", "msg": "C029 [гипотеза] Падение продлений за полгода вызвано сменой состава новых подписчиков (более холодные кана"}
+{"ts": "2026-12-07T07:28:12+01:00", "kind": "claim", "msg": "C030 [гипотеза] Выросла конкуренция бесплатных альтернатив (бесплатные приложения, YouTube, ИИ-тренеры) — "}
+{"ts": "2026-12-07T07:28:12+01:00", "kind": "claim", "msg": "C031 [гипотеза] Пользователи, выполнившие не менее 3 тренировок в первые 7 дней и попавшие в регулярный гр"}
+{"ts": "2026-12-07T07:28:12+01:00", "kind": "claim", "msg": "C032 [гипотеза] Предложение паузы подписки и перехода на годовой тариф в сценарии отмены снизит добровольн"}
+{"ts": "2026-12-07T07:28:13+01:00", "kind": "claim", "msg": "C033 [гипотеза] Доля недобровольных отмен (ошибки оплаты) выросла за полгода, например из-за роста доли An"}
+{"ts": "2026-12-07T07:28:30+01:00", "kind": "tool", "msg": "Write: outputs/01_research_plan.md", "tool": "Write"}
+{"ts": "2026-12-07T07:28:33+01:00", "kind": "step", "msg": "sources → done", "step": "sources"}
+{"ts": "2026-12-07T07:28:33+01:00", "kind": "step", "msg": "research → done", "step": "research"}
+{"ts": "2026-12-07T07:28:45+01:00", "kind": "claim", "msg": "C034 [гипотеза] Падение продлений за полгода вызвано сменой состава новых подписчиков (более холодные кана"}
+{"ts": "2026-12-07T07:28:45+01:00", "kind": "claim", "msg": "C029 замещено C034: добавлены основания"}
+{"ts": "2026-12-07T07:28:45+01:00", "kind": "claim", "msg": "C035 [гипотеза] Выросла конкуренция бесплатных альтернатив (бесплатные приложения, YouTube, ИИ-тренеры) — "}
+{"ts": "2026-12-07T07:28:45+01:00", "kind": "claim", "msg": "C030 замещено C035: добавлены основания"}
+{"ts": "2026-12-07T07:28:45+01:00", "kind": "claim", "msg": "C036 [гипотеза] Пользователи, выполнившие не менее 3 тренировок в первые 7 дней и попавшие в регулярный гр"}
+{"ts": "2026-12-07T07:28:45+01:00", "kind": "claim", "msg": "C031 замещено C036: добавлены основания"}
+{"ts": "2026-12-07T07:28:45+01:00", "kind": "claim", "msg": "C037 [гипотеза] Предложение паузы подписки и перехода на годовой тариф в сценарии отмены снизит добровольн"}
+{"ts": "2026-12-07T07:28:45+01:00", "kind": "claim", "msg": "C032 замещено C037: добавлены основания"}
+{"ts": "2026-12-07T07:28:45+01:00", "kind": "claim", "msg": "C038 [гипотеза] Доля недобровольных отмен (ошибки оплаты) выросла за полгода, например из-за роста доли An"}
+{"ts": "2026-12-07T07:28:45+01:00", "kind": "claim", "msg": "C033 замещено C038: добавлены основания"}
+{"ts": "2026-12-07T07:28:51+01:00", "kind": "claim", "msg": "retag: [C029] → [C034] — файлов 1, вхождений 1 (01_research_plan.md)"}
+{"ts": "2026-12-07T07:28:51+01:00", "kind": "claim", "msg": "retag: [C030] → [C035] — файлов 1, вхождений 1 (01_research_plan.md)"}
+{"ts": "2026-12-07T07:28:52+01:00", "kind": "claim", "msg": "retag: [C032] → [C037] — файлов 1, вхождений 1 (01_research_plan.md)"}
+{"ts": "2026-12-07T07:28:59+01:00", "kind": "questions-skip", "msg": "Discovery-блок: сегмент — по данным (рекомендованный), JTBD — функциональная работа, альтернативы — бесплатные; внутренних данных нет, ИИ-респонденты не запускались ради экономии — сегменты оформлены как гипотезы"}
+{"ts": "2026-12-07T07:28:59+01:00", "kind": "claim", "msg": "C039 [гипотеза] Отток на первом продлении неоднороден: новички без опыта регулярных тренировок (импульсная"}
+{"ts": "2026-12-07T07:29:00+01:00", "kind": "claim", "msg": "C040 [вывод] Работа (JTBD), ради которой нанимают приложение домашних тренировок: «регулярно тренироват"}
+{"ts": "2026-12-07T07:29:31+01:00", "kind": "tool", "msg": "Write: outputs/02_situation.md", "tool": "Write"}
+{"ts": "2026-12-07T07:29:43+01:00", "kind": "step", "msg": "discovery → done", "step": "discovery"}
+{"ts": "2026-12-07T07:29:43+01:00", "kind": "step", "msg": "situation → done", "step": "situation"}
+{"ts": "2026-12-07T07:29:57+01:00", "kind": "claim", "msg": "C041 [прогноз] Если ничего не менять, доля продлений M1→M2 продолжит снижаться ещё 1–2 квартала; январска"}
+{"ts": "2026-12-07T07:29:58+01:00", "kind": "claim", "msg": "C042 [прогноз] Программа первых 6 недель (цель, график 3–4 тренировки в неделю, напоминания, видимый прог"}
+{"ts": "2026-12-07T07:29:58+01:00", "kind": "claim", "msg": "C043 [прогноз] Настройка платёжной механики (льготный период, повторные списания, напоминание обновить ка"}
+{"ts": "2026-12-07T07:29:58+01:00", "kind": "claim", "msg": "C044 [прогноз] Перевод новых пользователей на квартальный или годовой план по умолчанию и пауза вместо от"}
+{"ts": "2026-12-07T07:29:58+01:00", "kind": "claim", "msg": "C045 [прогноз] Сужение привлечения на «возвращающихся» и регулярных практиков и честное обещание в реклам"}
+{"ts": "2026-12-07T07:29:58+01:00", "kind": "claim", "msg": "C046 [прогноз] Переход на бесплатную модель с рекламой обнулит подписочную выручку и упрётся в конкуренци"}
+{"ts": "2026-12-07T07:30:31+01:00", "kind": "tool", "msg": "Write: outputs/03_options.md", "tool": "Write"}
+{"ts": "2026-12-07T07:32:03+01:00", "kind": "claim", "msg": "C047 [факт] В подписках через магазины повторные списания выполняет сам магазин: в Google Play разрабо", "sources": ["S005"]}
+{"ts": "2026-12-07T07:32:04+01:00", "kind": "claim", "msg": "C048 [факт] В App Store доля недобровольных отмен примерно вдвое ниже, чем в Google Play: Apple лучше ", "sources": ["S005"]}
+{"ts": "2026-12-07T07:32:04+01:00", "kind": "claim", "msg": "C049 [прогноз] Настройка платёжной механики в рамках возможностей магазинов (льготный период и account ho"}
+{"ts": "2026-12-07T07:32:04+01:00", "kind": "claim", "msg": "C043 замещено C049: red team: данные Recurly — веб-биллинг, магазины ограничивают механику"}
+{"ts": "2026-12-07T07:32:04+01:00", "kind": "claim", "msg": "C050 [прогноз] Программа первых 6 недель может повысить продления M1→M2; размер эффекта без внутренней ба"}
+{"ts": "2026-12-07T07:32:04+01:00", "kind": "claim", "msg": "C042 замещено C050: red team: диапазон 3–8 п.п. без количественной опоры"}
+{"ts": "2026-12-07T07:32:04+01:00", "kind": "claim", "msg": "C051 [прогноз] Если ничего не менять, при верной гипотезе смены состава аудитории доля продлений M1→M2 не"}
+{"ts": "2026-12-07T07:32:04+01:00", "kind": "claim", "msg": "C041 замещено C051: red team: прогноз опирается на гипотезу"}
+{"ts": "2026-12-07T07:32:04+01:00", "kind": "claim", "msg": "C052 [вывод] Постоянные факторы (разрыв срока привычки и первого списания, неиспользование, рыночная но"}
+{"ts": "2026-12-07T07:32:04+01:00", "kind": "claim", "msg": "C053 [гипотеза] Сдвиг первого списания под срок привычки (вводный первый период 6 недель через вводные пре"}
+{"ts": "2026-12-07T07:32:05+01:00", "kind": "claim", "msg": "C054 [вывод] Диагностика по внутренним данным (когорты по каналам и платформам, доля ошибок оплаты, акт"}
+{"ts": "2026-12-07T07:32:54+01:00", "kind": "tool", "msg": "Write: outputs/03_options.md", "tool": "Write"}
+{"ts": "2026-12-07T07:33:06+01:00", "kind": "step", "msg": "options → done", "step": "options"}
+{"ts": "2026-12-07T07:33:07+01:00", "kind": "autopilot", "msg": "Пауза (PFS_AUTOPILOT): Какой вариант берём в стратегию? Рекомендация: B сейчас → C на комитете (при подтверждении падения активации)", "step": "choice"}
+{"ts": "2026-12-07T07:33:07+01:00", "kind": "autopilot", "msg": "Ответ принят автоматически (QA autopilot): B → C (поэтапно) (QA autopilot)", "step": "choice"}
+{"ts": "2026-12-07T07:33:07+01:00", "kind": "step", "msg": "choice → done", "step": "choice"}
+{"ts": "2026-12-07T07:33:21+01:00", "kind": "claim", "msg": "C055 [допущение] Условная цена месячной подписки для расчётов — 699 ₽ в месяц; комиссия магазина — 15% (про"}
+{"ts": "2026-12-07T07:33:21+01:00", "kind": "claim", "msg": "C056 [допущение] Условная база для расчётов: продление M1→M2 — 50% (середина рыночного диапазона потерь 39–"}
+{"ts": "2026-12-07T07:33:22+01:00", "kind": "claim", "msg": "C057 [допущение] Условная стоимость продуктовой команды варианта C — 6 человек × 400 тыс. ₽ в месяц полной "}
+{"ts": "2026-12-07T07:33:22+01:00", "kind": "claim", "msg": "C058 [вывод] Расчёт по условным допущениям: чистая выручка с подписчика 594 ₽ в месяц (699 × 0,85); LTV"}
+{"ts": "2026-12-07T07:33:22+01:00", "kind": "claim", "msg": "C059 [вывод] Окупаемость варианта C по условным допущениям: за 2 квартала (6 когорт × 10 000 = 60 000 н"}
+{"ts": "2026-12-07T07:34:14+01:00", "kind": "tool", "msg": "Write: outputs/04_product_strategy.md", "tool": "Write"}
+{"ts": "2026-12-07T07:34:22+01:00", "kind": "tool", "msg": "ручная правка outputs (Bash): cat > /tmp/tagfix.py <<'EOF'\nimport sys,re\np=sys.argv[1]; pairs=sys.argv[2:]\nL=open(p).read().split('\\n')\nfor pr in pairs:\n    n,t=pr.split(':'); n=in", "tool": "Bash"}
+{"ts": "2026-12-07T07:34:44+01:00", "kind": "tool", "msg": "Write: outputs/05_comms_strategy.md", "tool": "Write"}
+{"ts": "2026-12-07T07:34:52+01:00", "kind": "claim", "msg": "C060 [факт] Один пропущенный день почти не влиял на дальнейший рост автоматизма привычки; вред накапли", "sources": ["S008"]}
+{"ts": "2026-12-07T07:34:54+01:00", "kind": "step", "msg": "strategy → done", "step": "strategy"}
+{"ts": "2026-12-07T07:34:54+01:00", "kind": "action", "msg": "Роудмап: outputs/roadmap-удержание-подписки-домашних-тренировок.xlsx (проектов: 4, фич: 15; источник: 04_product_strategy.md)", "tool": "pfs roadmap"}
+{"ts": "2026-12-07T07:35:00+01:00", "kind": "claim", "msg": "C061 [вывод] Размер выборки A/B для минимального эффекта 3 п.п. при базе продления 50% (α = 0,05, мощно"}
+{"ts": "2026-12-07T07:35:31+01:00", "kind": "tool", "msg": "Write: outputs/06_validation_plan.md", "tool": "Write"}
+{"ts": "2026-12-07T07:35:37+01:00", "kind": "step", "msg": "validation → done", "step": "validation"}
+{"ts": "2026-12-07T07:39:07+01:00", "kind": "claim", "msg": "C062 [факт] Заявленные причины отмены ненадёжны: в исследовании SaaS (723 участника) названная причина", "sources": ["S003"]}
+{"ts": "2026-12-07T07:39:08+01:00", "kind": "claim", "msg": "C063 [факт] Распределение причин отмен по данным опроса отмен Google Play (RevenueCat, SOSA 2025): нед", "sources": ["S001"]}
+{"ts": "2026-12-07T07:39:08+01:00", "kind": "claim", "msg": "C004 замещено C063: аудит: уточнён охват — опрос Google Play"}
+{"ts": "2026-12-07T07:39:08+01:00", "kind": "claim", "msg": "C064 [допущение] Условная база для расчётов: продление M1→M2 — 50% (около середины рыночного диапазона поте"}
+{"ts": "2026-12-07T07:39:08+01:00", "kind": "claim", "msg": "C056 замещено C064: аудит: середина диапазона — 48,5%, формулировка уточнена"}
+{"ts": "2026-12-07T07:39:08+01:00", "kind": "claim", "msg": "C065 [вывод] Безубыточность варианта C по выручке (условно, без маржи и CAC): за 2 квартала (60 000 нов"}
+{"ts": "2026-12-07T07:39:08+01:00", "kind": "claim", "msg": "C059 замещено C065: аудит: явная пометка «по выручке», чувствительность"}
+{"ts": "2026-12-07T07:39:14+01:00", "kind": "claim", "msg": "retag: [C004] → [C063] — файлов 6, вхождений 21 (01_research_plan.md, 02_situation.md, 03_options.md, 04_product_strategy.md, 05_comms_strategy.md, 06_validation_plan.md)"}
+{"ts": "2026-12-07T07:39:14+01:00", "kind": "claim", "msg": "retag: [C056] → [C064] — файлов 2, вхождений 4 (04_product_strategy.md, 06_validation_plan.md)"}
+{"ts": "2026-12-07T07:39:14+01:00", "kind": "claim", "msg": "retag: [C059] → [C065] — файлов 3, вхождений 12 (04_product_strategy.md, 05_comms_strategy.md, 06_validation_plan.md)"}
+{"ts": "2026-12-07T07:39:14+01:00", "kind": "claim", "msg": "C027: основания перенаправлены C004→C063"}
+{"ts": "2026-12-07T07:39:14+01:00", "kind": "claim", "msg": "C040: основания перенаправлены C004→C063"}
+{"ts": "2026-12-07T07:39:14+01:00", "kind": "claim", "msg": "C052: основания перенаправлены C004→C063"}
+{"ts": "2026-12-07T07:39:14+01:00", "kind": "claim", "msg": "C058: основания перенаправлены C056→C064"}
+{"ts": "2026-12-07T07:39:14+01:00", "kind": "claim", "msg": "C061: основания перенаправлены C056→C064, C059→C065"}
+{"ts": "2026-12-07T07:39:54+01:00", "kind": "claim", "msg": "C066 [допущение] Ограничение брифа, принятое руководителем: отмена подписки не прячется и не усложняется, к"}
+{"ts": "2026-12-07T07:40:02+01:00", "kind": "route", "msg": "Эскалация judge: claude-haiku-5-5 → claude-sonnet-5-5 (evidence-auditor: 16/22 — ровно порог)", "step": "judge"}
+{"ts": "2026-12-07T07:41:21+01:00", "kind": "claim", "msg": "C067 [допущение] Экспертная оценка вклада инициатив в результат: 50% — программа «Первые 6 недель», 25% — п"}
+{"ts": "2026-12-07T07:41:21+01:00", "kind": "claim", "msg": "C068 [прогноз] Сужение привлечения на «возвращающихся» и регулярных практиков и честное обещание в реклам"}
+{"ts": "2026-12-07T07:41:21+01:00", "kind": "claim", "msg": "C045 замещено C068: аудит: убрана формулировка «6 недель до привычки»"}
+{"ts": "2026-12-07T07:41:31+01:00", "kind": "claim", "msg": "retag: [C045] → [C068] — файлов 1, вхождений 2 (03_options.md)"}
+{"ts": "2026-12-07T07:42:04+01:00", "kind": "action", "msg": "Вердикт review зафиксирован: снимок реестра в outputs/.review_state.json", "tool": "pfs review lock"}
+{"ts": "2026-12-07T07:42:07+01:00", "kind": "action", "msg": "Каркас calcs.json: 2/17 чисел найдено в 02/04/06/07", "tool": "pfs calc scaffold"}
+{"ts": "2026-12-07T07:42:07+01:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/unit_economics.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-07T07:42:07+01:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/growth_model.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-07T07:42:07+01:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/cohort_retention.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-07T07:42:07+01:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/market_sizing.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-07T07:42:08+01:00", "kind": "action", "msg": "Собран outputs/SIX_PAGER.md (6 Pager Gate 1) и пакет данных six_pager_pack", "tool": "pfs export --six-pager"}
+{"ts": "2026-12-07T07:42:08+01:00", "kind": "action", "msg": "Роудмап: outputs/roadmap-удержание-подписки-домашних-тренировок.xlsx (проектов: 4, фич: 15; источник: 04_product_strategy.md)", "tool": "pfs roadmap"}
+{"ts": "2026-12-07T07:42:18+01:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/unit_economics.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-07T07:42:18+01:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/growth_model.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-07T07:42:18+01:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/cohort_retention.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-07T07:42:18+01:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/market_sizing.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-07T07:44:51+01:00", "kind": "tool", "msg": "Edit: outputs/04_product_strategy.md", "tool": "Edit"}
+{"ts": "2026-12-07T07:46:25+01:00", "kind": "tool", "msg": "Write: outputs/SIX_PAGER.md", "tool": "Write"}
+{"ts": "2026-12-07T12:17:18+01:00", "kind": "tool", "msg": "Edit: outputs/SIX_PAGER.md", "tool": "Edit"}
+{"ts": "2026-12-07T12:17:19+01:00", "kind": "tool", "msg": "Edit: outputs/SIX_PAGER.md", "tool": "Edit"}
+{"ts": "2026-12-07T12:17:20+01:00", "kind": "tool", "msg": "Edit: outputs/SIX_PAGER.md", "tool": "Edit"}
+{"ts": "2026-12-07T12:17:21+01:00", "kind": "tool", "msg": "Edit: outputs/SIX_PAGER.md", "tool": "Edit"}
+{"ts": "2026-12-07T12:17:21+01:00", "kind": "tool", "msg": "Edit: outputs/SIX_PAGER.md", "tool": "Edit"}
+{"ts": "2026-12-07T12:17:22+01:00", "kind": "tool", "msg": "Edit: outputs/SIX_PAGER.md", "tool": "Edit"}
+{"ts": "2026-12-07T12:17:24+01:00", "kind": "tool", "msg": "Edit: outputs/SIX_PAGER.md", "tool": "Edit"}
+{"ts": "2026-12-07T12:17:24+01:00", "kind": "tool", "msg": "Edit: outputs/SIX_PAGER.md", "tool": "Edit"}
+{"ts": "2026-12-07T12:17:25+01:00", "kind": "tool", "msg": "Edit: outputs/SIX_PAGER.md", "tool": "Edit"}
+{"ts": "2026-12-07T12:17:26+01:00", "kind": "tool", "msg": "Edit: outputs/SIX_PAGER.md", "tool": "Edit"}
+{"ts": "2026-12-07T12:17:27+01:00", "kind": "tool", "msg": "Edit: outputs/SIX_PAGER.md", "tool": "Edit"}
+{"ts": "2026-12-07T12:17:28+01:00", "kind": "tool", "msg": "Edit: outputs/SIX_PAGER.md", "tool": "Edit"}
+{"ts": "2026-12-07T12:17:28+01:00", "kind": "tool", "msg": "Edit: outputs/SIX_PAGER.md", "tool": "Edit"}
+{"ts": "2026-12-07T12:17:30+01:00", "kind": "tool", "msg": "Edit: outputs/SIX_PAGER.md", "tool": "Edit"}
+{"ts": "2026-12-07T12:17:31+01:00", "kind": "tool", "msg": "Edit: outputs/SIX_PAGER.md", "tool": "Edit"}
+{"ts": "2026-12-07T12:17:32+01:00", "kind": "tool", "msg": "Edit: outputs/SIX_PAGER.md", "tool": "Edit"}
+{"ts": "2026-12-07T12:17:33+01:00", "kind": "tool", "msg": "Edit: outputs/SIX_PAGER.md", "tool": "Edit"}
+{"ts": "2026-12-07T12:17:33+01:00", "kind": "tool", "msg": "Edit: outputs/SIX_PAGER.md", "tool": "Edit"}
+{"ts": "2026-12-07T12:17:34+01:00", "kind": "tool", "msg": "Edit: outputs/SIX_PAGER.md", "tool": "Edit"}
+{"ts": "2026-12-07T12:17:35+01:00", "kind": "tool", "msg": "Edit: outputs/SIX_PAGER.md", "tool": "Edit"}
+{"ts": "2026-12-07T12:17:37+01:00", "kind": "tool", "msg": "Edit: outputs/SIX_PAGER.md", "tool": "Edit"}
+{"ts": "2026-12-07T12:17:38+01:00", "kind": "tool", "msg": "Edit: outputs/SIX_PAGER.md", "tool": "Edit"}
+{"ts": "2026-12-07T12:17:38+01:00", "kind": "tool", "msg": "Edit: outputs/SIX_PAGER.md", "tool": "Edit"}
+{"ts": "2026-12-07T12:17:39+01:00", "kind": "tool", "msg": "Edit: outputs/SIX_PAGER.md", "tool": "Edit"}
+{"ts": "2026-12-07T12:17:40+01:00", "kind": "tool", "msg": "Edit: outputs/SIX_PAGER.md", "tool": "Edit"}
+{"ts": "2026-12-07T12:17:40+01:00", "kind": "tool", "msg": "Edit: outputs/SIX_PAGER.md", "tool": "Edit"}
+{"ts": "2026-12-07T12:17:42+01:00", "kind": "tool", "msg": "Edit: outputs/SIX_PAGER.md", "tool": "Edit"}
+{"ts": "2026-12-07T12:17:45+01:00", "kind": "tool", "msg": "Edit: outputs/SIX_PAGER.md", "tool": "Edit"}
+{"ts": "2026-12-07T12:17:46+01:00", "kind": "tool", "msg": "Edit: outputs/SIX_PAGER.md", "tool": "Edit"}
+{"ts": "2026-12-07T12:17:46+01:00", "kind": "tool", "msg": "Edit: outputs/SIX_PAGER.md", "tool": "Edit"}
+{"ts": "2026-12-07T12:17:47+01:00", "kind": "tool", "msg": "Edit: outputs/SIX_PAGER.md", "tool": "Edit"}
+{"ts": "2026-12-07T12:17:48+01:00", "kind": "tool", "msg": "Edit: outputs/SIX_PAGER.md", "tool": "Edit"}
+{"ts": "2026-12-07T12:17:48+01:00", "kind": "tool", "msg": "Edit: outputs/SIX_PAGER.md", "tool": "Edit"}
+{"ts": "2026-12-07T12:17:49+01:00", "kind": "tool", "msg": "Edit: outputs/SIX_PAGER.md", "tool": "Edit"}
+{"ts": "2026-12-07T12:17:50+01:00", "kind": "tool", "msg": "Edit: outputs/SIX_PAGER.md", "tool": "Edit"}
+{"ts": "2026-12-07T12:17:50+01:00", "kind": "tool", "msg": "Edit: outputs/SIX_PAGER.md", "tool": "Edit"}
+{"ts": "2026-12-07T12:17:59+01:00", "kind": "tool", "msg": "Edit: outputs/SIX_PAGER.md", "tool": "Edit"}
+{"ts": "2026-12-07T12:17:59+01:00", "kind": "tool", "msg": "Edit: outputs/SIX_PAGER.md", "tool": "Edit"}
+{"ts": "2026-12-07T12:18:15+01:00", "kind": "action", "msg": "Повторный review lock: после фиксации six-pager-writer уточнил формулировку LTV в 04 (пояснение, без изменения чисел и реестра) — проверено основным агентом"}
+{"ts": "2026-12-07T12:18:15+01:00", "kind": "action", "msg": "Вердикт review зафиксирован: снимок реестра в outputs/.review_state.json", "tool": "pfs review lock"}
+{"ts": "2026-12-07T12:18:16+01:00", "kind": "action", "msg": "Собран outputs/REPORT.md", "tool": "pfs export"}
+{"ts": "2026-12-07T12:18:16+01:00", "kind": "action", "msg": "Роудмап: outputs/roadmap-удержание-подписки-домашних-тренировок.xlsx (проектов: 4, фич: 15; источник: 04_product_strategy.md)", "tool": "pfs roadmap"}
+{"ts": "2026-12-07T12:18:16+01:00", "kind": "step", "msg": "review → done", "step": "review"}
+{"ts": "2026-12-07T12:18:23+01:00", "kind": "decision", "msg": "D001 принято: Поэтапная стратегия возврата продлений после первого месяца (отв. Руководитель продукта)", "step": "decision"}
+{"ts": "2026-12-07T12:18:26+01:00", "kind": "autopilot", "msg": "Пауза (PFS_AUTOPILOT): Утверждаете решение D001 (B сейчас → C на комитете при подтверждении падения активации)?", "step": "decision"}
+{"ts": "2026-12-07T12:18:26+01:00", "kind": "autopilot", "msg": "Ответ принят автоматически (QA autopilot): Утверждаю (QA autopilot)", "step": "decision"}
+{"ts": "2026-12-07T12:18:26+01:00", "kind": "step", "msg": "decision → done", "step": "decision"}
+{"ts": "2026-12-07T12:18:27+01:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/unit_economics.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-07T12:18:27+01:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/growth_model.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-07T12:18:27+01:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/cohort_retention.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-07T12:18:27+01:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/market_sizing.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-07T12:18:27+01:00", "kind": "action", "msg": "Собран outputs/REPORT.md", "tool": "pfs export"}
+{"ts": "2026-12-07T12:18:27+01:00", "kind": "action", "msg": "Собран outputs/SIX_PAGER_EN.md (6 Pager Gate 1) и пакет данных six_pager_pack", "tool": "pfs export --six-pager"}
+{"ts": "2026-12-07T12:18:36+01:00", "kind": "action", "msg": "Собран outputs/presentations/deck.html", "tool": "pfs export --deck"}
+{"ts": "2026-12-07T12:18:36+01:00", "kind": "action", "msg": "Собран финальный пакет: unit_economics.xlsx, growth_model.xlsx, cohort_retention.xlsx, market_sizing.xlsx, REPORT.md, SIX_PAGER.md, REPORT.docx, SIX_PAGER.docx, SIX_PAGER_EN.md, SIX_PAGER_EN.docx, SIX_PAGER.pdf, deck.html", "tool": "pfs finish"}
+{"ts": "2026-12-07T12:28:04+01:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/unit_economics.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-07T12:28:04+01:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/cohort_retention.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-07T12:28:04+01:00", "kind": "action", "msg": "Собран outputs/REPORT.md", "tool": "pfs export"}
+{"ts": "2026-12-07T12:28:04+01:00", "kind": "action", "msg": "Собран outputs/SIX_PAGER_EN.md (6 Pager Gate 1) и пакет данных six_pager_pack", "tool": "pfs export --six-pager"}
+{"ts": "2026-12-07T12:28:06+01:00", "kind": "action", "msg": "Собран outputs/presentations/deck.html", "tool": "pfs export --deck"}
+{"ts": "2026-12-07T12:28:06+01:00", "kind": "action", "msg": "Собран финальный пакет: unit_economics.xlsx, cohort_retention.xlsx, REPORT.md, SIX_PAGER.md, REPORT.docx, SIX_PAGER.docx, SIX_PAGER_EN.md, SIX_PAGER_EN.docx, SIX_PAGER.pdf, deck.html", "tool": "pfs finish"}
+{"ts": "2026-12-07T12:29:08+01:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/unit_economics.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-07T12:29:08+01:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/cohort_retention.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-07T12:29:08+01:00", "kind": "action", "msg": "Собран outputs/REPORT.md", "tool": "pfs export"}
+{"ts": "2026-12-07T12:29:08+01:00", "kind": "action", "msg": "Собран outputs/SIX_PAGER_EN.md (6 Pager Gate 1) и пакет данных six_pager_pack", "tool": "pfs export --six-pager"}
+{"ts": "2026-12-07T12:29:11+01:00", "kind": "action", "msg": "Собран outputs/presentations/deck.html", "tool": "pfs export --deck"}
+{"ts": "2026-12-07T12:29:11+01:00", "kind": "action", "msg": "Собран финальный пакет: unit_economics.xlsx, cohort_retention.xlsx, REPORT.md, SIX_PAGER.md, REPORT.docx, SIX_PAGER.docx, SIX_PAGER_EN.md, SIX_PAGER_EN.docx, SIX_PAGER.pdf, deck.html", "tool": "pfs finish"}
+{"ts": "2026-12-07T12:31:39+01:00", "kind": "tool", "msg": "Write: outputs/SIX_PAGER_EN.md", "tool": "Write"}
+{"ts": "2026-12-07T12:31:46+01:00", "kind": "tool", "msg": "ручная правка outputs (Bash): cd . && sed -i '' 's/PAM — potential available market/PAM — potential addressable market/' \"projects/удержание-п", "tool": "Bash"}
+{"ts": "2026-12-07T12:32:07+01:00", "kind": "tool", "msg": "ручная правка outputs (Bash): sed -n 1,4p SIX_PAGER_EN.md && sed -i '' 's#quality score 76/100#quality score 78/100#' SIX_PAGER_EN.md && cp SIX_PAGER_EN.md /tmp/en_before.md && cd ", "tool": "Bash"}
+{"ts": "2026-12-07T12:32:33+01:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/unit_economics.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-07T12:32:33+01:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/cohort_retention.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-07T12:32:33+01:00", "kind": "action", "msg": "Собран outputs/REPORT.md", "tool": "pfs export"}
+{"ts": "2026-12-07T12:32:37+01:00", "kind": "action", "msg": "Собран outputs/presentations/deck.html", "tool": "pfs export --deck"}
+{"ts": "2026-12-07T12:32:37+01:00", "kind": "action", "msg": "Собран финальный пакет: unit_economics.xlsx, cohort_retention.xlsx, REPORT.md, SIX_PAGER.md, REPORT.docx, SIX_PAGER.docx, SIX_PAGER_EN.md, SIX_PAGER_EN.docx, SIX_PAGER.pdf, SIX_PAGER_EN.pdf, deck.html", "tool": "pfs finish"}

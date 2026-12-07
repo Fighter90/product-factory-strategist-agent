@@ -1,0 +1,73 @@
+{
+  "stage": "monitoring",
+  "steps": {
+    "intake": {
+      "status": "done",
+      "ts": "2026-12-07T07:25:42+01:00"
+    },
+    "sources": {
+      "status": "done",
+      "ts": "2026-12-07T07:27:38+01:00"
+    },
+    "research": {
+      "status": "done",
+      "ts": "2026-12-07T07:28:06+01:00"
+    },
+    "discovery": {
+      "status": "done",
+      "ts": "2026-12-07T07:28:54+01:00"
+    },
+    "situation": {
+      "status": "done",
+      "ts": "2026-12-07T07:28:54+01:00"
+    },
+    "options": {
+      "status": "done",
+      "ts": "2026-12-07T07:30:52+01:00"
+    },
+    "choice": {
+      "status": "done",
+      "ts": "2026-12-07T07:30:53+01:00"
+    },
+    "strategy": {
+      "status": "done",
+      "ts": "2026-12-07T07:32:09+01:00"
+    },
+    "validation": {
+      "status": "done",
+      "ts": "2026-12-07T07:33:01+01:00"
+    },
+    "review": {
+      "status": "done",
+      "ts": "2026-12-07T07:38:01+01:00"
+    },
+    "decision": {
+      "status": "done",
+      "ts": "2026-12-07T07:38:16+01:00"
+    },
+    "monitoring": {
+      "status": "pending"
+    }
+  },
+  "next_action": "pfs finish — final pack",
+  "open_questions": [],
+  "awaiting_human": null,
+  "updated": "2026-12-07T07:38:16+01:00",
+  "answers": [
+    {
+      "question": "Confirm the brief: (1) decision-maker = product committee choosing one direction for 1–2 quarters; (2) recipient = committee, six-pager + Excel + deck; (3) no internal data shared — open sources now, internal metrics as gaps/first validation step. If no answer, I assume all three as written.",
+      "answer": "Confirm brief as drafted (recommended) — QA autopilot",
+      "ts": "2026-12-07T07:25:37+01:00"
+    },
+    {
+      "question": "Which option goes into the strategy?",
+      "answer": "B: Agency billing-cycle trial + positioning with a 2-week diagnostic gate deciding B vs E (recommended) — QA autopilot",
+      "ts": "2026-12-07T07:30:53+01:00"
+    },
+    {
+      "question": "Approve decision D001: fund Option B (agency billing-cycle trial + agency positioning) behind a 2-week diagnostic gate that can switch to Option E; north-star = paid agency accounts per 1,000 trials; review 2027-07-01?",
+      "answer": "Approve as recorded (recommended) — QA autopilot",
+      "ts": "2026-12-07T07:38:13+01:00"
+    }
+  ]
+}

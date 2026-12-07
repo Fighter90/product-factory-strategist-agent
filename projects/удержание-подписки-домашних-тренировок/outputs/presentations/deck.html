@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Удержание подписки домашних тренировок: 6 Pager — Gate 1</title>
+<style>
+  :root { --bg: #070b13; --fg: #e8eef8; --a1: #4fd1c5; --a2: #8b7bff; --dim: #9aa7bd; }
+  * { box-sizing: border-box; }
+  html { scroll-snap-type: y mandatory; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+         font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  section.slide { width: 100vw; height: auto; aspect-ratio: 16/9; min-height: 100vh;
+                  max-height: 100vh; scroll-snap-align: start; scroll-snap-stop: always;
+                  display: flex; flex-direction: column; justify-content: center; gap: .6em;
+                  padding: clamp(24px, 6vw, 80px); overflow: hidden;
+                  border-bottom: 1px solid rgba(139, 123, 255, .18); }
+  h1, h2 { margin: 0; line-height: 1.15; font-weight: 700;
+           background: linear-gradient(90deg, var(--a1), var(--a2));
+           -webkit-background-clip: text; background-clip: text; color: transparent; }
+  h1 { font-size: clamp(28px, 5vw, 56px); }
+  h2 { font-size: clamp(22px, 3.6vw, 40px); }
+  ul { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: .45em;
+       font-size: clamp(15px, 2vw, 24px); }
+  li::marker { color: var(--a1); }
+  p { margin: 0; font-size: clamp(15px, 2vw, 24px); color: var(--fg); }
+  .query { color: var(--dim); font-size: clamp(16px, 2.2vw, 26px); }
+  .query b { color: var(--a1); }
+</style>
+</head>
+<body>
+<section class="slide title-slide">
+<h1>Удержание подписки домашних тренировок: 6 Pager — Gate 1</h1>
+<p class="query"><b>Запрос:</b> Сервис домашних тренировок по подписке (мобильное приложение): за последние полгода всё меньше пользователей продлевают подписку после первого месяца. Нужно понять, что происходит, что менять в продукте и что сказать пользователям. Решение — на продуктовом комитете через месяц.</p>
+</section>
+<section class="slide">
+<h2>Executive Summary</h2>
+<ul><li>Документ представляет итоги discovery (предварительного исследования) по падению продлений подписки после первого месяца и просит ревью одобрить поэтапную стра…</li><li>Предлагаем идти в два шага.</li><li>Таблица 1 — Светофор готовности (посчитан из реестра и проверок)</li><li>Направление</li><li>Доказательная база</li><li>Расчёты и финансовая модель</li></ul>
+</section>
+<section class="slide">
+<h2>Press Release</h2>
+<ul><li>**«Первые 6 недель»: приложение домашних тренировок ведёт новичка до привычки, а не до первого списания**</li><li>*Новые подписчики получают программу на шесть недель с расписанием, напоминаниями и сводкой прогресса перед продлением; цена подписки не меняется.</li><li>Люди покупают подписку, чтобы регулярно тренироваться дома и видеть прогресс, а не ради доступа к видеотеке .</li><li>С первого дня приложение спрашивает цель и удобное время и составляет расписание: 4 короткие тренировки в неделю (порог для домашних тренировок проверяется) .</li><li>«Мы просили оплату раньше, чем человек успевал почувствовать результат.</li><li>«Раньше я открывала приложение, листала видео и закрывала.</li></ul>
+</section>
+<section class="slide">
+<h2>FAQ 1: What customer problem are you going to address? What’s the problem scale? What is your product idea? (Какую проблему клиента мы решаем? Насколько она масштабна? В чём идея продукта?)</h2>
+<ul><li>**Контекст и первый фокус.** Проблема общая для всех новых подписчиков: решение о продлении принимается раньше, чем складывается привычка .</li><li>**Масштаб проблемы.** Рыночные ориентиры: на первом продлении месячная подписка теряет 39–58% подписчиков ; почти 30% годовых подписок отменяются уже в первый…</li><li>**Недобровольный отток и наша база.** Отдельная часть оттока — недобровольная: в Google Play 32,3% отмен связаны с ошибками оплаты , в App Store их примерно вд…</li><li>**Ожидаемый эффект одной строкой:** каждый +1 п.п.</li><li>Таблица 2 — Целевые сегменты и ценностное предложение</li><li>Segment</li></ul>
+</section>
+<section class="slide">
+<h2>FAQ 2: How does this product idea benefit the company? How does it align with the company’s strategic moves? Why now is the right time to do this? (Чем идея полезна компании? Как она связана со стратегией? Почему сейчас?)</h2>
+<ul><li>**Польза для компании.** Мы возвращаем выручку, не трогая цену.</li><li>**Почему сейчас.** Январский приток «новогодних» подписчиков — самый мотивированный и самый хрупкий: в категории растут возвраты платежей, часть пользователей…</li><li>**Перетекание выручки и чистый прирост.** Программа C не меняет цену и не отнимает выручку у других источников.</li><li>Таблица 3 — Прогноз эффекта на три года (без НДС, в бюджет не идёт)</li><li>Metrics</li><li>Output: прирост выручки, млн руб.</li></ul>
+</section>
+<section class="slide">
+<h2>FAQ 3: Which stakeholders have signed off on your estimates and assumptions? Were there any concerns raised during these meetings? What commitments do you have from teams you need support from? (Кто из стейкхолдеров согласовал оценки и допущения? Какие были опасения? Какие обязательства получены от команд?)</h2>
+<ul><li>Серия встреч с командами (roadshow) ещё не прошла: на 2026-12-07 ни одна команда не согласовала оценки и допущения, обязательств нет, решение по итогам discove…</li><li>Таблица 4 — Стейкхолдеры и обязательства</li><li>Stakeholder department</li><li>Другие команды</li><li>Бэк-офис (юристы, финансы)</li><li>Биллинг и ценообразование</li></ul>
+</section>
+<section class="slide">
+<h2>FAQ 4: What are the risks (CX, T&amp;S, etc.) for the customers and the company? (Какие риски для клиентов и компании?)</h2>
+<ul><li>**Для клиентов (клиентский опыт — CX; доверие и безопасность).** Навязчивые напоминания и экраны удержания при отмене могут восприниматься как давление.</li><li>Таблица 5 — Риски и план снижения</li><li>Risks</li><li>Нет доступа к внутренним данным: когорты, статусы оплаты, события тренировок</li><li>Активация по когортам стабильна — программа «Первые 6 недель» чинит не то </li><li>Самоотбор: активность первых дней не ведёт к продлению </li></ul>
+</section>
+<section class="slide">
+<h2>FAQ 5: What are the success criteria and estimated date for Gate 2? (Каковы критерии успеха и ожидаемая дата Gate 2?)</h2>
+<ul><li>**Самый простой способ проверить соответствие проблемы и решения (problem-solution fit)** — не строить программу, а сначала разложить уже накопленные данные: к…</li><li>Таблица 6 — Гипотезы и критерии успеха</li><li>Hypothesis</li><li>Сменился состав новых подписчиков: холодные каналы (привлечение людей, не знакомых с продуктом), акционные и январские подписки </li><li>Выросла доля недобровольных отмен </li><li>Активация первых 7 дней предсказывает продление </li></ul>
+</section>
+<section class="slide">
+<h2>FAQ 6: Do you have any requests between Gate 1 and Gate 2? What are your available resources (team size, etc.)? (Какие запросы до Gate 2? Какие ресурсы у команды есть?)</h2>
+<ul><li>**Ресурсы сейчас.** Размер команды в пакете данных не указан — это пробел; подтвердим на ревью.</li><li>**Запросы до Gate 2** (экспертная оценка плана работ, без НДС; денежная оценка — пробел):</li><li>**Доступы:** выгрузки биллинга и аналитики подписок, события тренировок, статусы повторных списаний, журнал изменений продукта, цены и каналов за полгода .</li><li>**Аналитик, около 1,5 чел.-мес:** когорты и расчёт мощности A/B.</li><li>**Разработчик, около 0,5 чел.-мес:** льготный период, account hold, сообщение о проблеме оплаты, экран опроса при отмене .</li><li>**Исследователь, около 1 чел.-мес:** опрос и 10–12 интервью.</li></ul>
+</section>
+<section class="slide">
+<h2>СПИСОК ИСПОЛЬЗОВАННЫХ ИСТОЧНИКОВ</h2>
+
+</section>
+<section class="slide">
+<h2>ПРИЛОЖЕНИЕ А Расчёты</h2>
+<ul><li>Все расчёты — на условных допущениях, внутренних данных нет: цена 699 ₽ в месяц и комиссия магазина 15%, база продления после первого месяца 50%, отток после в…</li><li>Таблица А.1 — Юнит-экономика и порог окупаемости (условно)</li><li>Показатель</li><li>Чистая выручка с подписчика в месяц</li><li>Ожидаемые месяцы после первого продления</li><li>Выручка за жизнь нового подписчика</li></ul>
+</section>
+<section class="slide">
+<h2>ПРИЛОЖЕНИЕ Б Excel-модели</h2>
+<ul><li>Сокращения в названиях листов: MAU — месячная активная аудитория (monthly active users); LTV — пожизненная ценность клиента (lifetime value); CAC — стоимость п…</li><li>Файл</li><li>cohort_retention.xlsx</li><li>growth_model.xlsx</li><li>market_sizing.xlsx</li><li>unit_economics.xlsx</li></ul>
+</section>
+<section class="slide">
+<h2>ПРИЛОЖЕНИЕ В Рассмотренные варианты и возражения red team</h2>
+<ul><li>Оценки по шкале 1–5 экспертные: внутренних данных нет.</li><li>Таблица В.1 — Варианты и вердикты</li><li>Вариант</li><li>A.</li><li>B.</li><li>C.</li></ul>
+</section>
+</body>
+</html>

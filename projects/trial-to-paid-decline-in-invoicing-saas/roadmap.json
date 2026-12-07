@@ -1,0 +1,28 @@
+{
+  "title": "Trial-to-paid recovery roadmap (Option B)",
+  "granularity": "quarter",
+  "projects": [
+    {"name": "Stage 1 (diagnostic gate)", "initiative": "Diagnostic gate", "start": "2027-Q1", "end": "2027-Q1", "status": "план",
+     "description": "Split conversion by segment/channel for both years; activation funnel; e-invoicing audit; price check vs specialists",
+     "comment": "Result: B vs E decision recorded by week 2",
+     "features": [{"name": "Cohort split by segment and channel", "start": "2027-Q1", "end": "2027-Q1"},
+                  {"name": "Paid-invoice-in-trial funnel", "start": "2027-Q1", "end": "2027-Q1"},
+                  {"name": "E-invoicing compliance audit", "start": "2027-Q1", "end": "2027-Q1"},
+                  {"name": "Price check vs Productive/Bonsai/HoneyBook", "start": "2027-Q1", "end": "2027-Q1"}]},
+    {"name": "Stage 2 (agency onboarding + billing-cycle trial)", "initiative": "Activation", "start": "2027-Q1", "end": "2027-Q2", "status": "план",
+     "description": "Signup qualification, guided first retainer/milestone invoice, suite sync, 30-day extension after first real invoice (A/B 50/50)",
+     "comment": "Result: agency trial-to-paid lift vs control",
+     "features": [{"name": "Signup qualification", "start": "2027-Q1", "end": "2027-Q1"},
+                  {"name": "Guided first invoice + suite sync", "start": "2027-Q1", "end": "2027-Q1"},
+                  {"name": "Trial extension on first real invoice", "start": "2027-Q1", "end": "2027-Q2"}]},
+    {"name": "Stage 3 (agency positioning)", "initiative": "Positioning", "start": "2027-Q1", "end": "2027-Q2", "status": "план",
+     "description": "Agency landing pages, alternatives pages, compliance message where confirmed, cut free-invoice keywords",
+     "comment": "Result: agency share of trial starts up",
+     "features": [{"name": "Alternatives and agency landing pages", "start": "2027-Q1", "end": "2027-Q2"},
+                  {"name": "Cut free-invoice paid keywords", "start": "2027-Q1", "end": "2027-Q1"}]},
+    {"name": "Stage 4 (freelancer reverse-trial test)", "initiative": "Option C test", "start": "2027-Q3", "end": "2027-Q4", "status": "план",
+     "description": "Reverse trial with limited free tier for freelancers if B holds",
+     "comment": "Result: go/no-go on free tier",
+     "features": [{"name": "Reverse trial A/B", "start": "2027-Q3", "end": "2027-Q4"}]}
+  ]
+}

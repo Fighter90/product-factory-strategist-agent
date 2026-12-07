@@ -35,6 +35,28 @@ Windsurf, Copilot.
 ---
 
 
+## Демо-прогоны (версия 1.5.1)
+
+Два реальных прогона в Claude Code с нуля после `install.sh`, 7 декабря 2026 года, в режиме автопрогона
+(`PFS_AUTOPILOT=1`: на паузах агент принимает свой рекомендованный вариант и пишет это в журнал). Полные проекты —
+в `projects/`, пошаговый разбор — на [странице демо](https://strategyproduct.ru/demo.html), все файлы —
+в [материалах](https://strategyproduct.ru/materials.html).
+
+| Прогон | Язык | Итог | Six-pager Gate 1 | Ещё |
+|---|---|---|---|---|
+| **Удержание подписки домашних тренировок** — `projects/удержание-подписки-домашних-тренировок` | RU (+ EN six-pager) | 13 источников, 68 утверждений, 6 вариантов, 7 возражений red team; решение: сначала диагностика (B), затем «Первые 6 недель» (C); ревью 78/100, ошибок 0; ≈25 мин | [PDF RU](https://strategyproduct.ru/assets/docs/fitness/SIX_PAGER.pdf) · [PDF EN](https://strategyproduct.ru/assets/docs/fitness/SIX_PAGER_EN.pdf) · [DOCX](https://strategyproduct.ru/assets/docs/fitness/SIX_PAGER.docx) | [Отчёт](https://strategyproduct.ru/assets/docs/fitness/REPORT.docx) · [Excel](https://strategyproduct.ru/assets/docs/fitness/unit_economics.xlsx) · [Презентация](https://strategyproduct.ru/assets/docs/fitness/deck.html) |
+| **Trial-to-paid decline in invoicing SaaS** — `projects/trial-to-paid-decline-in-invoicing-saas` | EN | 16 источников, 54 утверждения, 6 вариантов, 10 возражений red team; решение: триал под цикл счетов агентства за двухнедельной диагностикой (B); ревью 70/100, ошибок 0; ≈19 мин | [PDF](https://strategyproduct.ru/assets/docs/invoicing/SIX_PAGER.pdf) · [DOCX](https://strategyproduct.ru/assets/docs/invoicing/SIX_PAGER.docx) | [Report](https://strategyproduct.ru/assets/docs/invoicing/REPORT.docx) · [Excel](https://strategyproduct.ru/assets/docs/invoicing/unit_economics.xlsx) · [Deck](https://strategyproduct.ru/assets/docs/invoicing/deck.html) |
+| Репетиторы онлайн — прогон из видео-обзора (1.5.0) | RU и EN | 11 источников, 54 утверждения, 6 вариантов (EN: 10 / 46 / 5) | [PDF RU](https://strategyproduct.ru/assets/docs/tutors/SIX_PAGER.pdf) · [PDF EN](https://strategyproduct.ru/assets/docs/tutors/SIX_PAGER_EN.pdf) | [Видео](https://youtu.be/zHs_QFyU0k4) |
+
+```bash
+pfs use удержание-подписки-домашних-тренировок   # открыть демо-прогон
+pfs status && pfs check --strict                 # где он остановился и проверка качества
+```
+
+Остальные проекты в `projects/` — прогоны ранних версий (формы FAQ-1…6 и меморандума); они сохранены для истории.
+
+---
+
 ## Быстрый старт (5 минут)
 
 > Полное тестирование агента от и до — пошаговая инструкция: [QUICKSTART_RU.md](docs/QUICKSTART_RU.md)
@@ -353,7 +375,7 @@ tools/pfs/           core · project · route · sources · claims · check · i
                      data · calc · xlsx · docx · export · cost · kb · models · mcp_server · cli
 projects/<slug>/     sources/ · state.json · claims.jsonl · decisions.jsonl · log.jsonl · costs.json ·
                      outputs/ (00…07 · REPORT · SIX_PAGER · attachments/*.xlsx · presentations/)
-                     демо-проект: «связь для близких» (бриф заказчика · BRIEF_RESPONSE · six-pager RU/EN · Excel)
+                     демо-прогоны 1.5.1: удержание-подписки-домашних-тренировок (RU) · trial-to-paid-decline-in-invoicing-saas (EN)
 docs/                HELP.md · HELP_EN.md · ARCHITECTURE · SKILLS · COMPLIANCE · SUBMISSION ·
                      VERIFICATION · docx/ · demo/ · lovable-brief…
 tests/               (1004)

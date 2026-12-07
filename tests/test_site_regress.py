@@ -210,16 +210,15 @@ class SiteRegressTests(unittest.TestCase):
             server.server_close()
 
     def test_demo_section_expected_project_reported(self):
-        # Демо-раздел сайта: сейчас — CVStart, целевой — «Связь для близких».
-        # Перевод демо-раздела — большая правка контента (шагающий разбор,
-        # материалы, справка, README/COMPLIANCE в основном репо) — отдельный
-        # шаг; здесь фиксируем, что чекер не теряет этот пробел (warning
-        # с именем проекта), чтобы он не забылся при следующих прогонах.
+        # Демо-раздел сайта — актуальный прогон v1.5.1 («Удержание подписки домашних тренировок» RU,
+        # «Trial-to-paid decline in invoicing SaaS» EN). Другой проект чекер помечает pending.
         self.assertIn("title", self.data["demo"])
-        if "Связь для близких" not in self.data["demo"]["title"]:
+        current = ("Удержание подписки домашних тренировок", "Trial-to-paid decline in invoicing SaaS")
+        if not any(t in self.data["demo"]["title"] for t in current):
             self.assertTrue(self.data["demo"].get("pending", False),
                             "чекер должен помечать pending-проект демо")
-
+        else:
+            self.assertFalse(self.data["demo"].get("pending", False))
 
 if __name__ == "__main__":
     unittest.main()
@@ -257,6 +256,8 @@ class Pro133ContentGate(unittest.TestCase):
             self.assertNotIn("Три порога", t, f"{rel}: ложное утверждение полноты порогов")
 
     def test_demo_thresholds_honest(self):
+        # демо-прогон v1.5.1: цель решения D001 и рыночный ориентир — как в реестре прогона
         t = self._read("site/demo.html")
-        self.assertIn("−3 п.п.", t, "порог −3 п.п. отсутствует")
-        self.assertIn("12 000", t, "граница 12 000 мес отсутствует")
+        self.assertIn("+3 п.п.", t, "цель D001 (+3 п.п.) отсутствует")
+        self.assertIn("39–58%", t, "ориентир C006 (39–58%) отсутствует")
+        self.assertIn("78 из 100", t, "оценка ревью прогона отсутствует")

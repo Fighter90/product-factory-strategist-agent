@@ -1,0 +1,147 @@
+{
+  "sessions": {
+    "2d8be292-b3c8-4a1c-952d-2322e262da04": {
+      "models": {
+        "claude-opus-5-5": {
+          "input": 205,
+          "output": 109576,
+          "cache_write": 300107,
+          "cache_read": 12448434,
+          "messages": 107
+        },
+        "claude-haiku-5-5": {
+          "input": 14,
+          "output": 28589,
+          "cache_write": 65081,
+          "cache_read": 250424,
+          "messages": 7
+        },
+        "claude-sonnet-5-5": {
+          "input": 11,
+          "output": 6045,
+          "cache_write": 50105,
+          "cache_read": 181357,
+          "messages": 6
+        }
+      },
+      "usd": 6.4295,
+      "usd_equivalent": 6.4295,
+      "by_step": {
+        "intake": {
+          "claude-opus-5-5": {
+            "input": 36,
+            "output": 11009,
+            "cache_write": 43135,
+            "cache_read": 1423605
+          }
+        },
+        "sources": {
+          "claude-opus-5-5": {
+            "input": 5,
+            "output": 2402,
+            "cache_write": 4489,
+            "cache_read": 293983
+          }
+        },
+        "research": {
+          "claude-opus-5-5": {
+            "input": 10,
+            "output": 4927,
+            "cache_write": 7645,
+            "cache_read": 521695
+          }
+        },
+        "situation": {
+          "claude-opus-5-5": {
+            "input": 14,
+            "output": 11790,
+            "cache_write": 42673,
+            "cache_read": 699177
+          }
+        },
+        "choice": {
+          "claude-opus-5-5": {
+            "input": 10,
+            "output": 8165,
+            "cache_write": 11821,
+            "cache_read": 634273
+          }
+        },
+        "strategy": {
+          "claude-opus-5-5": {
+            "input": 12,
+            "output": 5453,
+            "cache_write": 7992,
+            "cache_read": 814887
+          }
+        },
+        "validation": {
+          "claude-opus-5-5": {
+            "input": 43,
+            "output": 14180,
+            "cache_write": 29713,
+            "cache_read": 3467600
+          },
+          "claude-haiku-5-5": {
+            "input": 14,
+            "output": 28589,
+            "cache_write": 65081,
+            "cache_read": 250424
+          },
+          "claude-sonnet-5-5": {
+            "input": 11,
+            "output": 6045,
+            "cache_write": 50105,
+            "cache_read": 181357
+          }
+        },
+        "review": {
+          "claude-opus-5-5": {
+            "input": 6,
+            "output": 1285,
+            "cache_write": 4524,
+            "cache_read": 518680
+          }
+        },
+        "decision": {
+          "claude-opus-5-5": {
+            "input": 69,
+            "output": 50365,
+            "cache_write": 148115,
+            "cache_read": 4074534
+          }
+        }
+      },
+      "time_minutes": 0.0,
+      "retries": {
+        "messages": 119,
+        "models": {
+          "claude-opus-5-5": {
+            "input": 203,
+            "output": 109405,
+            "cache_write": 298960,
+            "cache_read": 12394986
+          },
+          "claude-haiku-5-5": {
+            "input": 14,
+            "output": 28589,
+            "cache_write": 65081,
+            "cache_read": 250424
+          },
+          "claude-sonnet-5-5": {
+            "input": 11,
+            "output": 6045,
+            "cache_write": 50105,
+            "cache_read": 181357
+          }
+        },
+        "usd_equivalent": 6.4097
+      },
+      "updated": "2026-12-07T07:46:02+01:00",
+      "stage": "monitoring",
+      "since": "2026-12-07T06:25:11Z",
+      "until": null
+    }
+  },
+  "manual": []
+}
