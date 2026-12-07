@@ -25,10 +25,10 @@ Windsurf, Copilot.
 
 ## Видео-обзор
 
-[![Видео: реальный прогон агента в Claude Code](assets/video-ru-poster.jpg)](https://youtu.be/j1-geBk93I0)
+[![Видео: реальный прогон агента в Claude Code](assets/video-ru-poster.jpg)](https://youtu.be/zHs_QFyU0k4)
 
 Три минуты на YouTube: реальный прогон агента в Claude Code от запроса руководителя до six-pager Gate 1 —
-[смотреть на русском](https://youtu.be/j1-geBk93I0) ·
+[смотреть на русском](https://youtu.be/zHs_QFyU0k4) ·
 [watch in English](https://youtu.be/hSKOalYlPNY). Пакет документов этого прогона —
 в разделе [«Отчёты»](https://strategyproduct.ru/#reports) на сайте.
 

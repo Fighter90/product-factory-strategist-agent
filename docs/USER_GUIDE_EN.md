@@ -8,7 +8,7 @@
 
 **Video overview (4 minutes):** a real run in Claude Code, from the request to the six-pager —
 [watch in English](https://youtu.be/hSKOalYlPNY) ·
-[смотреть на русском](https://youtu.be/j1-geBk93I0).
+[смотреть на русском](https://youtu.be/zHs_QFyU0k4).
 
 ## 1. What the agent does
 

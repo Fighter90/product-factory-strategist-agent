@@ -140,7 +140,7 @@ agent run.
 - **EN:** [youtu.be/hSKOalYlPNY](https://youtu.be/hSKOalYlPNY) —
   a real agent run in Claude Code from the request to the Gate 1 six-pager (case "Online tutors: repeat bookings"),
   the evidence register, options and red team, the final package.
-- **RU:** [youtu.be/j1-geBk93I0](https://youtu.be/j1-geBk93I0) —
+- **RU:** [youtu.be/zHs_QFyU0k4](https://youtu.be/zHs_QFyU0k4) —
   the same in Russian, from a separate Russian run.
 - Covers for publishing: `assets/video-ru-poster.jpg`, `assets/video-en-poster.jpg`.
 

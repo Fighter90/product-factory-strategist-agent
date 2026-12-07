@@ -4,10 +4,10 @@
 > Администратору: [ADMIN_GUIDE_RU.md](ADMIN_GUIDE_RU.md) · сопровождение: [SUPPORT_RU.md](SUPPORT_RU.md) ·
 > English: [USER_GUIDE_EN.md](USER_GUIDE_EN.md).
 
-[![Видео: прогон агента в Claude Code](../assets/video-ru-poster.jpg)](https://youtu.be/j1-geBk93I0)
+[![Видео: прогон агента в Claude Code](../assets/video-ru-poster.jpg)](https://youtu.be/zHs_QFyU0k4)
 
 **Видео-обзор (4 минуты):** запись реального прогона в Claude Code от запроса до six-pager —
-[смотреть на русском](https://youtu.be/j1-geBk93I0) ·
+[смотреть на русском](https://youtu.be/zHs_QFyU0k4) ·
 [watch in English](https://youtu.be/hSKOalYlPNY).
 
 ## 1. Что делает агент

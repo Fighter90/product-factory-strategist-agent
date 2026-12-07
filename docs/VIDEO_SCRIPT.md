@@ -4,7 +4,7 @@
 повторные записи»). Конвейер и команды — [scripts/video/README.md](../scripts/video/README.md),
 текст озвучки — `scripts/video/narr/{ru,en}.json`, тексты экранов — `scripts/video/text/{ru,en}.json`.
 
-Готовые ролики: [RU](https://youtu.be/j1-geBk93I0) ·
+Готовые ролики: [RU](https://youtu.be/zHs_QFyU0k4) ·
 [EN](https://youtu.be/hSKOalYlPNY); обложки — `assets/video-{ru,en}-poster.jpg`.
 
 | Глава | Сцена | Что на экране | О чём говорит диктор |

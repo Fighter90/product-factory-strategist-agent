@@ -137,7 +137,7 @@ Q1; расширение планового года — только при э�
 
 ## 7. Видеозапись работы агента (≤10 минут)
 
-- **RU:** [youtu.be/j1-geBk93I0](https://youtu.be/j1-geBk93I0) —
+- **RU:** [youtu.be/zHs_QFyU0k4](https://youtu.be/zHs_QFyU0k4) —
   реальный прогон агента в Claude Code от запроса до six-pager Gate 1 (кейс «Репетиторы онлайн: повторные записи»),
   реестр доказательств, варианты и red team, финальный пакет.
 - **EN:** [youtu.be/hSKOalYlPNY](https://youtu.be/hSKOalYlPNY) —
