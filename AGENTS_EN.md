@@ -72,7 +72,7 @@ The default is `ru`.
 
 
 > **Agent materials** (`knowledge/` — maps, templates, rubrics) are not stored in this repository:
-> they are pulled from the private repository (access required)
+> they are pulled from the public repository
 > [product-factory-strategist-base](https://github.com/Fighter90/product-factory-strategist-base)
 > by running `scripts/install.sh` — together with the site (site/), with a self-check.
 
@@ -81,7 +81,7 @@ The default is `ru`.
 | Layer | Where | Changed by |
 |---|---|---|
 | Permanent instructions | `AGENTS.md`, `CLAUDE.md`, `.claude/agents/`, `.claude/skills/` | The methodologist, via PR |
-| Method knowledge | `knowledge/methods/` (maps from lectures), `knowledge/templates/`, `knowledge/rubrics/`, `knowledge/INDEX.md` | The methodologist |
+| Method knowledge | `knowledge/methods/` (method cards), `knowledge/templates/`, `knowledge/rubrics/`, `knowledge/INDEX.md` | The methodologist |
 | Settings | `config/models.json` (models per task), `config/pricing.json`, `config/quality_gate.json` | The agent's owner |
 | Project materials | `projects/<slug>/sources/` (S###.md + raw/), `interviews/`, `analysis/` | The agent, during work |
 | Task state | `projects/<slug>/state.json`, `claims.jsonl`, `decisions.jsonl`, `log.jsonl`, `costs.json` | Only via `pfs` |
@@ -232,7 +232,7 @@ pfs cost                                      # cost of work; --transcript <json
 pfs calc scaffold                             # calcs.json skeleton from 02/04/06/07 (fill the nulls); then pfs calc all
 pfs calc all                                  # Excel appendices: unit-econ, growth, cohort, market → outputs/attachments/
 pfs export                                    # REPORT.md; --no-calcs — without Excel appendices
-pfs export --six-pager                        # the data package (six_pager_pack.json/md) + the Gate 1 6 Pager skeleton (Executive Summary, Press Release, FAQ 1–6; --format memo — the Amazon/Avito memo with GOST 7.32 layout, --format faq — legacy FAQ-1…6); the prose is written by the six-pager-writer subagent, loop: write → pfs check --six-pager → 0 errors
+pfs export --six-pager                        # the data package (six_pager_pack.json/md) + the Gate 1 6 Pager skeleton (Executive Summary, Press Release, FAQ 1–6; --format memo — the narrative memo with GOST 7.32 layout, --format faq — legacy FAQ-1…6); the prose is written by the six-pager-writer subagent, loop: write → pfs check --six-pager → 0 errors
 pfs export --deck                             # 16:9 HTML deck built from SIX_PAGER.md
 pfs doctor
 ```

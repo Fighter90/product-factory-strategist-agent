@@ -28,15 +28,14 @@ Editable-режим: обновления `main` (`git pull`) подхватыв
 | Репозиторий | Доступ | Что подтягивается | Куда |
 |---|---|---|---|
 | `product-factory-strategist-agent` | public | этот код | текущий каталог |
-| `product-factory-strategist-base` | **private** | карты знаний RU/EN, шаблоны, рубрики | `knowledge/` |
+| `product-factory-strategist-base` | public | карты знаний RU/EN, шаблоны, рубрики | `knowledge/` |
 | `product-factory-strategist-site` | public | сайт strategyproduct.ru | `site/` |
 
-- База — приватный репозиторий: нужен доступ на GitHub (приглашение владельца) и вход через `gh auth login` или SSH-ключ; install.sh клонирует её через gh, если он авторизован.
+- База — открытый репозиторий: доступ и вход в GitHub не нужны, install.sh клонирует её сам.
 - Обновление материалов после установки: `cd knowledge && git pull`.
 - `pfs doctor` проверяет наличие `knowledge/INDEX.md`; install.sh сам падает с понятной
-  ошибкой, если доступ к базе не выдан.
-- CI репозитория агента подтягивает базу секретом `BASE_TOKEN`
-  (fine-grained PAT с read-доступом к `product-factory-strategist-base`).
+  ошибкой, если базу не удалось скачать (нет сети).
+- CI репозитория агента клонирует базу по открытой ссылке и прогоняет `pfs kb lint`.
 
 ## Способ 2 — install.sh (сам выбирает путь)
 

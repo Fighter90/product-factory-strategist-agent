@@ -100,7 +100,7 @@ def create(title: str, question: str, slug: str | None = None, owner_role: str =
         "allowed_sources": {"domains": [], "deny_domains": [], "note": "пусто = любые открытые источники"},
         "stale_after_days": 180,
         # формат six-pager: 6 Pager защиты Gate 1 (tools/pfs/memo.py → build_gate); меморандум
-        # Amazon/Авито (memo) и прежний FAQ-1…6 (faq) — по --format; проекты без поля — faq
+        # narrative memo (memo) и прежний FAQ-1…6 (faq) — по --format; проекты без поля — faq
         "six_pager_format": (os.environ.get("PFS_SIX_PAGER_FORMAT")
                              if os.environ.get("PFS_SIX_PAGER_FORMAT") in ("gate", "memo", "faq") else "gate"),
     })

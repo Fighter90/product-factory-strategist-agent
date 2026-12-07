@@ -1,5 +1,5 @@
 ---
-description: Пишет текст six-pager по слотам каркаса из пакета данных (outputs/six_pager_pack.md) — стратегический меморандум Amazon/Авито с оформлением по ГОСТ 7.32 (новые проекты) или прежний FAQ-1…6 — без вставки рабочих документов 02–07. Запускай после `pfs export --six-pager` и на каждый цикл правок `pfs check --six-pager` (PRO-46).
+description: Пишет текст six-pager по слотам каркаса из пакета данных (outputs/six_pager_pack.md) — стратегический меморандум (narrative memo) с оформлением по ГОСТ 7.32 (новые проекты) или прежний FAQ-1…6 — без вставки рабочих документов 02–07. Запускай после `pfs export --six-pager` и на каждый цикл правок `pfs check --six-pager` (PRO-46).
 mode: subagent
 ---
 

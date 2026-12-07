@@ -33,11 +33,11 @@ class KbTokenTests(unittest.TestCase):
         self.assertEqual(kb.tokens("the of and to"), [])      # английские стоп-слова тоже
 
     def test_frontmatter_parses_scalars_and_lists(self):
-        fm = kb.frontmatter('---\nid: M-x\ntitle: "Кавычки тут"\nstages: [intake, research]\ncourse: strategy\n---\nТело')
+        fm = kb.frontmatter('---\nid: M-x\ntitle: "Кавычки тут"\nstages: [intake, research]\narea: strategy\n---\nТело')
         self.assertEqual(fm["id"], "M-x")
         self.assertEqual(fm["title"], "Кавычки тут")
         self.assertEqual(fm["stages"], ["intake", "research"])
-        self.assertEqual(fm["course"], "strategy")
+        self.assertEqual(fm["area"], "strategy")
         self.assertEqual(kb.frontmatter("Без фронтматтера"), {})
         real = kb.frontmatter((core.KNOWLEDGE / "methods" / "ab-testing.md").read_text(encoding="utf-8"))
         self.assertEqual(real["id"], "M-ab-testing")
@@ -73,7 +73,7 @@ class KbIndexTests(unittest.TestCase):
         (root / "methods").mkdir()
         (root / "methods" / "m1.md").write_text(
             "---\nid: M-x-one\ntitle: Карта один\nstages: [intake, research]\n"
-            "tags: [тег-раз, тег-два]\nrelated: [M-x-two]\ncourse: strategy\n---\n# Один\n", encoding="utf-8")
+            "tags: [тег-раз, тег-два]\nrelated: [M-x-two]\narea: strategy\n---\n# Один\n", encoding="utf-8")
         (root / "methods" / "m2.md").write_text(
             "---\nid: M-x-two\ntitle: Карта два\nstages: [research]\nrelated: [M-x-missing]\n---\n# Два\n", encoding="utf-8")
         (root / "methods" / "m3.md").write_text("---\ntitle: Без id\n---\n# Три\n", encoding="utf-8")
@@ -87,7 +87,7 @@ class KbIndexTests(unittest.TestCase):
         self.assertIn("[Карта один](methods/m1.md) `M-x-one` — тег-раз, тег-два", written)
         self.assertIn("## Исследование (`research`)", written)
         self.assertIn("[Карта два](methods/m2.md)", written)
-        self.assertIn("## Все карты по курсам", written)
+        self.assertIn("## Все карты по областям", written)
         self.assertIn("**strategy**: [M-x-one](methods/m1.md)", written)
         self.assertIn("## Битые связи", written)
         self.assertIn("- M-x-two → M-x-missing: карты нет", written)

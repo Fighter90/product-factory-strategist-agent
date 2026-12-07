@@ -1,10 +1,10 @@
-"""Six-pager в формате стратегического меморандума (Amazon / Авито) с оформлением по ГОСТ 7.32.
+"""Six-pager в формате стратегического меморандума (narrative memo) с оформлением по ГОСТ 7.32.
 
-Зачем. Прежний six-pager повторял учебный FAQ-формат (FAQ-1…6). Руководитель
+Зачем. Прежний six-pager повторял FAQ-формат (FAQ-1…6). Руководитель
 продукта защищает стратегию перед комитетом по меморандуму: Amazon — «введение →
 цели → принципы → состояние дел → уроки → стратегические приоритеты → FAQ в
-приложении» (narrative memo, ≈6 страниц, детали — в приложениях); Авито — те же
-вопросы плюс «светофор» согласований (аналитика / финансы), пресс-релиз, трекшн- и
+приложении» (narrative memo, ≈6 страниц, детали — в приложениях); практика продуктовых
+комитетов добавляет «светофор» согласований (аналитика / финансы), пресс-релиз, трекшн- и
 финансовая модель, «что важно обсудить» и «когда следующая защита». Документ для
 комитета оформляется по ГОСТ 7.32-2017 (структурные элементы РЕФЕРАТ, СОДЕРЖАНИЕ,
 ВВЕДЕНИЕ, ЗАКЛЮЧЕНИЕ, СПИСОК ИСПОЛЬЗОВАННЫХ ИСТОЧНИКОВ, ПРИЛОЖЕНИЕ А…; разделы
@@ -131,7 +131,7 @@ def detect(text: str) -> str | None:
     return None
 
 
-# ---------- светофор согласований (Авито) ----------
+# ---------- светофор согласований ----------
 
 def _light(ok: bool, warn: bool, lang: str) -> str:
     if lang == "en":
@@ -336,13 +336,13 @@ def build(pdir: Path, lang: str = "ru") -> Path:
     p += [f"# {title}: {'strategy memo (six-pager)' if en else 'стратегический меморандум (six-pager)'}", ""]
     if en:
         p += [f"{core.EN_DRAFT_MARK} Assembled {core.now()[:16]} by `pfs export --six-pager` "
-              "(memo format: Amazon/Avito narrative, GOST 7.32 layout). The six-pager-writer writes "
+              "(memo format: narrative memo, GOST 7.32 layout). The six-pager-writer writes "
               "each section in plain English from outputs/six_pager_pack.md per "
               "knowledge/templates/en/SIX_PAGER_PROMPT.md; mandatory loop: write → `pfs check "
               "--six-pager` → 0 errors.", ""]
     else:
         p += [f"> Каркас и пакет данных собраны {core.now()[:16]} командой `pfs export --six-pager` "
-              "(формат меморандума Amazon/Авито, оформление — ГОСТ 7.32). Текст по слотам пишет "
+              "(формат меморандума (narrative memo), оформление — ГОСТ 7.32). Текст по слотам пишет "
               "субагент `six-pager-writer` из `outputs/six_pager_pack.md` по спецификации "
               "`knowledge/templates/SIX_PAGER_PROMPT.md`; обязательный цикл: написать → "
               "`pfs check --six-pager` → 0 ошибок. Рабочие документы 02–07 не вставляются — "
@@ -531,7 +531,7 @@ def build(pdir: Path, lang: str = "ru") -> Path:
     path = pdir / "outputs" / ("SIX_PAGER_EN.md" if en else "SIX_PAGER.md")
     core.atomic_write(path, "\n".join(p) + "\n")
     refresh(path, lang)
-    core.log(pdir, "action", f"Собран outputs/{path.name} (меморандум Amazon/Авито, ГОСТ 7.32) "
+    core.log(pdir, "action", f"Собран outputs/{path.name} (меморандум (narrative memo), ГОСТ 7.32) "
                              "и пакет данных six_pager_pack", tool="pfs export --six-pager")
     return path
 

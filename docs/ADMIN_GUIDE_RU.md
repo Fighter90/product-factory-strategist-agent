@@ -9,7 +9,7 @@
 | Репозиторий | Доступ | Содержимое | Куда ставится |
 |---|---|---|---|
 | `product-factory-strategist-agent` | публичный | CLI `pfs`, навыки, субагенты, хуки, MCP-сервер, тесты | корень |
-| `product-factory-strategist-base` | **приватный** | 111 карт RU + 111 EN, шаблоны (в т. ч. six-pager Gate 1), рубрики | `knowledge/` |
+| `product-factory-strategist-base` | открытый | 111 карт RU + 111 EN, шаблоны (в т. ч. six-pager Gate 1), рубрики | `knowledge/` |
 | `product-factory-strategist-site` | публичный | сайт strategyproduct.ru: лендинг, справка, материалы, отчёты, видео | `site/` |
 
 `knowledge/` и `site/` в репозитории агента — клоны, они в `.gitignore`.
@@ -34,10 +34,8 @@ cd product-factory-strategist-agent
 Скрипт клонирует базу знаний и сайт, ставит `pfs` (через `uv tool install -e .`, иначе venv и symlink)
 и запускает `pfs doctor`.
 
-**Доступ к базе знаний.** Репозиторий базы приватный. Чтобы пользователь мог установить агента:
-
-1. Добавьте его GitHub-аккаунт в коллабораторы `product-factory-strategist-base` (роль Read).
-2. Пользователь входит в GitHub (`gh auth login` или SSH-ключ) и запускает `install.sh` ещё раз.
+**Доступ к базе знаний.** Репозиторий базы открытый: `install.sh` клонирует его без входа в GitHub.
+Изменения в базу вносятся через PR в `product-factory-strategist-base`, после слияния пользователи обновляют её командой `cd knowledge && git pull`.
 
 Без базы CLI работает, но навыки не находят карт и шаблонов, а `pfs check` пропускает проверки по шаблонам.
 
@@ -74,8 +72,8 @@ pfs check --strict                           # документы проекта
 pfs check --six-pager                        # документ комитета
 ```
 
-CI (`.github/workflows/ci.yml`) гоняет тесты и `doctor` на каждый push и PR. Чтобы CI проверял и базу,
-добавьте секрет `BASE_TOKEN` (токен с доступом на чтение к базе); без него тесты, которым нужна база, пропускаются.
+CI (`.github/workflows/ci.yml`) гоняет тесты и `doctor` на каждый push и PR. CI клонирует открытую базу и
+прогоняет `pfs kb lint` вместе с тестами, которым нужна база.
 
 Сквозная проверка без человека: `PFS_AUTOPILOT=1` — паузы принимают рекомендованный вариант,
 прогон доходит до `pfs finish`. Так записан прогон для видео-обзора.
@@ -135,7 +133,7 @@ pfs doctor
 | Симптом | Действие |
 |---|---|
 | `pfs: command not found` | `./scripts/install.sh`; проверьте `~/.local/bin` в PATH |
-| `knowledge/` пустая | нет доступа к приватной базе — раздел 2 |
+| `knowledge/` пустая | база не скачалась (сеть, прокси) — раздел 2 |
 | SSL: CERTIFICATE_VERIFY_FAILED | `pfs doctor` покажет цепочку; macOS: Install Certificates.command |
 | В пакете нет PDF | установите LibreOffice, повторите `pfs finish` |
 | `pfs source add <url>` не скачивает | сайт блокирует загрузку: сохраните выписку и `pfs source add --text-file f.md --url … --title …` |

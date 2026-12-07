@@ -1,4 +1,4 @@
-"""Меморандум Amazon/Авито + оформление ГОСТ 7.32: каркас, формат проекта, линтер, DOCX.
+"""Меморандум (narrative memo) + оформление ГОСТ 7.32: каркас, формат проекта, линтер, DOCX.
 Запуск: python3 -m unittest tests.test_memo"""
 import json
 import os

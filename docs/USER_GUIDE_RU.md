@@ -37,7 +37,7 @@ cd product-factory-strategist-agent
 ./scripts/install.sh     # подтягивает базу знаний и сайт, ставит pfs, запускает pfs doctor
 ```
 
-База знаний лежит в приватном репозитории: попросите администратора выдать доступ
+База знаний лежит в открытом репозитории и скачивается при установке
 (подробно — [ADMIN_GUIDE_RU.md](ADMIN_GUIDE_RU.md), раздел 2). Для PDF-версий отчётов нужен LibreOffice
 (`brew install --cask libreoffice` на macOS), без него собираются Markdown, DOCX и Excel.
 

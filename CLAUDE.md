@@ -11,4 +11,4 @@
   PostToolUse — журнал, проверка на внедрённые инструкции, автопроверка документов; Stop — стоимость сессии.
 - MCP-сервер `pfs-strategist` (`.mcp.json`) дублирует ключевые команды CLI.
 
-> Материалы агента (`knowledge/`) подтягиваются из приватного репозитория product-factory-strategist-base при запуске scripts/install.sh.
+> Материалы агента (`knowledge/`) подтягиваются из открытого репозитория product-factory-strategist-base при запуске scripts/install.sh.

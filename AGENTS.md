@@ -65,8 +65,8 @@
 
 
 > **Материалы агента** (`knowledge/` — карты, шаблоны, рубрики) не хранятся в этом репозитории:
-> они подтягиваются из приватного репозитория
-> [product-factory-strategist-base](https://github.com/Fighter90/product-factory-strategist-base) (нужен доступ)
+> они подтягиваются из открытого репозитория
+> [product-factory-strategist-base](https://github.com/Fighter90/product-factory-strategist-base)
 > при запуске `scripts/install.sh` — вместе с сайтом (site/), с автопроверкой.
 
 ## 2. Где что лежит (знания разделены)
@@ -74,7 +74,7 @@
 | Слой | Где | Меняется |
 |---|---|---|
 | Постоянные инструкции | `AGENTS.md`, `CLAUDE.md`, `.claude/agents/`, `.claude/skills/` | Методологом через PR |
-| Методические знания | `knowledge/methods/` (карты из лекций), `knowledge/templates/`, `knowledge/rubrics/`, `knowledge/INDEX.md` | Методологом |
+| Методические знания | `knowledge/methods/` (карты методов), `knowledge/templates/`, `knowledge/rubrics/`, `knowledge/INDEX.md` | Методологом |
 | Настройки | `config/models.json` (модели под задачи), `config/pricing.json`, `config/quality_gate.json` | Владельцем агента |
 | Материалы проекта | `projects/<slug>/sources/` (S###.md + raw/), `interviews/`, `analysis/` | Агентом в ходе работы |
 | Состояние задачи | `projects/<slug>/state.json`, `claims.jsonl`, `decisions.jsonl`, `log.jsonl`, `costs.json` | Только через `pfs` |
@@ -217,7 +217,7 @@ pfs cost                                      # стоимость работы;
 pfs calc scaffold                             # каркас calcs.json из 02/04/06/07 (null-поля — дописать); затем pfs calc all
 pfs calc all                                  # Excel-приложения: unit-econ, growth, cohort, market → outputs/attachments/
 pfs export                                    # REPORT.md; --no-calcs — без Excel-приложений
-pfs export --six-pager                        # пакет данных (six_pager_pack.json/md) + каркас 6 Pager Gate 1 (Executive Summary, Press Release, FAQ 1–6; --format memo — меморандум Amazon/Авито по ГОСТ 7.32, --format faq — прежний FAQ-1…6) со слотами; текст по слотам пишет субагент six-pager-writer, цикл «написать → pfs check --six-pager → 0 ошибок»
+pfs export --six-pager                        # пакет данных (six_pager_pack.json/md) + каркас 6 Pager Gate 1 (Executive Summary, Press Release, FAQ 1–6; --format memo — меморандум (narrative memo) по ГОСТ 7.32, --format faq — прежний FAQ-1…6) со слотами; текст по слотам пишет субагент six-pager-writer, цикл «написать → pfs check --six-pager → 0 ошибок»
 pfs export --deck                             # HTML-дека 16:9 из SIX_PAGER.md
 pfs doctor
 ```

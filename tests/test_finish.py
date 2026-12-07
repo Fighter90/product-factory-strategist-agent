@@ -28,7 +28,7 @@ EXCEL = {"unit_economics.xlsx", "growth_model.xlsx", "cohort_retention.xlsx", "m
 
 
 # Прежний формат six-pager (FAQ-1…6): эти тесты проверяют его каркас и линтер;
-# меморандум Amazon/Авито + ГОСТ 7.32 — tests/test_memo.py
+# меморандум (narrative memo) + ГОСТ 7.32 — tests/test_memo.py
 _PREV_FMT = None
 
 

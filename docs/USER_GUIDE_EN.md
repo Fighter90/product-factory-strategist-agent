@@ -37,7 +37,7 @@ cd product-factory-strategist-agent
 ./scripts/install.sh --lang en   # pulls the knowledge base and the site, installs pfs, runs pfs doctor
 ```
 
-The knowledge base is a private repository: ask the administrator for access
+The knowledge base is a public repository and is downloaded during install
 (see [ADMIN_GUIDE_EN.md](ADMIN_GUIDE_EN.md), section 2). PDF versions of the reports need LibreOffice
 (`brew install --cask libreoffice` on macOS); without it you still get Markdown, DOCX and Excel.
 

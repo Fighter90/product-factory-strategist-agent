@@ -31,7 +31,7 @@ CYR = re.compile(r"[а-яёА-ЯЁ]")
 
 
 # Прежний формат six-pager (FAQ-1…6): эти тесты проверяют его каркас и линтер;
-# меморандум Amazon/Авито + ГОСТ 7.32 — tests/test_memo.py
+# меморандум (narrative memo) + ГОСТ 7.32 — tests/test_memo.py
 _PREV_FMT = None
 
 

@@ -8,8 +8,12 @@ PFS_AUTOPILOT=1 claude -p "<задача>" --output-format stream-json --verbose
 # 2. данные сцен: события прогона, утверждения, варианты, страницы six-pager
 python3 scripts/video/prepare.py --lang ru --run build/run_ru.jsonl --project projects/<slug> \
   --text scripts/video/text/ru.json --numbers scripts/video/numbers.json --out build/data_ru.json --prompt "<задача>"
-# 3. озвучка (macOS say) и тайм-лайн
-python3 scripts/video/tts.py --lang ru --narr scripts/video/narr/ru.json --vars build/vars.json --out build/aud_ru
+# 3. озвучка и тайм-лайн. RU — нейросетевой голос Silero v5 (ударения: «+» перед ударной гласной),
+#    модель: curl -LO https://models.silero.ai/models/tts/ru/v5_ru.pt; pip install torch numpy soundfile omegaconf scipy
+python3 scripts/video/tts_silero.py --model v5_ru.pt --narr scripts/video/narr/ru_silero.json --vars build/vars_ru.json \
+  --out build/aud_ru --speaker xenia
+#    EN — macOS say
+python3 scripts/video/tts.py --lang en --narr scripts/video/narr/en.json --vars build/vars_en.json --out build/aud_en
 # 4. кадры 1920×1080 в Chromium (Playwright) + звук → mp4 и субтитры .srt
 python3 scripts/video/render.py --data build/data_ru.json --timeline build/aud_ru/timeline.json --out out/strategist-ru.mp4
 # 5. обложка и презентация

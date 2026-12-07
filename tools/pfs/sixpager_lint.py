@@ -397,7 +397,7 @@ def _section_text(lines: list[str], head_re: str) -> tuple[int, str] | None:
 
 
 def _memo_structure(lines: list[str], sec: dict, cfg: dict, lang: str, err, warns: list[str], tr) -> None:
-    """Структура меморандума (Amazon/Авито + ГОСТ 7.32): обязательные H2 по порядку,
+    """Структура меморандума (narrative memo + ГОСТ 7.32): обязательные H2 по порядку,
     подразделы 4.x/6.x/7.x, реферат (ключевые слова, ≤850 знаков), принципы, цели-таблица,
     дата следующей защиты, FAQ в приложении А. Пороги — quality_gate.json → sixpager.memo."""
     en = lang == "en"

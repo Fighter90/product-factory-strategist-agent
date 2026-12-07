@@ -17,6 +17,11 @@ STOP = set("и в во не что он на я с со как а то все о
            "всегда конечно всю между the a an of to in is for on and or".split())
 
 
+
+def _area(card: dict) -> str:
+    """Область карты: поле `area` (старые базы — `course`)."""
+    return card.get("area") or card.get("course") or ""
+
 def stem(w: str) -> str:
     w = w.lower().replace("ё", "е")
     return w[:6] if len(w) > 6 else w  # грубый, но устойчивый стемминг для русского
@@ -129,11 +134,11 @@ def build_index() -> tuple[str, list[str]]:
             if st in (c.get("stages") or []):
                 lines.append(f"- [{c.get('title', c['file'])}](methods/{c['file']}) `{c.get('id')}` — {', '.join(c.get('tags', [])[:5]) if isinstance(c.get('tags'), list) else ''}")
         lines.append("")
-    lines += ["## Все карты по курсам", ""]
-    for course in ("strategy", "pm", "ux", "skills", "synthesis"):
-        group = [c for c in cs if c.get("course") == course]
+    lines += ["## Все карты по областям", ""]
+    for area in sorted({_area(c) for c in cs if _area(c)}):
+        group = [c for c in cs if _area(c) == area]
         if group:
-            lines.append(f"**{course}**: " + ", ".join(f"[{c.get('id')}](methods/{c['file']})" for c in group))
+            lines.append(f"**{area}**: " + ", ".join(f"[{c.get('id')}](methods/{c['file']})" for c in group))
             lines.append("")
     if problems:
         lines += ["## Битые связи", ""] + [f"- {p}" for p in problems]
@@ -171,10 +176,10 @@ def build_index_en() -> str:
                 tags = ", ".join(c.get("tags", [])[:5]) if isinstance(c.get("tags"), list) else ""
                 lines.append(f"- [{c.get('title', c['file'])}](methods_en/{c['file']}) `{c.get('id')}` — {tags}")
             lines.append("")
-    lines += ["## All cards by course", ""]
-    for course in sorted({c.get("course") for c in en_cards if c.get("course")}):
-        group = [c for c in en_cards if c.get("course") == course]
-        lines.append(f"**{course}**: " + ", ".join(f"[{c.get('id')}](methods_en/{c['file']})" for c in group))
+    lines += ["## All cards by area", ""]
+    for area in sorted({_area(c) for c in en_cards if _area(c)}):
+        group = [c for c in en_cards if _area(c) == area]
+        lines.append(f"**{area}**: " + ", ".join(f"[{c.get('id')}](methods_en/{c['file']})" for c in group))
         lines.append("")
     text = "\n".join(lines) + "\n"
     methods_en = core.KNOWLEDGE / "methods_en"

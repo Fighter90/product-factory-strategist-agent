@@ -2,7 +2,7 @@
 # Установка Strategist CLI (pfs): подтягивает все три репозитория проекта
 # и ставит pfs как глобальную команду. Всё автоматически, с проверкой.
 #
-#   1. база знаний (приватная) → knowledge/   карты знаний, шаблоны, рубрики
+#   1. база знаний (открытая) → knowledge/   карты знаний, шаблоны, рубрики
 #   2. site (публичный)      → site/        стратегproduct.ru — локальная копия
 #   3. этот репозиторий (код) → pfs (uv tool install -e . или venv + symlink)
 #   4. проверка: pfs doctor + наличие INDEX.md/index.html
@@ -25,7 +25,7 @@ ok()   { printf "✓ %s\n" "$*"; }
 fail() { printf "✗ %s: %s\n" "$(L ОШИБКА ERROR)" "$*" >&2; exit 1; }
 
 # ---------- 1. База знаний (публичный репозиторий) ----------
-step "$(L "1/4 База знаний: product-factory-strategist-base (приватная — нужен доступ на GitHub)" "1/4 Knowledge base: product-factory-strategist-base (private — GitHub access required)")"
+step "$(L "1/4 База знаний: product-factory-strategist-base" "1/4 Knowledge base: product-factory-strategist-base")"
 if [ -d knowledge/methods ] && [ -n "$(ls knowledge/methods/*.md 2>/dev/null | head -1)" ]; then
   ok "$(L "knowledge/ уже на месте (обновить: cd knowledge && git pull)" "knowledge/ already in place (update: cd knowledge && git pull)")"
 else
@@ -33,18 +33,11 @@ else
     echo "→ $(L "найдены пустые INDEX-оболочки без карт — докачиваю базу целиком" "empty INDEX shells without cards found — fetching the whole base")"
     rm -rf knowledge
   fi
-  # репозиторий базы приватный: git спросит учётные данные GitHub (или возьмёт их из gh/SSH);
-  # при наличии gh — клонируем через него, он использует сохранённый токен
-  if command -v gh >/dev/null 2>&1 && gh auth status >/dev/null 2>&1; then
-    gh repo clone Fighter90/product-factory-strategist-base knowledge -- --depth 1 2>&1 | grep -v "^Cloning" || true
-  else
-    git clone --depth 1 "$BASE_REPO" knowledge 2>&1 | grep -v "^Cloning" || true
-  fi
-  [ -f knowledge/INDEX.md ] || fail "$(L "база не подтянулась. Репозиторий product-factory-strategist-base
-приватный: нужен доступ к нему на GitHub. Войдите (gh auth login) или настройте SSH-ключ,
-попросите владельца добавить вас в репозиторий и запустите install.sh ещё раз." "the knowledge base was not fetched. The product-factory-strategist-base repository
-is private: you need access to it on GitHub. Sign in (gh auth login) or set up an SSH key,
-ask the owner to add you to the repository and run install.sh again.")"
+  # репозиторий базы открытый: обычный git clone без входа в GitHub
+  git clone --depth 1 "$BASE_REPO" knowledge 2>&1 | grep -v "^Cloning" || true
+  [ -f knowledge/INDEX.md ] || fail "$(L "база не подтянулась: проверьте сеть и доступ к github.com
+(прокси, VPN) и запустите install.sh ещё раз." "the knowledge base was not fetched: check the network and access to github.com
+(proxy, VPN) and run install.sh again.")"
   ok "$(L "knowledge/ подтянута (111 карт RU + 111 EN, шаблоны, рубрики)" "knowledge/ fetched (111 RU + 111 EN cards, templates, rubrics)")"
 fi
 

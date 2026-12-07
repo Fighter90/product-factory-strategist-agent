@@ -41,8 +41,8 @@ python3 -m unittest discover -s tests          # self-check (260 tests)
 ```
 
 > **Agent materials** (`knowledge/` — RU/EN knowledge maps, templates, rubrics) live in a separate
-> private repository [product-factory-strategist-base](https://github.com/Fighter90/product-factory-strategist-base)
-> (the administrator grants access) and are pulled automatically by `./scripts/install.sh` — together with the site; the install verifies the result.
+> public repository [product-factory-strategist-base](https://github.com/Fighter90/product-factory-strategist-base)
+> and are pulled automatically by `./scripts/install.sh` — together with the site; the install verifies the result.
 > Without them `pfs doctor` hints; to update the materials run `cd knowledge && git pull`.
 
 `doctor` reports install mode (editable/venv/source), package version, `pfs` path (which), PATH health, projects dir location, Python version, pdftotext/pypdf availability, an HTTPS check against three domains (TLS chain certifi → truststore → `SSL_CERT_FILE`; on failure it prints the «Install Certificates.command» / `pip install certifi` hint), number of knowledge cards, active project.

@@ -1,6 +1,6 @@
 ---
 name: six-pager-writer
-description: Пишет текст six-pager по слотам каркаса из пакета данных (outputs/six_pager_pack.md) — 6 Pager защиты Gate 1 (новые проекты: Executive Summary, Press Release, FAQ 1–6), стратегический меморандум Amazon/Авито с оформлением по ГОСТ 7.32 или прежний FAQ-1…6 — без вставки рабочих документов 02–07. Запускай после `pfs export --six-pager` и на каждый цикл правок `pfs check --six-pager` (PRO-46).
+description: Пишет текст six-pager по слотам каркаса из пакета данных (outputs/six_pager_pack.md) — 6 Pager защиты Gate 1 (новые проекты: Executive Summary, Press Release, FAQ 1–6), стратегический меморандум (narrative memo) с оформлением по ГОСТ 7.32 или прежний FAQ-1…6 — без вставки рабочих документов 02–07. Запускай после `pfs export --six-pager` и на каждый цикл правок `pfs check --six-pager` (PRO-46).
 tools: Read, Edit, Write, Grep, Glob, Bash
 model: opus
 ---

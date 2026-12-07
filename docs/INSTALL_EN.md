@@ -24,15 +24,14 @@ result — pfs, the knowledge base and the site:
 | Repository | Access | Pulled | Into |
 |---|---|---|---|
 | `product-factory-strategist-agent` | public | this code | current dir |
-| `product-factory-strategist-base` | **private** | RU/EN knowledge maps, templates, rubrics | `knowledge/` |
+| `product-factory-strategist-base` | public | RU/EN knowledge maps, templates, rubrics | `knowledge/` |
 | `product-factory-strategist-site` | public | strategyproduct.ru | `site/` |
 
-- The base is a private repository: you need GitHub access (an invitation from the owner) and a login via `gh auth login` or an SSH key; install.sh clones it through gh when gh is authenticated.
+- The base is a public repository: no GitHub access or login is needed, install.sh clones it itself.
 - Update materials after install: `cd knowledge && git pull`.
 - `pfs doctor` checks for `knowledge/INDEX.md`; install.sh fails with a clear error when
   base access is not granted.
-- The agent repository CI pulls the base via the `BASE_TOKEN` secret
-  (a fine-grained PAT with read access to `product-factory-strategist-base`).
+- The agent repository CI clones the base from its public URL and runs `pfs kb lint`.
 
 ## Способ 2 — install.sh (сам выбирает путь)
 

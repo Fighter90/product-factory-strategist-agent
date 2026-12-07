@@ -9,7 +9,7 @@
 | Repository | Access | Contents | Installed to |
 |---|---|---|---|
 | `product-factory-strategist-agent` | public | `pfs` CLI, skills, subagents, hooks, MCP server, tests | root |
-| `product-factory-strategist-base` | **private** | 111 RU + 111 EN method cards, templates (incl. six-pager Gate 1), rubrics | `knowledge/` |
+| `product-factory-strategist-base` | public | 111 RU + 111 EN method cards, templates (incl. six-pager Gate 1), rubrics | `knowledge/` |
 | `product-factory-strategist-site` | public | strategyproduct.ru: landing, help, materials, reports, video | `site/` |
 
 `knowledge/` and `site/` inside the agent repository are clones listed in `.gitignore`.
@@ -34,10 +34,8 @@ cd product-factory-strategist-agent
 The script clones the knowledge base and the site, installs `pfs` (`uv tool install -e .`, otherwise a venv
 and a symlink) and runs `pfs doctor`.
 
-**Knowledge base access.** The base repository is private. To let a user install the agent:
-
-1. Add their GitHub account as a collaborator on `product-factory-strategist-base` (Read role).
-2. The user signs in to GitHub (`gh auth login` or an SSH key) and runs `install.sh` again.
+**Knowledge base access.** The base repository is public: `install.sh` clones it without a GitHub login.
+Changes to the base go through PRs to `product-factory-strategist-base`; after a merge users update it with `cd knowledge && git pull`.
 
 Without the base the CLI still works, but skills find no cards or templates and `pfs check` skips template checks.
 
@@ -75,7 +73,7 @@ pfs check --six-pager                        # committee document
 ```
 
 CI (`.github/workflows/ci.yml`) runs the tests and `doctor` on every push and PR. To let CI check the base too,
-add a `BASE_TOKEN` secret (a token with read access to the base); without it the base-dependent tests are skipped.
+CI clones the public base and runs `pfs kb lint` along with the base-dependent tests.
 
 An end-to-end run without a person: `PFS_AUTOPILOT=1` makes every pause accept the recommended option and the
 run reaches `pfs finish`. The run in the video overview was recorded this way.
@@ -135,7 +133,7 @@ The video is built from a real agent run in Claude Code:
 | Symptom | Action |
 |---|---|
 | `pfs: command not found` | `./scripts/install.sh`; make sure `~/.local/bin` is in PATH |
-| `knowledge/` is empty | no access to the private base — see section 2 |
+| `knowledge/` is empty | the base was not downloaded (network, proxy) — see section 2 |
 | SSL: CERTIFICATE_VERIFY_FAILED | `pfs doctor` shows the chain; macOS: Install Certificates.command |
 | No PDF in the package | install LibreOffice and repeat `pfs finish` |
 | `pfs source add <url>` cannot download | the site blocks downloads: save an excerpt and use `pfs source add --text-file f.md --url … --title …` |
