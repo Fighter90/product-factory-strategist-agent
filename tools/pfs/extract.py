@@ -7,6 +7,7 @@ import ipaddress
 import re
 import socket
 import shutil
+import os
 import ssl
 import subprocess
 import sys
@@ -52,13 +53,16 @@ def cert_fix_hint() -> str:
     """Готовая команда исправления отсутствующих корневых сертификатов (PRO-59, PRO-82).
     Ремедиация зависит от способа установки: у uv tool окружения нет pip —
     совет «python -m pip install» там невыполним (находка сквозного прогона)."""
+    en = os.environ.get("PFS_LANG", "").lower() == "en"
+    lead = ("Python does not trust the root certificates; TLS verification stays on. " if en else
+            "Python не доверяет корневым сертификатам — TLS-проверка не отключается. ")
     if "/uv/tools/" in sys.executable:  # uv tool install — окружение без pip
-        return ("Python не доверяет корневым сертификатам — TLS-проверка не отключается. "
-                "Исправление (uv tool): uv tool install --force --with certifi product-factory-strategist")
-    hint = (f"Python не доверяет корневым сертификатам — TLS-проверка не отключается. "
-            f"Готовое исправление: {sys.executable} -m pip install certifi")
+        return lead + ("Fix (uv tool): " if en else "Исправление (uv tool): ") + \
+            "uv tool install --force --with certifi product-factory-strategist"
+    hint = lead + ("Ready fix: " if en else "Готовое исправление: ") + f"{sys.executable} -m pip install certifi"
     if sys.platform == "darwin":
-        hint += "; на macOS также: «Install Certificates.command» из /Applications/Python <версия>/"
+        hint += ("; on macOS also run “Install Certificates.command” from /Applications/Python <version>/" if en else
+                 "; на macOS также: «Install Certificates.command» из /Applications/Python <версия>/")
     return hint
 
 
