@@ -4,11 +4,11 @@
 > Администратору: [ADMIN_GUIDE_RU.md](ADMIN_GUIDE_RU.md) · сопровождение: [SUPPORT_RU.md](SUPPORT_RU.md) ·
 > English: [USER_GUIDE_EN.md](USER_GUIDE_EN.md).
 
-[![Видео: прогон агента в Claude Code](../assets/video-ru-poster.jpg)](https://strategyproduct.ru/assets/video/strategist-ru.mp4)
+[![Видео: прогон агента в Claude Code](../assets/video-ru-poster.jpg)](https://youtu.be/j1-geBk93I0)
 
 **Видео-обзор (4 минуты):** запись реального прогона в Claude Code от запроса до six-pager —
-[смотреть на русском](https://strategyproduct.ru/assets/video/strategist-ru.mp4) ·
-[watch in English](https://strategyproduct.ru/assets/video/strategist-en.mp4).
+[смотреть на русском](https://youtu.be/j1-geBk93I0) ·
+[watch in English](https://youtu.be/hSKOalYlPNY).
 
 ## 1. Что делает агент
 

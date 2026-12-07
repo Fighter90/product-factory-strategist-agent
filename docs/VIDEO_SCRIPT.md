@@ -4,8 +4,8 @@
 повторные записи»). Конвейер и команды — [scripts/video/README.md](../scripts/video/README.md),
 текст озвучки — `scripts/video/narr/{ru,en}.json`, тексты экранов — `scripts/video/text/{ru,en}.json`.
 
-Готовые ролики: [RU](https://strategyproduct.ru/assets/video/strategist-ru.mp4) ·
-[EN](https://strategyproduct.ru/assets/video/strategist-en.mp4); обложки — `assets/video-{ru,en}-poster.jpg`.
+Готовые ролики: [RU](https://youtu.be/j1-geBk93I0) ·
+[EN](https://youtu.be/hSKOalYlPNY); обложки — `assets/video-{ru,en}-poster.jpg`.
 
 | Глава | Сцена | Что на экране | О чём говорит диктор |
 |---|---|---|---|

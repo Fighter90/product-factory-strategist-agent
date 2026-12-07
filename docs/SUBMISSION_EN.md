@@ -137,10 +137,10 @@ agent run.
 
 ## 7. Video of the agent's work (≤10 minutes)
 
-- **EN:** [strategyproduct.ru/assets/video/strategist-en.mp4](https://strategyproduct.ru/assets/video/strategist-en.mp4) —
+- **EN:** [youtu.be/hSKOalYlPNY](https://youtu.be/hSKOalYlPNY) —
   a real agent run in Claude Code from the request to the Gate 1 six-pager (case "Online tutors: repeat bookings"),
   the evidence register, options and red team, the final package.
-- **RU:** [strategyproduct.ru/assets/video/strategist-ru.mp4](https://strategyproduct.ru/assets/video/strategist-ru.mp4) —
+- **RU:** [youtu.be/j1-geBk93I0](https://youtu.be/j1-geBk93I0) —
   the same in Russian, from a separate Russian run.
 - Covers for publishing: `assets/video-ru-poster.jpg`, `assets/video-en-poster.jpg`.
 

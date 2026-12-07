@@ -4,11 +4,11 @@
 > Administrators: [ADMIN_GUIDE_EN.md](ADMIN_GUIDE_EN.md) · maintenance: [SUPPORT_EN.md](SUPPORT_EN.md) ·
 > Русская версия: [USER_GUIDE_RU.md](USER_GUIDE_RU.md).
 
-[![Video: an agent run in Claude Code](../assets/video-en-poster.jpg)](https://strategyproduct.ru/assets/video/strategist-en.mp4)
+[![Video: an agent run in Claude Code](../assets/video-en-poster.jpg)](https://youtu.be/hSKOalYlPNY)
 
 **Video overview (4 minutes):** a real run in Claude Code, from the request to the six-pager —
-[watch in English](https://strategyproduct.ru/assets/video/strategist-en.mp4) ·
-[смотреть на русском](https://strategyproduct.ru/assets/video/strategist-ru.mp4).
+[watch in English](https://youtu.be/hSKOalYlPNY) ·
+[смотреть на русском](https://youtu.be/j1-geBk93I0).
 
 ## 1. What the agent does
 

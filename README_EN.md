@@ -18,11 +18,11 @@ Works in Claude Code, Cursor, Codex, OpenCode, Windsurf, Copilot.
 
 ## Video overview
 
-[![Video: a real agent run in Claude Code](assets/video-en-poster.jpg)](https://strategyproduct.ru/assets/video/strategist-en.mp4)
+[![Video: a real agent run in Claude Code](assets/video-en-poster.jpg)](https://youtu.be/hSKOalYlPNY)
 
-Three minutes: a real agent run in Claude Code from the product lead's request to the Gate 1 six-pager —
-[watch in English](https://strategyproduct.ru/assets/video/strategist-en.mp4) ·
-[смотреть на русском](https://strategyproduct.ru/assets/video/strategist-ru.mp4). The run's document package is in
+Three minutes on YouTube: a real agent run in Claude Code from the product lead's request to the Gate 1 six-pager —
+[watch in English](https://youtu.be/hSKOalYlPNY) ·
+[смотреть на русском](https://youtu.be/j1-geBk93I0). The run's document package is in
 the [Reports](https://strategyproduct.ru/en/#reports) section of the site.
 
 ---
