@@ -127,7 +127,7 @@ and finish (the final pack). Between them the agent moves without pauses or extr
 `pfs ask` with options and a recommendation (the recommendation comes first).
 
 **End of the run:** after decision do not start monitoring and do not create files without a request — assemble
-the final pack with one command `pfs finish` (check → Excel → REPORT → six-pager RU and EN → DOCX → deck) and
+the final pack with one command `pfs finish` (check → Excel → REPORT → the English six-pager → DOCX → deck) and
 send one final message with links to the artifacts. That is the end: "continue" is no longer needed.
 
 **Autopilot (QA and CI):** with `PFS_AUTOPILOT=1` pauses do not wait for the human — accept the recommended

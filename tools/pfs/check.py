@@ -54,6 +54,8 @@ def en_sync_warnings(pdir: Path) -> list[str]:
     (EN_DRAFT_MARK, его допишет writer) — предупреждений нет. RU-каркас со слотами
     (воркфлоу PRO-46) сверяется наравне с написанным: расчётные артефакты каркаса
     несут сноски-источники, поэтому набор S### в нём уже осмыслен."""
+    if i18n.lang_of(pdir) == "en":  # EN-проект: SIX_PAGER.md сам английский, сверять не с чем
+        return []
     ru, en = pdir / "outputs" / "SIX_PAGER.md", pdir / "outputs" / "SIX_PAGER_EN.md"
     if not (ru.exists() and en.exists()):
         return []

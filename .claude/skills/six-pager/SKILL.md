@@ -42,7 +42,7 @@ Non blocking, гипотезы и дата Gate 2, запросы и ресур�
    он пишет каждый раздел по слотам ТОЛЬКО из пакета данных, без вставки рабочих документов,
    по спецификации `knowledge/templates/SIX_PAGER_PROMPT.md` (RU) или `SIX_PAGER_PROMPT_EN.md` (EN,
    стиль `knowledge/templates/STYLE_EN.md`). Запускай в фоне, результат — перезаписанный
-   `SIX_PAGER.md` (+ `SIX_PAGER_EN.md` для EN-версии, если её собирали).
+   `SIX_PAGER.md` (+ `SIX_PAGER_EN.md` для EN-версии RU-проекта; в EN-проекте `SIX_PAGER.md` сам английский).
 6. **Обязательный цикл проверки (пропустить нельзя).** После записи текста:
    `python3 -m tools.pfs check --six-pager` → передать ошибки субагенту `six-pager-writer` на правку →
    повторять, пока **0 ошибок**. Каркас со слотами и недописанный текст линтер держит в ошибках —
@@ -94,7 +94,7 @@ in the background, without blocking the dialogue (PRO-46).
 5. **Prose — the `six-pager-writer` subagent (deep-tier model).** Launch it: it fills every slot from the
    data package ONLY, pasting no working documents, per `knowledge/templates/SIX_PAGER_PROMPT_EN.md`
    (EN) or `SIX_PAGER_PROMPT.md` (RU). Run in the background; the result overwrites `SIX_PAGER.md`
-   (+ `SIX_PAGER_EN.md` when the EN version was assembled).
+   (+ `SIX_PAGER_EN.md` for the EN version of a RU project; in an EN project `SIX_PAGER.md` itself is English).
 6. **Mandatory check loop (cannot be skipped).** After the prose is written:
    `python3 -m tools.pfs check --six-pager` → hand the errors back to `six-pager-writer` → repeat until
    **0 errors**. The skeleton and unfinished prose keep the linter red — "done" may only be declared at 0 errors

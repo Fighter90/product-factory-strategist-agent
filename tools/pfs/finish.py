@@ -60,7 +60,9 @@ def run(pdir: Path, no_deck: bool = False, en: bool = True, no_pdf: bool = False
     sp_docx = docx.convert(sp)
     artifacts.append(sp_docx)
     pdfs = [sp_docx]
-    if en:  # 5. EN-версия six-pager — по умолчанию (PRO-54); PRO-46: написанный EN
+    # EN-проект: основной SIX_PAGER.md уже английский — второй SIX_PAGER_EN.md не нужен
+    # (иначе writer переводит SIX_PAGER.md на русский, а EN-линтер ловит в нём кириллицу)
+    if en and lang != "en":  # 5. EN-версия RU-проекта — по умолчанию (PRO-54); PRO-46: написанный EN
         en_path = pdir / "outputs" / "SIX_PAGER_EN.md"  # не пересобираем, каркас-черновик — да
         if not en_path.exists() or core.EN_DRAFT_MARK in en_path.read_text(encoding="utf-8"):
             en_path = export.build_six_pager(pdir, with_calcs=False, lang="en")

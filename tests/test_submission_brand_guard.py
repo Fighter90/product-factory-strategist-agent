@@ -116,11 +116,11 @@ class DemoProjectFinishedTests(unittest.TestCase):
 class DemoVideoTests(unittest.TestCase):
     """Видео-обзор RU/EN: ссылки в README и руководствах, обложки в репозитории.
 
-    Сами mp4 живут на сайте (assets/video/ репозитория сайта), в репозитории агента — только обложки.
+    Ролики — на YouTube (RU zHs_QFyU0k4, EN hSKOalYlPNY), в репозитории агента — только обложки.
     """
 
-    LINKS = {"README.md": "assets/video/strategist-ru.mp4", "README_EN.md": "assets/video/strategist-en.mp4",
-             "docs/USER_GUIDE_RU.md": "assets/video/strategist-ru.mp4", "docs/USER_GUIDE_EN.md": "assets/video/strategist-en.mp4"}
+    RU, EN = "https://youtu.be/zHs_QFyU0k4", "https://youtu.be/hSKOalYlPNY"
+    LINKS = {"README.md": RU, "README_EN.md": EN, "docs/USER_GUIDE_RU.md": RU, "docs/USER_GUIDE_EN.md": EN}
     POSTERS = ["assets/video-ru-poster.jpg", "assets/video-en-poster.jpg"]
 
     def test_video_links_present(self):

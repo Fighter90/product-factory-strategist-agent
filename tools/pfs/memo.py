@@ -172,7 +172,7 @@ def traffic_light(pdir: Path, lang: str = "ru") -> str:
          + ("; есть значения «ПРИМЕР»" if example else ""))))
     opt = pdir / "outputs" / "03_options.md"
     otext = opt.read_text(encoding="utf-8") if opt.exists() else ""
-    red = bool(re.search(r"(?i)red team|возражени", otext))
+    red = bool(re.search(r"(?i)red[ -]team|возражени|objection", otext))
     rows.append((
         "Red team objections" if en else "Возражения red team",
         "red-team subagent" if en else "субагент red-team",

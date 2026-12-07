@@ -83,9 +83,10 @@ def normalize_title(title: str) -> str:
     return (t[:1].upper() + t[1:]) if t else t
 
 
-def create(title: str, question: str, slug: str | None = None, owner_role: str = "руководитель продукта",
+def create(title: str, question: str, slug: str | None = None, owner_role: str | None = None,
            lang: str = "ru") -> Path:
     lang = lang if lang in i18n.LANGS else "ru"
+    owner_role = owner_role or ("product lead" if lang == "en" else "руководитель продукта")
     title = normalize_title(title)
     slug = slug or core.slugify(title)
     pdir = core.projects_dir() / slug
@@ -97,7 +98,7 @@ def create(title: str, question: str, slug: str | None = None, owner_role: str =
     core.write_json(pdir / "project.json", {
         "slug": slug, "title": title, "question": question, "owner_role": owner_role, "lang": lang,
         "created": core.now(),
-        "allowed_sources": {"domains": [], "deny_domains": [], "note": "пусто = любые открытые источники"},
+        "allowed_sources": {"domains": [], "deny_domains": [], "note": ("empty = any open sources" if lang == "en" else "пусто = любые открытые источники")},
         "stale_after_days": 180,
         # формат six-pager: 6 Pager защиты Gate 1 (tools/pfs/memo.py → build_gate); меморандум
         # narrative memo (memo) и прежний FAQ-1…6 (faq) — по --format; проекты без поля — faq

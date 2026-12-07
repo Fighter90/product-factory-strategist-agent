@@ -21,7 +21,9 @@ six-pager не вставляется (PRO-46).
      `knowledge/templates/en/SIX_PAGER_PROMPT.md` + `STYLE_EN.md` (EN);
    - FAQ-1…6 — `knowledge/templates/SIX_PAGER_PROMPT_FAQ.md` (RU) или
      `knowledge/templates/en/SIX_PAGER_PROMPT_FAQ.md` (EN).
-   EN-версия (`SIX_PAGER_EN.md`) пишется по-английски из того же пакета, не переводится;
+   EN-версия RU-проекта (`SIX_PAGER_EN.md`) пишется по-английски из того же пакета, не переводится.
+   В EN-проекте (`project.json → lang: en`) основной `SIX_PAGER.md` — английский, `SIX_PAGER_EN.md` не создаётся,
+   русскую версию не пиши;
    числа `1,234.5`, без кириллицы.
 2. Каждый слот `> **Слот (заполните):** …` и каждая заглушка («…», «Сегмент 1», «__%») — место,
    которое ты заменяешь содержимым из пакета. **Не трогай** то, что посчитал инструмент:
