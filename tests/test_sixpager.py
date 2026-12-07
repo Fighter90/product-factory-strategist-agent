@@ -92,8 +92,9 @@ class CalcAndSixPagerTests(unittest.TestCase):
         claims.add(cls.pdir, "Семейный пакет с уведомлениями", "hypothesis", ["S002"], grade="C")
 
     def test_calc_builds_four_valid_books(self):
-        paths = calc.run(self.pdir, "all")
-        self.assertEqual(len(paths), 4)
+        # «all» при заполненной секции unit_econ: книги-примеры без своих данных в пакет не идут
+        self.assertEqual([p.name for p in calc.run(self.pdir, "all")], ["unit_economics.xlsx"])
+        paths = [calc.run(self.pdir, k)[0] for k in ("unit-econ", "growth", "cohort", "market")]
         names = {p.name for p in paths}
         self.assertEqual(names, {"unit_economics.xlsx", "growth_model.xlsx",
                                  "cohort_retention.xlsx", "market_sizing.xlsx"})
@@ -102,7 +103,7 @@ class CalcAndSixPagerTests(unittest.TestCase):
                 self.assertIsNone(z.testzip())
             self.assertIn("Ввод", " ".join(sheet_names(p)))
         # повтор — идемпотентен
-        self.assertEqual(len(calc.run(self.pdir, "all")), 4)
+        self.assertEqual(len(calc.run(self.pdir, "all")), 1)
         # выборочный пересчёт
         single = calc.run(self.pdir, "unit-econ")
         self.assertEqual(single[0].name, "unit_economics.xlsx")
@@ -119,7 +120,7 @@ class CalcAndSixPagerTests(unittest.TestCase):
         path = export.build_six_pager(self.pdir, with_calcs=True)
         text = path.read_text(encoding="utf-8")
         for head in ("FAQ-1", "FAQ-2", "FAQ-3", "FAQ-4", "FAQ-5", "FAQ-6",
-                     "Приложения (Excel)", "unit_economics.xlsx", "growth_model.xlsx",
+                     "Приложения (Excel)", "unit_economics.xlsx",
                      "### 1.1 Обзор рынка", "### 1.2 Ключевые конкуренты",
                      "### 2.1 Сегменты", "### 2.2 Барьеры на каждом этапе пути",
                      "Первый драйвер", "Стратегическая инициатива | Фокус | Потребности и ожидания пользователя | Решения (тактики)",

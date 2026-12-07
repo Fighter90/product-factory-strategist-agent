@@ -10,7 +10,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Pull agent materials (public base repo)
-        run: git clone --depth 1 https://github.com/Fighter90/product-factory-strategist-base.git knowledge
+        run: git clone --depth 1 https://github.com/Fighter90/product-factory-strategist-base.git knowledge || echo "::warning::base repo not reachable — knowledge-dependent tests skip"
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -20,3 +20,4 @@ jobs:
         run: python3 -m tools.pfs doctor
       - name: KB lint (PRO-60)
         run: python3 -m tools.pfs kb lint
+        if: ${{ hashFiles('knowledge/INDEX.md') != '' }}

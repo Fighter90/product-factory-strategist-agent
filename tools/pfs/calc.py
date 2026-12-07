@@ -753,6 +753,10 @@ def run(pdir: Path, which: str = "all") -> list[Path]:
                  "options_scoring.md", tool="pfs calc options")
         return paths
     keys = list(BUILDERS) if which == "all" else [which]
+    if which == "all" and any(cfg.get(KEYS_BY_SECTION[k]) for k in keys):
+        # в «all» книга без своей секции в calcs.json — чистый пример «ПРИМЕР», к задаче не относится:
+        # в пакет комитета не кладём (находка сквозного прогона); явный pfs calc <книга> строит её всегда
+        keys = [k for k in keys if cfg.get(KEYS_BY_SECTION[k]) or (k == "growth" and cfg.get("funnel"))]
     paths = []
     for key in keys:
         fn, fname = BUILDERS[key]
