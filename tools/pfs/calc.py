@@ -756,7 +756,10 @@ def run(pdir: Path, which: str = "all") -> list[Path]:
     if which == "all" and any(cfg.get(KEYS_BY_SECTION[k]) for k in keys):
         # в «all» книга без своей секции в calcs.json — чистый пример «ПРИМЕР», к задаче не относится:
         # в пакет комитета не кладём (находка сквозного прогона); явный pfs calc <книга> строит её всегда
-        keys = [k for k in keys if cfg.get(KEYS_BY_SECTION[k]) or (k == "growth" and cfg.get("funnel"))]
+        keep = [k for k in keys if cfg.get(KEYS_BY_SECTION[k]) or (k == "growth" and cfg.get("funnel"))]
+        for k in set(keys) - set(keep):  # книга-пример от прошлой сборки — тоже не в пакете
+            (out / BUILDERS[k][1]).unlink(missing_ok=True)
+        keys = keep
     paths = []
     for key in keys:
         fn, fname = BUILDERS[key]
