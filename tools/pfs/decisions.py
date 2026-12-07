@@ -184,7 +184,7 @@ def table(rows: list[dict], lang: str = "ru") -> str:
     for d in rows:
         mets = "; ".join(
             (f"{m['name']}: {m['baseline']}" + (f" → {m['target']}" if m.get("target") else ""))
-            + (f" к {m['by']}" if m.get("by") else "")
+            + ((f" by {m['by']}" if lang == "en" else f" к {m['by']}") if m.get("by") else "")
             for m in d["metrics"]
         )
         rev = (d["review"].get("date") or "") + ("; " + "; ".join(d["review"]["triggers"]) if d["review"]["triggers"] else "")

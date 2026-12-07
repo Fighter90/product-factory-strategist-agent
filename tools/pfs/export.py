@@ -129,7 +129,7 @@ def build(pdir: Path) -> Path:
     qc = check.run(pdir)
     parts += ["", tr("appx_d_transparency"), "", "```", cost.summary_text(pdir, lang),
               check.report_text(qc, lang), "```"]
-    att = attachments_table(pdir)
+    att = attachments_table(pdir, lang)
     if att:
         parts += ["", tr("appx_e_excel"), "", att]
     path = outs / "REPORT.md"
@@ -146,15 +146,21 @@ ATTACHMENTS = [
     ("cohort_retention.xlsx", "размеры когорт, кривая удержания"),
     ("market_sizing.xlsx", "PAM, доли воронки, факторы среды"),
 ]
+ATTACHMENTS_EN = {
+    "unit_economics.xlsx": "ARPU, variable costs, CAC, churn",
+    "growth_model.xlsx": "MAU, growth, conversion, AOV, take rate",
+    "cohort_retention.xlsx": "cohort sizes, retention curve",
+    "market_sizing.xlsx": "PAM, funnel shares, environment factors",
+}
 
 
-def attachments_table(pdir: Path) -> str | None:
+def attachments_table(pdir: Path, lang: str = "ru") -> str | None:
     """Маркдаун-таблица ВСЕХ книг из outputs/attachments/*.xlsx или None, если пусто.
     Листы читаются из самих книг; для стандартных расчётов — подсказка, что править."""
     books = sorted((pdir / "outputs" / "attachments").glob("*.xlsx"))
     if not books:
         return None
-    hints = dict(ATTACHMENTS)
+    hints = ATTACHMENTS_EN if lang == "en" else dict(ATTACHMENTS)
     rows = []
     for p in books:
         try:
@@ -162,7 +168,8 @@ def attachments_table(pdir: Path) -> str | None:
         except Exception:
             sheets = "—"
         rows.append(f"| {p.name} | {sheets} | {hints.get(p.name, '—')} |")
-    return "| Файл | Листы | Что редактировать |\n|---|---|---|\n" + "\n".join(rows)
+    head = "| File | Sheets | What to edit |" if lang == "en" else "| Файл | Листы | Что редактировать |"
+    return head + "\n|---|---|---|\n" + "\n".join(rows)
 
 
 def _split_sections(text: str) -> list[dict]:
