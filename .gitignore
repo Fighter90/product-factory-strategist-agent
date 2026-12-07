@@ -18,11 +18,11 @@ __pycache__/
 *.swp
 # личные сессии не публикуем
 # указатель активного проекта — локальное состояние, в git не попадает (PRO-67)
-knowledge/
+/knowledge
 pro63-clone
 product_factory_strategist.egg-info/
 projects/.active
 projects/**/.tmp-*
 projects/*/*_session.json
-site/
+/site
 .regress_probe/
