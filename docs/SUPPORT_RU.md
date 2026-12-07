@@ -5,10 +5,10 @@
 
 ## 1. Версионирование и релизы
 
-- Схема: `vMAJOR.MINOR.PATCH` (v1.2.x — текущая линия).
+- Схема: `vMAJOR.MINOR.PATCH` (v1.5.x — текущая линия).
 - Релизы выпускает release-manager роя: squash-merge в main, запись в CHANGELOG,
   счётчики через `scripts/update_skill_counts.py --write`, docx-пересборка.
-- Теги v1.2.x — на коммите релиза (переписаны при filter-repo — авторство нейтральное).
+- Тег vX.Y.Z ставится на коммит релиза; workflow `release.yml` создаёт GitHub Release из CHANGELOG.
 
 ## 2. Регулярное сопровождение
 
@@ -67,7 +67,7 @@ pfs doctor                        # окружение: PATH, python, TLS-цеп
 python3 -m unittest discover -s tests   # сюита
 python3 scripts/update_skill_counts.py --check  # счётчики без записи
 pfs kb lint                       # целостность базы знаний
-git log --all --oneline | head    # история (переписана: нейтральное авторство)
+git log --all --oneline | head    # история
 git stash list                    # хвосты прерванных executor'ов
 ```
 

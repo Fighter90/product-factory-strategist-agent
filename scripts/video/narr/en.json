@@ -1,0 +1,54 @@
+[
+ [
+  "intro",
+  "Product Factory Strategist is an open-source AI agent for digital product leads. It takes you from a vague request to a strategy you can verify."
+ ],
+ [
+  "problem",
+  "A plain chat writes nice text about strategy. The numbers have no source, a guess sounds like a fact, there is only one option, and nobody argues with the advice. The strong objections show up at the committee."
+ ],
+ [
+  "solution",
+  "The Strategist works differently. Twelve steps: the brief, sources, research, segments, the situation, options, the choice, strategy, a validation plan, a quality review, the decision and the final package. The agent works on its own and stops only where a person decides."
+ ],
+ [
+  "install",
+  "Let's start with the installation. Clone the repository and run one script. It pulls the knowledge base and the site, installs the pfs command and checks the environment itself. It takes about a minute; then run claude in the agent folder."
+ ],
+ [
+  "run",
+  "Here is a real run in Claude Code. The product lead's request: an online tutor booking service. Over six months, the share of students who book again fell from forty-six to thirty-one percent. Why, and what should we do in twenty twenty-seven?"
+ ],
+ [
+  "run",
+  "The agent creates a project, writes the brief and searches open sources. Every source gets a number, and every claim gets a kind and an evidence grade."
+ ],
+ [
+  "run",
+  "On the right you can see the current step. In this run the pauses accept the recommended option automatically; in normal work, you decide there. The whole run took {MIN_EN}, with {SRC} sources and {CL} claims."
+ ],
+ [
+  "evidence",
+  "Inside is an evidence register. A fact rests on a source with a quote, a hypothesis is labelled as a hypothesis, and an inference points to the claims it was built from. A conclusion is never stronger than its weakest input."
+ ],
+ [
+  "options",
+  "The options are genuinely different, including keeping things as they are. The red team subagent attacks the recommendation before you see it, and the agent changes the options when an objection holds."
+ ],
+ [
+  "report",
+  "At the end, one command builds the committee package: a six-pager in the Gate 1 form, four Excel models, a report with every appendix, and a presentation."
+ ],
+ [
+  "example",
+  "Here is an example report from this run. The header and readiness traffic light, the Executive Summary and press release, then six committee questions with tables: segments, a forecast by year, stakeholders, risks marked Blocking, and the hypotheses to test before the next review."
+ ],
+ [
+  "numbers",
+  "Twelve steps and three points where a person decides. Inside the agent: one hundred and two skills, ten subagents, two hundred and twenty-two method cards in two languages, and nearly a thousand automated tests."
+ ],
+ [
+  "outro",
+  "The agent is free and open source. Clone the repository, run the installer and open the folder in Claude Code. Learn more at strategyproduct dot r u."
+ ]
+]

@@ -1,0 +1,182 @@
+{
+ "name": "Product Factory Strategist",
+ "h1": "From a vague request<br>to a strategy you<br>can <span class=\"hl\">verify</span>",
+ "sub": "An open-source AI agent for digital product leads. Runs in Claude Code and OpenCode.",
+ "tags": [
+  "Free",
+  "Open source",
+  "Every number has a source",
+  "RU · EN"
+ ],
+ "ch_problem": "The problem",
+ "problem_t": "A plain chat writes nice text about strategy",
+ "problems": [
+  [
+   "Numbers without a source",
+   "A figure on a slide, and nobody knows where it came from"
+  ],
+  [
+   "Guesses passed off as facts",
+   "A model's guess sounds as confident as real data"
+  ],
+  [
+   "One option instead of a choice",
+   "No \"keep as is\" and no \"shut it down\", nothing to compare"
+  ],
+  [
+   "Nobody argues with the advice",
+   "The strong objections show up only at the committee"
+  ]
+ ],
+ "ch_solution": "The solution",
+ "solution_t": "Twelve steps from the request to the decision",
+ "solution_note": "The agent works on its own and stops only where a person decides: the brief, the option, the decision.",
+ "steps": [
+  [
+   "intake",
+   "brief and goal"
+  ],
+  [
+   "sources",
+   "open sources"
+  ],
+  [
+   "research",
+   "plan and numbers"
+  ],
+  [
+   "discovery",
+   "segments, JTBD"
+  ],
+  [
+   "situation",
+   "known and unknown"
+  ],
+  [
+   "options",
+   "options and red team"
+  ],
+  [
+   "choice",
+   "pick an option"
+  ],
+  [
+   "strategy",
+   "product and comms"
+  ],
+  [
+   "validation",
+   "validation plan"
+  ],
+  [
+   "review",
+   "quality check"
+  ],
+  [
+   "decision",
+   "decision"
+  ],
+  [
+   "finish",
+   "final package"
+  ]
+ ],
+ "pause": "PAUSE",
+ "run_badges": [
+  "Real run · Claude Code",
+  "autopilot: pauses accept the recommendation"
+ ],
+ "c_src": "sources",
+ "c_claims": "claims",
+ "c_min": "minutes of run",
+ "ch_evidence": "Evidence",
+ "evidence_t": "Every claim has a kind, a grade and a source",
+ "col_kind": "Kind",
+ "col_grade": "Grade",
+ "col_text": "Claim",
+ "col_src": "Basis",
+ "kinds": {
+  "fact": "fact",
+  "hypothesis": "hypothesis",
+  "inference": "inference",
+  "assumption": "assumption",
+  "forecast": "forecast"
+ },
+ "ch_options": "Options",
+ "options_t": "Genuinely different options, and an attack on the advice",
+ "recommended": "RECOMMENDED",
+ "ch_report": "Reports",
+ "report_t": "A Gate 1 six-pager and the full committee package",
+ "files": [
+  [
+   "PDF",
+   "Gate 1 six-pager, PDF and DOCX",
+   "Executive Summary, Press Release, FAQ 1–6",
+   "#EE8A3C"
+  ],
+  [
+   "XLSX",
+   "Four Excel models",
+   "unit economics, growth, cohorts, market",
+   "#6CC08B"
+  ],
+  [
+   "DOCX",
+   "Report with every appendix",
+   "claims register, sources, decisions",
+   "#7FA7E8"
+  ],
+  [
+   "HTML",
+   "16:9 presentation",
+   "a deck built from the six-pager",
+   "#A78BFA"
+  ]
+ ],
+ "ch_numbers": "By the numbers",
+ "numbers_t": "What is inside the agent",
+ "outro_h": "Try it <span class=\"hl\">yourself</span>",
+ "cmds": [
+  "git clone github.com/Fighter90/product-factory-strategist-agent",
+  "./scripts/install.sh && claude"
+ ],
+ "links": [
+  "strategyproduct.ru/en"
+ ],
+ "ch_install": "Installation",
+ "install_badge": "Real install.sh output · one command",
+ "install_steps": [
+  "Knowledge base: 111 RU + 111 EN cards",
+  "Site: a local copy",
+  "The pfs command",
+  "Self-check"
+ ],
+ "ch_example": "Report example",
+ "example_t": "The Gate 1 six-pager from this run",
+ "example_items": [
+  [
+   "Header and traffic light",
+   "gate, review date, readiness from checks"
+  ],
+  [
+   "Executive Summary",
+   "the decision in half a page"
+  ],
+  [
+   "Press Release",
+   "how the student will see the result"
+  ],
+  [
+   "FAQ 1–6",
+   "segments, forecast, stakeholders"
+  ],
+  [
+   "Risks and Blocking",
+   "what blocks the launch and the mitigation"
+  ],
+  [
+   "Hypotheses before Gate 2",
+   "verification method and success criterion"
+  ]
+ ]
+}

@@ -54,7 +54,7 @@ pfs check --strict    # цель: 0 ошибок
 ## Шаг 3. Two-step six-pager (PRO-46)
 
 ```bash
-pfs export --six-pager          # шаг 1: пакет данных + каркас FAQ-1…6 со слотами
+pfs export --six-pager          # шаг 1: пакет данных + каркас 6 Pager Gate 1 со слотами
 pfs check --six-pager           # шаг 2: линтер документа комитета; цикл «править → 0 ошибок»
 ```
 
@@ -96,7 +96,7 @@ pfs cost && pfs doctor
 ## Шаг 7. Полная сюита автотестов
 
 ```bash
-python3 -m unittest discover -s tests   # цель: OK, 874+ теста
+python3 -m unittest discover -s tests   # цель: OK, 1000+ тестов
 python3 scripts/update_skill_counts.py --check  # счётчики актуальны
 ```
 

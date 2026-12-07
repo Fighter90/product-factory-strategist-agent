@@ -51,7 +51,7 @@
 | WebSearch / WebFetch среды | поиск и чтение открытых источников | — |
 | pfs CLI + MCP-сервер (Python stdlib) | гарантии проверяемости, состояние, стоимость | tools/pfs |
 | pdftotext / pypdf (необязательно) | извлечение текста из PDF | — |
-| unittest | 1004 теста инструментов | tests/ |
+| unittest | 999 тестов инструментов | tests/ |
 
 ## 4. Ключевые промпты и инструкции
 
@@ -137,9 +137,12 @@ Q1; расширение планового года — только при э�
 
 ## 7. Видеозапись работы агента (≤10 минут)
 
-- **RU (обязательная запись ≤ 10 мин):** сквозной путь демо «Связь для близких»: запрос → 12 шагов → 5 вариантов + red team (20 ударов) → стратегии → **продолжение после перерыва** (`pfs status` → то же место) → решение D001 → финишный пакет с BRIEF_RESPONSE (5 частей). Запись готовит руководитель.
-- **EN (обязательная запись ≤ 10 мин):** the same walkthrough in English. Recording by the lead.
-- **Ссылки на хостинг** (Яндекс Диск / VK Видео / RuTube / YouTube) — вписываются перед подачей (PRO-113).
+- **RU:** [strategyproduct.ru/assets/video/strategist-ru.mp4](https://strategyproduct.ru/assets/video/strategist-ru.mp4) —
+  реальный прогон агента в Claude Code от запроса до six-pager Gate 1 (кейс «Репетиторы онлайн: повторные записи»),
+  реестр доказательств, варианты и red team, финальный пакет.
+- **EN:** [strategyproduct.ru/assets/video/strategist-en.mp4](https://strategyproduct.ru/assets/video/strategist-en.mp4) —
+  то же на английском, отдельный англоязычный прогон.
+- Обложки для публикации: `assets/video-ru-poster.jpg`, `assets/video-en-poster.jpg`.
 
 ## 8. Время и расходы
 

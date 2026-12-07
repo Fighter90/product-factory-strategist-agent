@@ -18,9 +18,19 @@
 и CLI/MCP-инструменты на чистом Python (ноль зависимостей). Работает в Claude Code, Cursor, Codex, OpenCode,
 Windsurf, Copilot.
 
-**Ссылки:** [Сайт документации RU/EN](https://strategyproduct.ru) · [HELP на русском](docs/HELP.md) ·
-[HELP in English](docs/HELP_EN.md) · [Реестр навыков](docs/SKILLS.md) · [CHANGELOG](CHANGELOG.md) ·
-[Release v1.0.0](https://github.com/Fighter90/product-factory-strategist-agent/releases/tag/v1.0.0)
+**Ссылки:** [Сайт документации RU/EN](https://strategyproduct.ru) · [Отчёты демо-прогонов](https://strategyproduct.ru/#reports) ·
+[Руководство пользователя](docs/USER_GUIDE_RU.md) · [Руководство администратора](docs/ADMIN_GUIDE_RU.md) ·
+[Презентация (PDF)](docs/presentation/Strategist_RU.pdf) · [HELP](docs/HELP.md) · [Реестр навыков](docs/SKILLS.md) ·
+[CHANGELOG](CHANGELOG.md) · [Релизы](https://github.com/Fighter90/product-factory-strategist-agent/releases)
+
+## Видео-обзор
+
+[![Видео: реальный прогон агента в Claude Code](assets/video-ru-poster.jpg)](https://strategyproduct.ru/assets/video/strategist-ru.mp4)
+
+Три минуты: реальный прогон агента в Claude Code от запроса руководителя до six-pager Gate 1 —
+[смотреть на русском](https://strategyproduct.ru/assets/video/strategist-ru.mp4) ·
+[watch in English](https://strategyproduct.ru/assets/video/strategist-en.mp4). Пакет документов этого прогона —
+в разделе [«Отчёты»](https://strategyproduct.ru/#reports) на сайте.
 
 ---
 
@@ -55,7 +65,7 @@ pfs --help
 git clone https://github.com/Fighter90/product-factory-strategist-agent.git
 cd product-factory-strategist-agent
 python3 -m tools.pfs doctor                    # установка и окружение: Python, pdftotext, база знаний
-python3 -m unittest discover -s tests          # 1004 теста
+python3 -m unittest discover -s tests          # 999 тестов
 # в Claude Code (команда claude в папке) напишите задачу:
 # «Платная защита от спама теряет подписчиков. Что делать и что говорить абонентам?»
 ```
@@ -264,18 +274,15 @@ C/S-тегом в `_notes`, ненайденные — null + подсказка
 
 ## Six-pager для комитета
 
-`pfs export --six-pager` собирает документ комитета в формате **стратегического меморандума**
-(повествовательный six-pager Amazon + элементы шести-пейджера Авито) с оформлением по **ГОСТ 7.32-2017**:
-титульный лист · РЕФЕРАТ с ключевыми словами · светофор согласований (считается по проверкам) · СОДЕРЖАНИЕ ·
-ВВЕДЕНИЕ · 1 Пресс-релиз · 2 Цели · 3 Принципы · 4 Состояние дел (рынок, конкуренты, сегменты, путь
-пользователя) · 5 Уроки · 6 Стратегические приоритеты (варианты, ценность, драйверы, возможности, дорожная
-карта) · 7 Трекшн-модель и экономика · 8 Метрики и план проверки · 9 Риски · 10 Что важно обсудить ·
-11 Следующая защита · ЗАКЛЮЧЕНИЕ · СПИСОК ИСПОЛЬЗОВАННЫХ ИСТОЧНИКОВ (ГОСТ 7.0.100) · ПРИЛОЖЕНИЕ А (FAQ) и
-Б (Excel). `pfs finish` выпускает DOCX и PDF с полями 30/15/20/20 мм, Times New Roman 12 пт, интервалом 1,5,
-нумерацией страниц и автоматическими подписями «Таблица N — …». Прежний формат FAQ-1…6 доступен как
-`pfs export --six-pager --format faq` (выбор сохраняется в `project.json → six_pager_format`). Числа в тексте совпадают с книгами; полные доказательства — REPORT.md
-(приложения A–E: реестр утверждений, источники, решения, стоимость, Excel). Презентация: навык `deck`
-(officecli → PPTX, HTML-fallback, визуалы Higgsfield, web-версия Lovable).
+`pfs export --six-pager` собирает документ комитета в форме **6 Pager защиты Gate 1**: шапка (проект, фронтмен,
+гейт и дата ревью, результат), светофор готовности по проверкам, **Executive Summary**, **Press Release**,
+**FAQ 1–6** (вопрос на английском и перевод) с таблицами шаблона, прогноз Output/Input по годам, отметки
+Blocking Risk, дата GATE2 через 60–120 дней, приложения с расчётами и Excel. Текст по слотам пишет субагент
+`six-pager-writer`, линтер `pfs check --six-pager` проверяет порядок разделов, таблицы, арифметику, даты и язык.
+`pfs finish` выпускает DOCX и PDF по ГОСТ (поля 30/15/20/20 мм, Times New Roman 12 пт, автоматические подписи
+«Таблица N — …»). Другие формы: `--format memo` (стратегический меморандум по ГОСТ 7.32) и `--format faq`
+(прежний FAQ-1…6); выбор сохраняется в `project.json → six_pager_format`. Полные доказательства — в REPORT.md
+(реестр утверждений, источники, решения, стоимость, Excel). Презентация: навык `deck`.
 
 ---
 
@@ -349,5 +356,5 @@ projects/<slug>/     sources/ · state.json · claims.jsonl · decisions.jsonl �
                      демо-проект: «связь для близких» (бриф заказчика · BRIEF_RESPONSE · six-pager RU/EN · Excel)
 docs/                HELP.md · HELP_EN.md · ARCHITECTURE · SKILLS · COMPLIANCE · SUBMISSION ·
                      VERIFICATION · docx/ · demo/ · lovable-brief…
-tests/               (1004)
+tests/               (999)
 ```

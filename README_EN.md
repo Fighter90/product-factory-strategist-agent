@@ -11,9 +11,19 @@ This is a repository folder: instructions, knowledge sets organized by category 
 UX · data · platforms · Gen AI), 102 skills, 10 subagents, 5 hooks, and a dependency-free Python CLI/MCP toolset.
 Works in Claude Code, Cursor, Codex, OpenCode, Windsurf, Copilot.
 
-**Links:** [Docs site RU/EN](https://strategyproduct.ru) · [HELP (EN)](docs/HELP_EN.md) ·
-[HELP (RU)](docs/HELP.md) · [Skills registry](docs/SKILLS.md) · [CHANGELOG](CHANGELOG.md) ·
-[Release v1.0.0](https://github.com/Fighter90/product-factory-strategist-agent/releases/tag/v1.0.0)
+**Links:** [Docs site RU/EN](https://strategyproduct.ru/en/) · [Demo run reports](https://strategyproduct.ru/en/#reports) ·
+[User guide](docs/USER_GUIDE_EN.md) · [Administrator guide](docs/ADMIN_GUIDE_EN.md) ·
+[Presentation (PDF)](docs/presentation/Strategist_EN.pdf) · [HELP](docs/HELP_EN.md) · [Skills registry](docs/SKILLS.md) ·
+[CHANGELOG](CHANGELOG.md) · [Releases](https://github.com/Fighter90/product-factory-strategist-agent/releases)
+
+## Video overview
+
+[![Video: a real agent run in Claude Code](assets/video-en-poster.jpg)](https://strategyproduct.ru/assets/video/strategist-en.mp4)
+
+Three minutes: a real agent run in Claude Code from the product lead's request to the Gate 1 six-pager —
+[watch in English](https://strategyproduct.ru/assets/video/strategist-en.mp4) ·
+[смотреть на русском](https://strategyproduct.ru/assets/video/strategist-ru.mp4). The run's document package is in
+the [Reports](https://strategyproduct.ru/en/#reports) section of the site.
 
 ---
 
@@ -27,7 +37,7 @@ Works in Claude Code, Cursor, Codex, OpenCode, Windsurf, Copilot.
 ```bash
 git clone https://github.com/Fighter90/product-factory-strategist-agent.git
 cd product-factory-strategist-agent
-./scripts/install.sh
+./scripts/install.sh --lang en   # English messages; without the flag: Russian
 pfs --help
 ```
 
@@ -47,7 +57,7 @@ Details, PEP 668, updates, uninstall, testing and troubleshooting — [docs/INST
 git clone https://github.com/Fighter90/product-factory-strategist-agent.git
 cd product-factory-strategist-agent
 python3 -m tools.pfs doctor                    # environment check
-python3 -m unittest discover -s tests          # 1004 tests
+python3 -m unittest discover -s tests          # 999 tests
 # in Claude Code (run `claude` in the folder) write the task:
 # "Our paid anti-spam service is losing subscribers. What do we do and what do we tell customers?"
 ```
@@ -226,16 +236,15 @@ carry their C/S tag in `_notes`, misses become null + a hint in `_hints` (manual
 
 ## Six-pager for the committee
 
-`pfs export --six-pager` assembles the committee document as a **strategy memo** (Amazon narrative
-six-pager + Avito six-pager elements) laid out per **GOST 7.32-2017**: title page · ABSTRACT with keywords ·
-approvals traffic light (computed from checks) · CONTENTS · INTRODUCTION · 1 Press release · 2 Goals ·
-3 Tenets · 4 State of the business · 5 Lessons learned · 6 Strategic priorities · 7 Traction model and
-economics · 8 Success metrics and validation · 9 Risks · 10 What to discuss · 11 Next review · CONCLUSION ·
-REFERENCES · APPENDIX A (FAQ) and B (Excel). `pfs finish` produces DOCX and PDF (margins 30/15/20/20 mm,
-Times New Roman 12 pt, 1.5 spacing, page numbers, "Table N — …" captions). The legacy FAQ-1…6 format:
-`pfs export --six-pager --format faq` (persisted in `project.json → six_pager_format`). Numbers in the text match the workbooks; full evidence lives in REPORT.md (appendices A–E: claims,
-sources, decisions, cost, Excel). Presentation: the `deck` skill (officecli → PPTX, HTML fallback,
-Higgsfield visuals, Lovable web version).
+`pfs export --six-pager` builds the committee document in the **6 Pager Gate 1** form: a header (project, front
+person, gate and review date, outcome), a readiness traffic light computed from checks, **Executive Summary**,
+**Press Release**, **FAQ 1–6** (English question with a Russian translation) with the template tables, an
+Output/Input forecast by year, Blocking Risk marks, a GATE2 date 60–120 days out, and appendices with calculations
+and Excel. The `six-pager-writer` subagent writes the text slot by slot; the `pfs check --six-pager` linter checks
+section order, tables, arithmetic, dates and language. `pfs finish` produces DOCX and PDF (GOST layout: margins
+30/15/20/20 mm, Times New Roman 12 pt, automatic "Table N — …" captions). Other forms: `--format memo` (GOST 7.32
+strategy memo) and `--format faq` (the earlier FAQ-1…6); the choice is stored in `project.json → six_pager_format`.
+Full evidence lives in REPORT.md (claims register, sources, decisions, cost, Excel). Presentation: the `deck` skill.
 
 ---
 
@@ -303,5 +312,5 @@ projects/<slug>/
             outputs/ (00…07, REPORT, SIX_PAGER) · outputs/attachments/*.xlsx · outputs/presentations/
 site/ (deployed via site-repo, not stored here)
 docs/       HELP×2 · ARCHITECTURE · SKILLS · SUBMISSION · VERIFICATION · COMPLIANCE · docx/ · demo/
-tests/               (1004) · demo: "connection for loved ones" (customer brief · BRIEF_RESPONSE · six-pager RU/EN · Excel)
+tests/               (999) · demo: "connection for loved ones" (customer brief · BRIEF_RESPONSE · six-pager RU/EN · Excel)
 ```

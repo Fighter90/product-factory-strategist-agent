@@ -51,7 +51,7 @@ See [ARCHITECTURE.md](ARCHITECTURE.md). In brief:
 | Environment WebSearch / WebFetch | search and reading of open sources | — |
 | pfs CLI + MCP server (Python stdlib) | verifiability guarantees, state, cost | tools/pfs |
 | pdftotext / pypdf (optional) | extracting text from PDFs | — |
-| unittest | 1004 tool tests | tests/ |
+| unittest | 999 tool tests | tests/ |
 
 ## 4. Key prompts and instructions
 
@@ -137,9 +137,12 @@ agent run.
 
 ## 7. Video of the agent's work (≤10 minutes)
 
-- **RU (the required recording ≤ 10 min):** the end-to-end demo path of "Connection for Loved Ones": request → 12 steps → 5 options + red team (20 hits) → strategies → **continuation after an interruption** (`pfs status` → the same place) → decision D001 → the finish pack with BRIEF_RESPONSE (5 parts). Recording by the lead.
-- **EN (the required recording ≤ 10 min):** the same walkthrough in English. Recording by the lead.
-- **Hosting links** (Yandex Disk / VK Video / RuTube / YouTube) — added before submission (PRO-113).
+- **EN:** [strategyproduct.ru/assets/video/strategist-en.mp4](https://strategyproduct.ru/assets/video/strategist-en.mp4) —
+  a real agent run in Claude Code from the request to the Gate 1 six-pager (case "Online tutors: repeat bookings"),
+  the evidence register, options and red team, the final package.
+- **RU:** [strategyproduct.ru/assets/video/strategist-ru.mp4](https://strategyproduct.ru/assets/video/strategist-ru.mp4) —
+  the same in Russian, from a separate Russian run.
+- Covers for publishing: `assets/video-ru-poster.jpg`, `assets/video-en-poster.jpg`.
 
 ## 8. Time and costs
 

@@ -11,7 +11,7 @@ and a pass criterion.
 ```bash
 rm -rf ~/agent-test && mkdir ~/agent-test && cd ~/agent-test
 git clone https://github.com/Fighter90/product-factory-strategist-agent.git agent
-cd agent && bash scripts/install.sh    # 3 repos + global pfs + doctor
+cd agent && bash scripts/install.sh --lang en    # 3 repos + global pfs + doctor
 pfs doctor                             # PATH, Python, TLS, 111 maps, projects
 ```
 
@@ -55,7 +55,7 @@ pfs check --strict    # target: 0 errors
 ## Step 3. Two-step six-pager (PRO-46)
 
 ```bash
-pfs export --six-pager          # step 1: the data pack + FAQ-1…6 skeleton with slots
+pfs export --six-pager          # step 1: the data pack + 6 Pager Gate 1 skeleton with slots
 pfs check --six-pager           # step 2: the committee-document linter; loop "fix → 0 errors"
 ```
 
@@ -97,7 +97,7 @@ pfs cost && pfs doctor
 ## Step 7. The full test suite
 
 ```bash
-python3 -m unittest discover -s tests   # target: OK, 874+ tests
+python3 -m unittest discover -s tests   # target: OK, 1000+ tests
 python3 scripts/update_skill_counts.py --check  # counters are fresh
 ```
 

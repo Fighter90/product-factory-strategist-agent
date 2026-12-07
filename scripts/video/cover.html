@@ -1,0 +1,24 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1280px;height:720px;overflow:hidden;background:#0B0A09;font-family:Inter,sans-serif}
+.bg{position:absolute;inset:0;background:radial-gradient(700px 500px at 88% 0%,rgba(238,138,60,.32),transparent 60%),radial-gradient(700px 520px at 0% 100%,rgba(120,90,200,.28),transparent 60%),#0B0A09}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(214,210,204,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(214,210,204,.04) 1px,transparent 1px);background-size:48px 48px}
+.brand{position:absolute;left:64px;top:56px;display:flex;align-items:center;gap:16px;color:#F4F1EC;font-weight:700;font-size:28px}
+.lg{width:58px;height:58px;border-radius:16px;background:#1d1a17;border:1px solid rgba(214,210,204,.25);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(238,138,60,.25)}
+.lg img{width:40px}
+h1{position:absolute;left:64px;top:150px;font-family:"Inter Display",Inter;font-weight:900;font-size:78px;line-height:1.04;z-index:3;letter-spacing:-.04em;color:#fff}
+.hl{display:inline-block;background:#EE8A3C;color:#1A0E05;padding:0 18px 6px;border-radius:16px;margin-top:10px;box-shadow:0 16px 50px rgba(238,138,60,.45)}
+.sub{position:absolute;left:64px;bottom:118px;color:#E9E5DF;font-size:28px;z-index:3;font-weight:600}
+.url{position:absolute;left:64px;bottom:54px;font-family:"Inter Display";font-weight:800;font-size:40px;background:linear-gradient(90deg,#EE8A3C,#F5C08A);-webkit-background-clip:text;color:transparent}
+.shot{position:absolute;left:730px;top:130px;width:720px;border-radius:18px;overflow:hidden;transform:perspective(1400px) rotateY(-14deg) rotateZ(-3deg);box-shadow:0 40px 100px rgba(0,0,0,.7);border:1px solid rgba(214,210,204,.25)}
+.shot img{width:100%;display:block}
+.badge{position:absolute;left:840px;top:550px;white-space:nowrap;background:#EE8A3C;color:#1A0E05;font-family:"Inter Display";font-weight:900;font-size:44px;padding:14px 28px;border-radius:18px;transform:rotate(-4deg);box-shadow:0 20px 60px rgba(0,0,0,.6)}
+</style></head><body><div class="bg"></div><div class="grid"></div>
+<div class="brand"><div class="lg"><img src="logo.svg"></div><span id="name"></span></div>
+<h1 id="h"></h1><div class="shot"><img id="shot"></div><div class="badge" id="badge"></div>
+<div class="sub" id="sub"></div><div class="url" id="url"></div>
+<script>
+window.setCover=function(c){for(const k of ['name','sub','url','badge'])document.getElementById(k).textContent=c[k];
+document.getElementById('h').innerHTML=c.h;document.getElementById('shot').src=c.shot;
+return new Promise(r=>{const i=document.getElementById('shot');if(i.complete&&i.naturalWidth)r();else i.onload=r;});}
+</script></body></html>

@@ -40,8 +40,8 @@ python3 -m unittest discover -s tests   # самопроверка (260 тест
 ```
 
 > **Материалы агента** (`knowledge/` — карты знаний RU/EN, шаблоны, рубрики) лежат в отдельном
-> публичном репозитории [product-factory-strategist-base](https://github.com/Fighter90/product-factory-strategist-base)
-> подтягиваются автоматически при `./scripts/install.sh` — вместе с сайтом; установка проверяет результат.
+> приватном репозитории [product-factory-strategist-base](https://github.com/Fighter90/product-factory-strategist-base)
+> (нужен доступ — его выдаёт администратор) и подтягиваются автоматически при `./scripts/install.sh` — вместе с сайтом; установка проверяет результат.
 > Без них `pfs doctor` подскажет отсутствие; обновление материалов — `cd knowledge && git pull`.
 
 `doctor` показывает: способ установки (editable/venv/source), версию пакета, путь до `pfs` (which), здоровье PATH, расположение projects dir, версию Python, наличие pdftotext/pypdf, HTTPS-проверку на трёх доменах (TLS-цепочка certifi → truststore → `SSL_CERT_FILE`; при сбое — подсказка «Install Certificates.command» / `pip install certifi`), число карт в базе знаний, активный проект.

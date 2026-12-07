@@ -37,8 +37,9 @@ def _p_or_hint(args) -> Path | None:
             core.clear_active()
         available = ", ".join(p["slug"] for p in project.list_projects()) or "нет"
         stale_note = f" ({stale})" if stale else ""
-        print(f"Активный проект не найден{stale_note}, доступные: {available}.")
-        print("Создайте новый: pfs new \"<название>\" \"<запрос>\" или выберите: pfs use <slug>")
+        print(f"Активный проект не найден{stale_note}, доступные: {available}. / No active project{stale_note}.")
+        print("Создайте новый: pfs new \"<название>\" \"<запрос>\" или выберите: pfs use <slug>"
+              " / Create one: pfs new --lang en \"<title>\" \"<request>\" or pick one: pfs use <slug>")
         return None
 
 
@@ -322,17 +323,19 @@ def cmd_claim(a):
                 print(f"{cid}: {', '.join(ch)}")
     elif a.action == "retag":
         res = claims.retag(pdir, a.from_ref, a.to)
-        print(f"Перенумерация тегов: [{res['from']}] → [{res['to']}] — файлов {res['files']}, вхождений {res['replacements']}")
-        print("Сверка ссылок и реестра: pfs check · влияние: pfs impact " + res["to"])
+        lang = i18n.lang_of(pdir)
+        print(i18n.t(lang, "retag_done", frm=res["from"], to=res["to"], files=res["files"], n=res["replacements"]))
+        print(i18n.t(lang, "retag_hint", to=res["to"]))
     elif a.action == "supersede":
         new = claims.supersede(pdir, a.id, a.text, a.kind, _split(a.source) or None, a.confidence, a.reason or "",
                                _split(a.from_ref) if a.from_ref else None, grade=a.grade)
-        print(f"{a.id} замещено {new['id']}")
+        print(i18n.t(i18n.lang_of(pdir), "claim_superseded", old=a.id, new=new["id"]))
         print(impact.impact_text(impact.impact(pdir, a.id)))
     elif a.action == "fix-source":
         rec = claims.fix_source(pdir, a.id, _split(a.source), a.quote)
-        print(f"{a.id}: источник → {', '.join(rec['sources'])}; цитата перепроверена по телу источника")
-        print("Сверка: pfs check --strict · влияние: pfs impact " + a.id)
+        lang = i18n.lang_of(pdir)
+        print(i18n.t(lang, "fix_source_done", cid=a.id, src=", ".join(rec["sources"])))
+        print(i18n.t(lang, "fix_source_hint", cid=a.id))
 
 
 def cmd_check(a):
@@ -388,7 +391,7 @@ def cmd_log(a):
         cost.add_manual(pdir, a.message, a.usd, a.human_minutes)
     else:
         core.log(pdir, a.kind, a.message, step=a.step)
-    print("Записано в журнал")
+    print(i18n.t(i18n.lang_of(pdir), "log_written"))
 
 
 def cmd_cost(a):
@@ -555,8 +558,9 @@ def cmd_models(a):
 
 def cmd_roadmap(a):
     """Роудмап в xlsx (PRO-70): «по проектам» + «по фичам/по проектам» из 04/roadmap.json."""
-    path = roadmap.run(_p(a), spec=a.spec, granularity=a.granularity)
-    print(f"Роудмап: {path.resolve()} — листы «Проекты» и «Фичи по проектам», статусы — заливкой (Легенда)")
+    pdir = _p(a)
+    path = roadmap.run(pdir, spec=a.spec, granularity=a.granularity)
+    print(i18n.t(i18n.lang_of(pdir), "roadmap_sheets", path=path.resolve()))
 
 
 
@@ -566,7 +570,7 @@ def cmd_export(a):
     for w in export.freshness_warnings(pdir) + [f"⚠ {w}" for w in review.stale_warnings(pdir)]:
         print(w)
     if a.deck:
-        print(f"Дека: {export.build_deck(_p(a))}")
+        print(i18n.t(i18n.lang_of(pdir), "deck_path", path=export.build_deck(pdir)))
         return
     if a.six_pager:
         lang = i18n.lang_of(pdir)  # PRO-79: язык six-pager = язык проекта
@@ -579,13 +583,13 @@ def cmd_export(a):
                 sp_out.rename(target)
             sp_out = target
         print(f"Six-pager: {sp_out}")
-        print(f"Пакет данных: {(pdir / 'outputs' / 'six_pager_pack.md').resolve()}")  # PRO-46: вход писателя
+        print(i18n.t(lang, "data_pack_path", path=(pdir / "outputs" / "six_pager_pack.md").resolve()))  # PRO-46: вход писателя
         if a.en and lang != "en":  # EN-версия в одном вызове: каркас на английском, секции пишет writer (PRO-53)
             print(f"Six-pager EN: {export.build_six_pager(pdir, with_calcs=not a.no_calcs, lang='en')}")
     else:
-        print(f"Отчёт: {export.build(pdir)}")
+        print(i18n.t(i18n.lang_of(pdir), "report_path", path=export.build(pdir)))
     try:  # PRO-70: экспорт вместе со стратегией обновляет и роудмап; нет 04/roadmap.json — не мешаем
-        print(f"Роудмап: {roadmap.run(pdir)}")
+        print(i18n.t(i18n.lang_of(pdir), "roadmap_path", path=roadmap.run(pdir)))
     except core.PfsError:
         pass
     export.save_state(pdir)  # реестр попадает в REPORT/SIX_PAGER — фиксируем снимок после сборки
@@ -682,18 +686,23 @@ def install_lines(mod_file=_DEFAULT, dist_path=_DEFAULT, version=_DEFAULT,
 
 
 def cmd_doctor(a):
+    en = os.environ.get("PFS_LANG", "").lower() == "en"  # install.sh --lang en
+
+    def L(ru: str, eng: str) -> str:
+        return eng if en else ru
+
     ok = sys.version_info >= (3, 9)
-    print(f"Python {sys.version.split()[0]}: {'ok' if ok else 'нужен 3.9+'}")
+    print(f"Python {sys.version.split()[0]}: {'ok' if ok else L('нужен 3.9+', 'needs 3.9+')}")
     for line in install_lines():
         print(line)
-    print(f"pdftotext: {'есть' if shutil.which('pdftotext') else 'нет (PDF: pip install pypdf или brew install poppler)'}")
+    print(f"pdftotext: {L('есть', 'yes') if shutil.which('pdftotext') else L('нет (PDF: pip install pypdf или brew install poppler)', 'no (PDF: pip install pypdf or brew install poppler)')}")
     from . import docx as _docx
-    print(f"LibreOffice (PDF six-pager): {'есть' if _docx.soffice_path() else 'нет или не запускается (brew install --cask libreoffice / apt install libreoffice-writer)'}")
+    print(f"LibreOffice (PDF six-pager): {L('есть', 'yes') if _docx.soffice_path() else L('нет или не запускается (brew install --cask libreoffice / apt install libreoffice-writer)', 'missing or does not start (brew install --cask libreoffice / apt install libreoffice-writer)')}")
     try:
         import pypdf  # type: ignore  # noqa: F401
-        print("pypdf: есть")
+        print(L("pypdf: есть", "pypdf: yes"))
     except ImportError:
-        print("pypdf: нет (необязательно)")
+        print(L("pypdf: нет (необязательно)", "pypdf: no (optional)"))
     # PRO-59: HTTPS-проверка окружения — TLS-цепочка certifi → truststore → SSL_CERT_FILE
     probes = extract.https_probe()
     line = ", ".join(f"{host}: {status}" for host, status in probes)
@@ -701,12 +710,13 @@ def cmd_doctor(a):
         print(f"⚠ HTTPS: {line}")
         print(f"  {extract.cert_fix_hint()}")
     elif all(status == "net" for _, status in probes):
-        print(f"HTTPS: {line} — сеть недоступна, TLS-проверка пропущена")
+        print(f"HTTPS: {line} — " + L("сеть недоступна, TLS-проверка пропущена", "network unavailable, TLS check skipped"))
     else:
         print(f"HTTPS: {line}")
     projects = project.list_projects()
     active = core.active_slug()
-    print(f"Карт в базе знаний: {len(kb.cards())}; проектов: {len(projects)}; активный: {active}")
+    print(L(f"Карт в базе знаний: {len(kb.cards())}; проектов: {len(projects)}; активный: {active}",
+            f"Knowledge cards: {len(kb.cards())}; projects: {len(projects)}; active: {active}"))
     if active and active not in {p["slug"] for p in projects}:
         # PRO-67: закоммиченный .active с чужим slug'ом ломал чистый клон
         print(f"⚠ Активный проект '{active}' не найден в {core.projects_dir()} — указатель projects/.active битый")
@@ -715,7 +725,7 @@ def cmd_doctor(a):
             print("  исправлено: указатель сброшен — создайте проект (pfs new) или выберите (pfs use <slug>)")
         else:
             print("  исправление: pfs doctor --fix")
-    print(f"Профиль моделей: {models.load().get('active_profile')}")
+    print(L("Профиль моделей", "Model profile") + f": {models.load().get('active_profile')}")
     problems = 0
     for meta in projects:
         issues = sources.audit(core.projects_dir() / meta["slug"])
@@ -728,7 +738,7 @@ def cmd_doctor(a):
         print(f"Реестры источников: проблем {problems} — записи без файла пересоздайте (pfs source add), "
               "файлы-сироты и дубли ID/URL разберите вручную (см. выше)")
     else:
-        print(f"Реестры источников: ok ({len(projects)} проектов)")
+        print(L(f"Реестры источников: ok ({len(projects)} проектов)", f"Source registries: ok ({len(projects)} projects)"))
 
 
 def build_parser() -> argparse.ArgumentParser:

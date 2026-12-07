@@ -7,11 +7,10 @@
 Закреплённые контрольные точки (issue PRO-128):
 1. README.md, README_EN.md, docs/SUBMISSION.md — упоминаний бренда CVStart
    и брендов конкурентов резюме-рынка нет (grep = 0).
-2. README и README_EN — демо-разделы про одно и то же демо: видео
-   svyaz-overview-RU.mp4 / svyaz-overview-EN.mp4 и карта пакета DEMO_README.md.
+2. README и README_EN — демо-разделы про одно и то же демо и карта пакета DEMO_README.md.
 3. Относительные ссылки в README/README_EN/SUBMISSION живы (цели существуют).
 4. Демо-проект в коммите завершён: все 12 шагов done/skipped, D001 accepted.
-5. Обзорные видео RU/EN закоммичены и длятся ≤ 10 минут (ffprobe, если есть).
+5. Видео-обзор RU/EN: ссылки в README и руководствах, обложки в assets/, старый video/ удалён.
 6. BRIEF_RESPONSE: 5 частей; каждая строка с числами несёт тег источника
    ([C###]/[S###] или указатель раздела [NN]) — «все числа с тегами».
 
@@ -115,40 +114,25 @@ class DemoProjectFinishedTests(unittest.TestCase):
 
 
 class DemoVideoTests(unittest.TestCase):
-    """Обзорные видео RU/EN закоммичены и ≤ 10 минут (PRO-128)."""
+    """Видео-обзор RU/EN: ссылки в README и руководствах, обложки в репозитории.
 
-    VIDEOS = ["video/svyaz-overview-RU.mp4", "video/svyaz-overview-EN.mp4"]
+    Сами mp4 живут на сайте (assets/video/ репозитория сайта), в репозитории агента — только обложки.
+    """
 
-    def test_overview_videos_exist(self):
-        missing = [v for v in self.VIDEOS if not (REPO / v).is_file()]
-        self.assertEqual(missing, [], f"нет обзорных видео: {', '.join(missing)}")
+    LINKS = {"README.md": "assets/video/strategist-ru.mp4", "README_EN.md": "assets/video/strategist-en.mp4",
+             "docs/USER_GUIDE_RU.md": "assets/video/strategist-ru.mp4", "docs/USER_GUIDE_EN.md": "assets/video/strategist-en.mp4"}
+    POSTERS = ["assets/video-ru-poster.jpg", "assets/video-en-poster.jpg"]
 
-    def test_overview_videos_are_tracked(self):
-        if shutil.which("git") is None:
-            self.skipTest("git недоступен")
-        tracked = subprocess.run(["git", "ls-files", *self.VIDEOS], cwd=REPO,
-                                 capture_output=True, text=True).stdout.split()
-        missing = [v for v in self.VIDEOS if v not in tracked]
-        self.assertEqual(missing, [],
-                         f"видео не закоммичены (не попадут в свежий клон): {', '.join(missing)}")
+    def test_video_links_present(self):
+        missing = [f for f, link in self.LINKS.items() if link not in (REPO / f).read_text(encoding="utf-8")]
+        self.assertEqual(missing, [], f"нет ссылки на видео-обзор: {', '.join(missing)}")
 
-    def test_overview_videos_max_10_minutes(self):
-        if shutil.which("ffprobe") is None:
-            self.skipTest("ffprobe недоступен")
-        for v in self.VIDEOS:
-            duration = None
-            # 3 попытки: файл могут перегенерировать параллельно (mp4 без moov-атома на середине записи)
-            for _ in range(3):
-                out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration",
-                                      "-of", "default=noprint_wrappers=1:nokey=1", str(REPO / v)],
-                                     capture_output=True, text=True)
-                m = re.search(r"(?:duration=)?(\d+(?:\.\d+)?)", out.stdout.strip())
-                if m:
-                    duration = float(m.group(1))
-                    break
-                time.sleep(5)
-            self.assertIsNotNone(duration, f"{v}: ffprobe не смог прочитать длительность")
-            self.assertLessEqual(duration, 600, f"{v}: {duration:.0f} c — длиннее 10 минут")
+    def test_posters_exist(self):
+        missing = [p for p in self.POSTERS if not (REPO / p).is_file()]
+        self.assertEqual(missing, [], f"нет обложек видео: {', '.join(missing)}")
+
+    def test_old_videos_removed(self):
+        self.assertFalse((REPO / "video").exists(), "старый каталог video/ должен быть удалён")
 
 
 class BriefResponseGuardTests(unittest.TestCase):

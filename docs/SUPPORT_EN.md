@@ -5,10 +5,10 @@
 
 ## 1. Versioning and releases
 
-- Scheme: `vMAJOR.MINOR.PATCH` (v1.2.x — the current line).
+- Scheme: `vMAJOR.MINOR.PATCH` (v1.5.x — the current line).
 - Releases are shipped by the swarm's release manager: squash-merge into main, a CHANGELOG
   entry, counters via `scripts/update_skill_counts.py --write`, docx rebuild.
-- v1.2.x tags point at the release commit (rewritten during filter-repo — neutral authorship).
+- The vX.Y.Z tag points at the release commit; the `release.yml` workflow creates the GitHub Release from the CHANGELOG.
 
 ## 2. Regular maintenance
 
@@ -68,7 +68,7 @@ pfs doctor                        # environment: PATH, python, TLS chain, base, 
 python3 -m unittest discover -s tests   # suite
 python3 scripts/update_skill_counts.py --check  # counters without writing
 pfs kb lint                       # knowledge base integrity
-git log --all --oneline | head    # history (rewritten: neutral authorship)
+git log --all --oneline | head    # history
 git stash list                    # tails of interrupted executors
 ```
 

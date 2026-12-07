@@ -236,6 +236,22 @@ class EnCliMessagesTests(unittest.TestCase):
         out = run_cli(["source", "add", str(src)])
         self.assertIn("Already registered (duplicate skipped)", out)
 
+    def test_en_supersede_retag_log_messages(self):
+        """Реальный EN-прогон 2026-12-07: замещение, перенумерация и журнал печатались по-русски."""
+        project.create("EN supersede msg", "q", slug="il-sup", lang="en")
+        core.set_active("il-sup")
+        run_cli(["claim", "add", "Trial fit drives repeat bookings", "--kind", "hypothesis"])
+        out = run_cli(["claim", "supersede", "Trial fit and tutor bonus drive repeat bookings", "--id", "C001",
+                       "--kind", "hypothesis", "--reason", "red team"])
+        self.assertIn("C001 superseded by C002", out)
+        (core.project_dir("il-sup") / "outputs" / "02_situation.md").write_text("Fit [C001]\n", encoding="utf-8")
+        out = run_cli(["claim", "retag", "--from", "C001", "--to", "C002"])
+        self.assertIn("Tags renumbered", out)
+        self.assertNotIn("Перенумерация", out)
+        out = run_cli(["log", "checked"])
+        self.assertIn("Logged", out)
+        self.assertNotIn("журнал", out)
+
     def test_ru_claim_ask_unchanged(self):
         project.create("RU claim msg", "q", slug="il-cl-ru")
         core.set_active("il-cl-ru")
