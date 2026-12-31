@@ -129,6 +129,13 @@ class AgentsParityTests(unittest.TestCase):
     def test_language_rule_present_in_both(self):
         for text, marker in ((self.ru, "pfs lang"), (self.en, "pfs lang")):
             self.assertIn(marker, text, "нет правила о языке проекта (pfs lang / --lang)")
+        # английские руководства написаны по-английски (INSTALL_EN был наполовину русским):
+        # кириллица допустима в путях проектов и в ссылках на русскую версию
+        for doc in [REPO / "README_EN.md", REPO / "AGENTS_EN.md", *sorted((REPO / "docs").glob("*_EN.md"))]:
+            text = doc.read_text(encoding="utf-8")
+            text = re.sub(r"projects/[^\s)`]+|pfs use [^`]+|удержание-\S+|связь-\S+", "", text)
+            russian = [l for l in text.splitlines() if len(re.findall(r"[а-яё]{3,}", l, re.I)) > 3]
+            self.assertEqual(russian, [], doc.name)
 
 
 class SkillsBilingualTests(unittest.TestCase):

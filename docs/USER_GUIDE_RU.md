@@ -63,7 +63,7 @@ claude          # Claude Code (рекомендуется)
 opencode        # или OpenCode
 ```
 
-Среда сама подхватит инструкции (`CLAUDE.md`/`AGENTS.md`), 102 навыка, 10 субагентов, хуки и MCP-сервер
+Среда сама подхватит инструкции (`CLAUDE.md`/`AGENTS.md`), 98 навыков, 10 субагентов, хуки и MCP-сервер
 `pfs-strategist`. Cursor, Codex, Windsurf и Copilot открывают папку как проект и читают `AGENTS.md`.
 
 Напишите задачу обычным текстом, например:

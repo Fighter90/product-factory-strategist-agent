@@ -7,6 +7,9 @@ metadata:
     skill-author: K-Dense Inc.
 ---
 
+> **Note.** The `pptx` skill mentioned below belongs to Anthropic and is not shipped with this repository: its licence
+> forbids redistribution. Use `officecli` (`.claude/skills/officecli`) or an installed copy of your own.
+
 # Scientific Slides
 
 ## Overview

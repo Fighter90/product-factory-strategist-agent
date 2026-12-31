@@ -13,12 +13,7 @@ uv tool install -e .
 ```
 
 Editable-режим: обновления `main` (`git pull`) подхватываются без переустановки.
-Обновление самой установки: `uv tool upgrade product-factory-strategist --force` или
-повторный `uv tool install -e . --force`.
-
-Editable-режим: обновления `main` (`git pull`) подхватываются без переустановки.
-Обновление самой установки: `uv tool upgrade product-factory-strategist --force` или
-повторный `uv tool install -e . --force`.
+Переустановить: `uv tool install -e . --force`.
 
 ## Все три репозитория проекта
 
@@ -70,18 +65,18 @@ Paths (knowledge, config) резолвятся от расположения п�
 ## Обновление
 
 Editable-установки (uv tool -e, pip -e): `git pull origin main` — достаточно.
-Не-editable: повторный `pip install .` / `uv tool install --force`.
+Не-editable: повторный `pip install .` / `uv tool install . --force`.
 
 ## Удаление
 
 ```bash
-uv tool uninstall product-factory-strategist   # или: rm ~/.pfs-venv ~/.local/bin/pfs
+uv tool uninstall product-factory-strategist   # или: rm -r ~/.pfs-venv ~/.local/bin/pfs
 ```
 
 ## Тестирование
 
 ```bash
-python3 -m unittest discover -s tests          # вся сюита (277+ тестов, чистый stdlib)
+python3 -m unittest discover -s tests          # весь набор, только стандартная библиотека
 python3 -m unittest tests.test_finish -v       # один файл
 pfs doctor                                     # установка и окружение: python, pypdf, БЗ, реестры
 pfs --project <slug> check --strict            # quality gate документов (ошибки → rc≠0)

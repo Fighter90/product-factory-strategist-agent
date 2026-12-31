@@ -1,0 +1,21 @@
+<!doctype html><meta charset="utf-8">
+<!-- Схема для assets/architecture.png и architecture_en.png. Чисел, которые устаревают, здесь нет намеренно.
+     Снимок: chrome --headless --hide-scrollbars --window-size=1400,625 --force-device-scale-factor=2 --screenshot=architecture.png architecture.html (англ. — architecture.html#en) -->
+<style>
+*{box-sizing:border-box;margin:0}body{width:1400px;height:625px;background:#0b0a09;color:#f4efe8;font:18px/1.35 Inter,Arial,sans-serif;padding:36px 44px}
+h1{font-size:30px;margin-bottom:22px}.steps{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.s{border:1px solid #37312b;border-radius:12px;padding:12px 14px;background:#151311;height:86px}.s b{color:#EE8A3C;font-size:20px;margin-right:8px}.s strong{font-size:18px}.s span{display:block;color:#b9b0a5;font-size:15px;margin-top:4px}
+.s.h{border-color:#EE8A3C;background:#2a1c10}
+.k{color:#EE8A3C;font-size:16px;margin:12px 0 22px}
+.l{display:grid;grid-template-columns:270px 1fr;border:1px solid #37312b;border-radius:12px;overflow:hidden}
+.l div{padding:12px 16px;border-top:1px solid #2a2520}.l div:nth-child(-n+2){border-top:0}.l div:nth-child(odd){font-weight:700}.l div:nth-child(even){color:#cfc7bc;font-family:"JetBrains Mono",Menlo,monospace;font-size:15px;line-height:1.6}
+</style><body><script>
+const en=location.hash=="#en",t=en?{h:"Product Factory Strategist: 12 steps and separate layers",k:"Orange steps: a person decides. The agent works on its own in between.",
+s:["brief and goal","open sources, files","plan, calculations","segments, jobs","known and unknown","options and red team","pick an option","product and comms","validation plan","quality check","owners, dates","deadlines, new data"],
+l:[["Instructions","AGENTS.md · .claude/agents · .claude/skills · hooks"],["Method knowledge","knowledge/: method cards RU and EN, templates, rubrics"],["Project materials","projects/<slug>/sources · interviews · analysis"],["Task state","state.json · claims.jsonl · sources.jsonl · decisions.jsonl · log.jsonl, written by pfs only"],["Results","outputs/: documents 00–07, REPORT, six-pager RU and EN, Excel, deck"]]}
+:{h:"Стратег Фабрики продуктов: 12 шагов и раздельные слои",k:"Оранжевые шаги — решает человек. Между ними агент работает сам.",
+s:["бриф и цель","открытые источники","план и расчёты","сегменты, задачи","что знаем и чего нет","варианты, red team","выбор варианта","продукт и коммуникация","план проверки","контроль качества","ответственные, сроки","сроки, новые данные"],
+l:[["Инструкции","AGENTS.md · .claude/agents · .claude/skills · хуки"],["Методические знания","knowledge/: карты методов RU и EN, шаблоны, рубрики"],["Материалы проекта","projects/<slug>/sources · interviews · analysis"],["Состояние задачи","state.json · claims.jsonl · sources.jsonl · decisions.jsonl · log.jsonl — пишет только pfs"],["Результаты","outputs/: документы 00–07, REPORT, six-pager RU и EN, Excel, дека"]]};
+const n=["intake","sources","research","discovery","situation","options","choice","strategy","validation","review","decision","monitoring"],e=x=>x.replace(/</g,"&lt;");
+document.body.innerHTML=`<h1>${t.h}</h1><div class="steps">${n.map((x,i)=>`<div class="s${[0,6,10].includes(i)?" h":""}"><b>${i+1}</b><strong>${x}</strong><span>${t.s[i]}</span></div>`).join("")}</div><p class="k">${t.k}</p><div class="l">${t.l.map(([a,b])=>`<div>${a}</div><div>${e(b)}</div>`).join("")}</div>`;
+</script>

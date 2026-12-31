@@ -2,7 +2,7 @@
 
 **[RU](README.md) · [EN](README_EN.md)**
 
-![skills](https://img.shields.io/badge/skills-102-1B998B) ![subagents](https://img.shields.io/badge/subagents-10-6C5CE7) ![hooks](https://img.shields.io/badge/hooks-5-F4A259) ![knowledge cards](https://img.shields.io/badge/knowledge%20cards-119-2D6CDF) ![python](https://img.shields.io/badge/python-3.9%2B-14213D) ![dependencies](https://img.shields.io/badge/dependencies-0-2E9E5B)
+![skills](https://img.shields.io/badge/skills-98-1B998B) ![subagents](https://img.shields.io/badge/subagents-10-6C5CE7) ![hooks](https://img.shields.io/badge/hooks-5-F4A259) ![knowledge cards](https://img.shields.io/badge/knowledge%20cards-119-2D6CDF) ![python](https://img.shields.io/badge/python-3.9%2B-14213D) ![dependencies](https://img.shields.io/badge/dependencies-0-2E9E5B)
 
 > **Новичок?** Начните с полного руководства «Быстрый старт» (47 страниц со схемами):
 > **[📘 Быстрый старт — русская версия (PDF)](docs/Strategist_Quickstart_RU.pdf)** ·
@@ -14,7 +14,7 @@
 за обязательствами и пересматривает выводы при новых данных.
 
 Это папка-репозиторий: инструкции, наборы знаний по категориям (стратегия · экономика · продукт · UX ·
-данные · платформы · Gen AI), 102 навыка, 10 субагентов, 5 хуков
+данные · платформы · Gen AI), 98 навыков, 10 субагентов, 5 хуков
 и CLI/MCP-инструменты на чистом Python (ноль зависимостей). Работает в Claude Code, Cursor, Codex, OpenCode,
 Windsurf, Copilot.
 
@@ -87,7 +87,7 @@ pfs --help
 git clone https://github.com/Fighter90/product-factory-strategist-agent.git
 cd product-factory-strategist-agent
 python3 -m tools.pfs doctor                    # установка и окружение: Python, pdftotext, база знаний
-python3 -m unittest discover -s tests          # 1068 тестов
+python3 -m unittest discover -s tests          # 1069 тестов
 # в Claude Code (команда claude в папке) напишите задачу:
 # «Платная защита от спама теряет подписчиков. Что делать и что говорить абонентам?»
 ```
@@ -178,7 +178,7 @@ flowchart TD
 flowchart TB
   U["Руководитель продукта"] -->|"запрос · ответы на блоки вопросов"| ENV
   subgraph ENV["LLM-среда (Claude Code / Cursor / OpenCode / Codex…)"]
-    AG["AGENTS.md — процесс 12 шагов, правила"] --> SK["skills: 102<br/>(базовые 13 + product-skills 27 + личная 58 + интеграции 4: ph-trends · sdd · deck · premortem)"]
+    AG["AGENTS.md — процесс 12 шагов, правила"] --> SK["skills: 98<br/>(базовые 13 + product-skills 27 + личная 54 + интеграции 4: ph-trends · sdd · deck · premortem)"]
     AG --> SUB["subagents: 10<br/>researcher · red-team · evidence-auditor · synthetic-respondent · data-analyst · ux-analyst · comms-strategist · router · editor · six-pager-writer"]
     AG --> HK["hooks: 5<br/>SessionStart · PreWeb-домены · PreGuard-реестры · PostTool-журнал · Stop-стоимость (+ общий модуль)"]
   end
@@ -209,27 +209,26 @@ flowchart TB
 
 ```mermaid
 flowchart TB
-  SK["102 навыка"] --> B["Базовые 13: по шагам процесса<br/>intake · research · situation · options · strategy · validation · decision-support · data-analysis · interviews · ux-review · six-pager · deep-research · strategist"]
+  SK["98 навыков"] --> B["Базовые 13: по шагам процесса<br/>intake · research · situation · options · strategy · validation · decision-support · data-analysis · interviews · ux-review · six-pager · deep-research · strategist"]
   SK --> P["Product-skills 27: процедуры методов<br/>market-sizing · unit-economics · traction-modeling · solution-design · problem-design · …"]
-  SK --> L["Личная библиотека 58<br/>дизайн · маркетинг · наука · документы/медиа · мета"]
+  SK --> L["Личная библиотека 54<br/>дизайн · маркетинг · наука · документы/медиа · мета"]
   SK --> INT["Интеграции 4<br/>ph-trends · premortem · sdd · deck"]
   B & P & L & INT --> INV["Вызов: авто по триггерам · явно «используй skill X» · по шагам процесса"]
 ```
 
-**Структура (102):** четыре группы.
+**Структура (98):** четыре группы.
 - **Базовые 13** — шаги процесса: intake, research, situation, options, strategy, validation-plan,
   decision-support, data-analysis, interviews, ux-review, six-pager, deep-research, strategist.
 - **Product-skills 27** — процедуры методов: market-sizing, unit-economics, traction-modeling,
   solution-design, mvp-pilot-launch, problem-design…
-- **Личная библиотека 58** — дизайн: refero-design, design-ui, claudable-landing, frontend-design,
+- **Личная библиотека 54** — дизайн: refero-design, design-ui, claudable-landing, frontend-design,
   make-interfaces-feel-better, emil-design-eng, web-design-guidelines; маркетинг: ad-creative, ads,
   ai-seo, analytics, churn-prevention, co-marketing, competitors, content-strategy, copywriting, cro,
   customer-research, emails, launch, marketing-psychology, offers, onboarding, paywalls, pricing,
   programmatic-seo, prospecting, revops, sales-enablement, seo-audit, signup, site-architecture;
   наука и данные: company-research, research-lookup, defuddle, literature-review, hypothesis-generation,
   statistical-analysis, exploratory-data-analysis, scientific-critical-thinking, peer-review,
-  scientific-writing, transcribe, watch; документы/медиа: markitdown, brief-response, docx, pdf,
-  xlsx, pptx, officecli,
+  scientific-writing, transcribe, watch; документы/медиа: markitdown, brief-response, officecli,
   matplotlib, scientific-visualization, generate-image, infographics, video; мета: balanced, find-skills.
 - **Интеграции 4** — ph-trends (тренды Product Hunt → применение к продукту), premortem, sdd, deck.
 
@@ -362,7 +361,7 @@ Blocking Risk, дата GATE2 через 60–120 дней, приложения
 
 ```
 AGENTS.md · CLAUDE.md · README.md · README_EN.md · CHANGELOG.md · pyproject.toml
-.claude/skills/      (102)  базовые 13 · product-skills 27 · личная 58 · интеграции 4
+.claude/skills/      (98)  базовые 13 · product-skills 27 · личная 54 · интеграции 4
 .claude/agents/      (10)    researcher · red-team · evidence-auditor · synthetic-respondent ·
                             data-analyst · ux-analyst · comms-strategist · router ·
                             editor · six-pager-writer
@@ -380,7 +379,7 @@ projects/<slug>/     sources/ · state.json · claims.jsonl · decisions.jsonl �
                      демо-кейсы (обновлены в 1.6): удержание-подписки-домашних-тренировок (RU) · trial-to-paid-decline-in-invoicing-saas (EN)
 docs/                HELP.md · HELP_EN.md · ARCHITECTURE · SKILLS · COMPLIANCE · SUBMISSION ·
                      VERIFICATION · docx/ · demo/ · lovable-brief…
-tests/               (1068)
+tests/               (1069)
 ```
 
 ## Лицензия

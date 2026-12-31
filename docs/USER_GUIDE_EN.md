@@ -62,7 +62,7 @@ claude          # Claude Code (recommended)
 opencode        # or OpenCode
 ```
 
-The environment loads the instructions (`CLAUDE.md`/`AGENTS.md`), 102 skills, 10 subagents, the hooks and the
+The environment loads the instructions (`CLAUDE.md`/`AGENTS.md`), 98 skills, 10 subagents, the hooks and the
 `pfs-strategist` MCP server. Cursor, Codex, Windsurf and Copilot open the folder as a project and read `AGENTS.md`.
 
 Describe the task in plain words. For an English project say so, or create it with `pfs new --lang en`:

@@ -8,7 +8,6 @@ their owners' terms.
 
 | Материал / Material | Правообладатель или автор / Owner or author | Условия / Terms |
 |---|---|---|
-| `.claude/skills/docx`, `pdf`, `pptx`, `xlsx` | Anthropic, PBC | Proprietary, all rights reserved. `LICENSE.txt` в папке запрещает копировать и распространять / forbids copying and redistribution |
 | `.claude/skills/frontend-design` | см. `LICENSE.txt` / see `LICENSE.txt` | Apache-2.0 |
 | `.claude/skills/company-research`, `extras/skills/event-prospecting` | Browserbase, Inc. | MIT, `LICENSE.txt` в папке |
 | `extras/skills/hallmark` | Hallmark contributors | MIT, `LICENSE` в папке |

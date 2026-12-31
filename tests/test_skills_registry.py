@@ -49,6 +49,25 @@ LIBRARY_MENTION_ALLOWLIST = (
 )
 
 
+class SkillLicenceTests(unittest.TestCase):
+    def test_no_skill_forbids_redistribution(self):
+        """Репозиторий публичный: навыкам с закрытой лицензией (docx, pdf, pptx, xlsx от Anthropic) здесь не место."""
+        bad = []
+        for root in (SKILLS_DIR, EXTRAS_DIR):
+            for path in root.rglob("*"):
+                if path.name == "SKILL.md":
+                    text = path.read_text(encoding="utf-8", errors="replace").split("\n---", 1)[0]
+                    closed = re.search(r"^license:.*proprietary", text, re.I | re.M)
+                elif path.name.lower().startswith("licen") and path.is_file():
+                    text = path.read_text(encoding="utf-8", errors="replace")
+                    closed = re.search(r"all rights reserved", text, re.I) and "may not" in text
+                else:
+                    continue
+                if closed:
+                    bad.append(path.relative_to(REPO).as_posix())
+        self.assertEqual(bad, [])
+
+
 class RemovedSkillsTests(unittest.TestCase):
     def test_removed_skills_not_loaded_but_kept_in_extras(self):
         loaded = loaded_skills()

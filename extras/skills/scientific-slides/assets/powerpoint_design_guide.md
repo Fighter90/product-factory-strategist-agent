@@ -1,5 +1,8 @@
 # PowerPoint Design Guide for Scientific Presentations
 
+> **Note.** The `pptx` skill mentioned below belongs to Anthropic and is not shipped with this repository: its licence
+> forbids redistribution. Use `officecli` (`.claude/skills/officecli`) or an installed copy of your own.
+
 ## Overview
 
 This guide provides comprehensive instructions for creating professional scientific presentations using PowerPoint, with emphasis on integration with the pptx skill for programmatic creation and best practices for scientific content.

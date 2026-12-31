@@ -1,10 +1,9 @@
 # Installation & Testing — Strategist CLI (pfs)
 
-Requirements: macOS/Linux, [uv](https://docs.astral.sh/uv/) **или** Python 3.9+; внешних
-зависимостей у CLI нет — только стандартная библиотека. Windows не целевая платформа
-(блокировка источников деградирует в no-op).
+Requirements: macOS/Linux, [uv](https://docs.astral.sh/uv/) **or** Python 3.9+. The CLI has no external
+dependencies, only the standard library. Windows is not a target platform (source locking becomes a no-op there).
 
-## Способ 1 — uv (рекомендуется)
+## Option 1 — uv (recommended)
 
 ```bash
 git clone https://github.com/Fighter90/product-factory-strategist-agent.git
@@ -12,9 +11,7 @@ cd product-factory-strategist-agent
 uv tool install -e .
 ```
 
-Editable-режим: обновления `main` (`git pull`) подхватываются без переустановки.
-Обновление самой установки: `uv tool upgrade product-factory-strategist --force` или
-повторный `uv tool install -e . --force`.
+The install is editable: `git pull` on `main` is enough to update it. To reinstall: `uv tool install -e . --force`.
 
 ## The three project repositories
 
@@ -28,72 +25,70 @@ result — pfs, the knowledge base and the site:
 | `product-factory-strategist-site` | public | strategyproduct.ru | `site/` |
 
 - The base is a public repository: no GitHub access or login is needed, install.sh clones it itself.
+- The agent does not need the site (about 70 MB): `./scripts/install.sh --no-site` skips it.
 - Update materials after install: `cd knowledge && git pull`.
-- `pfs doctor` checks for `knowledge/INDEX.md`; install.sh fails with a clear error when
-  base access is not granted.
+- `pfs doctor` checks for `knowledge/INDEX.md`; install.sh stops with a clear error when the base was not fetched.
 - The agent repository CI clones the base from its public URL and runs `pfs kb lint`.
 
-## Способ 2 — install.sh (сам выбирает путь)
+## Option 2 — install.sh (picks the way itself)
 
 ```bash
-./scripts/install.sh
+./scripts/install.sh --lang en   # English messages; Russian without the flag
 ```
 
-uv есть → `uv tool install -e .`; uv нет → venv `~/.pfs-venv` + symlink
-`~/.local/bin/pfs` (нужен `~/.local/bin` в PATH).
+With uv: `uv tool install -e .`. Without uv: a venv in `~/.pfs-venv` and a symlink
+`~/.local/bin/pfs` (`~/.local/bin` must be in PATH).
 
-## Способ 3 — вручную (PEP 668)
+## Option 3 — manual (PEP 668)
 
-Системный python (Homebrew/uv) запрещает `pip install` в глобальное окружение
-(PEP 668). Обходы: venv (способ 2) или `pip3 install --break-system-packages -e .`
-(на свой риск, не рекомендуется).
+System Python (Homebrew, uv) refuses `pip install` into the global environment (PEP 668). Use a venv (option 2) or
+`pip3 install --break-system-packages -e .` (at your own risk, not recommended).
 
-## Первые команды
+## First commands
 
 ```bash
-pfs new "<название>" "<запрос дословно>"   # новый проект
+pfs new --lang en "<title>" "<request, word for word>"   # new project in English
 pfs status                                 # where we stopped and what is next
 pfs list                                   # list projects
 pfs next                                   # "what to decide now": step, commitments, questions
-pfs --project <slug> check --strict       # контроль качества документов
-pfs finish                                # финальный пакет одной цепочкой
-pfs                                       # без аргументов — шпаргалка (rc=0)
+pfs --project <slug> check --strict        # document quality gate
+pfs finish                                 # the final package in one chain
+pfs                                        # no arguments: cheat sheet (rc=0)
 ```
 
-Папка проектов: `<репо>/projects` по умолчанию; переопределяется `PFS_PROJECTS_DIR`.
-Paths (knowledge, config) резолвятся от расположения пакета — cwd не важен.
+Projects live in `<repo>/projects` by default; `PFS_PROJECTS_DIR` overrides it.
+Paths (knowledge, config) are resolved from the package location, so the current directory does not matter.
 
-## Обновление
+## Update
 
-Editable-установки (uv tool -e, pip -e): `git pull origin main` — достаточно.
-Не-editable: повторный `pip install .` / `uv tool install --force`.
+Editable installs (uv tool -e, pip -e): `git pull origin main` is enough.
+Other installs: run `pip install .` or `uv tool install . --force` again.
 
-## Удаление
+## Uninstall
 
 ```bash
-uv tool uninstall product-factory-strategist   # или: rm ~/.pfs-venv ~/.local/bin/pfs
+uv tool uninstall product-factory-strategist   # or: rm -r ~/.pfs-venv ~/.local/bin/pfs
 ```
 
-## Тестирование
+## Testing
 
 ```bash
-python3 -m unittest discover -s tests          # вся сюита (277+ тестов, чистый stdlib)
-python3 -m unittest tests.test_finish -v       # один файл
-pfs doctor                                     # установка и окружение: python, pypdf, БЗ, реестры
-pfs --project <slug> check --strict            # quality gate документов (ошибки → rc≠0)
-./scripts/install.sh && pfs doctor             # проверка установки
+python3 -m unittest discover -s tests          # the whole suite, standard library only
+python3 -m unittest tests.test_finish -v       # one file
+pfs doctor                                     # install and environment: python, pypdf, knowledge base, registries
+pfs --project <slug> check --strict            # document quality gate (errors → rc≠0)
+./scripts/install.sh && pfs doctor             # check the installation
 ```
 
-Тесты ничего не устанавливают и не требуют сети: каждый файл поднимает свой
-`PFS_PROJECTS_DIR` во временном каталоге.
+The tests install nothing and need no network: each file creates its own `PFS_PROJECTS_DIR` in a temporary directory.
 
 ## Troubleshooting
 
-| Симптом | Причина и решение |
+| Symptom | Cause and fix |
 |---|---|
-| `pfs: command not found` | не установлен — `./scripts/install.sh`; `~/.local/bin` вне PATH — добавьте `export PATH="$HOME/.local/bin:$PATH"` |
-| `ModuleNotFoundError: No module named 'tools'` | запуск `python3 -m tools.pfs` вне репо без установки — установите (выше) или запускайте из корня репо |
-| `error: externally-managed-environment` | PEP 668 — используйте uv/venv (способы 1–2), не `pip` в системное окружение |
-| `Ошибка: Проект 'X' не найден` | неверный `PFS_PROJECTS_DIR` или запуск из другого каталога: `pfs list` покажет, что видит CLI |
-| `Error: .task-board/lock существует` | работает другой экземпляр роя; после kill удалите файл |
-| check: 9X/100 | предупреждения не блокируют; `--strict` блокирует только ошибки |
+| `pfs: command not found` | not installed: run `./scripts/install.sh`; `~/.local/bin` is not in PATH: add `export PATH="$HOME/.local/bin:$PATH"` |
+| `ModuleNotFoundError: No module named 'tools'` | `python3 -m tools.pfs` was run outside the repository without an install: install it (above) or run from the repository root |
+| `error: externally-managed-environment` | PEP 668: use uv or a venv (options 1–2), not `pip` in the system environment |
+| "Project 'X' not found" | wrong `PFS_PROJECTS_DIR` or another directory: `pfs list` shows what the CLI sees |
+| ".task-board/lock exists" | another swarm instance is running; after a kill, delete the file |
+| check: 9X/100 | warnings do not block; `--strict` blocks on errors only |

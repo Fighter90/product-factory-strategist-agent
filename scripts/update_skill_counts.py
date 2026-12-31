@@ -48,6 +48,8 @@ TARGETS = [
     "docs/SUBMISSION_EN.md",
     "docs/HELP.md",
     "docs/HELP_EN.md",
+    "docs/USER_GUIDE_RU.md",
+    "docs/USER_GUIDE_EN.md",
     "docs/COMPLIANCE.md",
 ]
 

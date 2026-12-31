@@ -48,9 +48,9 @@ You need: Python 3.9+ (no packages), git, any environment above. Optional: `pdft
 
 ```bash
 git clone https://github.com/Fighter90/product-factory-strategist-agent.git
-cd product-factory-strategist
+cd product-factory-strategist-agent
 python3 -m tools.pfs doctor                    # environment check
-python3 -m unittest discover -s tests          # self-check (260 tests)
+python3 -m unittest discover -s tests          # self-check (1069 tests)
 ```
 
 > **Agent materials** (`knowledge/` — RU/EN knowledge maps, templates, rubrics) live in a separate
@@ -346,13 +346,13 @@ the report itself is origin agent — hypotheses only. Telemetry: `FEYNMAN_TELEM
 
 ## Skills: structure and invocation
 
-Alongside the process the environment loads **skills** — packaged instruction sets (102 in total, in three
+Alongside the process the environment loads **skills** — packaged instruction sets (98 in total, in three
 groups plus integrations):
 
 - **Base (13)** — one per process step: `intake`, `research`, `situation`, `options`, `strategy`,
   `validation-plan`, `decision-support`, `six-pager`, etc.
 - **Product-skills (27)** — domain packs around the process: segments, JTBD, unit economics, growth, risks.
-- **Personal library (58)** — imported packs by category:
+- **Personal library (54)** — imported packs by category:
   - **Design** — `design-ui`, `refero-design`, `frontend-design`, `claudable-landing`, `make-interfaces-feel-better`,
     `emil-design-eng`, `web-design-guidelines`;
   - **Marketing** — `ads`, `ad-creative`, `seo-audit`, `ai-seo`, `cro`, `pricing`, `offers`,
@@ -361,7 +361,7 @@ groups plus integrations):
   - **Science and data** — `research-lookup`, `literature-review`, `scientific-writing`,
     `scientific-critical-thinking`, `peer-review`, `statistical-analysis`,
     `hypothesis-generation`, `exploratory-data-analysis`, `transcribe`, `watch`;
-  - **Docs/media** — `pdf`, `docx`, `pptx`, `xlsx`, `markitdown`, `officecli`, `generate-image`, `video`,
+  - **Docs/media** — `markitdown`, `officecli`, `generate-image`, `video`,
     `infographics`, `matplotlib`, `scientific-visualization`;
   - **Meta** — `balanced`, `find-skills`.
 - **Integrations** — cross-process behaviors: `premortem` (failure pre-mortem),
