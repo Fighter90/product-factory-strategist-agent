@@ -144,7 +144,7 @@ flowchart TD
   S12["12 monitoring: отдельный режим — по команде или `decision due`"]
   S11 -.-> S12
   S7 -.->|"pfs questions"| QB["вопросные блоки"]
-  S10 --> DECK["six-pager + 4 Excel"]
+  S10 --> DECK["six-pager + Excel"]
   S12 -->|"новые данные"| REF["impact → supersede → rebase"]
 ```
 

@@ -21,7 +21,7 @@ os.environ["PFS_PROJECTS_DIR"] = TMP
 
 from pathlib import Path  # noqa: E402
 
-from tools.pfs import claims, cli, core, export, finish, project, sources  # noqa: E402
+from tools.pfs import calc, claims, cli, core, export, finish, project, sources  # noqa: E402
 from tools.pfs.core import PfsError  # noqa: E402
 
 EXCEL = {"unit_economics.xlsx", "growth_model.xlsx", "cohort_retention.xlsx", "market_sizing.xlsx"}
@@ -70,8 +70,23 @@ class FinishTests(unittest.TestCase):
         sources.add(self.pdir, text="Публичный отчёт: рынок 40 млрд", title="Рынок")
         claims.add(self.pdir, "Рынок 40 млрд", "fact", ["S001"], grade="B")
         make_docs(self.pdir)
+        core.write_json(self.pdir / "calcs.json", {k: calc.DEFAULTS[k] for k in calc.KEYS_BY_SECTION.values()})
 
     def test_full_package_in_right_order(self):
+        # расчётов нет — книги-примеры в пакет не попадают, вердикт говорит, чего не хватает
+        data = (self.pdir / "calcs.json").read_text(encoding="utf-8")
+        (self.pdir / "calcs.json").unlink()
+        calc.run(self.pdir, "all")  # явный вызов примеры строит
+        bare = finish.run(self.pdir)
+        self.assertEqual([p.name for p in bare["artifacts"] if p.suffix == ".xlsx"], [])
+        self.assertEqual(list((self.pdir / "outputs" / "attachments").glob("*.xlsx")), [])
+        self.assertIn("нет расчётов", finish.summary_text(bare))
+        core.log(self.pdir, "calc-skip", "оператор не дал ни цены, ни базы")
+        (self.pdir / "outputs" / "SIX_PAGER.md").unlink()
+        self.assertNotIn("нет расчётов", finish.summary_text(finish.run(self.pdir)))
+        (self.pdir / "calcs.json").write_text(data, encoding="utf-8")
+        for name in ("REPORT.md", "SIX_PAGER.md"):
+            (self.pdir / "outputs" / name).unlink()
         res = finish.run(self.pdir)
         # 1. Все четыре Excel-книги собраны
         att = self.pdir / "outputs" / "attachments"

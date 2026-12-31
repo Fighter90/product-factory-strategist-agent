@@ -174,7 +174,7 @@ pfs source refresh S003                  # обновить web-источник
 pfs claim add "Рынок 40 млрд ₽" --kind fact --source S002 --grade B --quote "фраза дословно из sources/S002.md"
 pfs claim add "Люди готовы платить за защиту близких" --kind hypothesis --source S005
 pfs claim add "Поэтому фокус на семье" --kind inference --from C003,C010
-pfs claim add-batch claims.jsonl        # пачка из JSONL (text/kind/source/grade/quote/from):
+pfs claim add-batch claims.jsonl        # пачка из JSONL, «-» — из stdin (text/kind/source/grade/quote/from):
                                         # одна строка = одно утверждение; невалидная строка
                                         # отменяет весь батч; дубликаты по тексту пропускаются
 pfs claim list [--kind fact] [--all]

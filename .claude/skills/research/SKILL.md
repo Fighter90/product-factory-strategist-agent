@@ -15,7 +15,7 @@ description: Шаги 1–2. Сбор материалов и исследова
 2. `pfs step sources in_progress`.
 
 ## Сбор
-3. Для каждого вопроса: поиск (WebSearch) → открыть 1–3 лучших результата → `pfs source add <url> --published <дата>`.
+3. Для каждого вопроса: поиск (WebSearch) → открыть 1–3 лучших результата → `pfs source add <url>` (дату публикации программа читает со страницы, наугад её не указывай).
    Предпочитай первоисточники: регуляторы, официальные отчёты компаний, статистику, исследования с методологией.
    Много чтения — отдай субагенту `researcher` (он возвращает выписки, а не пересказ).
 4. Из каждого источника — утверждения: `pfs claim add "<одна мысль, с числом, единицей, периодом>" --kind fact
@@ -43,7 +43,7 @@ Maps: `M-research-types`, `M-source-criticism`, `M-external-environment`, `M-com
 2. `pfs step sources in_progress`.
 
 ## Collection
-3. For each question: search (WebSearch) → open 1–3 of the best results → `pfs source add <url> --published <date>`.
+3. For each question: search (WebSearch) → open 1–3 of the best results → `pfs source add <url>` (the tool reads the publication date from the page; never guess it).
    Prefer primary sources: regulators, official company reports, statistics, research with a stated methodology.
    Heavy reading — hand to the `researcher` subagent (it returns extracts, not a retelling).
 4. From each source — claims: `pfs claim add "<one thought, with a number, unit, period>" --kind fact

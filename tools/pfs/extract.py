@@ -223,7 +223,8 @@ def fetch_url(url: str, timeout: int = 30, max_bytes: int = 20_000_000, attempts
                 break
             time.sleep(2 ** attempt)  # 1с, 2с
     tail = cert_fix_hint() if last is not None and is_cert_error(last) else \
-        "Сохраните страницу вручную или передайте текст через --text-file"
+        "Попробуйте обходной канал: pfs source fetch <url>. Не вышло? Сохраните страницу вручную и передайте текст " \
+        "через --text-file / try pfs source fetch <url>, or pass the text with --text-file"
     raise PfsError(f"Не удалось загрузить {url}: {last}. {tail}") from last
 
 

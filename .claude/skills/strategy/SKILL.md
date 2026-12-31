@@ -16,7 +16,9 @@ description: Шаг 6. Согласованные продуктовая и ко
    (outcome-роадмап: результат, а не фичи).
 4. **Осознанные отказы** — что сознательно НЕ делаем и почему (сегменты, функции, каналы).
 5. **Экономика** — связь пользы с затратами и доходами: драйверы выручки, затраты, юнит-экономика, диапазоны;
-   прогнозы помечены как forecast.
+   прогнозы помечены как forecast. Расчёт обязателен: `pfs calc scaffold` → впиши в `calcs.json` данные заказчика или
+   явные допущения (`pfs claim add … --kind assumption`, цена — по рынку [C###]) → `pfs calc all`. Нет внутренних данных —
+   считай диапазоном и назови число, от которого зависит решение: руководителю нужен порядок величин, а не «посчитаем потом».
 6. **Метрики** — NSM/целевая метрика, дерево, контрметрики. **Риски** и их митигация.
 
 ## 05_comms_strategy.md (можно отдать субагенту `comms-strategist`)
@@ -55,7 +57,9 @@ Templates: `knowledge/templates/product_strategy.md`, `knowledge/templates/comms
    (an outcome roadmap: results, not features).
 4. **Conscious trade-offs** — what we deliberately do NOT do and why (segments, features, channels).
 5. **Economics** — how value links to costs and revenue: revenue drivers, costs, unit economics, ranges;
-   forecasts marked as forecast.
+   forecasts marked as forecast. The calculation is mandatory: `pfs calc scaffold` → put customer data or explicit
+   assumptions into `calcs.json` (`pfs claim add … --kind assumption`, price from the market [C###]) → `pfs calc all`.
+   No internal data — calculate a range and name the number the decision depends on: the lead needs the order of magnitude.
 6. **Metrics** — NSM/target metric, tree, counter-metrics. **Risks** and their mitigation.
 
 ## 05_comms_strategy.md (can be handed to the `comms-strategist` subagent)

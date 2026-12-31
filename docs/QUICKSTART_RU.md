@@ -76,11 +76,12 @@ pfs check --six-pager           # шаг 2: линтер документа ко
 ## Шаг 4. Финишный пакет
 
 ```bash
-pfs finish    # REPORT, six-pager RU/EN (md/docx), 4 Excel, дека
-ls projects/*/outputs/   # цель: 11 артефактов финиша (+ пакет данных и JSON-реестры — 18 файлов)
+pfs finish    # REPORT, six-pager RU/EN (md/docx), Excel по данным calcs.json, дека
+ls projects/*/outputs/   # REPORT, six-pager, дека, реестры; Excel — если заполнен calcs.json
 ```
 
-✅ критерий: REPORT.md, SIX_PAGER.md/.docx, SIX_PAGER_EN.md/.docx, 4 Excel, deck.html — все на месте.
+✅ критерий: REPORT.md, SIX_PAGER.md/.docx, SIX_PAGER_EN.md/.docx, Excel, deck.html — все на месте; последняя строка — «Пакет готов».
+Расчётов по задаче нет намеренно — объясните это: `pfs log "почему" --kind calc-skip`, иначе будет «ПАКЕТ НЕ ГОТОВ».
 
 ## Шаг 5. EN-прогон (поочерёдно с RU)
 
@@ -122,6 +123,6 @@ context7 и другие плагины среды — поверх, вне `.mc
 
 ## Если что-то не сошлось
 
-- Расхождение с «✅ критерием» — это баг: заведите задачу в Linear с меткой `swarm`,
-  рой чинит и выпускает релиз.
+- Расхождение с «✅ критерием» — это баг: заведите issue в
+  [репозитории агента](https://github.com/Fighter90/product-factory-strategist-agent/issues).
 - Типовые сбои и ремедиация — в [ADMIN_GUIDE_RU.md](ADMIN_GUIDE_RU.md), раздел «Диагностика».

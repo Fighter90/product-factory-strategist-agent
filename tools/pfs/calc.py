@@ -888,8 +888,16 @@ BUILDERS = {
 KEYS_BY_SECTION = {"unit-econ": "unit_econ", "growth": "growth", "cohort": "cohort", "market": "market"}
 
 
-def run(pdir: Path, which: str = "all") -> list[Path]:
+def has_data(cfg: dict) -> bool:
+    """Есть ли в calcs.json хоть одно число проекта (каркас с null — ещё не данные)."""
+    return any(v is not None for sec in KEYS_BY_SECTION.values() for n, v in ((cfg or {}).get(sec) or {}).items()
+               if n != "note" and not n.startswith("_"))
+
+
+def run(pdir: Path, which: str = "all", examples: bool = True) -> list[Path]:
     """Собрать Excel-приложения в outputs/attachments/ и записать в журнал.
+    examples=False (пакет комитета) — книги-примеры не собираются: числа из примера руководитель
+    примет за расчёт, хотя отчёт говорит, что данных нет.
     options — отдельный расчёт: взвешенный скоринг вариантов (03) + таблица .md."""
     allowed = ("all", "options", *BUILDERS)
     if which not in allowed:
@@ -913,7 +921,7 @@ def run(pdir: Path, which: str = "all") -> list[Path]:
     def filled(k: str) -> bool:  # каркас с одними null и подсказками — ещё не данные
         return any(v is not None for n, v in (cfg.get(KEYS_BY_SECTION[k]) or {}).items()
                    if n != "note" and not n.startswith("_"))
-    if which == "all" and any(filled(k) for k in keys):
+    if which == "all" and (not examples or any(filled(k) for k in keys)):
         # в «all» книга без своей секции в calcs.json — чистый пример «ПРИМЕР», к задаче не относится:
         # в пакет комитета не кладём (находка сквозного прогона); явный pfs calc <книга> строит её всегда
         keep = [k for k in keys if filled(k) or (k == "growth" and cfg.get("funnel"))]

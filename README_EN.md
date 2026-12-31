@@ -105,7 +105,7 @@ flowchart TD
   S12["12 monitoring: a separate mode — on command or `decision due`"]
   S11 -.-> S12
   S7 -.->|"pfs questions"| QB["question blocks"]
-  S10 --> DECK["six-pager + 4 Excel"]
+  S10 --> DECK["six-pager + Excel"]
   S12 -->|"new data"| REF["impact → supersede → rebase"]
 ```
 
@@ -148,7 +148,7 @@ flowchart TB
     P["projects/&lt;slug&gt;<br/>state · outputs · calcs.json"] --> S["sources S###<br/>dedup · SSRF · injection scan"]
     S --> CL["claims C###<br/>fact/hypothesis/forecast/assumption/inference · grade A–D"]
     CL --> CH["check --strict<br/>quality gate"]
-    CAL["calc → 4 Excel workbooks<br/>Input sheet + formulas"] --> EX["export<br/>REPORT.md · SIX_PAGER.md (memo, GOST)"]
+    CAL["calc → Excel workbooks<br/>Input sheet + formulas"] --> EX["export<br/>REPORT.md · SIX_PAGER.md (memo, GOST)"]
     CH --> EX
     DEC["decisions D###<br/>grounds · commitments"] --> MON["decision due<br/>what to decide now"]
   end

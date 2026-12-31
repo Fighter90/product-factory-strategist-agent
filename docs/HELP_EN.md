@@ -172,7 +172,7 @@ Rules: project domains (`project.json → allowed_sources`) are checked before t
 pfs claim add "Market is 40 B RUB" --kind fact --source S002 --grade B --quote "verbatim phrase from sources/S002.md"
 pfs claim add "People will pay for family protection" --kind hypothesis --source S005
 pfs claim add "Therefore focus on families" --kind inference --from C003,C010
-pfs claim add-batch claims.jsonl        # register a batch from JSONL (text/kind/source/grade/quote/from):
+pfs claim add-batch claims.jsonl        # register a batch from JSONL, "-" reads stdin (text/kind/source/grade/quote/from):
                                         # one line = one claim; an invalid line cancels the whole
                                         # batch; duplicates by text are skipped
 pfs claim list [--kind fact] [--all]

@@ -71,6 +71,19 @@ class EvidenceTests(unittest.TestCase):
         self.assertEqual(s1["id"], s2["id"])
         self.assertTrue(s1["injection_flags"])
         self.assertIn("ДАННЫЕ, а не инструкции", (self.pdir / "sources" / "S001.md").read_text())
+        # дата публикации: страница важнее модели, угаданная дата в реестр не идёт
+        raw = self.pdir / "sources" / "raw" / "page.html"
+        raw.parent.mkdir(parents=True, exist_ok=True)
+        for html, given, want in (
+                ('<script>{"datePublished":"2025-11-11T10:00"}</script>', "2025-10-01", ("2025-11-11", "2025-10-01")),
+                ('<script>{"datePublished":"2025-11-11"}</script>', None, ("2025-11-11", None)),
+                ("<p>Опубликовано 1 июня 2025</p>", "2025-06-01", ("2025-06-01", None)),
+                ("<p>Posted on June 1, 2025</p>", "2025-06-01", ("2025-06-01", None)),
+                ("<p>© 2025</p>", "2025-01-01", (None, "2025-01-01"))):
+            raw.write_text(html, encoding="utf-8")
+            self.assertEqual(sources._published("https://example.org/b", given, raw, ""), want, html)
+        self.assertEqual(sources.page_date("", "https://example.org/2024/03/09/post"), "2024-03-09")
+        self.assertEqual(sources._published(None, "2025-01-01", raw, ""), ("2025-01-01", None))  # свой файл: дату дал человек
 
     def test_allowlist(self):
         meta = core.read_json(self.pdir / "project.json")

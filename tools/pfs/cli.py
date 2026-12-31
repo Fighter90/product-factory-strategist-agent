@@ -209,6 +209,13 @@ def cmd_gap(a):
     _say(pdir, "Сверка синхронности: pfs check", "Now verify the documents are in sync: pfs check")
 
 
+def _date_note(rec: dict, new: bool, lang: str) -> None:
+    """Дата, которую передала модель, разошлась со страницей — сказать, что записано."""
+    if new and rec.get("published_rejected"):
+        print(i18n.t(lang, "source_date_page" if rec.get("published") else "source_date_drop",
+                     date=rec.get("published"), was=rec["published_rejected"]))
+
+
 def cmd_source(a):
     pdir = _p(a)
     if getattr(a, "media", False) or getattr(a, "interview", False):
@@ -272,6 +279,7 @@ def cmd_source(a):
         _slang = i18n.lang_of(pdir)
         print(i18n.t(_slang, "source_added" if new else "source_dup",
                      sid=rec['id'], title=rec['title'], chars=rec['chars'], flag=flag))
+        _date_note(rec, new, _slang)
         if rec.get("external_path"):
             print(i18n.t(_slang, "source_ext_warn", external=rec['external_path'], path=rec['path']))
         if rec.get("broken_404"):
@@ -296,6 +304,7 @@ def cmd_source(a):
         print(i18n.t(_slang, "source_fetch_added" if new else "source_fetch_dup",
                      sid=rec['id'], title=rec['title'], chars=rec['chars'],
                      via=via, origin=rec['origin'], flag=flag))
+        _date_note(rec, new, _slang)
         if rec.get("broken_404"):
             print(f"⚠ {sources.BROKEN_MARK}: канал вернул тело страницы 404/403 с HTTP 200 — ссылка "
                   "недействительна, текст не является целевым материалом; замените источник живой "
@@ -883,7 +892,7 @@ def build_parser() -> argparse.ArgumentParser:
     s = sp.add_parser("claim", help="утверждения")
     s.add_argument("action", choices=["add", "add-batch", "list", "retract", "supersede", "rebase", "retag",
                                       "fix-source", "annotate"],
-                   help="annotate — дописать происхождение (--note) или цитату (--quote), не меняя утверждение; add-batch — пачка из JSONL-файла (text/kind/source/grade/quote/from); "
+                   help="annotate — дописать происхождение (--note) или цитату (--quote), не меняя утверждение; add-batch — пачка из JSONL-файла или stdin «-» (text/kind/source/grade/quote/from); "
                         "невалидная строка отменяет весь батч; retag — перенумерация тегов [C###] "
                         "во всех outputs одной командой (--from C003 --to C059) с журналом; "
                         "fix-source — перепривязка утверждения к верному источнику с перепроверкой "

@@ -28,6 +28,9 @@ blockquote { margin: 8pt 0; padding: 6pt 12pt; border-left: 3px solid #EE8A3C; b
 code { font-family: "JetBrains Mono", monospace; font-size: 9pt; background: #f3efea; padding: 1px 4px; border-radius: 3px; }
 pre { background: #151311; color: #efe9e1; padding: 9pt 12pt; border-radius: 6px; font-size: 8.8pt; line-height: 1.45; overflow: hidden; white-space: pre-wrap; break-inside: avoid; }
 pre code { background: none; color: inherit; padding: 0; }
+pre code span, pre code span a { color: #efe9e1 !important; font-weight: normal !important; }
+pre code span.co { color: #b3a898 !important; }
+pre code span.st { color: #f0b27a !important; }
 table { border-collapse: collapse; width: 100%; margin: 8pt 0; font-size: 9.5pt; break-inside: auto; }
 th { background: #f3efea; text-align: left; }
 th, td { border: 1px solid #ddd6cd; padding: 4pt 6pt; vertical-align: top; }

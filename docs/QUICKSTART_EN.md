@@ -76,11 +76,12 @@ pfs check --six-pager           # step 2: the committee-document linter; loop "f
 ## Step 4. The final package
 
 ```bash
-pfs finish    # REPORT, six-pager RU/EN (md/docx), 4 Excel workbooks, deck
-ls projects/*/outputs/   # target: 11 finish artifacts (+ data pack and JSON registries — 18 files)
+pfs finish    # REPORT, six-pager RU/EN (md/docx), Excel from calcs.json, deck
+ls projects/*/outputs/   # REPORT, six-pager, deck, registries; Excel if calcs.json is filled in
 ```
 
-✅ criterion: REPORT.md, SIX_PAGER.md/.docx, SIX_PAGER_EN.md/.docx, 4 Excel workbooks, deck.html — all present.
+✅ criterion: REPORT.md, SIX_PAGER.md/.docx, SIX_PAGER_EN.md/.docx, Excel, deck.html — all present; the last line says the pack is ready.
+If you skip calculations on purpose, say why: `pfs log "why" --kind calc-skip`; otherwise the pack stays "not ready".
 
 ## Step 5. EN run (alternating with RU)
 
@@ -122,6 +123,6 @@ separately; context7 and other environment plugins sit on top, outside `.mcp.jso
 
 ## If something doesn't match
 
-- A mismatch with a "✅ criterion" is a bug: file a Linear issue labeled `swarm` —
-  the swarm fixes it and ships a release.
+- A mismatch with a "✅ criterion" is a bug: open an issue in the
+  [agent repository](https://github.com/Fighter90/product-factory-strategist-agent/issues).
 - Common failures and remediation — [ADMIN_GUIDE_EN.md](ADMIN_GUIDE_EN.md), "Diagnostics".

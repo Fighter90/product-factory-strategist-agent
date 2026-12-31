@@ -367,6 +367,51 @@ def weak_content(body: str) -> bool:
     return False
 
 
+_META_DATE = re.compile(r"(?i)(datePublished|article:published_time|og:published_time|pubdate|publish[-_]?date|dateCreated)"
+                        r"[^0-9<>]{1,60}?((?:19|20)\d\d-[01]\d-[0-3]\d)")
+_URL_DATE = re.compile(r"/((?:19|20)\d\d)[-/]([01]\d)[-/]([0-3]\d)(?=\D|$)")
+_MONTHS = (("января", "january", "jan"), ("февраля", "february", "feb"), ("марта", "march", "mar"), ("апреля", "april", "apr"),
+           ("мая", "may", "may"), ("июня", "june", "jun"), ("июля", "july", "jul"), ("августа", "august", "aug"),
+           ("сентября", "september", "sep"), ("октября", "october", "oct"), ("ноября", "november", "nov"),
+           ("декабря", "december", "dec"))
+
+
+def page_date(raw: str, url: str = "") -> str | None:
+    """Дата публикации из разметки страницы (JSON-LD, meta) или из адреса; нет — None."""
+    found = {m.group(1).lower(): m.group(2) for m in reversed(list(_META_DATE.finditer(raw)))}
+    for key in ("datepublished", "article:published_time", "og:published_time", "pubdate", "publishdate", "publish-date",
+                "publish_date", "datecreated"):
+        if key in found:
+            return found[key]
+    m = _URL_DATE.search(url or "")
+    return "-".join(m.groups()) if m else None
+
+
+def date_on_page(day: str, raw: str) -> bool:
+    """Названа ли дата ГГГГ-ММ-ДД на странице в любом обычном написании."""
+    m = re.match(r"^(\d{4})-(\d\d)-(\d\d)", day)
+    if not m:
+        return day.strip() in raw  # год или месяц словами: проверяем как написано
+    y, mo, d = m.groups()
+    names = "|".join(_MONTHS[int(mo) - 1]) if 1 <= int(mo) <= 12 else "-"
+    return re.search(rf"{y}-{mo}-{d}|{d}[./]{mo}[./]{y}|\b0?{int(d)}\s+(?:{names})\.?,?\s+{y}|\b(?:{names})\.?\s+0?{int(d)},?\s+{y}",
+                     raw, re.I) is not None
+
+
+def _published(url: str | None, published: str | None, raw_path: Path | None, body: str) -> tuple[str | None, str | None]:
+    """(дата для реестра, отклонённая дата). Страница скачана — верим ей, а не модели: в живом прогоне шесть
+    источников из тринадцати получили «1 января» наугад, и эти даты ушли в список литературы комитета."""
+    if not url or raw_path is None or not raw_path.is_file() or raw_path.suffix.lower() not in (".html", ".htm", ".txt", ".md"):
+        return published, None
+    raw = raw_path.read_text(encoding="utf-8", errors="replace")
+    real = page_date(raw, url)
+    if real:
+        return real, (published if published and published[:10] != real else None)
+    if published and not date_on_page(published, raw + "\n" + body):
+        return None, published
+    return published, None
+
+
 def _register_web(pdir: Path, *, url: str | None, kind: str, body: str, title: str | None, origin: str,
                   note: str | None, published: str | None, raw_path: Path | None = None,
                   external_path: Path | None = None, via: str | None = None,
@@ -380,6 +425,9 @@ def _register_web(pdir: Path, *, url: str | None, kind: str, body: str, title: s
     """
     digest = hashlib.sha256(body.encode("utf-8")).hexdigest()
     flags = scan_injection(body)
+    wrong_date = None
+    if kind != "text":  # выписку сохранил человек или агент — страницы у нас нет, дату проверить не по чему
+        published, wrong_date = _published(url, published, raw_path, body)
     with core.file_lock(pdir / LOCK_NAME):
         rows = load(pdir)  # под локом: другой процесс мог успеть дописать источник
         for r in rows:
@@ -395,6 +443,8 @@ def _register_web(pdir: Path, *, url: str | None, kind: str, body: str, title: s
             rec["weak_content"] = True  # BUG B-01: навигационная оболочка или почти пустой текст
         if via:
             rec["via"] = via
+        if wrong_date:
+            rec["published_rejected"] = wrong_date
         if broken_404:
             rec["broken_404"] = True
         if external_path is not None:

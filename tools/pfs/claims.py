@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import re
+import sys
 from pathlib import Path
 
 from . import core, i18n, sources as src_mod
@@ -169,11 +170,12 @@ def _as_list(value) -> list[str]:
 
 
 def _batch_items(path: Path) -> list[dict]:
-    """Прочитать JSONL-файл батча: JSON-объект на строку, пустые строки пропускаются."""
-    if not path.exists():
+    """Прочитать JSONL-файл батча: JSON-объект на строку, пустые строки пропускаются.
+    «-» — читать stdin: субагенту без права писать файлы достаточно heredoc."""
+    if str(path) != "-" and not path.exists():
         raise PfsError(f"Файл не найден: {path}")
     items = []
-    for n, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+    for n, line in enumerate((sys.stdin.read() if str(path) == "-" else path.read_text(encoding="utf-8")).splitlines(), 1):
         line = line.strip()
         if not line:
             continue
@@ -203,7 +205,7 @@ def add_batch(pdir: Path, path: Path, need_quote: bool = False) -> dict:
     with core.file_lock(pdir / LOCK_NAME):
         rows = load(pdir)
         active_texts = {r["text"].strip() for r in rows if r["status"] == "active"}
-        recs, skipped, seen = [], 0, set()
+        recs, skipped, seen, bad = [], 0, set(), []
         for n, item in enumerate(items, 1):
             try:
                 text = str(item.get("text") or "").strip()
@@ -229,7 +231,9 @@ def add_batch(pdir: Path, path: Path, need_quote: bool = False) -> dict:
                              "basis": basis, "quote": item.get("quote"), "tags": _as_list(item.get("tags")),
                              "grade": grade, "status": "active", "created": core.now(), "note": item.get("note")})
             except PfsError as exc:
-                raise PfsError(f"Строка {n}: {exc}") from None
+                bad.append(f"Строка {n}: {exc}")  # все ошибки сразу, а не по одной за вызов
+        if bad:
+            raise PfsError("\n".join(bad[:20]))
         if recs:  # вся пачка одной записью: обрыв посреди батча не оставляет полреестра
             payload = "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in recs)
             target = pdir / "claims.jsonl"

@@ -431,7 +431,7 @@ def run(pdir: Path, strict: bool = False, sixpager: bool = False) -> dict:
             probe = ignore_re.sub(" ", line) if ignore_re else line
             if rules.get("numbers_need_tags") and not line.startswith("#") and num_re.search(probe) \
                     and not TAG.search(line) and not any(mk in line for mk in exempt):
-                warnings.append(tr("warn_number_no_tag", name=name, i=i, line=line.strip()[:90]))
+                warnings.append(tr("warn_number_no_tag", name=name, i=i, line=line.strip().replace("**", "")[:90]))
         if "min_options" in rules:
             heads = [l for l in text.splitlines() if re.match(rules["option_heading_regex"], l)]
             if len(heads) < rules["min_options"]:

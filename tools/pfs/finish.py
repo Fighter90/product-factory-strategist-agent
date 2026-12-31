@@ -44,7 +44,7 @@ def run(pdir: Path, no_deck: bool = False, en: bool = True, no_pdf: bool = False
         tr = lambda key, **kw: i18n.t(i18n.lang_of(pdir), key, **kw)
         raise core.PfsError(tr("finish_gate_error",
                                errs="\n- ".join(qc["errors"])))
-    artifacts: list[Path] = list(calc.run(pdir, "all"))            # 1. Excel — до REPORT
+    artifacts: list[Path] = list(calc.run(pdir, "all", examples=False))  # 1. Excel — до REPORT
     artifacts.append(export.build(pdir))                           # 2. REPORT: Приложение E уже полно
     sp = pdir / "outputs" / "SIX_PAGER.md"
     if sp.exists():  # 3. PRO-46: написанный writer'ом документ (или каркас, ждущий записи)
@@ -91,6 +91,9 @@ def run(pdir: Path, no_deck: bool = False, en: bool = True, no_pdf: bool = False
     # Готов ли пакет на самом деле: первый finish собирает только каркас six-pager, и модель
     # принимала «Собрано» за конец работы. Вердикт — последней строкой сводки.
     todo = [i18n.t(lang, "finish_draft_doc", doc=n) for n in missing]
+    if not calc.has_data(core.read_json(pdir / "calcs.json", {})) and \
+            not any(r.get("kind") == "calc-skip" for r in core.read_jsonl(pdir / "log.jsonl")):
+        todo.append(i18n.t(lang, "finish_draft_calc"))
     left = len(sixpager_lint.run(pdir).get("errors") or [])
     if left:
         todo.append(i18n.t(lang, "finish_draft_sp", doc="SIX_PAGER.md", n=left))

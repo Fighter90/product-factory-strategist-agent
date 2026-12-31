@@ -1068,7 +1068,7 @@ def build_six_pager(pdir: Path, with_calcs: bool = True, lang: str = "ru",
     стиль STYLE_EN.md), RU-контент не вставляется,
     числа — EN-формат (1,234.5) → outputs/SIX_PAGER_EN.md."""
     if with_calcs:
-        calc.run(pdir, "all")
+        calc.run(pdir, "all", examples=False)
     kind = fmt or memo.fmt_of(pdir)
     if kind == "gate":  # 6 Pager защиты Gate 1: Executive Summary, Press Release, FAQ 1–6 (memo.py)
         return memo.build_gate(pdir, lang)

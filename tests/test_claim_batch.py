@@ -142,6 +142,7 @@ class BatchCliTests(unittest.TestCase):
         rc, out, err = run_cli(["--project", self.pdir.name, "claim", "add-batch", str(path)])
         self.assertNotEqual(rc, 0)
         self.assertIn("--quote", err)
+        self.assertIn("Строка 3", err)  # названы все неверные строки, а не только первая
         fact = ["--project", self.pdir.name, "claim", "add", "Факт", "--kind", "fact", "--source", "S001", "--quote"]
         rc, out, err = run_cli([*fact, "такой фразы на странице нет"])
         self.assertIn("Цитаты нет в тексте S001", err)
