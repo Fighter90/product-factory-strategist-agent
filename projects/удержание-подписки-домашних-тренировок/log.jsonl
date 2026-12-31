@@ -234,3 +234,46 @@
 {"ts": "2026-12-07T12:32:33+01:00", "kind": "action", "msg": "Собран outputs/REPORT.md", "tool": "pfs export"}
 {"ts": "2026-12-07T12:32:37+01:00", "kind": "action", "msg": "Собран outputs/presentations/deck.html", "tool": "pfs export --deck"}
 {"ts": "2026-12-07T12:32:37+01:00", "kind": "action", "msg": "Собран финальный пакет: unit_economics.xlsx, cohort_retention.xlsx, REPORT.md, SIX_PAGER.md, REPORT.docx, SIX_PAGER.docx, SIX_PAGER_EN.md, SIX_PAGER_EN.docx, SIX_PAGER.pdf, SIX_PAGER_EN.pdf, deck.html", "tool": "pfs finish"}
+{"ts": "2026-12-31T16:45:13+03:00", "kind": "source", "msg": "S014 добавлен: Subscription lifecycle | Google Play's billing system | Android Developers", "tool": "pfs source add", "url": "https://developer.android.com/google/play/billing/lifecycle/subscriptions"}
+{"ts": "2026-12-31T16:45:14+03:00", "kind": "source", "msg": "S015 добавлен: Enable billing grace period for auto-renewable subscriptions | App Store Connect", "tool": "pfs source add", "url": "https://developer.apple.com/help/app-store-connect/manage-subscriptions/enable-billing-grace-period-for-auto-renewable-subscriptions/"}
+{"ts": "2026-12-31T16:45:16+03:00", "kind": "source", "msg": "S016 добавлен: Time to Form a Habit: A Systematic Review and Meta-Analysis of Health Behaviour ", "tool": "pfs source add", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11641623/"}
+{"ts": "2026-12-31T16:45:50+03:00", "kind": "claim", "msg": "C069 [допущение] Внутренние когортные выгрузки сервиса не переданы; анализ строится на открытых источниках "}
+{"ts": "2026-12-31T16:45:50+03:00", "kind": "claim", "msg": "C001 замещено C069: ревизия 31.12.2026: указано происхождение допущения"}
+{"ts": "2026-12-31T16:45:50+03:00", "kind": "claim", "msg": "retag: [C001] → [C069] — файлов 7, вхождений 29 (01_research_plan.md, 02_situation.md, 03_options.md, 04_product_strategy.md, 06_validation_plan.md, REPORT.md, six_pager_pack.md)"}
+{"ts": "2026-12-31T16:45:51+03:00", "kind": "claim", "msg": "C070 [допущение] Цена подписки за последние 6 месяцев не менялась существенно; падение продлений не объясня"}
+{"ts": "2026-12-31T16:45:51+03:00", "kind": "claim", "msg": "C002 замещено C070: ревизия 31.12.2026: указано происхождение допущения"}
+{"ts": "2026-12-31T16:45:51+03:00", "kind": "claim", "msg": "retag: [C002] → [C070] — файлов 6, вхождений 33 (02_situation.md, 03_options.md, 04_product_strategy.md, 06_validation_plan.md, REPORT.md, six_pager_pack.md)"}
+{"ts": "2026-12-31T16:45:51+03:00", "kind": "claim", "msg": "C071 [допущение] Модель монетизации — пробный период и затем месячная (и/или годовая) подписка через магази"}
+{"ts": "2026-12-31T16:45:51+03:00", "kind": "claim", "msg": "C003 замещено C071: ревизия 31.12.2026: указано происхождение допущения"}
+{"ts": "2026-12-31T16:45:52+03:00", "kind": "claim", "msg": "C072 [допущение] Ограничение брифа, принятое руководителем: отмена подписки не прячется и не усложняется, к"}
+{"ts": "2026-12-31T16:45:52+03:00", "kind": "claim", "msg": "C066 замещено C072: ревизия 31.12.2026: указано происхождение допущения"}
+{"ts": "2026-12-31T16:45:52+03:00", "kind": "claim", "msg": "retag: [C066] → [C072] — файлов 3, вхождений 4 (05_comms_strategy.md, 07_quality_review.md, REPORT.md)"}
+{"ts": "2026-12-31T16:45:53+03:00", "kind": "claim", "msg": "C073 [допущение] Экспертная оценка вклада инициатив в результат: 50% — программа «Первые 6 недель», 25% — п"}
+{"ts": "2026-12-31T16:45:53+03:00", "kind": "claim", "msg": "C067 замещено C073: ревизия 31.12.2026: указано происхождение допущения"}
+{"ts": "2026-12-31T16:45:53+03:00", "kind": "claim", "msg": "retag: [C067] → [C073] — файлов 4, вхождений 5 (04_product_strategy.md, 07_quality_review.md, REPORT.md, six_pager_pack.md)"}
+{"ts": "2026-12-31T16:45:53+03:00", "kind": "claim", "msg": "C074 [допущение] Условная цена месячной подписки для расчётов — 699 ₽ в месяц; комиссия магазина — 15% (про"}
+{"ts": "2026-12-31T16:45:53+03:00", "kind": "claim", "msg": "C055 замещено C074: ревизия 31.12.2026: указано происхождение допущения"}
+{"ts": "2026-12-31T16:45:54+03:00", "kind": "claim", "msg": "retag: [C055] → [C074] — файлов 3, вхождений 4 (04_product_strategy.md, 06_validation_plan.md, REPORT.md)"}
+{"ts": "2026-12-31T16:45:54+03:00", "kind": "claim", "msg": "C075 [допущение] Условная стоимость продуктовой команды варианта C — 6 человек × 400 тыс. ₽ в месяц полной "}
+{"ts": "2026-12-31T16:45:54+03:00", "kind": "claim", "msg": "C057 замещено C075: ревизия 31.12.2026: указано происхождение допущения"}
+{"ts": "2026-12-31T16:45:54+03:00", "kind": "claim", "msg": "retag: [C057] → [C075] — файлов 4, вхождений 16 (04_product_strategy.md, 06_validation_plan.md, REPORT.md, six_pager_pack.md)"}
+{"ts": "2026-12-31T16:45:54+03:00", "kind": "claim", "msg": "C054: основания перенаправлены C001→C069"}
+{"ts": "2026-12-31T16:45:54+03:00", "kind": "claim", "msg": "C058: основания перенаправлены C055→C074"}
+{"ts": "2026-12-31T16:45:54+03:00", "kind": "claim", "msg": "C065: основания перенаправлены C057→C075"}
+{"ts": "2026-12-31T16:45:55+03:00", "kind": "claim", "msg": "C076 [факт] В App Store льготный период при ошибке оплаты включает сам разработчик: 3, 16 или 28 дней ", "sources": ["S015"]}
+{"ts": "2026-12-31T16:45:55+03:00", "kind": "claim", "msg": "C077 [факт] Систематический обзор 20 исследований (2 601 участник): привычки, связанные со здоровьем, ", "sources": ["S016"]}
+{"ts": "2026-12-31T16:45:55+03:00", "kind": "claim", "msg": "C078 [допущение] Условная стоимость поддержки программы после запуска — один сотрудник, 400 тыс. ₽ в месяц "}
+{"ts": "2026-12-31T16:45:55+03:00", "kind": "claim", "msg": "C079 [вывод] Порог безубыточности варианта C по выручке за жизнь подписчика (условно, без маржи и CAC):"}
+{"ts": "2026-12-31T16:45:55+03:00", "kind": "claim", "msg": "C065 замещено C079: ошибка масштаба: программа занимает 2 квартала (14,4 млн ₽), а в пороге стоял один (7,2 млн ₽)"}
+{"ts": "2026-12-31T16:45:56+03:00", "kind": "claim", "msg": "retag: [C065] → [C079] — файлов 6, вхождений 31 (04_product_strategy.md, 05_comms_strategy.md, 06_validation_plan.md, 07_quality_review.md, REPORT.md, six_pager_pack.md)"}
+{"ts": "2026-12-31T16:45:56+03:00", "kind": "claim", "msg": "C080 [прогноз] Условный денежный прогноз при +3,3 п.п. и полном запуске с октября 2027: прирост выручки 0"}
+{"ts": "2026-12-31T16:45:56+03:00", "kind": "claim", "msg": "C061: основания перенаправлены C065→C079"}
+{"ts": "2026-12-31T16:48:32+03:00", "kind": "decision", "msg": "D002 принято: Поэтапная стратегия возврата продлений после первого месяца (отв. Руководитель продукта)", "step": "decision"}
+{"ts": "2026-12-31T16:48:32+03:00", "kind": "decision", "msg": "D001 → superseded: Заменено D002: исправлена экономика (порог 3,3 п.п. вместо 3), сроки перенесены на рабочие дни"}
+{"ts": "2026-12-31T16:48:57+03:00", "kind": "action", "msg": "Вердикт review зафиксирован: снимок реестра в outputs/.review_state.json", "tool": "pfs review lock"}
+{"ts": "2026-12-31T16:48:58+03:00", "kind": "action", "msg": "Вердикт review зафиксирован: снимок реестра в outputs/.review_state.json", "tool": "pfs review lock"}
+{"ts": "2026-12-31T16:49:08+03:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/unit_economics.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-31T16:49:08+03:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/cohort_retention.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-31T16:49:08+03:00", "kind": "action", "msg": "Собран outputs/REPORT.md", "tool": "pfs export"}
+{"ts": "2026-12-31T16:49:21+03:00", "kind": "action", "msg": "Собран outputs/presentations/deck.html", "tool": "pfs export --deck"}
+{"ts": "2026-12-31T16:49:21+03:00", "kind": "action", "msg": "Собран финальный пакет: unit_economics.xlsx, cohort_retention.xlsx, REPORT.md, SIX_PAGER.md, REPORT.docx, SIX_PAGER.docx, SIX_PAGER_EN.md, SIX_PAGER_EN.docx, SIX_PAGER.pdf, SIX_PAGER_EN.pdf, deck.html", "tool": "pfs finish"}

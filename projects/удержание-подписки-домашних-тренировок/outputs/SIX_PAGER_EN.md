@@ -6,36 +6,38 @@
 |---|---|
 | Project | Home workout subscription retention |
 | Frontman (PM) | Product lead |
-| Gate and review date | Gate 1, 2026-12-07 |
-| Product development life time (from kickoff to current gate) | 0 days |
+| Gate and review date | Gate 1, 2027-01-14 |
+| Product development life time (from kickoff to current gate) | 38 days (kickoff 2026-12-07) |
 | Review result | pending |
-| Date | 2026-12-07 |
+| Date | 2026-12-31 |
 
 ## Executive Summary
 
 This document reports the results of discovery into the drop in subscription renewals after the first month. It asks the review to approve a staged strategy and the success criteria for moving to Gate 2. The key finding is uncomfortable: we have not established why renewals fell over the past six months. Persistent market factors do not explain it; something must have changed [^1][^2][^3][^4]. We do not yet have internal cohort data (assumption: the exports have not been shared). The candidate causes, in the order we will test them, are a shift in the mix of new subscribers [^5][^6], payment failures [^7], and weaker activation in the first weeks [^1][^4][^8].
 
-We propose two steps. Now: diagnose on internal data, tune payment recovery within app store limits, run a cancellation survey with interviews, and show a "what you have done so far" summary before each charge (option B). At the January 2027 committee: launch the "First 6 Weeks" program (option C) if the diagnosis confirms that activation has dropped [^1][^2][^3][^4]. If the drop sits only in new acquisition channels, we change acquisition instead (option E) [^5][^6]; if price turns out to be the main cause, we move the first charge to match the time it takes to form a habit (option D) [^1][^3][^4][^6]. The economics are indicative. Assuming RUB 699 per month and 10,000 new subscribers per month, one quarter of a product team (about RUB 7.2m) pays back in revenue if renewal rises by about 3 percentage points (pp) [^1][^2][^4][^8][^9].
+We propose two steps. Now: diagnose on internal data, tune payment recovery within app store limits, run a cancellation survey with interviews, and show a "what you have done so far" summary before each charge (option B). At the second committee on 4 February 2027: launch the "First 6 Weeks" program (option C) if the diagnosis confirms that activation has dropped [^1][^2][^3][^4]. If the drop sits only in new acquisition channels, we change acquisition instead (option E) [^5][^6]; if price turns out to be the main cause, we move the first charge to match the time it takes to form a habit (option D) [^1][^3][^4][^6].
+
+The economics are indicative. Assuming RUB 699 per month and 10,000 new subscribers per month, the program costs RUB 15.6m before launch and RUB 4.8m a year after it. The money comes back by the end of 2029 if renewal rises by at least 3.3 percentage points (pp). We ask for the money in two tranches of RUB 7.2m each, and only after the diagnosis.
 
 Table 1 — Readiness traffic light (computed from the registry and checks)
 
 | Area | Who confirms | Status | Basis |
 |---|---|---|---|
-| Evidence base | evidence-auditor, pfs check | green | quality score 78/100, errors 0; review lock: yes |
+| Evidence base | evidence-auditor, pfs check | green | quality score 98/100, errors 0; review lock: yes |
 | Calculations and financial model | data analyst (calc) | amber | calcs.json: yes; Excel workbooks: 2; contains EXAMPLE values |
 | Red team objections | red-team subagent | green | objections recorded in the options analysis |
-| Data gaps | product lead | amber | open gaps: 5 (closed by the validation plan) |
+| Data gaps | product lead | amber | open gaps: 5 (to be closed by the validation plan) |
 | Decision and commitments | decision owner | green | accepted by the decision owner |
 
 ## Press Release
 
 **"First 6 Weeks": the home workout app now guides beginners to a habit, not just to their first charge**
 
-*New subscribers get a six-week program with a schedule, reminders and a progress summary before renewal; the subscription price stays the same. Launch: Q3 2027 (forecast; only if the diagnosis confirms that activation has dropped).*
+*New subscribers get a six-week program with a schedule, reminders and a progress summary before renewal; the subscription price stays the same. Launch for everyone: October 2027 (forecast; only if the diagnosis confirms that activation has dropped and the A/B test shows higher renewal).*
 
-People subscribe to work out regularly at home and see progress, not to get access to a video library [^2][^9][^10]. But the first charge arrives on day 30, while a habit takes longer to form: 66 days on average [^3], and for new gym-goers at least 4 workouts a week over 6 weeks [^4]. Across the market, monthly subscriptions lose 39–58% of subscribers at the first renewal [^1], and the top cancellation reason in a Google Play survey is not using the app, at 37% [^2]. Users pay for something they have not had time to use, and the company loses revenue.
+People subscribe to work out regularly at home and see progress, not to get access to a video library [^2][^9][^10]. But the first charge arrives on day 30, while a habit takes longer to form: 66 days on average [^3], and for new gym-goers at least 4 workouts a week over 6 weeks [^4]. A review of 20 studies puts it at 2–5 months [^15]. Across the market, monthly subscriptions lose 39–58% of subscribers at the first renewal [^1], and the top cancellation reason in a Google Play survey is not using the app, at 37% [^2]. Users pay for something they have not had time to use, and the company loses revenue.
 
-From day one the app asks for a goal and a convenient time, then builds a schedule: 4 short workouts a week (the threshold for home workouts is still to be tested) [^4]. Reminders arrive at the time the user chose. After a missed day the app offers a short comeback workout instead of "resetting the streak": a single missed day barely affects habit formation [^3]. Three to five days before the charge, the user gets a "what you have done so far" summary [^8]. Cancelling still takes one step: we do not hide the button. If a payment fails, the subscription does not lapse silently: a grace period starts and an in-app message explains what happened [^7].
+From day one the app asks for a goal and a convenient time, then builds a schedule: 4 short workouts a week (the threshold for home workouts is still to be tested) [^4]. Reminders arrive at the time the user chose. After a missed day the app offers a short comeback workout instead of "resetting the streak": a single missed day barely affects habit formation [^3]. Three to five days before the charge, the user gets a "what you have done so far" summary [^8]. Cancelling still takes one step: we do not hide the button. If a payment fails, the subscription does not lapse silently: a grace period starts and an in-app message explains what happened [^7][^14][^16].
 
 "We were asking for payment before people had a chance to feel the results. Now the first six weeks are a program, not a catalog," said the product lead.
 
@@ -49,7 +51,7 @@ From day one the app asks for a goal and a convenient time, then builds a schedu
 
 **Involuntary churn and our own baseline.** Part of churn is involuntary: on Google Play, 32.3% of cancellations come from payment failures [^7], roughly twice the App Store share [^7]. Our own scale is a gap: renewal trends by cohort, channel and platform have not been exported. The addressable flow in our calculations is an assumption: 10,000 new paying subscribers a month and 50% renewal after the first month (near the middle of the market range).
 
-**Expected effect in one line:** each +1 pp of renewal after the first month adds about RUB 2.4m of revenue over the lifetime of two quarters of subscribers (indicative); the target is at least +3 pp, the program's break-even point [^1][^2][^4][^8][^9].
+**Expected effect in one line:** each +1 pp of renewal after the first month adds about RUB 4.75m of revenue over the lifetime of one year's new subscribers (indicative); the target is at least +3.3 pp.
 
 Table 2 — Target segments and value proposition
 
@@ -59,7 +61,7 @@ Table 2 — Target segments and value proposition
 | Returners (used to exercise, fell out of the routine) — first priority [^1][^3][^4][^5] | Getting back to a routine without a gym; seeing progress; not starting over after a missed day | Gentle comeback after missed days and visible progress — what free videos do not offer [^10] |
 | Regular exercisers (already work out at home) — second priority [^1][^3][^4][^5] | Variety and progressive load; not getting bored | A program with progressive load; they compare us with paid alternatives on content [^2] |
 
-**Product vision.** In three years, someone who starts working out at home trains regularly after 6 weeks and renews because they see results, not because they forgot to cancel [^4]. Today we, like free apps and YouTube, offer what is essentially an open catalog [^10]. Our bet on the difference: the program length matches the time it takes to form a habit [^4], the value summary appears before the charge [^8], and after a missed day the app brings people back instead of penalising them [^3]. This is a hypothesis: everyone has onboarding (the user's first experience) and reminders, and only an A/B test (comparing two variants on random groups) will confirm the difference [^1][^2][^4][^8][^9].
+**Product vision.** In three years, someone who starts working out at home trains regularly after 6 weeks and renews because they see results, not because they forgot to cancel [^4]. Today we, like free apps and YouTube, offer what is essentially an open catalog [^10]. Our bet on the difference: the program covers the hardest stretch, the first six weeks [^4], while a full habit takes longer, 2–5 months [^15], the value summary appears before the charge [^8], and after a missed day the app brings people back instead of penalising them [^3]. This is a hypothesis: everyone has onboarding (the user's first experience) and reminders, and only an A/B test (comparing two variants on random groups) will confirm the difference.
 
 ## FAQ 2: How does this product idea benefit the company? How does it align with the company’s strategic moves? Why now is the right time to do this?
 
@@ -67,36 +69,37 @@ Table 2 — Target segments and value proposition
 
 **Why now.** The January wave of "New Year" subscribers is the most motivated and the most fragile: chargebacks rise in the category, and some users quit after a week [^11]. If the audience-mix hypothesis is right and we change nothing, the January 2027 cohort will cause a further renewal dip in February (a forecast built on a hypothesis) [^1][^5][^6][^11]. Diagnosis on internal data takes 1–3 days per gap and lets us choose an option before the committee [^7][^12]. Payment recovery works fast: 90% of recovered payments come within the first 10 days after a failed charge [^12]. The program cannot be ready by January, so for now we do what is cheap and reversible.
 
-**Cannibalisation and net uplift.** Program C does not change the price and does not take revenue from other sources. The alternatives do: option D cuts first-payment revenue per user by 15–35% if longer plans are discounted [^1][^3][^4][^6][^13]; option E reduces the number of new subscribers by 10–30% [^1][^3][^4][^5][^6]. In payments, only effects beyond the store's standard retry logic count as uplift, because the store runs those retries itself. The developer controls the grace period, account hold (a period when access is suspended while payment is retried) and the messaging [^7]. Web billing benchmarks (payments on a website: recovery from 53% to 71% [^12]) do not transfer to app store subscriptions [^7][^12]. We measure the program's uplift only through an A/B test against a control group [^1][^2][^4][^8][^9].
+**Cannibalisation and net uplift.** Program C does not change the price and does not take revenue from other sources. The alternatives do: option D cuts first-payment revenue per user by 15–35% if longer plans are discounted [^1][^3][^4][^6][^13]; option E reduces the number of new subscribers by 10–30% [^1][^3][^4][^5][^6]. In payments, only effects beyond the store's standard retry logic count as uplift, because the store runs those retries itself. The developer controls the grace period on Google Play [^7][^16] and on the App Store (3, 16 or 28 days) [^14], account hold on Google Play (a period when access is suspended while payment is retried) and the messaging. Web billing benchmarks (payments on a website: recovery from 53% to 71% [^12]) do not transfer to app store subscriptions [^7][^12]. We measure the program's uplift only through an A/B test against a control group.
 
 Table 3 — Three-year impact forecast (excluding VAT, not a budget)
 
 | Metrics | 2027 | 2028 | 2029 | Total |
 |---|---|---|---|---|
-| Output: revenue uplift, RUB m | indicative 2.4–7.2 (over the lifetime of two quarters of subscribers, at +1 to +3 pp renewal) [^1][^2][^4][^8][^9] | estimate by Gate 2 | not estimated: depends on the 2027 A/B results and Gate 2 | estimate by Gate 2 |
-| Input: new paying subscribers per month | 10,000 (assumption) | estimate by Gate 2 | not estimated: depends on the 2027 A/B results and Gate 2 | — |
-| Input: renewal after the first month, % | 50 (assumed baseline) → target +3 pp [^1][^2][^4][^8][^9] | estimate by Gate 2 | not estimated: depends on the 2027 A/B results and Gate 2 | — |
-| Input: monthly churn after the second month, % | 15 (assumption) | estimate by Gate 2 | not estimated: depends on the 2027 A/B results and Gate 2 | — |
-| Input: net revenue per subscriber per month, RUB | 594 (RUB 699 minus a 15% store fee, assumption) | estimate by Gate 2 | not estimated: depends on the 2027 A/B results and Gate 2 | — |
+| Output: revenue uplift, RUB m | 0.6 | 11.1 | 15.0 | 26.7 |
+| Input: program cost, RUB m | 16.8 | 4.8 | 4.8 | 26.4 |
+| Input: new paying subscribers per month | 10,000 | 10,000 | 10,000 | — |
+| Input: renewal after the first month, % | 50 → 53.3 from October | 53.3 | 53.3 | — |
+| Input: monthly churn after the second month, % | 15 | 15 | 15 | — |
+| Input: net revenue per subscriber per month, RUB | 594 (RUB 699 minus a 15% store fee) | 594 | 594 | — |
 
-We have deliberately not estimated 2028–2029: the renewal baseline, CAC (customer acquisition cost) and audience size will only be known after the diagnosis. Sensitivity: at 10% monthly churn instead of 15%, each percentage point of renewal is worth 1.5 times more.
+Every value is an assumption: this checks the order of magnitude and is not a sales plan. Audience growth, inflation and discounting are left out, and enrolment is held constant. After the diagnosis we replace the assumptions with actuals and recalculate the table for Gate 2. Sensitivity of the cumulative result by the end of 2029: at +3 pp we fall RUB 2.1m short; at +4 pp the money comes back in July 2029. If monthly churn is 10% instead of 15%, +3 pp pays back in September 2029.
 
-**Costs.** Discovery and quick wins (Q1 2027): about 3 person-months — an analyst (cohorts and A/B), a developer (store settings, payment message) and a researcher (survey and interviews). This is an expert estimate of the work plan; the cost in money is a gap. The "First 6 Weeks" program (Q2–Q3 2027): a product team of 6 at RUB 400k per person per month, about RUB 7.2m per quarter, or RUB 7.2–14.4m for one to two quarters. These amounts are indicative, exclude VAT and must be replaced with actuals. Infrastructure costs are not estimated in the data package.
+**Costs.** Diagnosis and quick wins (Q1 2027): about 3 person-months, indicatively RUB 1.2m — an analyst (cohorts and A/B), a developer (store settings, payment message) and a researcher (survey and interviews). The "First 6 Weeks" program (Q2–Q3 2027): 6 people at RUB 400k per person per month, in two tranches of RUB 7.2m. The second tranche opens only if, in the first two weeks of the July test, more beginners complete 3 or more workouts in 7 days. Support from October 2027 costs RUB 0.4m a month. These amounts are indicative, exclude VAT and must be replaced with actuals. Infrastructure costs are not estimated: this is a gap.
 
 ## FAQ 3: Which stakeholders have signed off on your estimates and assumptions? Were there any concerns raised during these meetings? What commitments do you have from teams you need support from?
 
-The series of team meetings (roadshow) has not taken place yet. As of 2026-12-07, no team has signed off on the estimates and assumptions, there are no commitments, and no decision on the discovery results has been recorded. The table shows whom we will meet before the committee, on what topics, and which concerns the analysis already surfaces. All calculations rest on indicative assumptions (price, renewal baseline, churn, team cost), so the first meeting is with finance and analytics.
+The series of team meetings (roadshow) has not taken place yet. As of 2026-12-31, no team has signed off on the estimates and assumptions. The decision and four commitments are recorded in the register, but their owners still have to confirm them at the meetings. The table shows whom we will meet before the committee, on what topics, and which concerns the analysis already surfaces. All calculations rest on indicative assumptions (price, renewal baseline, churn, team cost), so the first meeting is with finance and analytics.
 
 Table 4 — Stakeholders and commitments
 
 | Stakeholder department | Whom you have spoken to | Concerns, takeaways, agreements |
 |---|---|---|
-| Other teams | Data analytics and the product team: meeting not held, planned by 2026-12-11 | We need exports of renewal cohorts by month, channel and platform, plus workout events (2–3 days of analyst time) [^7][^12]; the product team reserves 6 people for Q2–Q3, only after the committee decides |
-| Back office (Legal, finance) | Legal counsel and finance: meeting not held, planned by 2026-12-18 | Legal: cancellation-retention screens and pause must not become a "dark pattern" (a design that misleads users or makes cancelling harder). Finance: replace the assumed price, fee and team cost with actuals |
-| Billing / Pricing | Payment integration owner: meeting not held, planned by 2026-12-11 | Enable the grace period and account hold on Google Play [^7]; confirm the price has not changed in six months; store intro-period offers apply only to option D [^1][^3][^4][^6] |
-| Customer Support | Head of support: meeting not held, planned by 2026-12-18 | Export of tickets about cancellation and payment errors; counter-metric: complaints about cancelling |
+| Other teams | Data analytics and the product team: meeting not held, planned by 2027-01-13 | We need exports of renewal cohorts by month, channel and platform, plus workout events (2–3 days of analyst time) [^7][^12]; the product team reserves 6 people for Q2–Q3, only after the committee decides |
+| Back office (Legal, finance) | Legal counsel and finance: meeting not held, planned by 2027-01-20 | Legal: cancellation-retention screens and pause must not become a "dark pattern" (a design that misleads users or makes cancelling harder). Finance: replace the assumed price, fee and team cost with actuals |
+| Billing / Pricing | Payment integration owner: meeting not held, planned by 2027-01-13 | Enable the grace period on Google Play and the App Store, and account hold on Google Play [^7][^14][^16]; confirm the price has not changed in six months; store intro-period offers apply only to option D [^1][^3][^4][^6] |
+| Customer Support | Head of support: meeting not held, planned by 2027-01-20 | Export of tickets about cancellation and payment errors; counter-metric: complaints about cancelling |
 | Sales | Not applicable: the subscription is sold through app stores (assumption) | — |
-| Marketing | Head of marketing: meeting not held, planned by 2026-12-18 | We need channels and campaign dates for the past six months to analyse cohort mix [^5][^6]; if the hypothesis holds, narrower acquisition and an honest promise, with 10–30% fewer new subscribers [^1][^3][^4][^5][^6] |
+| Marketing | Head of marketing: meeting not held, planned by 2027-01-20 | We need channels and campaign dates for the past six months to analyse cohort mix [^5][^6]; if the hypothesis holds, narrower acquisition and an honest promise, with 10–30% fewer new subscribers [^1][^3][^4][^5][^6] |
 
 ## FAQ 4: What are the risks (CX, T&S, etc.) for the customers and the company?
 
@@ -111,15 +114,16 @@ Table 5 — Risks and mitigation
 | Self-selection: early activity does not lead to renewal [^1][^4][^8] | Blocking for scale-up | An A/B test on new cohorts instead of correlation; roll out only if renewals grow, not activity alone |
 | Price, not non-use, is the main cause [^9] | Non blocking | Cross-check the cancellation survey against pre-cancellation behaviour and interviews, since stated reasons cannot be trusted [^9]; if confirmed, option D |
 | Intrusive reminders and "dark patterns" at cancellation (CX, trust) | Non blocking | The user picks the time, frequency is capped; one-step cancellation; pause screens only after legal review; signal: more notification opt-outs and cancellation complaints |
-| The 6-week finding from gym-goers may not transfer to home workouts [^4] | Non blocking | Treat workouts per week as a parameter tested in the A/B test, not a constant; a habit takes 66 days on average [^3], so 6 weeks will not be enough for everyone |
-| An underpowered A/B test (low chance of detecting a real effect) and distortion from the January cohort [^1][^2][^4][^8][^9] [^11] | Non blocking | Power calculation before launch; do not compare the January cohort with spring ones |
+| The 6-week finding from gym-goers may not transfer to home workouts [^4] | Non blocking | Treat workouts per week as a parameter tested in the A/B test, not a constant; a habit takes 66 days on average [^3], or 2–5 months in a review of studies [^15], so 6 weeks will not be enough for everyone |
+| An underpowered A/B test (low chance of detecting a real effect) and distortion from the January cohort [^11] | Non blocking | Power calculation before launch; the January cohort stays out of the test; we decide on the full sample, not on each platform |
+| The effect is real but below 3.3 pp, so the money does not come back by the end of 2029 | Non blocking | The second tranche and the rollout are separate decisions; below 2.7 pp the program does not pay back even over two years of enrolment, and we move to option D |
 | Subscription pause may be unavailable on the App Store (no confirmation in the sources) | Non blocking | Check before designing option D; on iOS, cancellation goes through system settings, so not everyone will see a pause screen |
 
 Note — * Blocking Risk: the risk that blocks passing to the next stage and the product launch in the absence of an agreed mitigation plan with resource allocation (if required).
 
 ## FAQ 5: What are the success criteria and estimated date for Gate 2?
 
-**The simplest way to test problem-solution fit** is not to build the program but to break down the data we already have first: renewal cohorts, the share of payment errors, the share of users with 3 or more workouts in the first 7 days by cohort, and the change log for the past six months [^7][^12]. In parallel, we run a one-tap cancellation survey and 10–12 interviews with churned users. The only product test before Gate 2 is the "what you have done so far" summary before the charge, run as an A/B test against a control group [^8]. Success at Gate 2 is not higher renewal. It is a cause of the drop named on data and a chosen bet: C, D or E. Without that, a team quarter (about RUB 7.2m, indicative) is a blind bet.
+**The simplest way to test problem-solution fit** is not to build the program but to break down the data we already have first: renewal cohorts, the share of payment errors, the share of users with 3 or more workouts in the first 7 days by cohort, and the change log for the past six months [^7][^12]. In parallel, we run a one-tap cancellation survey and 10–12 interviews with churned users. The only product test before Gate 2 is the "what you have done so far" summary before the charge, run as an A/B test against a control group [^8]. Success at Gate 2 is not higher renewal. It is a cause of the drop named on data and a chosen bet: C, D or E. Without that, the first tranche (RUB 7.2m, indicative) is a blind bet.
 
 Table 6 — Hypotheses and success criteria
 
@@ -129,30 +133,30 @@ Table 6 — Hypotheses and success criteria
 | The share of involuntary cancellations has grown [^7] | Retry and grace-period statuses by month | The share has grown; after setting up the grace period and account hold it falls below baseline [^7][^12]; if it accounts for more than half of losses, expand the payment work and defer the product bet |
 | Activation in the first 7 days predicts renewal [^1][^4][^8] | Renewal among users with 3+ workouts in 7 days versus the rest, by cohort | Renewal among activated users is 2+ times higher, and the activated share has fallen over six months → launch program C |
 | Non-use weighs at least as much as price among reasons to leave [^2] | Cancellation survey + 10–12 interviews + cross-check with workouts before cancelling [^9] | Non-use ≥ price → C; price is the main reason → D [^1][^3][^4][^6] |
-| A value summary before the charge raises renewal [^8] | A/B test against control on new cohorts (excluding January) | Renewal grows with no rise in complaints; detecting a 3 pp effect needs about 4,360 subscribers per group, roughly a month of enrolment plus 30 days to renewal [^1][^2][^4][^8][^9]; first results by Gate 2 |
+| A value summary before the charge raises renewal [^8] | A/B test against control on new cohorts (excluding January) | Renewal grows with no rise in complaints; detecting a 3 pp effect needs about 4,360 subscribers per group, one month of enrolment (February) plus 30 days to renewal; the first-renewal result is ready by Gate 2 |
 
 Table 7 — Timeline to Gate 2
 
 | Period | Key outputs |
 |---|---|
-| 2026-12-07 — 2026-12-18 | Access to exports; renewal cohorts, payment error share, change log [^7][^12]; grace period and account hold enabled [^7]; stakeholder meetings |
-| 2026-12-21 — 2027-01-15 | Cancellation survey live, 10–12 interviews done; A/B test of the pre-charge summary started; the price / non-use / alternative split [^2] |
-| January 2027 | Product committee: choose C, D or E based on the diagnosis [^1][^2][^3][^4] |
-| February 2027 | January cohort renewal under watch [^11]; summary A/B enrolment; if C is chosen, program design and power calculation [^1][^2][^4][^8][^9] |
-| 2027-03-01 — 2027-03-07 | Results: cause named, payment losses compared with baseline, first results of the summary A/B test; plan for the program A/B test in Q2 |
+| 2026-12-31 — 2027-01-22 | Access to exports; renewal cohorts, payment error share, change log [^7][^12]; grace period and account hold enabled [^7][^14][^16]; stakeholder meetings |
+| 2027-01-11 — 2027-01-29 | Cancellation survey live, 10–12 interviews done; the price / non-use / alternative split [^2] |
+| 2027-02-04 | Product committee: choose C, D or E based on the diagnosis [^1][^2][^3][^4] |
+| 2027-02-01 — 2027-02-28 | Enrolment for the A/B test of the pre-charge summary; January cohort renewal under watch [^11]; if C is chosen, program design |
+| 2027-03-01 — 2027-04-07 | Renewals of the February group and the result of the summary test; payment losses compared with baseline; plan for the July A/B test of the program |
 
-**GATE2 date:** 2027-03-07
+**GATE2 date:** 2027-04-08
 
 ## FAQ 6: Do you have any requests between Gate 1 and Gate 2? What are your available resources (team size, etc.)?
 
 **Current resources.** The data package does not state the team size. This is a gap; we will confirm it at the review. Today we have the product lead and discovery working documents based on open sources; we have no internal data.
 
-**Requests until Gate 2** (expert estimate of the work plan, excluding VAT; the cost in money is a gap):
+**Requests until Gate 2** (expert estimate of the work plan, excluding VAT; indicatively RUB 1.2m for 3 person-months):
 - **Access:** billing and subscription analytics exports, workout events, retry statuses, and the product, price and channel change log for the past six months [^7][^12]. Lack of data access is **the main blocker**: without it we cannot run the diagnosis, and choosing between C, D and E remains a blind bet.
 - **Analyst, about 1.5 person-months:** cohorts and the A/B power calculation. If not granted, the product lead does it, 2–3 weeks later and without a platform breakdown.
-- **Developer, about 0.5 person-months:** grace period, account hold, the payment problem message and the cancellation survey screen [^7]. If not granted, the payment work slips past January and misses the February renewal of the January cohort [^11].
+- **Developer, about 0.5 person-months:** grace period in both stores, account hold, the payment problem message and the cancellation survey screen [^7][^14]. If not granted, the payment work slips past January and misses the February renewal of the January cohort [^11].
 - **Researcher, about 1 person-month:** survey and 10–12 interviews. If not granted, the product lead runs fewer interviews.
-- **After Gate 2, only if C is chosen:** a product team of 6 for Q2–Q3 2027, about RUB 7.2m per quarter (indicative). We do not request this resource before the committee decides.
+- **After Gate 2, only if C is chosen:** a product team of 6 for Q2–Q3 2027, indicatively RUB 14.4m in two tranches. We do not request this resource before the committee decides.
 
 Expected split of the initiatives' contribution to the overall result (expert estimate, to be refined after the diagnosis):
 - 50 % — the "First 6 Weeks" program
@@ -176,10 +180,13 @@ Expected split of the initiatives' contribution to the overall result (expert es
 [^11]: How to tackle New Year’s subscription churn | RevenueCat / www.revenuecat.com. — [Online resource]. — URL: https://www.revenuecat.com/blog/growth/how-to-tackle-new-year-subscription-churn (accessed 07.12.2026). — **S007**.
 [^12]: Failed Payment Recovery: What the Data Shows / recurly.com. — [Online resource]. — URL: https://recurly.com/blog/failed-payment-recovery-data-based-strategy/ (accessed 07.12.2026). — **S006**.
 [^13]: Pause Subscription: A Powerful Retention Tactic / recurly.com. — [Online resource]. — URL: https://recurly.com/blog/why-pausing-a-subscription-can-be-a-powerful-retention-tactic (accessed 07.12.2026). — **S011**.
+[^14]: Enable billing grace period for auto-renewable subscriptions | App Store Connect Help / developer.apple.com. — [Online resource]. — URL: https://developer.apple.com/help/app-store-connect/manage-subscriptions/enable-billing-grace-period-for-auto-renewable-subscriptions/ (accessed 31.12.2026). — **S015**.
+[^15]: Time to Form a Habit: A Systematic Review and Meta-Analysis of Health Behaviour Habit Formation (2024) / pmc.ncbi.nlm.nih.gov. — [Online resource]. — URL: https://pmc.ncbi.nlm.nih.gov/articles/PMC11641623/ (accessed 31.12.2026). — **S016**.
+[^16]: Subscription lifecycle | Google Play's billing system | Android Developers / developer.android.com. — [Online resource]. — URL: https://developer.android.com/google/play/billing/lifecycle/subscriptions (accessed 31.12.2026). — **S014**.
 
 ## APPENDIX A Calculations
 
-All calculations rest on assumptions, since we have no internal data: a price of RUB 699 per month and a 15% store fee, a 50% renewal baseline after the first month, 15% monthly churn after the second month, 10,000 new paying subscribers per month, and a team cost of 6 × RUB 400k per month. Revenue per new subscriber = net price × (1 + renewal after the first month / monthly churn). Margin and CAC are excluded, so this is revenue break-even, not profit break-even [^1][^2][^4][^8][^9].
+All calculations rest on assumptions, since we have no internal data: a price of RUB 699 per month and a 15% store fee, a 50% renewal baseline after the first month, 15% monthly churn after the second month, 10,000 new paying subscribers per month, and a team cost of 6 × RUB 400k per month. Revenue per new subscriber = net price × (1 + renewal after the first month / monthly churn). Margin and CAC are excluded, so this is revenue break-even, not profit break-even.
 
 Table A.1 — Unit economics and break-even threshold (indicative)
 
@@ -189,21 +196,27 @@ Table A.1 — Unit economics and break-even threshold (indicative)
 | Expected months after the first renewal | 0.50 / 0.15 | ≈ 3.33 months |
 | Lifetime revenue per new subscriber | 1 + 0.50 / 0.15 = 4.333; 594 × 4.333 | ≈ RUB 2,574 (≈ RUB 2,570) |
 | Uplift per subscriber from +1 pp renewal | 594 × 0.01 = 5.94; 5.94 / 0.15 | ≈ RUB 39.6 (≈ RUB 40) |
-| New subscribers over 2 quarters | 10k per month × 6 months | 60,000 |
-| Uplift per 1 pp over 2 quarters | 39.6 × 0.06 | ≈ RUB 2.38m (≈ 2.4) |
-| One product team quarter | 6 × 1.2 | RUB 7.2m |
-| Revenue break-even threshold | 7.2 / 2.38 | ≈ 3.03 pp (≈ 3) [^1][^2][^4][^8][^9] |
-| Threshold at 10% monthly churn | 5.94 / 0.10 = 59.4; 59.4 × 0.06 = 3.56; 7.2 / 3.56 | ≈ 2.02 pp (≈ 2) [^1][^2][^4][^8][^9] |
+| New subscribers per year | 10k per month × 12 months | 120,000 |
+| Uplift per 1 pp per year of enrolment | 39.6 × 0.12 | ≈ RUB 4.75m |
+| Preparation in Q1 | 3 × 0.4 | RUB 1.2m |
+| Team for 2 quarters | 7.2 × 2 | RUB 14.4m |
+| Total before launch | 1.2 + 14.4 | RUB 15.6m |
+| Support per year | 0.4 × 12 | RUB 4.8m |
+| Threshold over one year of enrolment | (15.6 + 4.8) / 4.75 | ≈ 4.3 pp |
+| Threshold over two years of enrolment | (15.6 + 9.6) / 9.51 | ≈ 2.7 pp |
+| Two-year threshold at 10% monthly churn | 5.94 / 0.10 = 59.4; 59.4 × 0.24 = 14.26; 25.2 / 14.26 | ≈ 1.77 pp (≈ 1.8) |
 
-Table A.2 — Two-quarter scenarios (60,000 new subscribers, indicative)
+Table A.2 — Cash flow by the end of 2029 (full launch from October 2027, indicative)
 
-| Scenario | Calculation | Result |
-|---|---|---|
-| Base: renewal +3 pp | 3 × 2.38 | ≈ RUB 7.1m — pays back one team quarter [^1][^2][^4][^8][^9] |
-| Conservative: renewal +1 pp | 1 × 2.38 | ≈ RUB 2.4m — does not pay back; switch to option D [^1][^3][^4][^6] |
-| Downside: no effect | 0 × 2.38 | 0 — the program is wound down after the A/B test, loss of ≈ RUB 7.2m |
+| Scenario | Revenue uplift 2027 / 2028 / 2029, RUB m | Costs, RUB m | Result |
+|---|---|---|---|
+| Base: renewal +3.3 pp | 0.6 / 11.1 / 15.0 = 26.7 | 26.4 | +RUB 0.3m, the money is back |
+| Below target: +3 pp | 0.5 / 10.1 / 13.7 = 24.3 | 26.4 | −RUB 2.1m |
+| Above target: +4 pp | 0.7 / 13.5 / 18.2 = 32.4 | 26.4 | +RUB 6.0m, back in July 2029 |
+| Activation did not grow | 0 | 8.4 | −RUB 8.4m: the second tranche stays closed |
+| Activation grew, renewal did not | 0 | 15.6 | −RUB 15.6m: no rollout, switch to option D |
 
-Sensitivity: with a renewal baseline of 45–55% the threshold barely moves; the value of 1 pp is inversely proportional to monthly churn [^1][^2][^4][^8][^9]. A/B test power: with a 50% baseline and a minimum detectable effect of 3 pp (significance level α = 0.05; 80% power), we need about 4,360 new subscribers per group — roughly a month of enrolment at 10,000 new subscribers a month, plus 30 days to the first renewal [^1][^2][^4][^8][^9]. CAC and the lifetime-value-to-CAC ratio remain a gap until the data is exported.
+The cash flow is calculated by month: each cohort of 10,000 adds extra renewing subscribers, their number falls by 15% a month, and each brings RUB 594. Sensitivity: with a renewal baseline of 45–55% the threshold barely moves; the value of 1 pp is inversely proportional to monthly churn. A/B test power: with a 50% baseline and a minimum detectable effect of 3 pp (significance level α = 0.05; 80% power), we need about 4,360 new subscribers per group — roughly a month of enrolment at 10,000 new subscribers a month, plus 30 days to the first renewal. At this sample size the estimate is accurate to about ±2 pp, so we check payback again two months after rollout. CAC and the lifetime-value-to-CAC ratio remain a gap until the data is exported.
 
 ## APPENDIX B Excel models
 
@@ -212,8 +225,6 @@ Abbreviations in sheet names: MAU — monthly active users; LTV — customer lif
 | File | Sheets | What to edit |
 |---|---|---|
 | cohort_retention.xlsx | Input · Cohorts · Retention metrics | cohort sizes, retention curve |
-| growth_model.xlsx | Input · 12-month model | MAU, growth, conversion, AOV, take rate |
-| market_sizing.xlsx | Input · Funnel · PESTEL | PAM, funnel shares, environmental factors |
 | unit_economics.xlsx | Input · Unit economics · LTV CAC sensitivity | ARPU, VC, CAC, churn |
 
 ## APPENDIX C Options considered and red team objections
@@ -235,7 +246,8 @@ Sensitivity: if C's renewal-growth score drops from 3 to 2 (activation is stable
 
 Red team objections that changed the recommendation:
 - "You are treating a persistent cause, not what changed in six months" → we added the main caveat and the launch condition for C: activation has dropped [^1][^2][^3][^4].
-- "The +3–8 pp forecast has no basis" → we removed the range; C's effect is set as a minimum detectable effect and tested by A/B [^1][^2][^4][^8][^9].
+- "The +3–8 pp forecast has no basis" → we removed the range; C's effect is set as a minimum detectable effect and tested by A/B.
+- "The 3 pp break-even compares two quarters of effect with one quarter of cost" → we redid the calculation: at full cost it takes 3.3 pp and until the end of 2029.
 - "Web billing data overstates the payment opportunity" → we rewrote the forecast to reflect app store constraints [^7][^12].
 - "There are no cheaper alternatives" → we added the diagnosis (B) and the introductory first period (D) [^1][^3][^4][^6].
 - "Price was dismissed despite the 2026 data" → price is now weighed equally with non-use [^9]; revenue preservation holds only under the assumption that the price has not changed.
