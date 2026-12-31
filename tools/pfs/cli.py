@@ -10,7 +10,7 @@ import shutil
 import sys
 from pathlib import Path
 
-from . import (ab, calc, check, claims, core, cost, data, decisions, docx, export, extract, finish, gaps, i18n, memo,
+from . import (ab, audit, calc, check, claims, core, cost, data, decisions, docx, export, extract, finish, gaps, i18n, memo,
                impact, kb, models, participate, project, review, roadmap, route, sources)
 from .core import PfsError
 
@@ -328,9 +328,12 @@ def cmd_claim(a):
         print(i18n.t(lang, "retag_hint", to=res["to"]))
     elif a.action == "supersede":
         new = claims.supersede(pdir, a.id, a.text, a.kind, _split(a.source) or None, a.confidence, a.reason or "",
-                               _split(a.from_ref) if a.from_ref else None, grade=a.grade)
+                               _split(a.from_ref) if a.from_ref else None, grade=a.grade, note=a.note, quote=a.quote)
         print(i18n.t(i18n.lang_of(pdir), "claim_superseded", old=a.id, new=new["id"]))
         print(impact.impact_text(impact.impact(pdir, a.id)))
+    elif a.action == "annotate":
+        rec = claims.annotate(pdir, a.id, a.note, a.quote)
+        print(f"{rec['id']}: " + ("note/quote saved" if i18n.lang_of(pdir) == "en" else "пояснение/цитата записаны"))
     elif a.action == "fix-source":
         rec = claims.fix_source(pdir, a.id, _split(a.source), a.quote)
         lang = i18n.lang_of(pdir)
@@ -576,6 +579,23 @@ def cmd_roadmap(a):
 
 
 
+def cmd_audit(a):
+    """Оценка готового пакета по 120 критериям → outputs/08_audit.md и .json."""
+    res = audit.write(_p(a))
+    if a.json:
+        print(json.dumps(res, ensure_ascii=False, indent=2))
+    else:
+        en = res["lang"] == "en"
+        print((f"Audit: {res['pass']}/{res['total']} met, {res['fail']} not met, {res['limit']} need the customer" if en else
+               f"Оценка: выполнено {res['pass']} из {res['total']}, не выполнено {res['fail']}, нужен заказчик — {res['limit']}"))
+        for i in res["items"]:
+            if i["status"] != "pass":
+                print(f"{'✖' if i['status'] == 'fail' else '…'} {i['id']} {i['title']}: {i['basis'] or '—'}")
+        print("outputs/08_audit.md")
+    if a.min is not None and res["pass"] < a.min:
+        sys.exit(1)
+
+
 def cmd_export(a):
     pdir = _p(a)
     # снимки сравниваются ДО сборки; «⚠ » для review-пометки — на месте вывода
@@ -812,8 +832,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     s = sp.add_parser("claim", help="утверждения")
     s.add_argument("action", choices=["add", "add-batch", "list", "retract", "supersede", "rebase", "retag",
-                                      "fix-source"],
-                   help="add-batch — пачка из JSONL-файла (text/kind/source/grade/quote/from); "
+                                      "fix-source", "annotate"],
+                   help="annotate — дописать происхождение (--note) или цитату (--quote), не меняя утверждение; add-batch — пачка из JSONL-файла (text/kind/source/grade/quote/from); "
                         "невалидная строка отменяет весь батч; retag — перенумерация тегов [C###] "
                         "во всех outputs одной командой (--from C003 --to C059) с журналом; "
                         "fix-source — перепривязка утверждения к верному источнику с перепроверкой "
@@ -952,6 +972,10 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--granularity", choices=["week", "month", "quarter"],
                    help="шаг колонок-периодов с заливкой (по умолчанию quarter)")
     s.set_defaults(f=cmd_roadmap)
+    s = sp.add_parser("audit", help="оценка готового пакета по 120 критериям (outputs/08_audit.md); группа L — из outputs/audit_expert.json")
+    s.add_argument("--json", action="store_true", help="результат в JSON")
+    s.add_argument("--min", type=int, help="код выхода 1, если выполнено меньше N критериев")
+    s.set_defaults(f=cmd_audit)
     s = sp.add_parser("next", help="что решать сейчас: шаг, обязательства, устаревшие источники (с командой refresh), пересмотры, открытые вопросы")
     s.set_defaults(f=cmd_next)
     s = sp.add_parser("questions", help="вопросные блоки шага (настраиваемость стратегии)")

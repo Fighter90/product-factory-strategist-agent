@@ -1,7 +1,7 @@
 # Situation map: Trial-to-paid decline in invoicing SaaS
 
 ## Quick answer
-Open sources do not support "we became too expensive": paid incumbents raised prices in 2025–2026 [C010] [C011] [C029] [C022]. They do show that free tools now cover basic invoicing [C012] [C013] [C021], and that specialists sell the agency billing job, not generic invoicing [C049] [C028]. The leading candidate explanations (hypotheses, not yet tested on our data) are (a) more low-intent signups [C057] [C056] and (b) agencies not sending a first real client invoice inside a 14-day trial [C070]. Confidence is moderate (grade C at best) because our own funnel data was not shared [C061]. The biggest unknown is the split of the decline between mix and activation.
+Open sources do not support "we became too expensive": paid incumbents raised prices in 2025–2026 [C010] [C011] [C029] [C022]. They do show that free tools now cover basic invoicing [C012] [C013] [C021], and that specialists sell the agency billing job, not generic invoicing [C072] [C028]. The leading candidate explanations (hypotheses, not yet tested on our data) are (a) more low-intent signups [C057] [C056] and (b) agencies not sending a first real client invoice inside a 14-day trial [C070]. Confidence is moderate (grade C at best) because our own funnel data was not shared [C061]. The biggest unknown is the split of the decline between mix and activation.
 
 ## Market
 - Free-to-paid benchmarks for free-trial products: 8–12% is good and 15–25% great [C009]; the median is about 8% with a bimodal spread [C008]. Opt-in trials convert at 18.2% in one consultancy's client dataset of SaaS companies [C005] (grade C).
@@ -21,7 +21,7 @@ What follows for the decision: the niche is small. The illustrative baseline of 
 |---|---|---|---|---|
 | Free tools (Zoho Invoice, Square, Wave) | Zero price, enough for basic invoicing [C012] [C013] | Freemium, ecosystem upsell | No agency workflows (retainers, approvals, team time) | Absorb freelancers and price-sensitive trial users [C021] |
 | Accounting suites (QuickBooks, Xero, FreshBooks) | Accountant-endorsed, full books | Accountant channel, bundles | Price rising [C010] [C011]; generic, not agency-specific | Agencies already on a suite see invoicing as "included" |
-| Agency specialists (Bonsai, HoneyBook, Productive, Harvest) | Sell proposal-to-invoice, retainer and time-to-bill jobs [C049] | Content and SEO for agencies; short card-required trials [C016] | Harvest pricing turmoil [C029]; Bonsai has no free plan [C016] | Own the "agency billing" positioning we need |
+| Agency specialists (Bonsai, HoneyBook, Productive, Harvest) | Sell proposal-to-invoice, retainer and time-to-bill jobs [C072] | Content and SEO for agencies; short card-required trials [C016] | Harvest pricing turmoil [C029]; Bonsai has no free plan [C016] | Own the "agency billing" positioning we need |
 | Spreadsheets + bank transfer (DIY / do nothing) | Free, familiar | — | Manual chasing, errors, no e-invoicing compliance | Default for the smallest agencies |
 
 ## Segments
@@ -37,7 +37,7 @@ The segment fixed for this work is **small creative agencies**. Freelancers are 
 ### Q3–Q4. Competitive value and price
 - Free tools cover basic invoicing: Zoho Invoice up to 1,000 invoices per year [C012] (grade C); Square offers unlimited invoices and recurring billing [C013] (grade C).
 - Paid incumbents became more expensive: FreshBooks Lite/Plus/Premium at $23/$43/$70 per month from March 5, 2026 [C010] (grade A); QuickBooks Online at $38–$340 per month [C011], with prices typically rising once a year [C054] (grade C); Harvest moved to usage pricing [C029] (grade D, competitor source).
-- Agency specialists sell job-specific billing [C049] (grade C); Bonsai runs a 7-day trial with a card required afterwards [C016] (grade C).
+- Agency specialists sell job-specific billing [C072] (grade C); Bonsai runs a 7-day trial with a card required afterwards [C016] (grade C).
 
 ### Q6. Trial-model benchmarks
 - Most common trial length: 14 days (62% of products) [C006] (grade B).

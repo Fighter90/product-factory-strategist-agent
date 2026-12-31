@@ -4,7 +4,7 @@
 
 ## Vision
 - In three years we are the billing layer small creative agencies use to turn retainers, milestones and hours into paid invoices, synced into whatever accounting suite they keep [C028] [C055].
-- What we believe: generic invoicing is free now [C021]; agencies pay for their specific billing job [C049]; compliance with e-invoicing mandates becomes a must-have in the EU [C017] [C018].
+- What we believe: generic invoicing is free now [C021]; agencies pay for their specific billing job [C072]; compliance with e-invoicing mandates becomes a must-have in the EU [C017] [C018].
 
 | Goal | Metric | Today | Target | Date | Basis |
 |---|---|---|---|---|---|
@@ -29,11 +29,11 @@
 |---|---|---|---|---|
 | Free invoicing (Zoho Invoice, Square) | Free, capable for basics [C012] [C013] | No retainers, approvals or team time | Absorbs freelancers [C021] | S006 |
 | Accounting suites (FreshBooks, QuickBooks, Xero) | Full books, accountant channel | Rising prices [C010] [C011] | Agencies see invoicing as "included" | S004, S008 |
-| Agency specialists (Bonsai, HoneyBook, Productive, Harvest) | Job-specific billing [C049] | Short card-gated trials [C016]; Harvest pricing turmoil [C029] | Own our target positioning | S011, S012, S016 |
+| Agency specialists (Bonsai, HoneyBook, Productive, Harvest) | Job-specific billing [C072] | Short card-gated trials [C016]; Harvest pricing turmoil [C029] | Own our target positioning | S011, S012, S016 |
 | Spreadsheets and bank transfer | Free, familiar | Manual chasing, no compliance | Default for the smallest studios | — |
 
 ## Value proposition
-- For small creative agencies that bill retainers and milestones, our product is the agency billing layer that turns closed work into paid invoices and syncs them to the books; unlike free invoice tools, we handle retainers, milestones and team hours, and unlike accounting suites we are built around the agency billing cycle [C049] [C028] [C055].
+- For small creative agencies that bill retainers and milestones, our product is the agency billing layer that turns closed work into paid invoices and syncs them to the books; unlike free invoice tools, we handle retainers, milestones and team hours, and unlike accounting suites we are built around the agency billing cycle [C072] [C028] [C055].
 
 | Stage | Today: action and pain | Loss [C###] | Tomorrow: what changes | Stage metric |
 |---|---|---|---|---|
@@ -102,5 +102,5 @@
 | Decline is mostly mix; B shows no blended lift [C057] | Diagnosis | Medium | High | Gate decides B vs E | Gap 1 result |
 | Longer trial lowers urgency (untested; industry default is 14 days [C006]) | Product | Medium | Medium | Extension only after a real invoice | Lower conversion in variant |
 | Real trial volume is lower than the illustrative 600 a month; the US universe is only 48,125 firms [C066] [C067] | Economics | Medium | High | First number the gate checks; the build is cut to the first slice | Agency trials in the January export |
-| Specialists copy the message [C049] | Competitive | High | Medium | Back message with suite sync and compliance | Competitor landing pages change |
+| Specialists copy the message [C072] | Competitive | High | Medium | Back message with suite sync and compliance | Competitor landing pages change |
 | We are not e-invoicing compliant [C059] | Regulatory | Unknown | High in EU | Compliance audit in gate | Support tickets on Peppol |

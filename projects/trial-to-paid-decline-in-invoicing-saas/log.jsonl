@@ -234,3 +234,36 @@
 {"ts": "2026-12-31T16:58:09+03:00", "kind": "action", "msg": "Собран outputs/presentations/deck.html", "tool": "pfs export --deck"}
 {"ts": "2026-12-31T16:58:09+03:00", "kind": "action", "msg": "Собран финальный пакет: unit_economics.xlsx, growth_model.xlsx, cohort_retention.xlsx, market_sizing.xlsx, REPORT.md, SIX_PAGER.md, REPORT.docx, SIX_PAGER.docx, SIX_PAGER.pdf, deck.html", "tool": "pfs finish"}
 {"ts": "2026-12-31T16:58:10+03:00", "kind": "action", "msg": "Вердикт review зафиксирован: снимок реестра в outputs/.review_state.json", "tool": "pfs review lock"}
+{"ts": "2026-12-31T17:02:10+03:00", "kind": "claim", "msg": "C072 [факт] Agency-focused tools position invoicing around the agency billing job — turning hours, a r", "sources": ["S011"]}
+{"ts": "2026-12-31T17:02:10+03:00", "kind": "claim", "msg": "C049 замещено C072: добавлена цитата источника"}
+{"ts": "2026-12-31T17:02:10+03:00", "kind": "claim", "msg": "retag: [C049] → [C072] — файлов 7, вхождений 34 (01_research_plan.md, 02_situation.md, 03_options.md, 04_product_strategy.md, REPORT.md, SIX_PAGER.md, six_pager_pack.md)"}
+{"ts": "2026-12-31T17:02:11+03:00", "kind": "claim", "msg": "C028: основания перенаправлены C049→C072"}
+{"ts": "2026-12-31T17:02:11+03:00", "kind": "claim", "msg": "C055: основания перенаправлены C049→C072"}
+{"ts": "2026-12-31T17:02:52+03:00", "kind": "claim", "msg": "C047: дописано note"}
+{"ts": "2026-12-31T17:02:53+03:00", "kind": "claim", "msg": "C051: дописано note"}
+{"ts": "2026-12-31T17:02:53+03:00", "kind": "claim", "msg": "C055: дописано note"}
+{"ts": "2026-12-31T17:02:53+03:00", "kind": "claim", "msg": "C056: дописано note"}
+{"ts": "2026-12-31T17:02:54+03:00", "kind": "claim", "msg": "C057: дописано note"}
+{"ts": "2026-12-31T17:02:54+03:00", "kind": "claim", "msg": "C059: дописано note"}
+{"ts": "2026-12-31T17:02:54+03:00", "kind": "claim", "msg": "C060: дописано note"}
+{"ts": "2026-12-31T17:02:55+03:00", "kind": "claim", "msg": "C061: дописано note"}
+{"ts": "2026-12-31T17:02:55+03:00", "kind": "claim", "msg": "C062: дописано note"}
+{"ts": "2026-12-31T17:02:55+03:00", "kind": "claim", "msg": "C063: дописано note"}
+{"ts": "2026-12-31T17:02:56+03:00", "kind": "claim", "msg": "C064: дописано note"}
+{"ts": "2026-12-31T17:02:56+03:00", "kind": "claim", "msg": "C065: дописано note"}
+{"ts": "2026-12-31T17:02:56+03:00", "kind": "claim", "msg": "C070: дописано note"}
+{"ts": "2026-12-31T17:02:56+03:00", "kind": "claim", "msg": "C071: дописано note"}
+{"ts": "2026-12-31T17:02:57+03:00", "kind": "claim", "msg": "C072: дописано quote"}
+{"ts": "2026-12-31T17:03:01+03:00", "kind": "action", "msg": "Оценка по критериям: 118/120, limit 2", "tool": "pfs audit"}
+{"ts": "2026-12-31T17:03:20+03:00", "kind": "action", "msg": "Вердикт review зафиксирован: снимок реестра в outputs/.review_state.json", "tool": "pfs review lock"}
+{"ts": "2026-12-31T17:03:21+03:00", "kind": "action", "msg": "Вердикт review зафиксирован: снимок реестра в outputs/.review_state.json", "tool": "pfs review lock"}
+{"ts": "2026-12-31T17:03:21+03:00", "kind": "action", "msg": "Роудмап: outputs/roadmap-trial-to-paid-decline-in-invoicing-saas.xlsx (проектов: 4, фич: 11; источник: roadmap.json)", "tool": "pfs roadmap"}
+{"ts": "2026-12-31T17:03:22+03:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/unit_economics.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-31T17:03:22+03:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/growth_model.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-31T17:03:22+03:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/cohort_retention.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-31T17:03:22+03:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/market_sizing.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-31T17:03:22+03:00", "kind": "action", "msg": "Собран outputs/REPORT.md", "tool": "pfs export"}
+{"ts": "2026-12-31T17:03:27+03:00", "kind": "action", "msg": "Собран outputs/presentations/deck.html", "tool": "pfs export --deck"}
+{"ts": "2026-12-31T17:03:27+03:00", "kind": "action", "msg": "Собран финальный пакет: unit_economics.xlsx, growth_model.xlsx, cohort_retention.xlsx, market_sizing.xlsx, REPORT.md, SIX_PAGER.md, REPORT.docx, SIX_PAGER.docx, SIX_PAGER.pdf, deck.html", "tool": "pfs finish"}
+{"ts": "2026-12-31T17:03:28+03:00", "kind": "action", "msg": "Вердикт review зафиксирован: снимок реестра в outputs/.review_state.json", "tool": "pfs review lock"}
+{"ts": "2026-12-31T17:03:37+03:00", "kind": "action", "msg": "Оценка по критериям: 118/120, limit 2", "tool": "pfs audit"}

@@ -1,0 +1,42 @@
+{
+  "L1": {
+    "status": "pass",
+    "why": "The test starts on 1 March 2027 with about 300 agency trials per arm a month. By 31 July that is about 1,500 per arm; a 30% lift needs about 1,400. The document says a smaller lift may read as inconclusive."
+  },
+  "L2": {
+    "status": "pass",
+    "why": "Open data shows free tools and agency specialists, not a cause of our decline. So the recommendation starts with a diagnostic gate and does not claim the cause is known."
+  },
+  "L3": {
+    "status": "pass",
+    "why": "Six options pull different levers: nothing, trial design, free tier, card gate, acquisition, exit."
+  },
+  "L4": {
+    "status": "pass",
+    "why": "The objection 'the 14-day trial existed last year too' led to the gate: build money waits until it is clear what changed."
+  },
+  "L5": {
+    "status": "pass",
+    "why": "The promise is a first real invoice sent with reminders set. Payment by the client is not promised, because net-30 terms run past the trial."
+  },
+  "L6": {
+    "status": "pass",
+    "why": "Under Table 3 it says the cumulative result runs from about −$111k to +$68k and that the plan does not clearly pay back inside three years."
+  },
+  "L7": {
+    "status": "pass",
+    "why": "Terms are explained at first use, and the tags are kept to brackets. Judged by the author; no outside reader has checked it."
+  },
+  "L8": {
+    "status": "pass",
+    "why": "All company figures are marked as an illustrative baseline, and the customer quote in the press release is marked as illustrative."
+  },
+  "L9": {
+    "status": "limit",
+    "why": "Trials, conversion, price and churn are illustrative. Real exports are needed; commitment due 29 January 2027."
+  },
+  "L10": {
+    "status": "limit",
+    "why": "No meetings were held. Analytics, finance, support and marketing have to confirm at the committee."
+  }
+}

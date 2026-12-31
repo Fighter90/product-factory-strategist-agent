@@ -1,13 +1,13 @@
 {
-  "at": "2026-12-31T16:58:10+03:00",
-  "claims_sha": "ef4782f6caefdfc1db1fd0393282cd1abfa94eafbdd20efaf33d8b3ff5ec5618",
+  "at": "2026-12-31T17:03:28+03:00",
+  "claims_sha": "71bc945436a8f376465596f05d6a50476087985840defd871d0c75cc7c275df3",
   "sources_sha": "4b8a160224c7f0e879cbfba33db4f7fe182e51980f11670a1c7779371fece78d",
   "documents": {
     "00_brief.md": "7e9f36082ea8f68a0476bf801d59abc2ea3400cf1094c57750d64ab40011703a",
-    "01_research_plan.md": "4a228a68241a445913be837602533553242f5f64200f5dc02bddac429cdea380",
-    "02_situation.md": "f67f7feebd421832e92e7ae9dbc13f4dd4dbd7e88195da331003723b038a198a",
-    "03_options.md": "db78053556fa6c5ac35c522648836d9de579821a0fb056aaf70613a72a58d87d",
-    "04_product_strategy.md": "e5d0146c2afc8a86b534ac29070223fdebf1d1eab614caa275570bf558a4c2c4",
+    "01_research_plan.md": "977fa84dc8d6fb6b9dafed582797285fcbf23f0457480a7df29c9e4bd5b799e2",
+    "02_situation.md": "3aad39e0da2de5b4fa58fef3b506bfee8c9a38fb5b7c67a0e76b3e306e22eb5a",
+    "03_options.md": "d952021f64b9589a9a7f1627beb925f303f66a1ddb9a85a57bb3827bbd0efb62",
+    "04_product_strategy.md": "6293a01148adbbe353f2265b6ba7f8053f1ad0d27181e9c4346161d11ce2de0c",
     "05_comms_strategy.md": "7bb16f6fc3afa409c7f3caa9bb5b3dc1273aa8e7f1c0900ca34e8e0a544608f2",
     "06_validation_plan.md": "5e230e7fc04d0c3b9ef9ef067cf06841a8b797aa26a65216b9fb8b731e07f97d",
     "07_quality_review.md": "4681aef45d77ec6811e2016c19e9e7050e54250c41537e605319de592eaa6179"

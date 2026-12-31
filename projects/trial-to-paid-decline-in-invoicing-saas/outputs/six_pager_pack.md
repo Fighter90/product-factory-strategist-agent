@@ -10,7 +10,7 @@ A B2B invoicing SaaS for small creative agencies: fewer trial accounts convert t
 
 ### Quick answer
 
-Open sources do not support "we became too expensive": paid incumbents raised prices in 2025–2026 [C010] [C011] [C029] [C022]. They do show that free tools now cover basic invoicing [C012] [C013] [C021], and that specialists sell the agency billing job, not generic invoicing [C049] [C028]. The leading candidate explanations (hypotheses, not yet tested on our data) are (a) more low-intent signups [C057] [C056] and (b) agencies not reaching the first-paid-invoice moment inside a 14-day trial [C070]. Confidence is moderate (grade C at best) because our own funnel data was not shared [C061]. The biggest unknown is the split of the decline between mix and activation.
+Open sources do not support "we became too expensive": paid incumbents raised prices in 2025–2026 [C010] [C011] [C029] [C022]. They do show that free tools now cover basic invoicing [C012] [C013] [C021], and that specialists sell the agency billing job, not generic invoicing [C072] [C028]. The leading candidate explanations (hypotheses, not yet tested on our data) are (a) more low-intent signups [C057] [C056] and (b) agencies not reaching the first-paid-invoice moment inside a 14-day trial [C070]. Confidence is moderate (grade C at best) because our own funnel data was not shared [C061]. The biggest unknown is the split of the decline between mix and activation.
 
 ### Market
 
@@ -27,7 +27,7 @@ Open sources do not support "we became too expensive": paid incumbents raised pr
 |---|---|---|---|---|
 | Free tools (Zoho Invoice, Square, Wave) | Zero price, enough for basic invoicing [C012] [C013] | Freemium, ecosystem upsell | No agency workflows (retainers, approvals, team time) | Absorb freelancers and price-sensitive trial users [C021] |
 | Accounting suites (QuickBooks, Xero, FreshBooks) | Accountant-endorsed, full books | Accountant channel, bundles | Price rising [C010] [C011]; generic, not agency-specific | Agencies already on a suite see invoicing as "included" |
-| Agency specialists (Bonsai, HoneyBook, Productive, Harvest) | Sell proposal-to-invoice, retainer and time-to-bill jobs [C049] | Content and SEO for agencies; short card-required trials [C016] | Harvest pricing turmoil [C029]; Bonsai has no free plan [C016] | Own the "agency billing" positioning we need |
+| Agency specialists (Bonsai, HoneyBook, Productive, Harvest) | Sell proposal-to-invoice, retainer and time-to-bill jobs [C072] | Content and SEO for agencies; short card-required trials [C016] | Harvest pricing turmoil [C029]; Bonsai has no free plan [C016] | Own the "agency billing" positioning we need |
 | Spreadsheets + bank transfer (DIY / do nothing) | Free, familiar | — | Manual chasing, errors, no e-invoicing compliance | Default for the smallest agencies |
 
 ### Segments
@@ -45,7 +45,7 @@ The segment fixed for this work is **small creative agencies**. Freelancers are 
 ### Q3–Q4. Competitive value and price
 - Free tools cover basic invoicing: Zoho Invoice up to 1,000 invoices per year [C012] (grade C); Square offers unlimited invoices and recurring billing [C013] (grade C).
 - Paid incumbents became more expensive: FreshBooks Lite/Plus/Premium at $23/$43/$70 per month from March 5, 2026 [C010] (grade A); QuickBooks Online at $38–$340 per month [C011], with prices typically rising once a year [C054] (grade C); Harvest moved to usage pricing [C029] (grade D, competitor source).
-- Agency specialists sell job-specific billing [C049] (grade C); Bonsai runs a 7-day trial with a card required afterwards [C016] (grade C).
+- Agency specialists sell job-specific billing [C072] (grade C); Bonsai runs a 7-day trial with a card required afterwards [C016] (grade C).
 
 ### Q6. Trial-model benchmarks
 - Most common trial length: 14 days (62% of products) [C006] (grade B).
@@ -193,7 +193,7 @@ The segment fixed for this work is **small creative agencies**. Freelancers are 
 - "A longer trial delays revenue and can lower urgency — only 14% of products run 30-day trials and 62% run 14 days [C006]; the industry default is short."
 - "You are building on hypothesis C024 with no internal data yet [C061] — and a 14-day trial existed last year too, so it cannot by itself explain a drop [C038]."
 - "Our price against Productive, Bonsai and HoneyBook is unknown [C064]; 'keep pricing' is untested."
-- "Positioning on the agency job puts us head-to-head with Bonsai and HoneyBook [C049]."
+- "Positioning on the agency job puts us head-to-head with Bonsai and HoneyBook [C072]."
 **What would refute this option.** Gap 2 shows most agency trials already send and get paid within 14 days but still don't convert. [C006]
 
 ### Option C: Reverse trial with a limited free tier
@@ -285,7 +285,7 @@ The recommendation changes if: gap 1 shows agency-segment conversion held steady
 ### Vision
 
 - In three years we are the billing layer small creative agencies use to turn retainers, milestones and hours into paid invoices, synced into whatever accounting suite they keep [C028] [C055].
-- What we believe: generic invoicing is free now [C021]; agencies pay for their specific billing job [C049]; compliance with e-invoicing mandates becomes a must-have in the EU [C017] [C018].
+- What we believe: generic invoicing is free now [C021]; agencies pay for their specific billing job [C072]; compliance with e-invoicing mandates becomes a must-have in the EU [C017] [C018].
 
 | Goal | Metric | Today | Target | Date | Basis |
 |---|---|---|---|---|---|
@@ -312,12 +312,12 @@ The recommendation changes if: gap 1 shows agency-segment conversion held steady
 |---|---|---|---|---|
 | Free invoicing (Zoho Invoice, Square) | Free, capable for basics [C012] [C013] | No retainers, approvals or team time | Absorbs freelancers [C021] | S006 |
 | Accounting suites (FreshBooks, QuickBooks, Xero) | Full books, accountant channel | Rising prices [C010] [C011] | Agencies see invoicing as "included" | S004, S008 |
-| Agency specialists (Bonsai, HoneyBook, Productive, Harvest) | Job-specific billing [C049] | Short card-gated trials [C016]; Harvest pricing turmoil [C029] | Own our target positioning | S011, S012, S016 |
+| Agency specialists (Bonsai, HoneyBook, Productive, Harvest) | Job-specific billing [C072] | Short card-gated trials [C016]; Harvest pricing turmoil [C029] | Own our target positioning | S011, S012, S016 |
 | Spreadsheets and bank transfer | Free, familiar | Manual chasing, no compliance | Default for the smallest studios | — |
 
 ### Value proposition
 
-- For small creative agencies that bill retainers and milestones, our product is the agency billing layer that turns closed work into paid invoices and syncs them to the books; unlike free invoice tools, we handle retainers, milestones and team hours, and unlike accounting suites we are built around the agency billing cycle [C049] [C028] [C055].
+- For small creative agencies that bill retainers and milestones, our product is the agency billing layer that turns closed work into paid invoices and syncs them to the books; unlike free invoice tools, we handle retainers, milestones and team hours, and unlike accounting suites we are built around the agency billing cycle [C072] [C028] [C055].
 
 | Stage | Today: action and pain | Loss [C###] | Tomorrow: what changes | Stage metric |
 |---|---|---|---|---|
@@ -391,7 +391,7 @@ The recommendation changes if: gap 1 shows agency-segment conversion held steady
 |---|---|---|---|---|---|
 | Decline is mostly mix; B shows no blended lift [C057] | Diagnosis | Medium | High | Gate decides B vs E | Gap 1 result |
 | Longer trial lowers urgency (untested; industry default is 14 days [C006]) | Product | Medium | Medium | Extension only after a real invoice | Lower conversion in variant |
-| Specialists copy the message [C049] | Competitive | High | Medium | Back message with suite sync and compliance | Competitor landing pages change |
+| Specialists copy the message [C072] | Competitive | High | Medium | Back message with suite sync and compliance | Competitor landing pages change |
 | We are not e-invoicing compliant [C059] | Regulatory | Unknown | High in EU | Compliance audit in gate | Support tickets on Peppol |
 
 ## Выбор руководителя

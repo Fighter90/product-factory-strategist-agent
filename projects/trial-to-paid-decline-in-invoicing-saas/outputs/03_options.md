@@ -24,7 +24,7 @@
 - "A longer trial delays revenue and can lower urgency — only 14% of products run 30-day trials and 62% run 14 days [C006]; the industry default is short."
 - "You are building on hypothesis C070 with no internal data yet [C061] — and a 14-day trial existed last year too, so it cannot by itself explain a drop [C038]."
 - "Our price against Productive, Bonsai and HoneyBook is unknown [C064]; 'keep pricing' is untested."
-- "Positioning on the agency job puts us head-to-head with Bonsai and HoneyBook [C049]."
+- "Positioning on the agency job puts us head-to-head with Bonsai and HoneyBook [C072]."
 **What would refute this option.** Gap 2 shows most agency trials already send a real invoice within 14 days but still don't convert [C070].
 
 ## Option C: Reverse trial with a limited free tier

@@ -261,7 +261,9 @@ def retract(pdir: Path, cid: str, reason: str) -> dict:
 
 def supersede(pdir: Path, cid: str, text: str, kind: str | None = None, sources: list[str] | None = None,
               confidence: str | None = None, reason: str = "", derived_from: list[str] | None = None,
-              grade: str | None = None) -> dict:
+              grade: str | None = None, note: str | None = None, quote: str | None = None) -> dict:
+    """Заменить утверждение новым. note — происхождение нового текста, quote — цитата источника;
+    без quote прежняя цитата остаётся, если источники и текст не поменялись."""
     old = get(pdir, cid)
     if old["status"] != "active":
         raise PfsError(f"{cid} уже не активно ({old['status']})")
@@ -272,7 +274,9 @@ def supersede(pdir: Path, cid: str, text: str, kind: str | None = None, sources:
         alive = {c["id"] for c in load(pdir) if c["status"] == "active"}
         base = derived_from if derived_from is not None else [d for d in old["derived_from"] if d in alive]
         new = add(pdir, text, kind or old["kind"], sources if sources is not None else old["sources"],
-                  base, confidence or old["confidence"], note=f"замещает {cid}: {reason}",
+                  base, confidence or old["confidence"], note=(f"{note.strip()} (" if note and note.strip() else "") + f"замещает {cid}: {reason}"
+                  + (")" if note and note.strip() else ""),
+                  quote=quote or (old.get("quote") if text.strip() == old["text"] and sources is None else None),
                   grade=grade or old.get("grade"))  # сила доказательства не теряется при замещении
     except PfsError:
         _update(pdir, cid, status="active", superseded_at=None, supersede_reason=None)
@@ -280,6 +284,32 @@ def supersede(pdir: Path, cid: str, text: str, kind: str | None = None, sources:
     _update(pdir, cid, superseded_by=new["id"])
     core.log(pdir, "claim", f"{cid} замещено {new['id']}: {reason}")
     return new
+
+
+def annotate(pdir: Path, cid: str, note: str | None = None, quote: str | None = None) -> dict:
+    """Дописать происхождение (note) или цитату источника (quote), не меняя само утверждение.
+
+    Текст, вид, источники и сила не трогаются — для этого supersede. Цитата сверяется с
+    сохранённым текстом источника: придуманную строку записать нельзя.
+    """
+    rec = get(pdir, cid)
+    if rec["status"] != "active":
+        raise PfsError(f"{cid} уже не активно ({rec['status']})")
+    fields = {}
+    if quote and quote.strip():
+        norm = lambda s: re.sub(r"[\W_]+", "", s.lower())
+        texts = [(pdir / "sources" / f"{s}.md") for s in rec["sources"]]
+        if not any(norm(quote) in norm(p.read_text(encoding="utf-8")) for p in texts if p.is_file()):
+            raise PfsError(f"{cid}: такой цитаты нет в тексте источников {', '.join(rec['sources']) or '—'}")
+        fields["quote"] = quote.strip()
+    if note and note.strip():
+        auto = re.search(r"замещает C\d+: .*$", rec.get("note") or "")
+        fields["note"] = note.strip() + (f" ({auto.group(0).rstrip(')')})" if auto else "")
+    if not fields:
+        raise PfsError("Нечего дописать: укажите --note и/или --quote")
+    _update(pdir, cid, **fields)
+    core.log(pdir, "claim", f"{cid}: дописано {', '.join(fields)}")
+    return get(pdir, cid)
 
 
 def rebase(pdir: Path, cid: str) -> list[str]:

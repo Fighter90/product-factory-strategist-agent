@@ -1,0 +1,849 @@
+{
+  "total": 120,
+  "pass": 118,
+  "fail": 0,
+  "limit": 2,
+  "lang": "en",
+  "items": [
+    {
+      "id": "A1",
+      "title": "The request is quoted verbatim",
+      "status": "pass",
+      "basis": "",
+      "by": "code"
+    },
+    {
+      "id": "A2",
+      "title": "There is a refined question",
+      "status": "pass",
+      "basis": "",
+      "by": "code"
+    },
+    {
+      "id": "A3",
+      "title": "The decision this work serves is named",
+      "status": "pass",
+      "basis": "",
+      "by": "code"
+    },
+    {
+      "id": "A4",
+      "title": "Goal and success criterion are written down",
+      "status": "pass",
+      "basis": "",
+      "by": "code"
+    },
+    {
+      "id": "A5",
+      "title": "Recipient and format are stated",
+      "status": "pass",
+      "basis": "",
+      "by": "code"
+    },
+    {
+      "id": "A6",
+      "title": "Constraints are listed",
+      "status": "pass",
+      "basis": "",
+      "by": "code"
+    },
+    {
+      "id": "A7",
+      "title": "Available and missing data are stated",
+      "status": "pass",
+      "basis": "",
+      "by": "code"
+    },
+    {
+      "id": "A8",
+      "title": "Out-of-scope items are listed",
+      "status": "pass",
+      "basis": "",
+      "by": "code"
+    },
+    {
+      "id": "A9",
+      "title": "The deadline is a date",
+      "status": "pass",
+      "basis": "",
+      "by": "code"
+    },
+    {
+      "id": "A10",
+      "title": "At least four questions that could change the decision",
+      "status": "pass",
+      "basis": "7 (≥ 4)",
+      "by": "code"
+    },
+    {
+      "id": "B1",
+      "title": "At least 10 sources",
+      "status": "pass",
+      "basis": "17 (≥ 10)",
+      "by": "code"
+    },
+    {
+      "id": "B2",
+      "title": "Every source has a URL or a file",
+      "status": "pass",
+      "basis": "17/17",
+      "by": "code"
+    },
+    {
+      "id": "B3",
+      "title": "Every source has an access date",
+      "status": "pass",
+      "basis": "17/17",
+      "by": "code"
+    },
+    {
+      "id": "B4",
+      "title": "The text of every source is stored",
+      "status": "pass",
+      "basis": "17/17",
+      "by": "code"
+    },
+    {
+      "id": "B5",
+      "title": "Sources come from five or more sites",
+      "status": "pass",
+      "basis": "15 (≥ 5)",
+      "by": "code"
+    },
+    {
+      "id": "B6",
+      "title": "Most sources back active claims",
+      "status": "pass",
+      "basis": "15/17",
+      "by": "code"
+    },
+    {
+      "id": "B7",
+      "title": "There are top-grade sources (A or B)",
+      "status": "pass",
+      "basis": "7 (≥ 3)",
+      "by": "code"
+    },
+    {
+      "id": "B8",
+      "title": "Every fact has a quote",
+      "status": "pass",
+      "basis": "16/16",
+      "by": "code"
+    },
+    {
+      "id": "B9",
+      "title": "Quotes are found in the stored texts",
+      "status": "pass",
+      "basis": "16/16",
+      "by": "code"
+    },
+    {
+      "id": "B10",
+      "title": "No instructions hidden in source texts",
+      "status": "pass",
+      "basis": "17/17",
+      "by": "code"
+    },
+    {
+      "id": "C1",
+      "title": "At least 25 active claims",
+      "status": "pass",
+      "basis": "49 (≥ 25)",
+      "by": "code"
+    },
+    {
+      "id": "C2",
+      "title": "Facts rest on sources",
+      "status": "pass",
+      "basis": "16/16",
+      "by": "code"
+    },
+    {
+      "id": "C3",
+      "title": "Inferences and forecasts rest on other claims",
+      "status": "pass",
+      "basis": "17/17",
+      "by": "code"
+    },
+    {
+      "id": "C4",
+      "title": "Assumptions and hypotheses state their origin",
+      "status": "pass",
+      "basis": "16/16",
+      "by": "code"
+    },
+    {
+      "id": "C5",
+      "title": "Weak sources (D) are not presented as facts",
+      "status": "pass",
+      "basis": "16/16",
+      "by": "code"
+    },
+    {
+      "id": "C6",
+      "title": "Facts, inferences, hypotheses, forecasts and assumptions are kept apart",
+      "status": "pass",
+      "basis": "5 (≥ 5)",
+      "by": "code"
+    },
+    {
+      "id": "C7",
+      "title": "All tags in the documents exist in the registry",
+      "status": "pass",
+      "basis": "0",
+      "by": "code"
+    },
+    {
+      "id": "C8",
+      "title": "Documents do not cite superseded claims",
+      "status": "pass",
+      "basis": "0",
+      "by": "code"
+    },
+    {
+      "id": "C9",
+      "title": "Active claims do not rest on superseded ones",
+      "status": "pass",
+      "basis": "0",
+      "by": "code"
+    },
+    {
+      "id": "C10",
+      "title": "pfs check reports no errors",
+      "status": "pass",
+      "basis": "0",
+      "by": "code"
+    },
+    {
+      "id": "D1",
+      "title": "A quick answer comes first",
+      "status": "pass",
+      "basis": "",
+      "by": "code"
+    },
+    {
+      "id": "D2",
+      "title": "At least three market trends with implications",
+      "status": "pass",
+      "basis": "5 (≥ 3)",
+      "by": "code"
+    },
+    {
+      "id": "D3",
+      "title": "Market size or loss is a tagged number",
+      "status": "pass",
+      "basis": "",
+      "by": "code"
+    },
+    {
+      "id": "D4",
+      "title": "At least three rows in the competitor table",
+      "status": "pass",
+      "basis": "4 (≥ 3)",
+      "by": "code"
+    },
+    {
+      "id": "D5",
+      "title": "Doing nothing or DIY is among the alternatives",
+      "status": "pass",
+      "basis": "",
+      "by": "code"
+    },
+    {
+      "id": "D6",
+      "title": "At least two segments",
+      "status": "pass",
+      "basis": "3 (≥ 2)",
+      "by": "code"
+    },
+    {
+      "id": "D7",
+      "title": "Hypotheses say what would confirm and refute them",
+      "status": "pass",
+      "basis": "5 (≥ 2)",
+      "by": "code"
+    },
+    {
+      "id": "D8",
+      "title": "Gaps come with a way to close them",
+      "status": "pass",
+      "basis": "6 (≥ 3)",
+      "by": "code"
+    },
+    {
+      "id": "D9",
+      "title": "Contradictions between sources are addressed",
+      "status": "pass",
+      "basis": "",
+      "by": "code"
+    },
+    {
+      "id": "D10",
+      "title": "Known facts carry tags",
+      "status": "pass",
+      "basis": "15 (≥ 5)",
+      "by": "code"
+    },
+    {
+      "id": "E1",
+      "title": "At least four options",
+      "status": "pass",
+      "basis": "6 (≥ 4)",
+      "by": "code"
+    },
+    {
+      "id": "E2",
+      "title": "Keeping things as they are is an option",
+      "status": "pass",
+      "basis": "",
+      "by": "code"
+    },
+    {
+      "id": "E3",
+      "title": "Shutting down is an option",
+      "status": "pass",
+      "basis": "",
+      "by": "code"
+    },
+    {
+      "id": "E4",
+      "title": "Each option says what would have to be true",
+      "status": "pass",
+      "basis": "6/6",
+      "by": "code"
+    },
+    {
+      "id": "E5",
+      "title": "Each option has an effect forecast",
+      "status": "pass",
+      "basis": "6/6",
+      "by": "code"
+    },
+    {
+      "id": "E6",
+      "title": "Each option has costs",
+      "status": "pass",
+      "basis": "6/6",
+      "by": "code"
+    },
+    {
+      "id": "E7",
+      "title": "Each option has objections",
+      "status": "pass",
+      "basis": "6/6",
+      "by": "code"
+    },
+    {
+      "id": "E8",
+      "title": "Each option says what would refute it",
+      "status": "pass",
+      "basis": "6/6",
+      "by": "code"
+    },
+    {
+      "id": "E9",
+      "title": "Weights add up to 100% and totals recompute",
+      "status": "pass",
+      "basis": "Σ = 100%; [2.8, 3.3, 2.3, 3.15, 3.1, 1.65]",
+      "by": "code"
+    },
+    {
+      "id": "E10",
+      "title": "The recommendation says when it would change",
+      "status": "pass",
+      "basis": "",
+      "by": "code"
+    },
+    {
+      "id": "F1",
+      "title": "There is a vision",
+      "status": "pass",
+      "basis": "",
+      "by": "code"
+    },
+    {
+      "id": "F2",
+      "title": "Goals have a number and a date",
+      "status": "pass",
+      "basis": "",
+      "by": "code"
+    },
+    {
+      "id": "F3",
+      "title": "Segments have a job and a priority",
+      "status": "pass",
+      "basis": "3 (≥ 1)",
+      "by": "code"
+    },
+    {
+      "id": "F4",
+      "title": "Alternatives and their weaknesses are covered",
+      "status": "pass",
+      "basis": "4 (≥ 3)",
+      "by": "code"
+    },
+    {
+      "id": "F5",
+      "title": "Value proposition by customer step",
+      "status": "pass",
+      "basis": "4 (≥ 3)",
+      "by": "code"
+    },
+    {
+      "id": "F6",
+      "title": "Initiatives have owners",
+      "status": "pass",
+      "basis": "4",
+      "by": "code"
+    },
+    {
+      "id": "F7",
+      "title": "Roadmap has checkpoints",
+      "status": "pass",
+      "basis": "4",
+      "by": "code"
+    },
+    {
+      "id": "F8",
+      "title": "Required capabilities are listed",
+      "status": "pass",
+      "basis": "3 (≥ 2)",
+      "by": "code"
+    },
+    {
+      "id": "F9",
+      "title": "At least three conscious trade-offs",
+      "status": "pass",
+      "basis": "4 (≥ 3)",
+      "by": "code"
+    },
+    {
+      "id": "F10",
+      "title": "At least four risks with an early signal",
+      "status": "pass",
+      "basis": "5 (≥ 4)",
+      "by": "code"
+    },
+    {
+      "id": "G1",
+      "title": "Audience and situation are described",
+      "status": "pass",
+      "basis": "",
+      "by": "code"
+    },
+    {
+      "id": "G2",
+      "title": "The main barrier is named",
+      "status": "pass",
+      "basis": "",
+      "by": "code"
+    },
+    {
+      "id": "G3",
+      "title": "The key message is one sentence",
+      "status": "pass",
+      "basis": "",
+      "by": "code"
+    },
+    {
+      "id": "G4",
+      "title": "At least three tagged proof points",
+      "status": "pass",
+      "basis": "5 (≥ 3)",
+      "by": "code"
+    },
+    {
+      "id": "G5",
+      "title": "Channels have a role and a metric",
+      "status": "pass",
+      "basis": "6 (≥ 3)",
+      "by": "code"
+    },
+    {
+      "id": "G6",
+      "title": "Every promise maps to a product feature",
+      "status": "pass",
+      "basis": "5",
+      "by": "code"
+    },
+    {
+      "id": "G7",
+      "title": "The risk of overpromising is assessed",
+      "status": "pass",
+      "basis": "5",
+      "by": "code"
+    },
+    {
+      "id": "G8",
+      "title": "There are alternative wordings or a do-not-say list",
+      "status": "pass",
+      "basis": "",
+      "by": "code"
+    },
+    {
+      "id": "G9",
+      "title": "No guaranteed results are promised",
+      "status": "pass",
+      "basis": "",
+      "by": "code"
+    },
+    {
+      "id": "G10",
+      "title": "Messages refer to the product strategy",
+      "status": "pass",
+      "basis": "",
+      "by": "code"
+    },
+    {
+      "id": "H1",
+      "title": "At least three hypotheses to test",
+      "status": "pass",
+      "basis": "3 (≥ 3)",
+      "by": "code"
+    },
+    {
+      "id": "H2",
+      "title": "Each has an expected change",
+      "status": "pass",
+      "basis": "3/3",
+      "by": "code"
+    },
+    {
+      "id": "H3",
+      "title": "Each has a comparison baseline",
+      "status": "pass",
+      "basis": "3/3",
+      "by": "code"
+    },
+    {
+      "id": "H4",
+      "title": "Each has an observation window",
+      "status": "pass",
+      "basis": "3/3",
+      "by": "code"
+    },
+    {
+      "id": "H5",
+      "title": "Each has counter-metrics with thresholds",
+      "status": "pass",
+      "basis": "3/3",
+      "by": "code"
+    },
+    {
+      "id": "H6",
+      "title": "Decision criteria are set in advance",
+      "status": "pass",
+      "basis": "3/3",
+      "by": "code"
+    },
+    {
+      "id": "H7",
+      "title": "Each has an owner",
+      "status": "pass",
+      "basis": "3/3",
+      "by": "code"
+    },
+    {
+      "id": "H8",
+      "title": "Sample size is calculated",
+      "status": "pass",
+      "basis": "",
+      "by": "code"
+    },
+    {
+      "id": "H9",
+      "title": "Test timing is given as dates",
+      "status": "pass",
+      "basis": "10 (≥ 3)",
+      "by": "code"
+    },
+    {
+      "id": "H10",
+      "title": "Customer interviews are planned",
+      "status": "pass",
+      "basis": "",
+      "by": "code"
+    },
+    {
+      "id": "I1",
+      "title": "Calculation inputs are stored",
+      "status": "pass",
+      "basis": "",
+      "by": "code"
+    },
+    {
+      "id": "I2",
+      "title": "Unit economics match the calculation",
+      "status": "pass",
+      "basis": "0",
+      "by": "code"
+    },
+    {
+      "id": "I3",
+      "title": "The revenue formula is written",
+      "status": "pass",
+      "basis": "",
+      "by": "code"
+    },
+    {
+      "id": "I4",
+      "title": "Input numbers are called assumptions",
+      "status": "pass",
+      "basis": "",
+      "by": "code"
+    },
+    {
+      "id": "I5",
+      "title": "Costs are given in money",
+      "status": "pass",
+      "basis": "",
+      "by": "code"
+    },
+    {
+      "id": "I6",
+      "title": "Payback time is calculated",
+      "status": "pass",
+      "basis": "",
+      "by": "code"
+    },
+    {
+      "id": "I7",
+      "title": "There are scenarios or a sensitivity check",
+      "status": "pass",
+      "basis": "",
+      "by": "code"
+    },
+    {
+      "id": "I8",
+      "title": "There is a three-year forecast",
+      "status": "pass",
+      "basis": "3",
+      "by": "code"
+    },
+    {
+      "id": "I9",
+      "title": "The forecast shows costs, not only revenue",
+      "status": "pass",
+      "basis": "| Input: build cost, $k [C051] | 150–220 | not estimated | not estimated | 150–2",
+      "by": "code"
+    },
+    {
+      "id": "I10",
+      "title": "It says when the plan does not pay back",
+      "status": "pass",
+      "basis": "",
+      "by": "code"
+    },
+    {
+      "id": "J1",
+      "title": "All six FAQ sections are present",
+      "status": "pass",
+      "basis": "6 (≥ 6)",
+      "by": "code"
+    },
+    {
+      "id": "J2",
+      "title": "Executive Summary is within 220 words",
+      "status": "pass",
+      "basis": "199",
+      "by": "code"
+    },
+    {
+      "id": "J3",
+      "title": "There is a future press release",
+      "status": "pass",
+      "basis": "",
+      "by": "code"
+    },
+    {
+      "id": "J4",
+      "title": "The document structure has no errors",
+      "status": "pass",
+      "basis": "0",
+      "by": "code"
+    },
+    {
+      "id": "J5",
+      "title": "No remarks on language or length",
+      "status": "pass",
+      "basis": "0",
+      "by": "code"
+    },
+    {
+      "id": "J6",
+      "title": "All footnotes resolve",
+      "status": "pass",
+      "basis": "15/15",
+      "by": "code"
+    },
+    {
+      "id": "J7",
+      "title": "Every reference has a URL",
+      "status": "pass",
+      "basis": "15/15",
+      "by": "code"
+    },
+    {
+      "id": "J8",
+      "title": "DOCX and PDF are built",
+      "status": "pass",
+      "basis": "SIX_PAGER.docx: 16 KB, SIX_PAGER.pdf: 277 KB",
+      "by": "code"
+    },
+    {
+      "id": "J9",
+      "title": "Excel workbooks are attached",
+      "status": "pass",
+      "basis": "4 (≥ 2)",
+      "by": "code"
+    },
+    {
+      "id": "J10",
+      "title": "Risks are marked blocking or not",
+      "status": "pass",
+      "basis": "",
+      "by": "code"
+    },
+    {
+      "id": "K1",
+      "title": "The decision is in the register",
+      "status": "pass",
+      "basis": "",
+      "by": "code"
+    },
+    {
+      "id": "K2",
+      "title": "The decision has an owner",
+      "status": "pass",
+      "basis": "",
+      "by": "code"
+    },
+    {
+      "id": "K3",
+      "title": "Rejected options are listed",
+      "status": "pass",
+      "basis": "5 (≥ 2)",
+      "by": "code"
+    },
+    {
+      "id": "K4",
+      "title": "The grounds of the decision are active",
+      "status": "pass",
+      "basis": "11/11",
+      "by": "code"
+    },
+    {
+      "id": "K5",
+      "title": "The metric has a baseline, a target and a date",
+      "status": "pass",
+      "basis": "1/1",
+      "by": "code"
+    },
+    {
+      "id": "K6",
+      "title": "The review date is a working day",
+      "status": "pass",
+      "basis": "",
+      "by": "code"
+    },
+    {
+      "id": "K7",
+      "title": "Triggers for a review are named",
+      "status": "pass",
+      "basis": "",
+      "by": "code"
+    },
+    {
+      "id": "K8",
+      "title": "At least three commitments with an owner",
+      "status": "pass",
+      "basis": "4 (≥ 3)",
+      "by": "code"
+    },
+    {
+      "id": "K9",
+      "title": "Commitments are due on working days before the target date",
+      "status": "pass",
+      "basis": "4/4",
+      "by": "code"
+    },
+    {
+      "id": "K10",
+      "title": "The review date matches the document",
+      "status": "pass",
+      "basis": "2027-04-15",
+      "by": "code"
+    },
+    {
+      "id": "L1",
+      "title": "The target is reachable by the stated date with this test",
+      "status": "pass",
+      "basis": "The test starts on 1 March 2027 with about 300 agency trials per arm a month. By 31 July that is about 1,500 per arm; a 30% lift needs about 1,400. The document says a smaller lift may read as inconclusive.",
+      "by": "expert"
+    },
+    {
+      "id": "L2",
+      "title": "The recommendation follows from the evidence",
+      "status": "pass",
+      "basis": "Open data shows free tools and agency specialists, not a cause of our decline. So the recommendation starts with a diagnostic gate and does not claim the cause is known.",
+      "by": "expert"
+    },
+    {
+      "id": "L3",
+      "title": "The options are genuinely different",
+      "status": "pass",
+      "basis": "Six options pull different levers: nothing, trial design, free tier, card gate, acquisition, exit.",
+      "by": "expert"
+    },
+    {
+      "id": "L4",
+      "title": "The strongest objection is answered",
+      "status": "pass",
+      "basis": "The objection 'the 14-day trial existed last year too' led to the gate: build money waits until it is clear what changed.",
+      "by": "expert"
+    },
+    {
+      "id": "L5",
+      "title": "The promise to customers can be kept",
+      "status": "pass",
+      "basis": "The promise is a first real invoice sent with reminders set. Payment by the client is not promised, because net-30 terms run past the trial.",
+      "by": "expert"
+    },
+    {
+      "id": "L6",
+      "title": "Uncomfortable results of the economics are stated plainly",
+      "status": "pass",
+      "basis": "Under Table 3 it says the cumulative result runs from about −$111k to +$68k and that the plan does not clearly pay back inside three years.",
+      "by": "expert"
+    },
+    {
+      "id": "L7",
+      "title": "The text is clear to someone outside the project",
+      "status": "pass",
+      "basis": "Terms are explained at first use, and the tags are kept to brackets. Judged by the author; no outside reader has checked it.",
+      "by": "expert"
+    },
+    {
+      "id": "L8",
+      "title": "No facts about the company are invented",
+      "status": "pass",
+      "basis": "All company figures are marked as an illustrative baseline, and the customer quote in the press release is marked as illustrative.",
+      "by": "expert"
+    },
+    {
+      "id": "L9",
+      "title": "Baseline figures are confirmed by the customer's data",
+      "status": "limit",
+      "basis": "Trials, conversion, price and churn are illustrative. Real exports are needed; commitment due 29 January 2027.",
+      "by": "expert"
+    },
+    {
+      "id": "L10",
+      "title": "Teams have confirmed the estimates and dates",
+      "status": "limit",
+      "basis": "No meetings were held. Analytics, finance, support and marketing have to confirm at the committee.",
+      "by": "expert"
+    }
+  ]
+}

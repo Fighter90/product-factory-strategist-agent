@@ -1,15 +1,15 @@
 {
-  "at": "2026-12-31T16:58:18+03:00",
-  "claims_sha": "d02ea1c38ed1559fb02d129973ce2d930f126eefbe3b306e34f768577d889a72",
+  "at": "2026-12-31T17:03:36+03:00",
+  "claims_sha": "58a9594265df74cabcfccd9977756b1f540bb838df6b8edc8f4d781982c3c79f",
   "sources_sha": "5da846d74c561540559b797a11335cec96770f041d179e7dc08f58efc15f629a",
   "documents": {
     "00_brief.md": "c5abaa4188a7f1955e3b743f1240376d6d5995e1809f8ff9a01baec16e1c7653",
-    "01_research_plan.md": "3d2175540183b22c1ac9a99d5f2dc8987f5e210b8ad9ac45c621a846dc389dda",
-    "02_situation.md": "afde047860edeabe451649716ed58e1fc3438230f6a91b2a70d0f360262fa9b1",
-    "03_options.md": "4e30f253f44ddf20fa9c2b15e704664f61e9884a22c017d43bb38ee05859ce40",
-    "04_product_strategy.md": "ea5fd52ab62480923b950288e488d88c87881bfa9f1e9194562f33c06842d7ad",
-    "05_comms_strategy.md": "b9b48f6226e0a4daabf6f89340f4b3676055598fc8d6f1fa9af483fcdba6efd5",
-    "06_validation_plan.md": "db68075cd0de5f92bb993b0f7e669d6345502bbb98dd1697a359fff2599acf7c",
+    "01_research_plan.md": "217d7502c0f4c3b8321cbdb609f433a728af539996bba68201e4f096b18d6e5a",
+    "02_situation.md": "eb48951381392add5df55d14a275344100054edfc2ebc7f019c1d1cb0ba0c180",
+    "03_options.md": "5b527046348dece2036ed32fcea16cbbc311320805ff3ccde552258c9b812ff1",
+    "04_product_strategy.md": "8a0f1661bd86c28129b1609f76111104c7c42a67f7bad02a8a80a860e8834d5b",
+    "05_comms_strategy.md": "4c256ac9216dbb2bc3c4753528c9df775ff7d23b7afa64d33e3f1ae37120ee07",
+    "06_validation_plan.md": "7cc18585e2bba10f5da6c61c83182145da75c93bdb049aadaf56079fc8ef6c17",
     "07_quality_review.md": "b8fea971aec7c8342070c88a0dc23b0e3bd049674b15a1a44b7eb4fde813d4f9"
   }
 }

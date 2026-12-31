@@ -1,6 +1,6 @@
 # Trial-to-paid decline in invoicing SaaS: strategy and rationale
 
-> Assembled 2026-12-31T16:58 by `pfs export`. Tags [C###] — claims, [S###] — sources, [D###] — decisions (see appendices).
+> Assembled 2026-12-31T17:03 by `pfs export`. Tags [C###] — claims, [S###] — sources, [D###] — decisions (see appendices).
 
 ## Brief: Trial-to-paid decline in invoicing SaaS
 
@@ -46,7 +46,7 @@
 | Q4 | Are we more expensive than paid alternatives? | Price cut or cheaper entry plan | Price is not the main driver | — | desk | FreshBooks, QuickBooks, Harvest, Bonsai pricing | Current list prices and recent changes collected | 1 day | answered — incumbents got more expensive [C010] [C011] [C029] [C022] |
 | Q5 | Do EU e-invoicing mandates disqualify us during trials? | Ship compliant e-invoicing; make it a headline message | Not a conversion driver for now | [C059] | desk + product audit | Official/advisory mandate trackers | Mandate dates confirmed per market; our compliance status known | 1 day + product check | partly answered [C017] [C018]; our compliance status is a gap |
 | Q6 | Would changing the trial model (card-required, reverse trial, freemium) raise paid accounts per visitor, not just the rate? | Change trial model with a controlled test | Keep model, work on activation | [C026] [C027] | desk + test design | Conversion benchmarks [C005] [C007] [C009] [C030] | Expected effect range and trade-offs documented | 1 day | answered as a range; our own effect is a gap |
-| Q7 | What do prospects need to hear to start and finish a trial? | Rewrite messaging around the agency job | — | [C028] | desk + interviews | Competitor positioning [C049]; lost-trial interviews | Positioning gap identified; interviews planned | 1 day desk; interviews in validation | partly answered [C049] [C028] |
+| Q7 | What do prospects need to hear to start and finish a trial? | Rewrite messaging around the agency job | — | [C028] | desk + interviews | Competitor positioning [C072]; lost-trial interviews | Positioning gap identified; interviews planned | 1 day desk; interviews in validation | partly answered [C072] [C028] |
 
 ## What we deliberately do not research, and why
 - Enterprise and mid-market billing suites — out of scope per the brief.
@@ -62,7 +62,7 @@
 ## Situation map: Trial-to-paid decline in invoicing SaaS
 
 ## Quick answer
-Open sources do not support "we became too expensive": paid incumbents raised prices in 2025–2026 [C010] [C011] [C029] [C022]. They do show that free tools now cover basic invoicing [C012] [C013] [C021], and that specialists sell the agency billing job, not generic invoicing [C049] [C028]. The leading candidate explanations (hypotheses, not yet tested on our data) are (a) more low-intent signups [C057] [C056] and (b) agencies not sending a first real client invoice inside a 14-day trial [C070]. Confidence is moderate (grade C at best) because our own funnel data was not shared [C061]. The biggest unknown is the split of the decline between mix and activation.
+Open sources do not support "we became too expensive": paid incumbents raised prices in 2025–2026 [C010] [C011] [C029] [C022]. They do show that free tools now cover basic invoicing [C012] [C013] [C021], and that specialists sell the agency billing job, not generic invoicing [C072] [C028]. The leading candidate explanations (hypotheses, not yet tested on our data) are (a) more low-intent signups [C057] [C056] and (b) agencies not sending a first real client invoice inside a 14-day trial [C070]. Confidence is moderate (grade C at best) because our own funnel data was not shared [C061]. The biggest unknown is the split of the decline between mix and activation.
 
 ## Market
 - Free-to-paid benchmarks for free-trial products: 8–12% is good and 15–25% great [C009]; the median is about 8% with a bimodal spread [C008]. Opt-in trials convert at 18.2% in one consultancy's client dataset of SaaS companies [C005] (grade C).
@@ -82,7 +82,7 @@ What follows for the decision: the niche is small. The illustrative baseline of 
 |---|---|---|---|---|
 | Free tools (Zoho Invoice, Square, Wave) | Zero price, enough for basic invoicing [C012] [C013] | Freemium, ecosystem upsell | No agency workflows (retainers, approvals, team time) | Absorb freelancers and price-sensitive trial users [C021] |
 | Accounting suites (QuickBooks, Xero, FreshBooks) | Accountant-endorsed, full books | Accountant channel, bundles | Price rising [C010] [C011]; generic, not agency-specific | Agencies already on a suite see invoicing as "included" |
-| Agency specialists (Bonsai, HoneyBook, Productive, Harvest) | Sell proposal-to-invoice, retainer and time-to-bill jobs [C049] | Content and SEO for agencies; short card-required trials [C016] | Harvest pricing turmoil [C029]; Bonsai has no free plan [C016] | Own the "agency billing" positioning we need |
+| Agency specialists (Bonsai, HoneyBook, Productive, Harvest) | Sell proposal-to-invoice, retainer and time-to-bill jobs [C072] | Content and SEO for agencies; short card-required trials [C016] | Harvest pricing turmoil [C029]; Bonsai has no free plan [C016] | Own the "agency billing" positioning we need |
 | Spreadsheets + bank transfer (DIY / do nothing) | Free, familiar | — | Manual chasing, errors, no e-invoicing compliance | Default for the smallest agencies |
 
 ## Segments
@@ -98,7 +98,7 @@ The segment fixed for this work is **small creative agencies**. Freelancers are 
 ### Q3–Q4. Competitive value and price
 - Free tools cover basic invoicing: Zoho Invoice up to 1,000 invoices per year [C012] (grade C); Square offers unlimited invoices and recurring billing [C013] (grade C).
 - Paid incumbents became more expensive: FreshBooks Lite/Plus/Premium at $23/$43/$70 per month from March 5, 2026 [C010] (grade A); QuickBooks Online at $38–$340 per month [C011], with prices typically rising once a year [C054] (grade C); Harvest moved to usage pricing [C029] (grade D, competitor source).
-- Agency specialists sell job-specific billing [C049] (grade C); Bonsai runs a 7-day trial with a card required afterwards [C016] (grade C).
+- Agency specialists sell job-specific billing [C072] (grade C); Bonsai runs a 7-day trial with a card required afterwards [C016] (grade C).
 
 ### Q6. Trial-model benchmarks
 - Most common trial length: 14 days (62% of products) [C006] (grade B).
@@ -166,7 +166,7 @@ The segment fixed for this work is **small creative agencies**. Freelancers are 
 - "A longer trial delays revenue and can lower urgency — only 14% of products run 30-day trials and 62% run 14 days [C006]; the industry default is short."
 - "You are building on hypothesis C070 with no internal data yet [C061] — and a 14-day trial existed last year too, so it cannot by itself explain a drop [C038]."
 - "Our price against Productive, Bonsai and HoneyBook is unknown [C064]; 'keep pricing' is untested."
-- "Positioning on the agency job puts us head-to-head with Bonsai and HoneyBook [C049]."
+- "Positioning on the agency job puts us head-to-head with Bonsai and HoneyBook [C072]."
 **What would refute this option.** Gap 2 shows most agency trials already send a real invoice within 14 days but still don't convert [C070].
 
 ## Option C: Reverse trial with a limited free tier
@@ -256,7 +256,7 @@ The recommendation changes if: gap 1 shows agency-segment conversion held steady
 
 ## Vision
 - In three years we are the billing layer small creative agencies use to turn retainers, milestones and hours into paid invoices, synced into whatever accounting suite they keep [C028] [C055].
-- What we believe: generic invoicing is free now [C021]; agencies pay for their specific billing job [C049]; compliance with e-invoicing mandates becomes a must-have in the EU [C017] [C018].
+- What we believe: generic invoicing is free now [C021]; agencies pay for their specific billing job [C072]; compliance with e-invoicing mandates becomes a must-have in the EU [C017] [C018].
 
 | Goal | Metric | Today | Target | Date | Basis |
 |---|---|---|---|---|---|
@@ -281,11 +281,11 @@ The recommendation changes if: gap 1 shows agency-segment conversion held steady
 |---|---|---|---|---|
 | Free invoicing (Zoho Invoice, Square) | Free, capable for basics [C012] [C013] | No retainers, approvals or team time | Absorbs freelancers [C021] | S006 |
 | Accounting suites (FreshBooks, QuickBooks, Xero) | Full books, accountant channel | Rising prices [C010] [C011] | Agencies see invoicing as "included" | S004, S008 |
-| Agency specialists (Bonsai, HoneyBook, Productive, Harvest) | Job-specific billing [C049] | Short card-gated trials [C016]; Harvest pricing turmoil [C029] | Own our target positioning | S011, S012, S016 |
+| Agency specialists (Bonsai, HoneyBook, Productive, Harvest) | Job-specific billing [C072] | Short card-gated trials [C016]; Harvest pricing turmoil [C029] | Own our target positioning | S011, S012, S016 |
 | Spreadsheets and bank transfer | Free, familiar | Manual chasing, no compliance | Default for the smallest studios | — |
 
 ## Value proposition
-- For small creative agencies that bill retainers and milestones, our product is the agency billing layer that turns closed work into paid invoices and syncs them to the books; unlike free invoice tools, we handle retainers, milestones and team hours, and unlike accounting suites we are built around the agency billing cycle [C049] [C028] [C055].
+- For small creative agencies that bill retainers and milestones, our product is the agency billing layer that turns closed work into paid invoices and syncs them to the books; unlike free invoice tools, we handle retainers, milestones and team hours, and unlike accounting suites we are built around the agency billing cycle [C072] [C028] [C055].
 
 | Stage | Today: action and pain | Loss [C###] | Tomorrow: what changes | Stage metric |
 |---|---|---|---|---|
@@ -354,7 +354,7 @@ The recommendation changes if: gap 1 shows agency-segment conversion held steady
 | Decline is mostly mix; B shows no blended lift [C057] | Diagnosis | Medium | High | Gate decides B vs E | Gap 1 result |
 | Longer trial lowers urgency (untested; industry default is 14 days [C006]) | Product | Medium | Medium | Extension only after a real invoice | Lower conversion in variant |
 | Real trial volume is lower than the illustrative 600 a month; the US universe is only 48,125 firms [C066] [C067] | Economics | Medium | High | First number the gate checks; the build is cut to the first slice | Agency trials in the January export |
-| Specialists copy the message [C049] | Competitive | High | Medium | Back message with suite sync and compliance | Competitor landing pages change |
+| Specialists copy the message [C072] | Competitive | High | Medium | Back message with suite sync and compliance | Competitor landing pages change |
 | We are not e-invoicing compliant [C059] | Regulatory | Unknown | High in EU | Compliance audit in gate | Support tickets on Peppol |
 
 
@@ -637,13 +637,13 @@ Table 2 — Target segments and value proposition
 | EU agencies under e-invoicing mandates (emerging) [C017] [C018][^10][^11] | Stay compliant with structured e-invoicing without changing the whole stack [C059] | Compliance status shown in the trial where the rule applies, once the product audit confirms it |
 | Solo freelancers (secondary, not now) [C056] | Send a professional invoice for free | Lighter path after signup qualification; a free tier is a later test, not part of this plan [C035][^4][^12][^13] |
 
-**Product vision.** In three years we are the billing layer small creative agencies use to turn retainers, milestones and hours into paid invoices, synced into whatever accounting suite they keep [C028] [C055][^4][^5][^6]. This differs from what exists in two ways. Free tools stop at the generic invoice, and accounting suites treat invoicing as a feature of the books. Agency specialists such as Bonsai and HoneyBook already sell the job [C049][^5], but with short card-gated trials [C016][^6]; we compete on a trial that respects the billing cycle and on sync rather than replacement.
+**Product vision.** In three years we are the billing layer small creative agencies use to turn retainers, milestones and hours into paid invoices, synced into whatever accounting suite they keep [C028] [C055][^4][^5][^6]. This differs from what exists in two ways. Free tools stop at the generic invoice, and accounting suites treat invoicing as a feature of the books. Agency specialists such as Bonsai and HoneyBook already sell the job [C072][^5], but with short card-gated trials [C016][^6]; we compete on a trial that respects the billing cycle and on sync rather than replacement.
 
 ## FAQ 2: How does this product idea benefit the company? How does it align with the company’s strategic moves? Why now is the right time to do this?
 
 **Benefit.** The plan grows paid accounts without touching prices. The success metric is paid agency accounts per 1,000 trial starts, not the headline rate, because a card-gated trial would lift the rate while cutting trial starts by about two-thirds [C026] [C036][^7][^14]. On the illustrative baseline, a 15–30% relative lift in agency conversion adds about 11–22 paid accounts per 1,000 trials, from 80 to 91–102 [C050]. Each paid account is worth about $1,070 of lifetime gross profit, or about $140k–$280k for a year of cohorts [C053].
 
-**Strategic fit.** We position as the agency billing layer that syncs into accounting suites instead of competing with them [C028][^4][^5][^6]. Generic invoicing is free elsewhere [C021][^4]; agencies pay for their specific billing job [C049][^5].
+**Strategic fit.** We position as the agency billing layer that syncs into accounting suites instead of competing with them [C028][^4][^5][^6]. Generic invoicing is free elsewhere [C021][^4]; agencies pay for their specific billing job [C072][^5].
 
 **Why now.** Three things changed around the same 14-day trial [C038][^4][^5][^6], and waiting has a price:
 
@@ -697,7 +697,7 @@ Table 5 — Risks and mitigation
 | Decline is mostly signup mix; the agency lift does not show in the blended rate [C057] | Blocking | Diagnostic gate splits conversion by segment and channel for both years; if mix dominates, budget moves to acquisition qualification and the trial change shrinks to messaging [C040] |
 | Our product is not e-invoicing compliant in Belgium and Germany [C059] | Blocking for scaling | Compliance audit with Engineering inside the gate; if it fails, compliance becomes the first build item in EU markets |
 | A longer trial lowers urgency [C006][^7] | Non blocking | Extension only after a real invoice is sent; A/B test against the 14-day control |
-| Specialists copy the agency message [C049][^5] | Non blocking | Back the message with suite sync and compliance, not words alone |
+| Specialists copy the agency message [C072][^5] | Non blocking | Back the message with suite sync and compliance, not words alone |
 | Real agency trial volume is below the illustrative 600 a month [C067] | Blocking for the full build | The gate counts agency trials by country first; below 300 a month there is no conversion test and only the first slice is built |
 | Our price against agency specialists is unknown [C064] | Non blocking | Price check against Productive, Bonsai and HoneyBook inside the gate |
 | Payback is long: 23–43 months after launch, and most of the range does not pay back by the end of 2029 [C053] [C069] | Blocking for the full build | Gate before build; only the first slice before the 12 April read; leading activation metric read at 6 weeks; stop if counter-metrics breach |
@@ -868,7 +868,7 @@ Scores weight paid accounts per visitor at 30%, revenue per new account 20%, str
 | C025 | hypothesis | In EU markets with B2B e-invoicing mandates (Belgium live, Germany sending from 2027), an invoicing tool without compliant structured e-invoicing (Peppol/EN 16931) is disqualified during the trial. | — | medium | superseded → C059 |
 | C026 | inference | Moving from no-card to card-required trial would raise trial-to-paid sharply but cut trial starts by roughly two-thirds; the headline rate is therefore a misleading target and the committee should optimise paid accounts per visitor. | ←C005, ←C007 | medium | active |
 | C027 | inference | A reverse trial (full features during trial, then a limited free tier) could lift conversion by keeping non-converting agencies inside the product until their billing moment, but the evidence is anecdotal and mostly from collaboration tools, not B2B invoicing. | ←C030, ←C020, ←C012 | medium | active |
-| C028 | inference | Competing specialists sell the agency billing job (hours, retainers, proposal-to-invoice) rather than generic invoicing; a product positioned on generic invoicing sits between free tools and job-specific tools. | ←C049, ←C016, ←C012 | medium | active |
+| C028 | inference | Competing specialists sell the agency billing job (hours, retainers, proposal-to-invoice) rather than generic invoicing; a product positioned on generic invoicing sits between free tools and job-specific tools. | ←C072, ←C016, ←C012 | medium | active |
 | C029 | assumption | Harvest moved from flat per-seat pricing to seat fees plus usage charges after its 2025 acquisition by Bending Spoons; a competitor's blog reports some renewals 8 to 16 times higher (unverified, competitor source). | S012 | D | active |
 | C030 | assumption | Reverse trials raise freemium-to-premium conversion by 10–40% (practitioner anecdote by Elena Verna, no published methodology). | S013 | D | active |
 | C031 | hypothesis | Primary job of a small creative agency (2–25 people): turn retainers, project milestones and tracked hours into correct client invoices and get paid on time without chasing — billing is monthly or milestone-based, not per sale. | — | medium | superseded → C055 |
@@ -889,13 +889,13 @@ Scores weight paid accounts per visitor at 30%, revenue per new account 20%, str
 | C046 | assumption | Example unit-economics inputs to be replaced with internal finance data: variable costs about 20% of revenue (hosting, payment fees, support) and blended CAC about $300 per new paid account. | — | medium | superseded → C065 |
 | C047 | assumption | Illustrative planning baseline until internal data replaces it: 1,000 trial starts per month; 60% agencies converting at 12% and 40% freelancers converting at 2% (blended 8% now vs about 10% a year ago); average revenue per paid account $40 per month; monthly logo churn 3%. | — | medium | active |
 | C048 | forecast | Agency billing-cycle trial (trial extended from 14 to 30 days once the first real client invoice is sent, guided first retainer/milestone invoice, agency-job onboarding) raises agency-segment trial-to-paid by a relative 15–30% within two quarters, if gap 2 confirms that most agencies do not reach a paid invoice inside 14 days. | ←C058, ←C055 | medium | superseded → C071 |
-| C049 | fact | Agency-focused tools position invoicing around the agency billing job — turning hours, a retainer or a signed proposal into a bill (for example FreshBooks Plus at $43/month for retainer shops, HoneyBook Starter at $29/month for proposal-led studios, Bonsai Essentials from $19). | S011 | C | active |
+| C049 | fact | Agency-focused tools position invoicing around the agency billing job — turning hours, a retainer or a signed proposal into a bill (for example FreshBooks Plus at $43/month for retainer shops, HoneyBook Starter at $29/month for proposal-led studios, Bonsai Essentials from $19). | S011 | C | superseded → C072 |
 | C050 | forecast | Under the illustrative baseline, a 15–30% relative lift in agency-segment conversion adds about 11–22 paid accounts per 1,000 trials (from 80 to 91–102), i.e. about $440–$880 of new MRR per monthly trial cohort and blended trial-to-paid of 9.1–10.2%. | ←C047, ←C071 | medium | active |
 | C051 | assumption | Delivering Option B takes about 1.5 squad-quarters (onboarding flow, trial-extension logic, messaging, plus retainer/milestone invoice templates and accounting-suite sync if not already in the product), estimated at roughly $150k–$220k fully loaded. | — | medium | active |
 | C052 | forecast | Under the illustrative baseline (ARPA $40/month, 3% monthly churn, 80% gross margin) lifetime gross profit per paid account is about $1,070, so the extra 11–22 accounts per monthly cohort are worth about $12k–$23k of lifetime gross profit per cohort, or about $140k–$280k per year of cohorts — enough to cover the $150k–$220k cost at the mid and high effect, but not at the low effect with the high cost. | ←C047, ←C050, ←C046, ←C051 | medium | superseded → C053 |
 | C053 | forecast | Under the illustrative baseline (ARPA $40/month, 3% monthly churn, 80% gross margin) lifetime gross profit per paid account is about $1,070, so the extra 11–22 accounts per monthly cohort are worth about $12k–$23k of lifetime gross profit per cohort (about $140k–$280k for a year of cohorts). Cumulative cash payback of the $150k–$220k cost takes about 23–43 months (about 27–33 months at the mid effect): Option B is a medium-term investment, not a quick win. | ←C047, ←C050, ←C065, ←C051 | medium | active |
 | C054 | fact | QuickBooks Online prices tend to increase once a year, typically in the summer (NerdWallet price history). | S008 | C | active |
-| C055 | hypothesis | Primary job of a small creative agency (2–25 people): turn retainers, project milestones and tracked hours into correct client invoices and get paid on time without chasing — billing is monthly or milestone-based, not per sale. | ←C049 | medium | active |
+| C055 | hypothesis | Primary job of a small creative agency (2–25 people): turn retainers, project milestones and tracked hours into correct client invoices and get paid on time without chasing — billing is monthly or milestone-based, not per sale. | ←C072 | medium | active |
 | C056 | hypothesis | Secondary segment: solo freelancers who mainly need a free invoice template; they rarely need team, retainer or approval features and are the most price-sensitive trial users. | ←C012, ←C013 | medium | active |
 | C057 | hypothesis | Trial-signup mix has shifted toward low-intent signups (solo freelancers and searchers for a free invoice generator) whose conversion is structurally lower than small agencies'. | ←C021, ←C056 | medium | active |
 | C058 | hypothesis | A 14-day trial is shorter than a typical agency billing cycle (monthly retainer or milestone invoice), so many agencies never reach the 'client paid an invoice through us' moment before the trial ends. | ←C006, ←C055 | medium | superseded → C070 |
@@ -912,6 +912,7 @@ Scores weight paid accounts per visitor at 30%, revenue per new account 20%, str
 | C069 | forecast | With the trial redesign open to everyone from September 2027 and a 15-30% relative lift, extra revenue on the illustrative baseline is about $4k-$8k in 2027, $47k-$93k in 2028 and $85k-$171k in 2029, or $136k-$272k in total; the $150k-$220k build pays back 23-43 months after launch | ←C047, ←C050, ←C051, ←C053 | medium | active |
 | C070 | hypothesis | A 14-day trial is shorter than a typical agency billing cycle (a monthly retainer or a milestone), so many agencies reach the end of the trial before they have sent a first real client invoice. | ←C006, ←C055 | medium | active |
 | C071 | forecast | Agency billing-cycle trial (extended from 14 to 30 days once the first real client invoice is sent, guided first retainer or milestone invoice, agency onboarding) raises agency-segment trial-to-paid by a relative 15–30%, if gap 2 confirms that most agencies do not send a first real invoice inside 14 days. | ←C070, ←C055 | medium | active |
+| C072 | fact | Agency-focused tools position invoicing around the agency billing job — turning hours, a retainer or a signed proposal into a bill (for example FreshBooks Plus at $43/month for retainer shops, HoneyBook Starter at $29/month for proposal-led studios, Bonsai Essentials from $19). | S011 | C | active |
 
 # Appendix B. Sources
 

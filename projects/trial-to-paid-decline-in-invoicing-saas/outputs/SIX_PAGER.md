@@ -63,13 +63,13 @@ Table 2 — Target segments and value proposition
 | EU agencies under e-invoicing mandates (emerging) [C017] [C018][^10][^11] | Stay compliant with structured e-invoicing without changing the whole stack [C059] | Compliance status shown in the trial where the rule applies, once the product audit confirms it |
 | Solo freelancers (secondary, not now) [C056] | Send a professional invoice for free | Lighter path after signup qualification; a free tier is a later test, not part of this plan [C035][^4][^12][^13] |
 
-**Product vision.** In three years we are the billing layer small creative agencies use to turn retainers, milestones and hours into paid invoices, synced into whatever accounting suite they keep [C028] [C055][^4][^5][^6]. This differs from what exists in two ways. Free tools stop at the generic invoice, and accounting suites treat invoicing as a feature of the books. Agency specialists such as Bonsai and HoneyBook already sell the job [C049][^5], but with short card-gated trials [C016][^6]; we compete on a trial that respects the billing cycle and on sync rather than replacement.
+**Product vision.** In three years we are the billing layer small creative agencies use to turn retainers, milestones and hours into paid invoices, synced into whatever accounting suite they keep [C028] [C055][^4][^5][^6]. This differs from what exists in two ways. Free tools stop at the generic invoice, and accounting suites treat invoicing as a feature of the books. Agency specialists such as Bonsai and HoneyBook already sell the job [C072][^5], but with short card-gated trials [C016][^6]; we compete on a trial that respects the billing cycle and on sync rather than replacement.
 
 ## FAQ 2: How does this product idea benefit the company? How does it align with the company’s strategic moves? Why now is the right time to do this?
 
 **Benefit.** The plan grows paid accounts without touching prices. The success metric is paid agency accounts per 1,000 trial starts, not the headline rate, because a card-gated trial would lift the rate while cutting trial starts by about two-thirds [C026] [C036][^7][^14]. On the illustrative baseline, a 15–30% relative lift in agency conversion adds about 11–22 paid accounts per 1,000 trials, from 80 to 91–102 [C050]. Each paid account is worth about $1,070 of lifetime gross profit, or about $140k–$280k for a year of cohorts [C053].
 
-**Strategic fit.** We position as the agency billing layer that syncs into accounting suites instead of competing with them [C028][^4][^5][^6]. Generic invoicing is free elsewhere [C021][^4]; agencies pay for their specific billing job [C049][^5].
+**Strategic fit.** We position as the agency billing layer that syncs into accounting suites instead of competing with them [C028][^4][^5][^6]. Generic invoicing is free elsewhere [C021][^4]; agencies pay for their specific billing job [C072][^5].
 
 **Why now.** Three things changed around the same 14-day trial [C038][^4][^5][^6], and waiting has a price:
 
@@ -123,7 +123,7 @@ Table 5 — Risks and mitigation
 | Decline is mostly signup mix; the agency lift does not show in the blended rate [C057] | Blocking | Diagnostic gate splits conversion by segment and channel for both years; if mix dominates, budget moves to acquisition qualification and the trial change shrinks to messaging [C040] |
 | Our product is not e-invoicing compliant in Belgium and Germany [C059] | Blocking for scaling | Compliance audit with Engineering inside the gate; if it fails, compliance becomes the first build item in EU markets |
 | A longer trial lowers urgency [C006][^7] | Non blocking | Extension only after a real invoice is sent; A/B test against the 14-day control |
-| Specialists copy the agency message [C049][^5] | Non blocking | Back the message with suite sync and compliance, not words alone |
+| Specialists copy the agency message [C072][^5] | Non blocking | Back the message with suite sync and compliance, not words alone |
 | Real agency trial volume is below the illustrative 600 a month [C067] | Blocking for the full build | The gate counts agency trials by country first; below 300 a month there is no conversion test and only the first slice is built |
 | Our price against agency specialists is unknown [C064] | Non blocking | Price check against Productive, Bonsai and HoneyBook inside the gate |
 | Payback is long: 23–43 months after launch, and most of the range does not pay back by the end of 2029 [C053] [C069] | Blocking for the full build | Gate before build; only the first slice before the 12 April read; leading activation metric read at 6 weeks; stop if counter-metrics breach |

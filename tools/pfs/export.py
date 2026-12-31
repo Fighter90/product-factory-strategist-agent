@@ -116,7 +116,7 @@ def build(pdir: Path) -> Path:
              tr("report_built", ts=core.now()[:16]), ""]
     outs = pdir / "outputs"
     for name in ORDER + sorted(p.name for p in core.files(outs, "*.md")
-                               if p.name not in ORDER and p.name != "REPORT.md"
+                               if p.name not in ORDER and p.name not in ("REPORT.md", "08_audit.md")
                                and not p.name.startswith("six_pager_pack")):  # PRO-46: пакет — рабочий вход писателя
         p = outs / name
         if p.exists():
