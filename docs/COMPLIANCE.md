@@ -9,7 +9,7 @@
 
 | Счётчик | Значение | Проверка |
 |---|---|---|
-| Тесты | 1064 (`OK`) | `python3 -m unittest discover -s tests` |
+| Тесты | 1065 (`OK`) | `python3 -m unittest discover -s tests` |
 | Карты знаний | 119 RU (`knowledge/methods/`) + 119 EN-зеркал — полная двуязычная база (`knowledge/methods_en/`) + `knowledge/INDEX_EN.md` | `ls knowledge/methods \| wc -l` → 119; `ls knowledge/methods_en \| wc -l` → 119 |
 | Навыки | 102 | `ls .claude/skills \| wc -l` → 102 |
 | Субагенты | 10 | `ls .claude/agents \| wc -l` → 10 (PRO-46: +six-pager-writer) |
@@ -84,7 +84,7 @@
 ## 4. Как проверить
 
 ```bash
-# 1. Тесты инструментов (1064, без установки пакетов)
+# 1. Тесты инструментов (1065, без установки пакетов)
 python3 -m unittest discover -s tests
 
 # 2. Quality gate демо-проекта (100/100)

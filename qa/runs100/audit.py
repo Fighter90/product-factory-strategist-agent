@@ -1,7 +1,7 @@
 import os,tempfile,json,re,sys,pathlib,zipfile,html,subprocess,hashlib
 sys.path.insert(0,str(pathlib.Path(__file__).parent)); import recalc
 W=pathlib.Path(os.environ.get('RUNS100_DIR',tempfile.gettempdir()+'/pfs-runs100'))/'w'; ns=re.compile(r'<[^>]+>')
-JUNK=[(r'(?<![\w\'"])None(?![\w\'"])','None'),(r'\bnan\b','nan'),(r'undefined','undefined'),(r'Traceback','Traceback'),(r'<!--(?! no-tag)','html-комментарий'),(r'\{\w+\}','неподставленный {…}'),(r'EN draft — pending','EN draft'),(r'Слот \(заполните\)','слот'),(r'проставьте теги|put \[C###\] tags','нет источников'),(r'[  ]{3,}\S+�|�','битый символ')]
+JUNK=[(r'(?<![\w\'"])None(?![\w\'"])','None'),(r'\bnan\b','nan'),(r'undefined','undefined'),(r'Traceback','Traceback'),(r'<!--(?! no-tag)','html-комментарий'),(r'\{\w+\}','неподставленный {…}'),(r'EN draft — pending','EN draft'),(r'Слот \(заполните\)','слот'),(r'проставьте теги|put \[C###\] tags','нет источников'),(r'[  ]{3,}\S+\ufffd|\ufffd','битый символ')]
 def dtext(p):
     z=zipfile.ZipFile(p); x=z.read('word/document.xml').decode(); import xml.dom.minidom as m; m.parseString(x.encode())
     for n in z.namelist():

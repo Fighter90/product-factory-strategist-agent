@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
-# Сквозная проверка CLI в чистом проекте: bash qa/cli_e2e.sh ru|en. Нужны установленный pfs и сеть (одна страница Википедии).
+# Сквозная проверка CLI в чистом проекте: bash qa/cli_e2e.sh ru|en. Проверяется код этой папки, а не установленный pfs. Нужна сеть (одна страница Википедии).
 # run — команда обязана пройти; bad — обязана получить отказ без трейсбека. В EN любая русская строка печатается как RU-TEXT.
 set -u
+ROOT=$(cd "$(dirname "$0")/.." && pwd); pfs(){ PYTHONPATH=$ROOT python3 -m tools.pfs "$@"; }
 W=$(mktemp -d); export PFS_PROJECTS_DIR=$W/prj
 mkdir -p $PFS_PROJECTS_DIR; L=$1; F=0; N=0
 run(){ N=$((N+1)); out=$(pfs "$@" 2>&1); rc=$?; if [ $rc -ne 0 ] || echo "$out" | grep -q Traceback; then F=$((F+1)); echo "FAIL rc=$rc: pfs $*"; echo "$out" | tail -3; fi; if [ $L = en ] && echo "$out" | grep -qE '[А-Яа-я]'; then echo "RU-TEXT: pfs $1 ${2:-}: $(echo "$out" | grep -E '[А-Яа-я]' | head -2 | cut -c1-160)"; fi; }

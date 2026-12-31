@@ -387,7 +387,7 @@ def build(pdir: Path, lang: str = "ru") -> Path:
     owner = owner[:1].upper() + owner[1:]  # ячейка титульной таблицы — с прописной
     p: list[str] = []
     title = meta.get("title", "")
-    cell_title = title.replace("|", "/")  # черта в названии ломает таблицу
+    cell_title, cell_owner = title.replace("|", "/"), str(owner).replace("|", "/")  # черта ломает таблицу
     p += [f"# {title}: {'strategy memo (six-pager)' if en else 'стратегический меморандум (six-pager)'}", ""]
     if en:
         p += [f"{core.EN_DRAFT_MARK} Assembled {core.now()[:16]} by `pfs export --six-pager` "
@@ -696,7 +696,7 @@ def build_gate(pdir: Path, lang: str = "ru") -> Path:
         owner = "product lead"
     owner = owner[:1].upper() + owner[1:]
     title = meta.get("title", "")
-    cell_title = title.replace("|", "/")  # черта в названии ломает таблицу
+    cell_title, cell_owner = title.replace("|", "/"), str(owner).replace("|", "/")  # черта ломает таблицу
     today = core.today()
     try:
         start = _dt.date.fromisoformat(str(meta.get("created", today))[:10])
@@ -719,12 +719,12 @@ def build_gate(pdir: Path, lang: str = "ru") -> Path:
               "0 ошибок. Полная версия с доказательствами — REPORT.md.", ""]
     if en:
         p += ["| Field | Value |", "|---|---|", f"| Project | {cell_title} |",
-              f"| Frontman (PM) | {owner.replace(chr(124), "/")} |", f"| Gate and review date | Gate 1, {today} |",
+              f"| Frontman (PM) | {cell_owner} |", f"| Gate and review date | Gate 1, {today} |",
               f"| Product development life time (from kickoff to current gate) | {life} days |",
               "| Review result | pending |", f"| Date | {today} |", ""]
     else:
         p += ["| Поле | Значение |", "|---|---|", f"| Проект | {cell_title} |",
-              f"| Фронтмен (PM) | {owner.replace(chr(124), "/")} |", f"| Гейт и дата ревью | Gate 1, {today} |",
+              f"| Фронтмен (PM) | {cell_owner} |", f"| Гейт и дата ревью | Gate 1, {today} |",
               f"| Срок от старта до текущего гейта (product development life time) | {life} дн. |",
               "| Результат ревью | на рассмотрении |", f"| Дата | {today} |", ""]
     # Executive Summary
