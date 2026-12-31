@@ -4,6 +4,7 @@ __pycache__/
 .claude/hooks/hook_errors.log
 .claude/settings.local.json
 .DS_Store
+._*
 .env
 .env.*
 .pro50-*
