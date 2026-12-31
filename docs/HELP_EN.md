@@ -169,7 +169,7 @@ Rules: project domains (`project.json → allowed_sources`) are checked before t
 
 ### Claims (C###) — the heart of the agent
 ```bash
-pfs claim add "Market is 40 B RUB" --kind fact --source S002 --grade B
+pfs claim add "Market is 40 B RUB" --kind fact --source S002 --grade B --quote "verbatim phrase from sources/S002.md"
 pfs claim add "People will pay for family protection" --kind hypothesis --source S005
 pfs claim add "Therefore focus on families" --kind inference --from C003,C010
 pfs claim add-batch claims.jsonl        # register a batch from JSONL (text/kind/source/grade/quote/from):
@@ -285,7 +285,8 @@ section's `_notes`, and a re-run preserves `_notes`/`_hints` of values already s
 ```bash
 pfs finish                      # full package in one chain: pfs check → calc all → REPORT →
                                 # SIX_PAGER → registry snapshot → DOCX → deck → "built + stale" summary;
-                                # any check error stops the build (same as pfs check --strict); re-running is idempotent
+                                # any check error stops the build (same as pfs check --strict); re-running is idempotent.
+                                # The last line is the verdict: "The pack is ready" or "THE PACK IS NOT READY" with what is left
 pfs finish --no-deck            # same without the HTML deck
 pfs finish --en                 # + EN draft of the six-pager: SIX_PAGER_EN.md + DOCX (tool skeleton in
                                 # English; document sections are marked "[RU source — translate]"; check
@@ -441,13 +442,28 @@ Comparison with plain chat and sample-size caveats: `docs/demo/comparison.md`.
 |---|---|---|---|---|
 | Claude Code | full | yes | yes | pfs + Linear |
 | Cursor | `.cursor/rules` | no | no | pfs from `.mcp.json` |
-| Codex / OpenCode / Copilot | via AGENTS.md | no | no | pfs |
+| OpenCode | full | yes, 10 subagents from `.opencode/agent` | no; registries are locked by permissions in `opencode.json` | pfs |
+| Codex / Copilot | via AGENTS.md | no | no | pfs |
 | Lovable | web deck/landing from `docs/lovable-brief.md` | — | no | https://mcp.lovable.dev (OAuth /mcp → Authenticate) |
 | Feynman | CLI + deep-research skill — deep research | — | no | — |
 | officecli | external CLI — PPTX/XLSX/DOCX (six-pager presentation via the deck skill) | — | no | — |
 | Any environment | run `pfs status` manually after a break | — | — | — |
 
 In hook-less environments, start the chat with "read AGENTS.md and `pfs status`" — enough to continue.
+
+### Cloud models
+
+No GPU or local model is needed: the agent runs on whatever model your environment provides.
+
+```bash
+claude                                                    # Claude Code: sign in with a plan or a key (claude auth login)
+opencode run --model opencode/deepseek-v4.1-flash-free "…"  # OpenCode: any cloud model; list them with: opencode models
+```
+
+- Pick a model that can call tools and holds a long context: a full run takes more than a hundred calls.
+- The model determines how deep the research goes and how well it reads. Quotes, tags, calculations and completeness are checked
+  by `pfs` itself: if it says "THE PACK IS NOT READY", the work is not finished, whatever the model claims.
+- Free models have hourly or daily limits. The run is not lost: after the pause open the same folder and write "Continue the project".
 Linear integration: key in `.env` (`LINEAR_API_KEY`), server — `npx mcp-server-linear` from `.mcp.json`.
 
 ---
@@ -483,7 +499,7 @@ Linear integration: key in `.env` (`LINEAR_API_KEY`), server — `npx mcp-server
 pfs new "…" "…" / pfs use slug / pfs status          # projects
 pfs source add <url|file>                            # sources
 pfs source fetch <url>                               # unreachable URL: reader/archive fallbacks; refresh reuses the chain
-pfs claim add "…" --kind fact --source S001 --grade B       # claims
+pfs claim add "…" --kind fact --source S001 --grade B --quote "…"       # claims
 pfs claim add-batch claims.jsonl                            # register claims in bulk from JSONL
 pfs check --strict                                   # quality gate
 pfs calc all                                         # Excel

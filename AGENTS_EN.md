@@ -36,6 +36,8 @@ The default is `ru`.
 ## 1. Non-negotiable rules
 
 1. **Every material statement comes with a source.** First `pfs source add`, then `pfs claim add … --source S###`.
+   A fact from an external source needs a verbatim quote (`--quote`) from `sources/S###.md`; without such a phrase the
+   command refuses. A knowledge-base card is a method, not a source of facts about the market.
    In documents, tag claims `[C###]` or sources `[S###]`. A bare number without a tag is a defect.
 2. **The claim type is always specified:** `fact` (has a source), `hypothesis` (an assumption under test),
    `forecast` (a projection with assumptions), `assumption` (accepted without verification), `inference` (your
@@ -130,7 +132,8 @@ and finish (the final pack). Between them the agent moves without pauses or extr
 
 **End of the run:** after decision do not start monitoring and do not create files without a request — assemble
 the final pack with one command `pfs finish` (check → Excel → REPORT → the English six-pager → DOCX → deck) and
-send one final message with links to the artifacts. That is the end: "continue" is no longer needed.
+send one final message with links to the artifacts. That is the end: "continue" is no longer needed. If the last lines of
+`pfs finish` say "THE PACK IS NOT READY", it is still a draft: do what is listed and run `pfs finish` again.
 
 **Autopilot (QA and CI):** with `PFS_AUTOPILOT=1` pauses do not wait for the human — accept the recommended
 option (`pfs answer "<option>"`, marked "QA autopilot") and continue; every pause and answer is logged, the run

@@ -43,26 +43,25 @@ pfs claim add "98% Fortune 500 используют ATS" --kind fact --source S0
 pfs claim add "Совпадение ключевых слов повышает проход в 2-3 раза" --kind fact --source S001 --grade B --quote "Совпадение ключевых слов повышает проход в 2-3 раза"
 pfs claim add "Джуниор-резюме покрывают 40% ключевых слов" --kind hypothesis --source S001 --grade B
 pfs step intake done --next sources && pfs step sources done --next research
-pfs step research done --next discovery && pfs step discovery done --next situation
-pfs step situation done --next options && pfs step options done --next choice
-pfs ask "Какой вариант?" --options "A: оставить,B: ATS-скан" && pfs answer "B: ATS-скан"
-pfs step choice done --next strategy && pfs step strategy done --next validation
-pfs step validation done --next review && pfs step review done --next decision
-pfs decision add --title "ATS-скан" --decision "Модуль проверки совпадения ключевых слов" --owner PM --grounds C001,C003 --review 2027-03-01
-pfs step decision done --next finish
 ```
 
 ✅ критерий: каждый шаг печатает «Карты шага», ошибок нет.
 
 ## Шаг 2. Документы 00–07 + гейт качества
 
-Заполните 02/03/04/05/06 по шаблонам из `knowledge/templates/`:
+Заполните 01–07 по шаблонам из `knowledge/templates/`:
 03 — варианты + «Возражения» у каждого, 04 — «Альтернативы», «Выбранное», «Осознанные отказы»,
 05 — «Подтверждение» таблицей с [C###] + «Соответствие обещаний продукту»,
 06 — KPI-таблица с колонкой «Плоскость».
 
 ```bash
 pfs check --strict    # цель: 0 ошибок
+# документы готовы — закрываем шаги (без документа шаг не закроется; пропуск — pfs step <шаг> skipped)
+pfs step research done && pfs step discovery done && pfs step situation done && pfs step options done
+pfs ask "Какой вариант?" --options "A: оставить,B: ATS-скан" && pfs answer "B: ATS-скан"
+pfs step choice done && pfs step strategy done && pfs step validation done && pfs step review done
+pfs decision add --title "ATS-скан" --decision "Модуль проверки совпадения ключевых слов" --owner PM --grounds C001,C003 --review 2027-03-01
+pfs step decision done --next finish
 ```
 
 ## Шаг 3. Two-step six-pager (PRO-46)
@@ -117,7 +116,7 @@ python3 scripts/update_skill_counts.py --check  # счётчики актуал�
 ## Шаг 8. MCP-серверы
 
 В OpenCode: `/mcp` — статус каждого сервера «connected»
-(`pfs-strategist` — инструменты агента; `linear`, `producthunt`, `lovable`, `rea` —
+(`pfs-strategist` — инструменты агента; `linear`, `producthunt`, `lovable` —
 внешние серверы из `.mcp.json`: требуют OAuth/ключей в `.env` и настраиваются отдельно;
 context7 и другие плагины среды — поверх, вне `.mcp.json`).
 

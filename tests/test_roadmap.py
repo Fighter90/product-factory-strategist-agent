@@ -203,6 +203,7 @@ class CliIntegrationTests(unittest.TestCase):
     def test_step_strategy_done_generates_roadmap(self):
         pdir = project.create("Роудмап шаг strategy", "Вопрос?", slug="rm-step")
         make_04(pdir)
+        (pdir / "outputs" / "05_comms_strategy.md").write_text("# Коммуникация\n", encoding="utf-8")
         buf = io.StringIO()
         with redirect_stdout(buf):
             rc = cli.main(["--project", pdir.name, "step", "strategy", "done", "--note", "согласовано"])
@@ -218,6 +219,11 @@ class CliIntegrationTests(unittest.TestCase):
 
     def test_step_strategy_done_without_data_mentions_how_to_fix(self):
         pdir = project.create("Роудмап шаг без 04", "Вопрос?", slug="rm-step3")
+        # без документов шаг не закрывается: модель не может отметить готовым то, чего нет
+        self.assertNotEqual(cli.main(["--project", pdir.name, "step", "strategy", "done"]), 0)
+        self.assertNotEqual(project.load_state(pdir)["steps"].get("strategy", {}).get("status"), "done")
+        for name in ("04_product_strategy.md", "05_comms_strategy.md"):
+            (pdir / "outputs" / name).write_text("# Черновик\n", encoding="utf-8")
         buf = io.StringIO()
         with redirect_stdout(buf):
             rc = cli.main(["--project", pdir.name, "step", "strategy", "done"])

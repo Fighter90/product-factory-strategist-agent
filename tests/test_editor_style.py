@@ -75,6 +75,13 @@ class EditorAgentTests(unittest.TestCase):
             text = f.read_text(encoding="utf-8")
             self.assertIn("STYLE_RU", text, f"{f}: нет ссылки на стайлгайд")
             self.assertIn("check", text, f"{f}: нет повторного pfs check")
+        # OpenCode не читает .claude/agents: каждый субагент нужен и там, с тем же текстом
+        for f in sorted((REPO / ".claude" / "agents").glob("*.md")):
+            twin = REPO / ".opencode" / "agent" / f.name
+            self.assertTrue(twin.is_file(), f"нет {twin}")
+            if f.stem not in ("editor", "six-pager-writer"):  # у этих двух свои формулировки
+                self.assertEqual(twin.read_text(encoding="utf-8").split("---\n", 2)[2],
+                                 f.read_text(encoding="utf-8").split("---\n", 2)[2], f.name)
         self.assertIn("editor", models.AGENT_TASKS, "editor не в AGENT_TASKS (pfs models sync)")
         self.assertEqual(models.pick("editor")["tier"], "fast", "editor должен быть дешёвой моделью")
 

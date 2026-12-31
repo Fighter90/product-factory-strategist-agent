@@ -12,7 +12,7 @@ from __future__ import annotations
 import os
 from pathlib import Path
 
-from . import calc, check, core, docx, export, i18n, memo
+from . import calc, check, core, docx, export, i18n, memo, sixpager_lint
 
 
 def run(pdir: Path, no_deck: bool = False, en: bool = True, no_pdf: bool = False) -> dict:
@@ -88,9 +88,18 @@ def run(pdir: Path, no_deck: bool = False, en: bool = True, no_pdf: bool = False
     if not no_deck:  # 6. дека из готового SIX_PAGER
         artifacts.append(export.build_deck(pdir))
     missing = [name for name in export.ORDER if not (pdir / "outputs" / name).exists()]
-    core.log(pdir, "action", "Собран финальный пакет: " + ", ".join(p.name for p in artifacts),
+    # Готов ли пакет на самом деле: первый finish собирает только каркас six-pager, и модель
+    # принимала «Собрано» за конец работы. Вердикт — последней строкой сводки.
+    todo = [i18n.t(lang, "finish_draft_doc", doc=n) for n in missing]
+    left = len(sixpager_lint.run(pdir).get("errors") or [])
+    if left:
+        todo.append(i18n.t(lang, "finish_draft_sp", doc="SIX_PAGER.md", n=left))
+    if en and lang != "en" and core.EN_DRAFT_MARK in (pdir / "outputs" / "SIX_PAGER_EN.md").read_text(encoding="utf-8"):
+        notes.append("SIX_PAGER_EN.md — черновик каркаса: перевод пишет six-pager-writer после русского текста")
+    core.log(pdir, "action", ("Собран черновик пакета: " if todo else "Собран финальный пакет: ") + ", ".join(p.name for p in artifacts),
              tool="pfs finish")
-    return {"check": qc, "artifacts": artifacts, "missing_docs": missing, "stale_warnings": stale, "notes": notes}
+    return {"check": qc, "artifacts": artifacts, "missing_docs": missing, "stale_warnings": stale, "notes": notes,
+            "todo": todo}
 
 
 def summary_text(res: dict, lang: str = "ru") -> str:
@@ -107,4 +116,8 @@ def summary_text(res: dict, lang: str = "ru") -> str:
         lines.append(tr("finish_stale") + " ".join(res["stale_warnings"]))
     for note in res.get("notes") or []:
         lines.append("⚠ " + note)
+    if res.get("todo"):
+        lines += [tr("finish_draft"), *(f"- {t}" for t in res["todo"]), tr("finish_draft_end")]
+    else:
+        lines.append(tr("finish_ready"))
     return "\n".join(lines)

@@ -9,7 +9,8 @@ grounds, tracks commitments, and revisits conclusions when new data arrives.
 
 This is a repository folder: instructions, knowledge sets organized by category (strategy · economics · product ·
 UX · data · platforms · Gen AI), 98 skills, 10 subagents, 5 hooks, and a dependency-free Python CLI/MCP toolset.
-Works in Claude Code, Cursor, Codex, OpenCode, Windsurf, Copilot.
+Works in Claude Code, Cursor, Codex, OpenCode, Windsurf, Copilot. It runs on the cloud model
+of your environment, no local model needed: see [HELP, section 10](docs/HELP_EN.md#10-working-in-different-environments).
 
 **Links:** [Docs site RU/EN](https://strategyproduct.ru/en/) · [Demo run reports](https://strategyproduct.ru/en/#reports) ·
 [User guide](docs/USER_GUIDE_EN.md) · [Administrator guide](docs/ADMIN_GUIDE_EN.md) ·
@@ -327,7 +328,7 @@ AGENTS.md CLAUDE.md README.md README_EN.md CHANGELOG.md pyproject.toml
 .claude/
   skills/ (98: base 13 · product-skills 27 · personal library · integrations)
   agents/ (10) · hooks/ (5: + pre_guard) · settings.json · opencode.json (permissions)
-.cursor/rules/ · .github/ (CI + release workflows) · .mcp.json (pfs · linear · lovable · rea · producthunt)
+.cursor/rules/ · .github/ (CI + release workflows) · .mcp.json (pfs · linear · lovable · producthunt)
 config/     models.json · pricing.json · quality_gate.json · question_blocks.json
 tools/pfs/  core · project · route · sources · claims · check · impact · decisions
             data · calc · xlsx · docx · export · cost · kb · models · mcp_server · cli

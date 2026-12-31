@@ -102,8 +102,18 @@ def cmd_status(a):
     print(project.status_text(pdir, brief=a.brief))
 
 
+# Документ, без которого шаг нельзя закрыть: иначе модель отмечает готовым то, чего нет
+STEP_DOCS = {"intake": ["00_brief.md"], "research": ["01_research_plan.md"], "situation": ["02_situation.md"],
+             "options": ["03_options.md"], "strategy": ["04_product_strategy.md", "05_comms_strategy.md"],
+             "validation": ["06_validation_plan.md"], "review": ["07_quality_review.md"]}
+
+
 def cmd_step(a):
     pdir = _p(a)
+    if a.status == "done":
+        absent = [n for n in STEP_DOCS.get(a.step, []) if not (pdir / "outputs" / n).is_file()]
+        if absent:
+            raise core.PfsError(i18n.t(i18n.lang_of(pdir), "err_step_no_doc", step=a.step, docs=", ".join(absent)))
     st = project.set_step(pdir, a.step, a.status, a.note, a.next)
     lang = i18n.lang_of(pdir)
     # PRO-54: шаг и текущий этап — с номером 1–12 («Шаг 2/12 sources → done»)
@@ -320,11 +330,11 @@ def cmd_source(a):
 def cmd_claim(a):
     pdir = _p(a)
     if a.action == "add":
-        c = claims.add(pdir, a.text, a.kind, _split(a.source), _split(a.from_ref), a.confidence, a.note, a.quote, grade=a.grade)
+        c = claims.add(pdir, a.text, a.kind, _split(a.source), _split(a.from_ref), a.confidence, a.note, a.quote, grade=a.grade, need_quote=True)
         _cl = i18n.lang_of(pdir)
         print(i18n.t(_cl, "claim_recorded", cid=c['id'], kind=i18n.t(_cl, f"kind_{c['kind']}")))
     elif a.action == "add-batch":
-        res = claims.add_batch(pdir, core.resolve_input(a.text, pdir))
+        res = claims.add_batch(pdir, core.resolve_input(a.text, pdir), need_quote=True)
         _bl = i18n.lang_of(pdir)
         print(i18n.t(_bl, "batch_created", n=len(res['created']), m=res['skipped']))
         if res["created"]:
@@ -348,7 +358,7 @@ def cmd_claim(a):
         print(i18n.t(lang, "retag_hint", to=res["to"]))
     elif a.action == "supersede":
         new = claims.supersede(pdir, a.id, a.text, a.kind, _split(a.source) or None, a.confidence, a.reason or "",
-                               _split(a.from_ref) if a.from_ref else None, grade=a.grade, note=a.note, quote=a.quote)
+                               _split(a.from_ref) if a.from_ref else None, grade=a.grade, note=a.note, quote=a.quote, need_quote=True)
         print(i18n.t(i18n.lang_of(pdir), "claim_superseded", old=a.id, new=new["id"]))
         print(impact.impact_text(impact.impact(pdir, a.id), i18n.lang_of(pdir)))
     elif a.action == "annotate":

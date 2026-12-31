@@ -79,6 +79,9 @@ def en_sync_warnings(pdir: Path) -> list[str]:
 # цифра, запятая и 1–2 цифры НЕ в составе тысячного разряда: «8,5» — нарушение,
 # «42,635» (тысячи) и «1,234.5» (EN-формат) — нет.
 _CYRILLIC = re.compile(r"[а-яёА-ЯЁ]")
+# «Stabilной», «inicialное»: латинское слово, к которому приросло русское окончание, и наоборот.
+# «IT-отдел», «API», «PDFы», «SaaS-сервис» — нормальные слова: латинская часть у стыка строчная и не короче 3 букв
+_MIXED = re.compile(r"[A-Za-z]*[a-z]{3}[а-яё]{2,}|[А-Яа-яё]{3,}[a-z]{3,}")
 _CJK = re.compile(r"[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]")
 _RU_DECIMAL = re.compile(r"\d,\d{1,2}(?!\d)")
 
@@ -478,6 +481,11 @@ def run(pdir: Path, strict: bool = False, sixpager: bool = False) -> dict:
             m = _CJK.search(hits[0][1])
             errors.append(tr("err_foreign_script", doc=name, lines=", ".join(str(i) for i, _ in hits[:5]),
                              sample=hits[0][1][max(0, m.start() - 25):m.end() + 25]))
+        mixed = [(i, m.group(0)) for i, ln in enumerate(doc.read_text(encoding="utf-8").splitlines(), 1)
+                 for m in [_MIXED.search(re.sub(r"`[^`]*`|\]\([^)]*\)|https?://\S+", " ", ln))] if m] if doc.exists() else []
+        if mixed:
+            errors.append(tr("err_mixed_script", doc=name, lines=", ".join(str(i) for i, _ in mixed[:5]),
+                             sample=", ".join(dict.fromkeys(w for _, w in mixed[:5]))))
     # 6a. PRO-51: производные числа (LTV, LTV/CAC, CAC платящего) пересчитываются из calcs.json;
     #     расхождение числа в тексте с пересчётом — ошибка
     try:

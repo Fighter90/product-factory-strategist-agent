@@ -78,6 +78,14 @@ STR: dict[str, dict[str, str]] = {
         "err_gate_blocking": "SIX_PAGER.md: FAQ 4 — у каждого риска пометка Blocking / Non blocking",
         "err_gate_agreed": "SIX_PAGER.md: FAQ 3 — согласование без основания: «{row}». Поставьте тег источника [S###] или номер обязательства, а если разговора не было — «встреча не проведена»",
         "err_data_unregistered": "{name}:{i}: числа из {file}, но этого файла нет среди источников заказчика. Настоящие данные зарегистрируйте: pfs source add <файл> --origin own. Составленная агентом таблица — не данные, уберите её числа",
+        "err_fact_no_quote": "Факт из {sids} записывается с дословной цитатой: --quote «…». Откройте sources/{sid}.md и "
+                             "скопируйте фразу, на которой держится утверждение. Такой фразы нет — это не факт из этого источника: "
+                             "найдите другой источник или запишите --kind hypothesis. Карты базы знаний источником факта не служат",
+        "err_quote_not_found": "Цитаты нет в тексте {sids}: «{quote}». Скопируйте фразу дословно из sources/{sid}.md "
+                               "(пропуск внутри цитаты — многоточием); перевод и пересказ — в тексте утверждения, а не в цитате",
+        "err_mixed_script": "{doc}:{lines}: слово из смеси латиницы и кириллицы: «{sample}» — сбой модели, перепишите фразу",
+        "err_step_no_doc": "Шаг {step} не закрыт: нет документа outputs/{docs}. Напишите его по шаблону knowledge/templates/ и повторите; "
+                           "если шаг сознательно не делаете — pfs step {step} skipped --note \"почему\"",
         "err_foreign_script": "{doc}:{lines}: иероглифы в тексте: «{sample}» — сбой модели, перепишите фразу",
         "err_gate_date": "SIX_PAGER.md: FAQ 5 — строка «GATE2 date: ГГГГ-ММ-ДД» через {lo}–{hi} дней после даты Gate 1",
         "err_gate_day_off": "SIX_PAGER.md: FAQ 5 — Gate 2 назначен на нерабочий день ({date}, {why}): перенесите на рабочий",
@@ -236,6 +244,11 @@ STR: dict[str, dict[str, str]] = {
         "cost_retries_tail_equiv": " · эквивалент ${usd:.2f}",
         "cost_plan_share": "доля подписки ({head}${month_usd:g}/мес × {days} дн): ${usd:.2f}",
         # ---------- finish.summary_text ----------
+        "finish_draft": "✖ ПАКЕТ НЕ ГОТОВ — это черновик, не сообщайте о завершении. Осталось:",
+        "finish_draft_sp": "{doc}: незаполненных мест и ошибок {n} — напишите текст по каркасу и доведите pfs check --six-pager до 0 ошибок",
+        "finish_draft_doc": "нет {doc} — напишите документ",
+        "finish_draft_end": "Затем повторите: pfs finish",
+        "finish_ready": "✔ Пакет готов.",
         "finish_built": "Собрано ({n}):",
         "finish_missing_docs": "Нет документов (заглушки в six-pager/REPORT): ",
         "finish_all_docs": "Документы 00–07: все на месте",
@@ -314,6 +327,14 @@ STR: dict[str, dict[str, str]] = {
         "err_gate_blocking": "SIX_PAGER.md: FAQ 4 — mark each risk Blocking / Non blocking",
         "err_gate_agreed": "SIX_PAGER.md: FAQ 3 — an agreement with no basis: \"{row}\". Add a source tag [S###] or a commitment number; if the meeting never took place, write 'meeting not held'",
         "err_data_unregistered": "{name}:{i}: figures from {file}, but the file is not registered as customer data. Register real data: pfs source add <file> --origin own. A table made up by the agent is not data: remove its figures",
+        "err_fact_no_quote": "A fact from {sids} needs a verbatim quote: --quote \"…\". Open sources/{sid}.md and copy the "
+                             "phrase the claim rests on. If there is no such phrase, it is not a fact from this source: find another "
+                             "source or record it with --kind hypothesis. Knowledge-base cards are not a source of facts",
+        "err_quote_not_found": "The quote is not in the text of {sids}: \"{quote}\". Copy the phrase verbatim from sources/{sid}.md "
+                               "(mark an omission with an ellipsis); a translation or paraphrase belongs in the claim text, not in the quote",
+        "err_mixed_script": "{doc}:{lines}: a word mixing Latin and Cyrillic letters: \"{sample}\" — a model glitch, rewrite the phrase",
+        "err_step_no_doc": "Step {step} is not closed: outputs/{docs} is missing. Write it from the template in knowledge/templates/en/ and "
+                           "retry; if you skip the step on purpose — pfs step {step} skipped --note \"why\"",
         "err_foreign_script": "{doc}:{lines}: East Asian characters in the text: \"{sample}\" — a model glitch, rewrite the phrase",
         "err_gate_date": "SIX_PAGER.md: FAQ 5 — a line \"GATE2 date: YYYY-MM-DD\" {lo}–{hi} days after the Gate 1 date",
         "err_gate_day_off": "SIX_PAGER.md: FAQ 5 — Gate 2 falls on a non-working day ({date}, {why}): move it to a working day",
@@ -469,6 +490,11 @@ STR: dict[str, dict[str, str]] = {
         "cost_retries_tail_equiv": " · equivalent ${usd:.2f}",
         "cost_plan_share": "subscription share ({head}${month_usd:g}/mo × {days} d): ${usd:.2f}",
         # ---------- finish.summary_text ----------
+        "finish_draft": "✖ THE PACK IS NOT READY — this is a draft, do not report completion. Still to do:",
+        "finish_draft_sp": "{doc}: {n} empty slots and errors — write the text on the skeleton and bring pfs check --six-pager to 0 errors",
+        "finish_draft_doc": "{doc} is missing — write the document",
+        "finish_draft_end": "Then run again: pfs finish",
+        "finish_ready": "✔ The pack is ready.",
         "finish_built": "Assembled ({n}):",
         "finish_missing_docs": "Missing documents (stubs in six-pager/REPORT): ",
         "finish_all_docs": "Documents 00–07: all present",

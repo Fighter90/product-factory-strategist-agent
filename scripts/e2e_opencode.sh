@@ -81,6 +81,9 @@ else
   # «дефект → фикс-коммит → повторный прогон» HEAD исполнителя уходит вперёд main,
   # и регресс тестировал бы устаревший код.
   git -C "$CLONE" checkout -q "$(git -C "$REPO" rev-parse HEAD)"
+  # база знаний лежит в отдельном репозитории и в клон не попадает: без неё агент работал бы вслепую
+  [ -f "$REPO/knowledge/INDEX.md" ] || { echo "Нет knowledge/ — сначала scripts/install.sh" >&2; exit 2; }
+  mkdir "$CLONE/knowledge" && (cd "$REPO/knowledge/" && tar cf - --exclude .git .) | tar xf - -C "$CLONE/knowledge"
   echo "→ opencode run --auto --format json (это долго: 20–40 мин)"
   RC=0
   ( cd "$CLONE" && opencode run --auto --archived --format json \

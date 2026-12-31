@@ -203,7 +203,7 @@ as detectors, not formalities.
 1. **The live LLM cycle** was not independently reproduced outside the development environment:
    the work of the agent "brain" is confirmed by the demo-run artifacts (BRIEF_RESPONSE,
    documents 00–07, six-pagers RU/EN, REPORT, Excel, the deck) and the instruction files, not by a repeat run.
-2. **Live external MCP servers** (`linear`, `producthunt`, `lovable`, `rea`) require
+2. **Live external MCP servers** (`linear`, `producthunt`, `lovable`) require
    OAuth authorization or keys in `.env` and connect optionally; without them the agent
    runs on CLI mechanics and the built-in `pfs-strategist` MCP server.
 3. **pypdf** — an optional component: without it, PDF source ingestion degrades

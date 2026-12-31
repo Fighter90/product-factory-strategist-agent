@@ -399,6 +399,13 @@ class SixPagerWiringTests(unittest.TestCase):
         (self.pdir / "outputs" / "SIX_PAGER.md").unlink()
         res = finish.run(self.pdir)
         self.assertTrue((self.pdir / "outputs" / "REPORT.md").exists())
+        # каркас с пустыми местами — черновик: вердикт последним, чтобы модель не объявила пакет готовым
+        self.assertIn("ПАКЕТ НЕ ГОТОВ", finish.summary_text(res))
+        self.assertNotIn("Пакет готов.", finish.summary_text(res))
+        # слово из смеси алфавитов — ошибка проверки
+        doc = self.pdir / "outputs" / "04_product_strategy.md"
+        doc.write_text(doc.read_text(encoding="utf-8") + "\nСервис со Stabilной выручкой, IT-отдел, PDFы.\n", encoding="utf-8")
+        self.assertTrue([e for e in check.run(self.pdir)["errors"] if "Stabilной" in e])
 
 
 if __name__ == "__main__":

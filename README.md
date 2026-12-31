@@ -105,7 +105,7 @@ python3 -m unittest discover -s tests          # 1069 тестов
 
 | Среда | Как запустить | Что подхватывается из папки |
 |---|---|---|
-| **OpenCode** | перейти в папку репозитория и выполнить `opencode` | `AGENTS.md`, `opencode.json` (запрет прямой правки реестров), MCP-сервер `pfs-strategist` |
+| **OpenCode** | перейти в папку репозитория и выполнить `opencode` | `AGENTS.md`, `.claude/skills`, `.opencode/agent` (10 субагентов), `opencode.json` (запрет прямой правки реестров, MCP-сервер `pfs-strategist`) |
 | **Claude Code** | перейти в папку репозитория и выполнить `claude` | `CLAUDE.md`, `AGENTS.md`, `.claude/skills`, `.claude/agents`, `.claude/hooks`, `.mcp.json` |
 | Cursor, Codex, Windsurf, Copilot | открыть папку как проект | `AGENTS.md`, `.cursor/rules`, инструкции Copilot |
 
@@ -118,6 +118,7 @@ opencode                               # или: claude
 2. **Запустите** среду в корне репозитория командой `opencode` или `claude`.
 3. **Сформулируйте задачу** обычным текстом — например: «Почему падает удержание в нашем сервисе? Данные приложу».
    Агент сам создаст проект, задаст не больше 3 вопросов (intake) и поведёт по 12 шагам.
+   Нужна только облачная модель вашей среды, локальная не требуется; как выбрать — в [HELP, раздел 10](docs/HELP.md#10-работа-в-разных-средах).
 4. **Проверьте подключения.** В OpenCode команда `/mcp` показывает статус MCP-серверов: `pfs-strategist` должен быть connected.
    В Claude Code хук SessionStart сам показывает состояние проекта в новом чате.
 5. **Продолжайте после перерыва.** Откройте среду в той же папке и напишите «Продолжи проект …»: агент вызовет `pfs status`
@@ -369,7 +370,7 @@ AGENTS.md · CLAUDE.md · README.md · README_EN.md · CHANGELOG.md · pyproject
                             pre_guard (реестры только через pfs; чтение вне репо — ask) ·
                             post_tool (журнал и автопроверка) · stop (стоимость) · _common
 .claude/settings.json
-.cursor/rules/       .github/ (CI: тесты + doctor + kb lint) · .gitlab-ci.yml · .mcp.json (pfs · linear · lovable · rea · producthunt)
+.cursor/rules/       .github/ (CI: тесты + doctor + kb lint) · .gitlab-ci.yml · .mcp.json (pfs · linear · lovable · producthunt)
 config/              models.json · pricing.json · quality_gate.json · question_blocks.json
 .github/              Pages workflow удалён вместе с site/; CI подтягивает материалы из публичного репозитория (проверяется kb lint)
 tools/pfs/           core · project · route · sources · claims · check · impact · decisions ·

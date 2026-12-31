@@ -10,7 +10,7 @@ import json
 import re
 from pathlib import Path
 
-from . import core, sources as src_mod
+from . import core, i18n, sources as src_mod
 from .core import PfsError
 
 LOCK_NAME = ".claims.lock"  # файл блокировки реестра: батчевая валидация + запись идут под core.file_lock (PRO-33)
@@ -105,8 +105,39 @@ def _excerpt_grade_cap(pdir: Path, sources: list[str], grade: str | None,
                            "либо добавьте публичный источник")
 
 
+def quote_found(pdir: Path, sources: list[str], quote: str) -> bool:
+    """Дословная ли цитата: каждый её кусок между многоточиями есть в тексте одного из источников.
+    Регистр, пунктуация, пробелы и ё/е не важны."""
+    norm = lambda s: re.sub(r"[\W_]+", "", s.lower().replace("ё", "е"))
+    parts = [norm(x) for x in re.split(r"…|\.\.\.|\[[^\]]*\]", quote)]
+    parts = [x for x in parts if x]
+    texts = [norm(p.read_text(encoding="utf-8")) for p in ((pdir / "sources" / f"{s}.md") for s in sources) if p.is_file()]
+    return bool(parts) and any(all(x in t for x in parts) for t in texts)
+
+
+def _require_quote(pdir: Path, kind: str, sources: list[str], quote: str | None) -> None:
+    """Факт из внешнего источника записывается только с дословной цитатой из сохранённого текста.
+
+    Кейс прогона на облачной модели: четыре «факта» из карты базы знаний записаны на
+    страницу, где об этом нет ни слова, и строгая проверка это пропустила."""
+    if kind != "fact" or not sources:
+        return
+    rows = {s["id"]: s for s in src_mod.load(pdir)}
+    external = [s for s in sources if rows.get(s, {}).get("origin") in ("public", "excerpt")
+                and (pdir / "sources" / f"{s}.md").is_file()]
+    if not external or len(external) < len(sources) and not (quote or "").strip():
+        return
+    tr = lambda key, **kw: i18n.t(i18n.lang_of(pdir), key, **kw)
+    if not (quote or "").strip():
+        raise PfsError(tr("err_fact_no_quote", sids=", ".join(external), sid=external[0]))
+    if not quote_found(pdir, sources, quote):
+        raise PfsError(tr("err_quote_not_found", sids=", ".join(sources), sid=external[0], quote=quote.strip()[:80]))
+
+
 def add(pdir: Path, text: str, kind: str, sources: list[str] | None = None, derived_from: list[str] | None = None,
-        confidence: str = "medium", note: str | None = None, quote: str | None = None, tags: list[str] | None = None, grade: str | None = None) -> dict:
+        confidence: str = "medium", note: str | None = None, quote: str | None = None, tags: list[str] | None = None, grade: str | None = None,
+        need_quote: bool = False) -> dict:
+    """need_quote — требовать у внешнего факта дословную цитату (так записывает агент: CLI и MCP)."""
     if grade and grade not in GRADES:
         raise PfsError(f"grade: {', '.join(GRADES)}")
     sources, derived_from = sources or [], derived_from or []
@@ -116,6 +147,8 @@ def add(pdir: Path, text: str, kind: str, sources: list[str] | None = None, deri
     for r in rows:  # повторный вызов с тем же текстом не плодит дубли
         if r["text"].strip() == text.strip() and r["status"] == "active":
             return r
+    if need_quote:
+        _require_quote(pdir, kind, sources, quote)
     rec = {"id": core.next_id("C", rows), "text": text.strip(), "kind": kind, "sources": sources,
            "derived_from": derived_from, "confidence": confidence, "basis": basis, "quote": quote,
            "tags": tags or [], "grade": grade, "status": "active", "created": core.now(), "note": note}
@@ -156,7 +189,7 @@ def _batch_items(path: Path) -> list[dict]:
     return items
 
 
-def add_batch(pdir: Path, path: Path) -> dict:
+def add_batch(pdir: Path, path: Path, need_quote: bool = False) -> dict:
     """Массовая регистрация утверждений из JSONL-файла (PRO-33).
 
     Строка файла: {"text": "…", "kind": "fact", "source": "S001", "grade": "B",
@@ -189,6 +222,8 @@ def add_batch(pdir: Path, path: Path) -> dict:
                 derived = _as_list(item.get("from") or item.get("derived_from"))
                 basis = _validate(pdir, kind, sources_list, derived, confidence)
                 _excerpt_grade_cap(pdir, sources_list, grade, derived)  # PRO-59: выписки — сила не выше C
+                if need_quote:
+                    _require_quote(pdir, kind, sources_list, item.get("quote"))
                 recs.append({"id": core.next_id("C", rows + recs), "text": text, "kind": kind,
                              "sources": sources_list, "derived_from": derived, "confidence": confidence,
                              "basis": basis, "quote": item.get("quote"), "tags": _as_list(item.get("tags")),
@@ -261,7 +296,8 @@ def retract(pdir: Path, cid: str, reason: str) -> dict:
 
 def supersede(pdir: Path, cid: str, text: str, kind: str | None = None, sources: list[str] | None = None,
               confidence: str | None = None, reason: str = "", derived_from: list[str] | None = None,
-              grade: str | None = None, note: str | None = None, quote: str | None = None) -> dict:
+              grade: str | None = None, note: str | None = None, quote: str | None = None,
+              need_quote: bool = False) -> dict:
     """Заменить утверждение новым. note — происхождение нового текста, quote — цитата источника;
     без quote прежняя цитата остаётся, если источники и текст не поменялись."""
     old = get(pdir, cid)
@@ -277,7 +313,7 @@ def supersede(pdir: Path, cid: str, text: str, kind: str | None = None, sources:
                   base, confidence or old["confidence"], note=(f"{note.strip()} (" if note and note.strip() else "") + f"замещает {cid}: {reason}"
                   + (")" if note and note.strip() else ""),
                   quote=quote or (old.get("quote") if text.strip() == old["text"] and sources is None else None),
-                  grade=grade or old.get("grade"))  # сила доказательства не теряется при замещении
+                  need_quote=need_quote, grade=grade or old.get("grade"))  # сила доказательства не теряется при замещении
     except PfsError:
         _update(pdir, cid, status="active", superseded_at=None, supersede_reason=None)
         raise

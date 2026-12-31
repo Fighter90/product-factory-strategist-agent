@@ -171,7 +171,7 @@ pfs source refresh S003                  # обновить web-источник
 
 ### Утверждения (C###) — сердце агента
 ```bash
-pfs claim add "Рынок 40 млрд ₽ [данные]" --kind fact --source S002 --grade B
+pfs claim add "Рынок 40 млрд ₽" --kind fact --source S002 --grade B --quote "фраза дословно из sources/S002.md"
 pfs claim add "Люди готовы платить за защиту близких" --kind hypothesis --source S005
 pfs claim add "Поэтому фокус на семье" --kind inference --from C003,C010
 pfs claim add-batch claims.jsonl        # пачка из JSONL (text/kind/source/grade/quote/from):
@@ -287,7 +287,8 @@ pfs calc unit-econ | growth | cohort | market
 ```bash
 pfs finish                      # финальный пакет одной цепочкой: автопроверка pfs check → calc all → REPORT →
                                 # SIX_PAGER → снимок реестра → DOCX → deck → сводка «что собрано + что устарело»;
-                                # сборку останавливает любая ошибка check (как pfs check --strict); повторный вызов идемпотентен
+                                # сборку останавливает любая ошибка check (как pfs check --strict); повторный вызов идемпотентен.
+                                # Последняя строка — вердикт: «Пакет готов» или «ПАКЕТ НЕ ГОТОВ» со списком, что осталось
 pfs finish --no-deck            # то же без HTML-деки
 pfs finish --en                 # + EN-черновик six-pager: SIX_PAGER_EN.md + DOCX (скелет на английском,
                                 # секции из документов — с пометкой «[RU source — translate]»; check сверяет
@@ -435,13 +436,28 @@ scripts/e2e_opencode.sh ru qa/tasks/antispam-ru.md    # 3 задачи × ru/en 
 |---|---|---|---|---|
 | Claude Code | полностью | да | да | pfs + Linear |
 | Cursor | `.cursor/rules` | нет | нет | pfs из `.mcp.json` |
-| Codex / OpenCode / Copilot | через AGENTS.md | нет | нет | pfs |
+| OpenCode | полностью | да, 10 субагентов из `.opencode/agent` | нет, реестры закрыты правами в `opencode.json` | pfs |
+| Codex / Copilot | через AGENTS.md | нет | нет | pfs |
 | Lovable | web-дека/лендинг по `docs/lovable-brief.md` | — | — | https://mcp.lovable.dev (OAuth /mcp → Authenticate) |
 | Feynman | CLI — глубокий ресёрч | skill deep-research | — | — |
 | officecli | внешний CLI — PPTX/XLSX/DOCX (презентация из six-pager) | навык deck | — | — |
 | Любая среда | `pfs status` вручную после перерыва | — | — | — |
 
 В средах без хуков начните чат с «прочитай AGENTS.md и `pfs status`» — этого достаточно для продолжения.
+
+### Облачные модели
+
+Своя видеокарта и локальная модель не нужны: агент работает на модели, которую даёт среда.
+
+```bash
+claude                                                    # Claude Code: вход по подписке или ключу (claude auth login)
+opencode run --model opencode/deepseek-v4.1-flash-free "…"  # OpenCode: любая облачная модель; список — opencode models
+```
+
+- Берите модель, которая умеет вызывать инструменты и держит длинный контекст: полный прогон — это больше сотни вызовов.
+- От модели зависит глубина исследования и язык. Цитаты, теги, расчёты и комплектность пакета проверяет сам `pfs`:
+  если он пишет «ПАКЕТ НЕ ГОТОВ», работа не закончена, что бы ни ответила модель.
+- У бесплатных моделей есть дневной или часовой лимит. Прогон не пропадает: после паузы откройте ту же папку и напишите «Продолжи проект».
 Линейная интеграция: ключ в `.env` (`LINEAR_API_KEY`), сервер — `npx mcp-server-linear` из `.mcp.json`.
 
 ---
@@ -477,7 +493,7 @@ scripts/e2e_opencode.sh ru qa/tasks/antispam-ru.md    # 3 задачи × ru/en 
 pfs new "…" "…" / pfs use slug / pfs status          # проекты
 pfs source add <url|файл>                            # источники
 pfs source fetch <url>                               # недоступный URL: фолбэки reader/архив; refresh идёт той же цепочкой
-pfs claim add "…" --kind fact --source S001 --grade B       # утверждения
+pfs claim add "…" --kind fact --source S001 --grade B --quote "…"       # утверждения
 pfs claim add-batch claims.jsonl                            # пачка утверждений из JSONL
 pfs check --strict                                   # контроль качества
 pfs calc all                                         # Excel

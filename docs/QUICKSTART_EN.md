@@ -36,33 +36,32 @@ every file and register is in the [materials](https://strategyproduct.ru/en/mate
 mkdir -p ~/agent-test/projects && export PFS_PROJECTS_DIR=~/agent-test/projects
 pfs new "ATS: junior resume passes filters" "Junior resumes fail ATS filters (75% are cut before a recruiter). Build a keyword-match checker and hints to raise the pass rate from 40% to 80%?"
 pfs route growth
-printf '# Data: ATS and resumes\n\n- ATS is used by 98%% of Fortune 500.\n- The filter cuts 75%% of resumes before a recruiter.\n' > /tmp/src.md
+printf '# Data: ATS and resumes\n\n- ATS is used by 98%% of Fortune 500.\n- The filter cuts 75%% of resumes before a recruiter.\n- Keyword match improves the pass rate 2-3x.\n' > /tmp/src.md
 pfs source add /tmp/src.md --origin public
 pfs claim add "ATS cuts 75% of resumes before a recruiter" --kind fact --source S001 --grade B --quote "The filter cuts 75% of resumes"
-pfs claim add "98% of Fortune 500 use ATS" --kind fact --source S001 --grade B --quote "98% of Fortune 500 use ATS"
-pfs claim add "Keyword match improves pass rate 2-3x" --kind fact --source S001 --grade B --quote "Keyword match improves pass rate 2-3x"
+pfs claim add "98% of Fortune 500 use ATS" --kind fact --source S001 --grade B --quote "ATS is used by 98% of Fortune 500"
+pfs claim add "Keyword match improves pass rate 2-3x" --kind fact --source S001 --grade B --quote "Keyword match improves the pass rate 2-3x"
 pfs claim add "Junior resumes cover 40% of keywords" --kind hypothesis --source S001 --grade B
 pfs step intake done --next sources && pfs step sources done --next research
-pfs step research done --next discovery && pfs step discovery done --next situation
-pfs step situation done --next options && pfs step options done --next choice
-pfs ask "Which option?" --options "A: keep as is,B: ATS scan" && pfs answer "B: ATS scan"
-pfs step choice done --next strategy && pfs step strategy done --next validation
-pfs step validation done --next review && pfs step review done --next decision
-pfs decision add --title "ATS scan" --decision "Keyword-match checker module" --owner PM --grounds C001,C003 --review 2027-03-01
-pfs step decision done --next finish
 ```
 
 ✅ criterion: each step prints "Step maps", no errors.
 
 ## Step 2. Documents 00–07 + the quality gate
 
-Fill 02/03/04/05/06 per the templates in `knowledge/templates/`:
+Fill 01–07 per the templates in `knowledge/templates/`:
 03 — options + "Objections" for each, 04 — "Alternatives", "Chosen direction", "Conscious refusals",
 05 — "Proof" table with [C###] tags + "Promise-to-product match",
 06 — a two-plane KPI table with the "Plane" column.
 
 ```bash
 pfs check --strict    # target: 0 errors
+# the documents are ready — close the steps (a step without its document stays open; to skip: pfs step <step> skipped)
+pfs step research done && pfs step discovery done && pfs step situation done && pfs step options done
+pfs ask "Which option?" --options "A: keep as is,B: ATS scan" && pfs answer "B: ATS scan"
+pfs step choice done && pfs step strategy done && pfs step validation done && pfs step review done
+pfs decision add --title "ATS scan" --decision "Keyword-match checker module" --owner PM --grounds C001,C003 --review 2027-03-01
+pfs step decision done --next finish
 ```
 
 ## Step 3. Two-step six-pager (PRO-46)
@@ -117,7 +116,7 @@ python3 scripts/update_skill_counts.py --check  # counters are fresh
 ## Step 8. MCP servers
 
 In OpenCode: `/mcp` — every server shows "connected"
-(`pfs-strategist` — the agent's tools; `linear`, `producthunt`, `lovable`, `rea` —
+(`pfs-strategist` — the agent's tools; `linear`, `producthunt`, `lovable` —
 external servers from `.mcp.json`: they require OAuth/keys in `.env` and are configured
 separately; context7 and other environment plugins sit on top, outside `.mcp.json`).
 

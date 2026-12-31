@@ -300,7 +300,8 @@ def pdf_to_text(path: Path) -> str:
     try:
         import pypdf  # type: ignore
     except ImportError as exc:
-        raise PfsError("Для PDF нужен pdftotext (brew install poppler / apt install poppler-utils) или pip install pypdf") from exc
+        raise PfsError("Для PDF нужен pdftotext (brew install poppler / apt install poppler-utils) или pip install pypdf / "
+                       "PDF needs pdftotext (same commands) or pip install pypdf") from exc
     reader = pypdf.PdfReader(str(path))
     return "\n\n".join(f"[стр. {i + 1}]\n{page.extract_text() or ''}" for i, page in enumerate(reader.pages))
 

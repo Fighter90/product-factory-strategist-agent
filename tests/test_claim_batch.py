@@ -138,6 +138,18 @@ class BatchCliTests(unittest.TestCase):
         path = write_batch(f"cli_{id(self)}.jsonl",
                            [{"text": f"CLI утверждение №{i}", "kind": "fact", "source": "S001", "grade": "C"}
                             for i in range(1, 4)])
+        # внешний факт без дословной цитаты и с выдуманной цитатой агент записать не может
+        rc, out, err = run_cli(["--project", self.pdir.name, "claim", "add-batch", str(path)])
+        self.assertNotEqual(rc, 0)
+        self.assertIn("--quote", err)
+        fact = ["--project", self.pdir.name, "claim", "add", "Факт", "--kind", "fact", "--source", "S001", "--quote"]
+        rc, out, err = run_cli([*fact, "такой фразы на странице нет"])
+        self.assertIn("Цитаты нет в тексте S001", err)
+        self.assertEqual(claims.load(self.pdir), [])
+        body = (self.pdir / "sources" / "S001.md").read_text(encoding="utf-8").split("\n---\n")[-1].split()
+        rows = [json.loads(ln) for ln in path.read_text(encoding="utf-8").splitlines()]
+        path.write_text("".join(json.dumps({**r, "quote": " ".join(body[:4])}, ensure_ascii=False) + "\n" for r in rows),
+                        encoding="utf-8")
         rc, out, err = run_cli(["--project", self.pdir.name, "claim", "add-batch", str(path)])
         self.assertEqual(rc, 0, err)
         self.assertIn("создано 3", out)
