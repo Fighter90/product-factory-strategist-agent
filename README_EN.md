@@ -339,3 +339,8 @@ docs/       HELP×2 · ARCHITECTURE · SKILLS · SUBMISSION · VERIFICATION · C
             demo cases (revised in 1.6): trial-to-paid-decline-in-invoicing-saas (EN) · удержание-подписки-домашних-тренировок (RU)
 tests/      (1041)
 ```
+
+## License
+
+The project's own code and texts are under [MIT](LICENSE). Third-party skills and source texts keep their authors' terms:
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

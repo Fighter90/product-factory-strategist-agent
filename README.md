@@ -382,3 +382,8 @@ docs/                HELP.md · HELP_EN.md · ARCHITECTURE · SKILLS · COMPLIAN
                      VERIFICATION · docx/ · demo/ · lovable-brief…
 tests/               (1041)
 ```
+
+## Лицензия
+
+Собственный код и тексты — [MIT](LICENSE). Сторонние навыки и тексты источников остаются на условиях их авторов:
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
