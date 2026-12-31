@@ -38,14 +38,14 @@ Windsurf, Copilot.
 ## Демо-прогоны (версия 1.5.1)
 
 Два реальных прогона в Claude Code с нуля после `install.sh`, 7 декабря 2026 года, в режиме автопрогона
-(`PFS_AUTOPILOT=1`: на паузах агент принимает свой рекомендованный вариант и пишет это в журнал). Полные проекты —
+(`PFS_AUTOPILOT=1`: на паузах агент принимает свой рекомендованный вариант и пишет это в журнал). 31 декабря документы перепроверены и исправлены, числа ниже из новой версии. Полные проекты —
 в `projects/`, пошаговый разбор — на [странице демо](https://strategyproduct.ru/demo.html), все файлы —
 в [материалах](https://strategyproduct.ru/materials.html).
 
 | Прогон | Язык | Итог | Six-pager Gate 1 | Ещё |
 |---|---|---|---|---|
-| **Удержание подписки домашних тренировок** — `projects/удержание-подписки-домашних-тренировок` | RU (+ EN six-pager) | 13 источников, 68 утверждений, 6 вариантов, 7 возражений red team; решение: сначала диагностика (B), затем «Первые 6 недель» (C); ревью 78/100, ошибок 0; ≈25 мин | [PDF RU](https://strategyproduct.ru/assets/docs/fitness/SIX_PAGER.pdf) · [PDF EN](https://strategyproduct.ru/assets/docs/fitness/SIX_PAGER_EN.pdf) · [DOCX](https://strategyproduct.ru/assets/docs/fitness/SIX_PAGER.docx) | [Отчёт](https://strategyproduct.ru/assets/docs/fitness/REPORT.docx) · [Excel](https://strategyproduct.ru/assets/docs/fitness/unit_economics.xlsx) · [Презентация](https://strategyproduct.ru/assets/docs/fitness/deck.html) |
-| **Trial-to-paid decline in invoicing SaaS** — `projects/trial-to-paid-decline-in-invoicing-saas` | EN | 16 источников, 54 утверждения, 6 вариантов, 10 возражений red team; решение: триал под цикл счетов агентства за двухнедельной диагностикой (B); ревью 70/100, ошибок 0; ≈19 мин | [PDF](https://strategyproduct.ru/assets/docs/invoicing/SIX_PAGER.pdf) · [DOCX](https://strategyproduct.ru/assets/docs/invoicing/SIX_PAGER.docx) | [Report](https://strategyproduct.ru/assets/docs/invoicing/REPORT.docx) · [Excel](https://strategyproduct.ru/assets/docs/invoicing/unit_economics.xlsx) · [Deck](https://strategyproduct.ru/assets/docs/invoicing/deck.html) |
+| **Удержание подписки домашних тренировок** — `projects/удержание-подписки-домашних-тренировок` | RU (+ EN six-pager) | 16 источников, 60 действующих утверждений, 6 вариантов, 7 возражений red team; предложение: сначала диагностика (B), затем «Первые 6 недель» (C), ждёт утверждения; автопроверка 98/100, ошибок 0; прогон ≈25 мин | [PDF RU](https://strategyproduct.ru/assets/docs/fitness/SIX_PAGER.pdf) · [PDF EN](https://strategyproduct.ru/assets/docs/fitness/SIX_PAGER_EN.pdf) · [DOCX](https://strategyproduct.ru/assets/docs/fitness/SIX_PAGER.docx) | [Отчёт](https://strategyproduct.ru/assets/docs/fitness/REPORT.docx) · [Excel](https://strategyproduct.ru/assets/docs/fitness/unit_economics.xlsx) · [Презентация](https://strategyproduct.ru/assets/docs/fitness/deck.html) |
+| **Trial-to-paid decline in invoicing SaaS** — `projects/trial-to-paid-decline-in-invoicing-saas` | EN | 17 источников, 49 действующих утверждений, 6 вариантов, 10 возражений red team; предложение: триал под цикл счетов агентства за двухнедельной диагностикой (B), ждёт утверждения; автопроверка 98/100, ошибок 0; прогон ≈19 мин | [PDF](https://strategyproduct.ru/assets/docs/invoicing/SIX_PAGER.pdf) · [DOCX](https://strategyproduct.ru/assets/docs/invoicing/SIX_PAGER.docx) | [Report](https://strategyproduct.ru/assets/docs/invoicing/REPORT.docx) · [Excel](https://strategyproduct.ru/assets/docs/invoicing/unit_economics.xlsx) · [Deck](https://strategyproduct.ru/assets/docs/invoicing/deck.html) |
 | Репетиторы онлайн — прогон из видео-обзора (1.5.0) | RU и EN | 11 источников, 54 утверждения, 6 вариантов (EN: 10 / 46 / 5) | [PDF RU](https://strategyproduct.ru/assets/docs/tutors/SIX_PAGER.pdf) · [PDF EN](https://strategyproduct.ru/assets/docs/tutors/SIX_PAGER_EN.pdf) | [Видео](https://youtu.be/zHs_QFyU0k4) |
 
 ```bash
@@ -87,7 +87,7 @@ pfs --help
 git clone https://github.com/Fighter90/product-factory-strategist-agent.git
 cd product-factory-strategist-agent
 python3 -m tools.pfs doctor                    # установка и окружение: Python, pdftotext, база знаний
-python3 -m unittest discover -s tests          # 1015 тестов
+python3 -m unittest discover -s tests          # 1040 тестов
 # в Claude Code (команда claude в папке) напишите задачу:
 # «Платная защита от спама теряет подписчиков. Что делать и что говорить абонентам?»
 ```
@@ -322,6 +322,8 @@ Blocking Risk, дата GATE2 через 60–120 дней, приложения
 | `pfs source refresh S###` | обновить web-источник: sha256-дельта, бэкап, impact |
 | `pfs claim add/list/supersede/retract/rebase/retag [--kind --source --from --grade]` | реестр C###; `retag --from C003 --to C059` — перенумерация тегов во всех outputs одной командой |
 | `pfs check [--strict --json] · pfs impact C###` | качество и влияние изменений |
+| `pfs claim annotate --id C003 [--note --quote]` | пояснение о происхождении или цитата к утверждению без его замены |
+| `pfs audit [--json] [--min N]` | самопроверка готового пакета по 120 критериям в 12 группах → `outputs/08_audit.md`; 110 проверяет код, 10 берутся из `outputs/audit_expert.json` |
 | `pfs review lock` | lock вердикта review; правки реестра после lock → «вердикт review устарел» в check/status/export |
 | `pfs decision add/list/due/done/status/rebase` | решения и мониторинг |
 | `pfs data profile/cohort <csv> [--save]` | профиль таблиц, когорты |
@@ -378,5 +380,5 @@ projects/<slug>/     sources/ · state.json · claims.jsonl · decisions.jsonl �
                      демо-прогоны 1.5.1: удержание-подписки-домашних-тренировок (RU) · trial-to-paid-decline-in-invoicing-saas (EN)
 docs/                HELP.md · HELP_EN.md · ARCHITECTURE · SKILLS · COMPLIANCE · SUBMISSION ·
                      VERIFICATION · docx/ · demo/ · lovable-brief…
-tests/               (1015)
+tests/               (1040)
 ```

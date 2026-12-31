@@ -171,7 +171,7 @@ class DocxFootnotesTests(unittest.TestCase):
             rels = z.read("word/_rels/document.xml.rels").decode("utf-8")
         self.assertIn('<w:footnoteReference w:id="1"/>', doc)
         self.assertIn('<w:footnoteReference w:id="2"/>', doc)
-        self.assertIn("Рынок 109 000 вакансий", doc)
+        self.assertIn("Рынок 109\u00a0000 вакансий", doc)  # разряды числа не разрываются переносом
         self.assertNotIn("[^1]", doc)   # маркер не остался текстом в теле
         self.assertNotIn("[^2]:", doc)  # определения не ушли в тело абзацами
         self.assertIn('<w:footnote w:id="1">', fn)

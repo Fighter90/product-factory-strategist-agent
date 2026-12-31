@@ -115,9 +115,9 @@ CELLS = {
         "task spans are the filled cells in the period columns on the right",
     "Данные": "Data",
     "источник: projects/<slug>/roadmap.json или этапы outcome-роадмапа из "
-    "04_product_strategy.md; для этапов из 04 даты — раскладка по кварталам (план)":
+    "04_product_strategy.md; сроки — из названий этапов, без срока — подряд по кварталам":
         "source: projects/<slug>/roadmap.json or the outcome roadmap stages in 04_product_strategy.md; "
-        "stages taken from 04 are laid out by quarter",
+        "dates come from the stage names, stages without dates are laid out quarter by quarter",
     "синий — запланировано (not started / planned)": "blue — planned or not started",
     "жёлтый — в работе (in progress)": "yellow — in progress",
     "зелёный — сделано (done / completed)": "green — done",

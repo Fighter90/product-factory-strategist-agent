@@ -210,9 +210,54 @@ def _tbl(rows: list[list[str]], fn_ids=None, gost: bool = False) -> str:
             f"<w:tblGrid>{grid}</w:tblGrid>{''.join(trs)}</w:tbl>")
 
 
-def _tbl_gost(rows: list[list[str]], fn_ids=None) -> str:
+_BLOCK_START = re.compile(r"^(?:#{1,6}\s|\||>|[-*•]\s|\d+[.)]\s|```|!\[|\[\^\d+\]:|<!--|(?:---|\*\*\*|___)\s*$"
+                          r"|\*\*[^*]{1,60}:\*\*|\*\*[^*]{1,60}\*\*:|(?:Таблица|Table)\s+\S+\s*[—–-])")
+_NOT_TEXT = re.compile(r"^(?:#{1,6}\s|\||!\[|<!--|(?:---|\*\*\*|___)\s*$)")
+
+
+def _join_soft_wraps(lines: list[str]) -> list[str]:
+    """Перенос строки внутри абзаца, пункта списка или цитаты — не новый абзац (как в Markdown).
+    Жёсткий перенос (два пробела или «\\» в конце) и новый блок остаются отдельными строками."""
+    out: list[str] = []
+    code = False
+    for ln in lines:
+        s = ln.strip()
+        if s.startswith("```"):
+            code = not code
+            out.append(ln)
+            continue
+        prev = out[-1] if out else ""
+        p = prev.strip()
+        if not code and s and p and not p.startswith("```") and not _NOT_TEXT.match(p) \
+                and not prev.endswith(("  ", "\\")) and not p.endswith("-->"):
+            if s.startswith(">") and p.startswith(">"):
+                rest = s.lstrip("> ")
+                if rest and p.lstrip("> ") and not _BLOCK_START.match(rest):
+                    out[-1] = f"{prev.rstrip()} {rest}"
+                    continue
+            elif not _BLOCK_START.match(s):
+                out[-1] = f"{prev.rstrip()} {ln.rstrip() if ln.endswith('  ') else s}".rstrip() + \
+                    ("  " if ln.endswith("  ") else "")
+                continue
+        out.append(ln)
+    return out
+
+
+def _drop_empty_cols(rows: list[list[str]]) -> list[list[str]]:
+    """Полностью пустая колонка (например, «№» без номеров) места в таблице не занимает."""
+    cols = max(len(r) for r in rows)
+    keep = [j for j in range(cols) if any(j < len(r) and r[j] for r in rows)]
+    return [[r[j] if j < len(r) else "" for j in keep] for r in rows] if keep else rows
+
+
+_WIDE_COLS = 8          # от стольких колонок таблица идёт на альбомный лист
+_GOST_LAND_W = 14570    # ширина набора альбомного листа A4, twips
+
+
+def _tbl_gost(rows: list[list[str]], fn_ids=None, text_w: int | None = None) -> str:
     """Таблица по ГОСТ 7.32: рамка со всех сторон, шапка по центру полужирным и повтор
     шапки на следующей странице, текст 10 пт с одинарным интервалом."""
+    TW = text_w or _GOST_TEXT_W
     cols = max(len(r) for r in rows)
     # ширины колонок — пропорционально длине текста (минимум 8 %), сумма = ширина набора
     def need(j: int) -> float:  # вес колонки: длинное слово не рвётся, длинный текст — шире
@@ -220,14 +265,14 @@ def _tbl_gost(rows: list[list[str]], fn_ids=None) -> str:
         word = max((len(w) for c in cells for w in re.findall(r"\S+", c.replace("*", ""))), default=4)
         return max(word * 1.1, min(max(len(c) for c in cells), 80) / 2.2, 5)
 
-    def floor(j: int) -> int:  # самое длинное слово колонки при 10 пт ≈ 105 twips на знак + поля
+    def floor(j: int) -> int:  # самое длинное слово колонки (и полужирной шапки) при 10 пт + поля
         cells = [r[j] if j < len(r) else "" for r in rows]
         word = max((len(w) for c in cells for w in re.findall(r"\S+", c.replace("*", ""))), default=4)
-        return min(int(word * 105 + 230), _GOST_TEXT_W // 2)
+        return min(int(word * 118 + 290), TW // 2)
     lens = [need(j) for j in range(cols)]
-    widths = [int(_GOST_TEXT_W * x / sum(lens)) for x in lens]
+    widths = [int(TW * x / sum(lens)) for x in lens]
     floors = [floor(j) for j in range(cols)]
-    if sum(floors) <= _GOST_TEXT_W:  # поднять узкие колонки до минимума за счёт широких
+    if sum(floors) <= TW:  # поднять узкие колонки до минимума за счёт широких
         for _ in range(cols):
             short = [j for j in range(cols) if widths[j] < floors[j]]
             if not short:
@@ -239,7 +284,13 @@ def _tbl_gost(rows: list[list[str]], fn_ids=None) -> str:
             spare = sum(widths[j] - floors[j] for j in rich) or 1
             for j in rich:
                 widths[j] -= int(deficit * (widths[j] - floors[j]) / spare)
-    widths[-1] += _GOST_TEXT_W - sum(widths)
+    else:  # слов не вместить все: короткие колонки держат минимум, длинные делят остаток поровну
+        lo, hi = 0, max(floors)
+        while lo < hi:
+            mid = (lo + hi + 1) // 2
+            lo, hi = (mid, hi) if sum(min(f, mid) for f in floors) <= TW else (lo, mid - 1)
+        widths = [min(f, lo) for f in floors]
+    widths[-1] += TW - sum(widths)
     trs = []
     for ri, row in enumerate(rows):
         tcs = []
@@ -258,7 +309,7 @@ def _tbl_gost(rows: list[list[str]], fn_ids=None) -> str:
         f'<w:{side} w:val="single" w:sz="4" w:color="000000"/>'
         for side in ("top", "left", "bottom", "right", "insideH", "insideV")) + "</w:tblBorders>"
     grid = "".join(f'<w:gridCol w:w="{w}"/>' for w in widths)
-    return (f'<w:tbl><w:tblPr><w:tblW w:w="{_GOST_TEXT_W}" w:type="dxa"/>{borders}'
+    return (f'<w:tbl><w:tblPr><w:tblW w:w="{TW}" w:type="dxa"/>{borders}'
             '<w:tblLayout w:type="fixed"/></w:tblPr>'
             f"<w:tblGrid>{grid}</w:tblGrid>{''.join(trs)}</w:tbl>")
 
@@ -303,6 +354,15 @@ def _footnotes_xml(footnotes: list[tuple[int, str]]) -> str:
             f"<w:footnotes {_W}>{''.join(items)}</w:footnotes>")
 
 
+def _sect_gost(land: bool = False, title: bool = False) -> str:
+    """Раздел документа по ГОСТ: поля 30/15/20/20 мм, книжный или альбомный лист A4."""
+    size = '<w:pgSz w:w="16838" w:h="11906" w:orient="landscape"/>' if land else '<w:pgSz w:w="11906" w:h="16838"/>'
+    mar = ('<w:pgMar w:top="1701" w:right="1134" w:bottom="851" w:left="1134" ' if land else
+           '<w:pgMar w:top="1134" w:right="851" w:bottom="1134" w:left="1701" ')
+    return (f'<w:sectPr xmlns:r="{_R}"><w:footerReference w:type="default" r:id="rId8"/>{size}{mar}'
+            f'w:header="709" w:footer="709" w:gutter="0"/>{"<w:titlePg/>" if title else ""}</w:sectPr>')
+
+
 def md_to_docx_xml(md_text: str, base_dir: Path | None = None,
                    media: list[tuple[str, bytes]] | None = None,
                    footnotes: list[tuple[int, str]] | None = None,
@@ -321,7 +381,8 @@ def md_to_docx_xml(md_text: str, base_dir: Path | None = None,
     """
     body: list[str] = []
     media = media if media is not None else []
-    lines = md_text.splitlines()
+    lines = _join_soft_wraps(md_text.splitlines())
+    landscape = False
     defs: dict[int, str] = {}
     for ln in lines:  # проход 1: все определения, до любой ссылки в тексте
         m_fn = _FN_DEF_RE.match(ln.strip())
@@ -445,6 +506,16 @@ def md_to_docx_xml(md_text: str, base_dir: Path | None = None,
                     word = "Table" if re.search(r"[A-Za-z]", cur_head) and not re.search(r"[А-Яа-я]", cur_head) else "Таблица"
                     cap = f"{word} {num} — {cur_head}" if cur_head else f"{word} {num}"
                     body.append(_p(cap, "Caption", fn_ids=fn_ids))
+            rows = _drop_empty_cols(rows)
+            if gost and not first_h2 and max(len(r) for r in rows) >= _WIDE_COLS:
+                at = len(body)  # подпись и заголовок раздела переезжают на альбомный лист вместе с таблицей
+                while at and re.search(r'w:val="(?:Caption|Heading\d)"', body[at - 1]):
+                    at -= 1
+                body.insert(at, f"<w:p><w:pPr>{_sect_gost(title=not landscape)}</w:pPr></w:p>")
+                landscape = True
+                body.append(_tbl_gost(rows, fn_ids, text_w=_GOST_LAND_W))
+                body.append(f"<w:p><w:pPr>{_sect_gost(land=True)}</w:pPr></w:p>")
+                continue
             body.append(_tbl(rows, fn_ids, gost=gost))
             if gost:
                 body.append("<w:p/>")  # пустая строка после таблицы
@@ -472,10 +543,7 @@ def md_to_docx_xml(md_text: str, base_dir: Path | None = None,
     if footnotes is not None:
         footnotes.extend(defs.items())  # порядок первого определения; дубли уже отброшены
     if gost:  # поля 30/15/20/20 мм; номер страницы внизу по центру; на титуле номера нет
-        sect = (f'<w:sectPr xmlns:r="{_R}"><w:footerReference w:type="default" r:id="rId8"/>'
-                '<w:pgSz w:w="11906" w:h="16838"/>'
-                '<w:pgMar w:top="1134" w:right="851" w:bottom="1134" w:left="1701" '
-                'w:header="709" w:footer="709" w:gutter="0"/><w:titlePg/></w:sectPr>')
+        sect = _sect_gost(title=not landscape)
     else:
         sect = ('<w:sectPr><w:pgSz w:w="11906" w:h="16838"/>'
                 '<w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134"/></w:sectPr>')

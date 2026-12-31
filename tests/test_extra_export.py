@@ -11,7 +11,7 @@ from pathlib import Path
 TMP = tempfile.mkdtemp(prefix="pfs-test-xexp-")
 os.environ["PFS_PROJECTS_DIR"] = TMP
 
-from tools.pfs import claims, decisions, export, project, sources  # noqa: E402
+from tools.pfs import claims, deck, decisions, export, project, sources  # noqa: E402
 from tools.pfs.xlsx import Workbook  # noqa: E402
 
 
@@ -115,26 +115,19 @@ class GrabAndDeckHelpersTests(unittest.TestCase):
     def test_section_bodies_missing_file_is_empty(self):
         self.assertEqual(export._section_bodies(self.pdir / "outputs" / "нет_файла.md"), [])
 
-    def test_deck_css_declared_once(self):
-        # PRO-46: константа _DECK_CSS объявлялась дважды — вторая копия молча
-        # затирала первую (мёртвый код); объявление должно быть ровно одно
-        src = Path(export.__file__).read_text(encoding="utf-8")
-        self.assertEqual(src.count("_DECK_CSS = "), 1,
-                         "_DECK_CSS объявляется один раз, дубли затирают друг друга")
-
     def test_points_rules_and_slide_escaping(self):
-        pts = export._points("- один\n> два\n| три | четыре |\n\nПервое предложение. Второе предложение.")
-        self.assertEqual(pts, ["один", "два", "три", "Первое предложение."])  # списки, цитаты, 1-й столбец таблицы
-        self.assertEqual(export._points("повтор\nповтор"), ["повтор"])         # дубль подряд схлопывается
-        self.assertEqual(len(export._points("\n".join(f"- п{i}" for i in range(9)))), 6)  # максимум 6
-        long = export._points("ж" * 300)[0]
-        self.assertEqual(len(long), 160)
+        pts, tables = deck.parse("- один\n\n> два\n\n| три | четыре |\n|---|---|\n| 5 | 6 |\n\nПервое предложение. Второе предложение.")
+        self.assertEqual(pts, ["один", "два", "Первое предложение. Второе предложение."])
+        self.assertEqual(tables, [("", [["три", "четыре"], ["5", "6"]])])
+        self.assertEqual(deck.parse("повтор\n\nповтор")[0], ["повтор"])  # дубль схлопывается
+        self.assertEqual(len(deck.parse("\n".join(f"- п{i}" for i in range(9)))[0]), 6)  # максимум 6
+        long = deck.parse("ж" * 300)[0][0]
+        self.assertEqual(len(long), 260)
         self.assertTrue(long.endswith("…"))
-        slide = export._slide("Титул", ["<b>жир</b>"])
-        self.assertIn("<h2>Титул</h2>", slide)
-        self.assertIn("&lt;b&gt;жир&lt;/b&gt;", slide)  # HTML в тезисах экранируется
-        self.assertNotIn("<li><b>", slide)
-        self.assertNotIn("<ul>", export._slide("Пусто", []))
+        page = deck.build("# T\n\n## Титул\n\n- <b>жир</b>\n\n## Пусто\n", "T", "?")
+        self.assertIn("<h2>Титул</h2>", page)
+        self.assertIn("&lt;b&gt;жир&lt;/b&gt;", page)  # HTML в тезисах экранируется
+        self.assertNotIn("Пусто", page)               # раздел без содержания слайда не даёт
 
 
 class SixPagerAssemblyTests(unittest.TestCase):

@@ -66,7 +66,7 @@ def set_status(pdir: Path, did: str, status: str, reason: str) -> None:
             core.write_jsonl(pdir / "decisions.jsonl", rows)
             core.log(pdir, "decision", f"{did} → {status}: {reason}")
             return
-    raise PfsError(f"Решение {did} не найдено")
+    raise PfsError(f"Решение {did} не найдено / decision {did} not found")
 
 
 def rebase(pdir: Path, did: str, note: str = "") -> list[str]:
@@ -117,31 +117,36 @@ def due(pdir: Path, on: str | None = None) -> dict:
     claims = {c["id"]: c for c in claims_mod.load(pdir)}
     srcs = {s["id"]: s for s in src_mod.load(pdir)}
     out = {"overdue": [], "review_now": [], "review_soon": [], "stale_grounds": [], "stale_sources": [],
-           "stale_days": stale_days, "awaiting_human": None}
+           "stale_days": stale_days, "awaiting_human": None, "lang": meta.get("lang") or "ru"}
+    en = out["lang"] == "en"
     stale_by_sid: dict[str, int] = {}
     for d in load(pdir):
         if d["status"] not in ("accepted", "revisit"):
             continue
         for k in d["commitments"]:
             if k["status"] == "open" and k.get("due") and k["due"] <= today:
-                out["overdue"].append(f"{d['id']}/{k['id']} «{k['what']}» — отв. {k['owner']}, срок {k['due']}")
+                out["overdue"].append(f"{d['id']}/{k['id']} \"{k['what']}\" — owner {k['owner']}, due {k['due']}" if en else
+                                      f"{d['id']}/{k['id']} «{k['what']}» — отв. {k['owner']}, срок {k['due']}")
         rev = d["review"].get("date")
         if rev and rev <= today:
-            out["review_now"].append(f"{d['id']} «{d['title']}»: дата пересмотра {d['review']['date']}; триггеры: "
+            out["review_now"].append((f"{d['id']} \"{d['title']}\": review date {rev}; triggers: " if en else
+                                      f"{d['id']} «{d['title']}»: дата пересмотра {rev}; триггеры: ")
                                      + "; ".join(d["review"]["triggers"]))
         elif rev and today < rev <= soon_limit:
-            out["review_soon"].append(f"{d['id']} «{d['title']}»: дата пересмотра {rev}")
+            out["review_soon"].append(f"{d['id']} \"{d['title']}\": review date {rev}" if en else
+                                      f"{d['id']} «{d['title']}»: дата пересмотра {rev}")
         for cid in d["grounds"]:
             c = claims.get(cid)
             if not c:
                 continue
             if c["status"] != "active":
-                out["stale_grounds"].append(f"{d['id']}: основание {cid} {c['status']}"
+                out["stale_grounds"].append(f"{d['id']}: {'ground' if en else 'основание'} {cid} {c['status']}"
                                             + (f" → {c.get('superseded_by')}" if c.get("superseded_by") else ""))
                 continue
             weak = [d2 for d2 in c.get("derived_from", []) if claims.get(d2, {}).get("status") != "active"]
             if weak:
-                out["stale_grounds"].append(f"{d['id']}: основание {cid} опирается на неактивные {', '.join(weak)}")
+                out["stale_grounds"].append(f"{d['id']}: ground {cid} relies on inactive {', '.join(weak)}" if en else
+                                            f"{d['id']}: основание {cid} опирается на неактивные {', '.join(weak)}")
             for sid in c["sources"]:
                 s = srcs.get(sid) or {}
                 age = _days_since(s.get("retrieved") or s.get("published"))
@@ -154,27 +159,37 @@ def due(pdir: Path, on: str | None = None) -> dict:
     return out
 
 
-def stale_source_line(s: dict) -> str:
+def stale_source_line(s: dict, lang: str = "ru") -> str:
     """Готовое действие по устаревшему источнику: refresh для web, ручное обновление для остальных."""
+    en = lang == "en"
+    tail = f"{s['age']} days since the last check" if en else f"{s['age']} дн. с последней проверки"
     if s.get("kind") == "web":
-        return f"pfs source refresh {s['sid']} — {s['age']} дн. с последней проверки"
-    hint = f"{s['sid']} — не web-источник, обновите вручную: pfs source add --text-file <новый>"
-    return f"{hint}{' --url ' + s['url'] if s.get('url') else ''} — {s['age']} дн. с последней проверки"
+        return f"pfs source refresh {s['sid']} — {tail}"
+    hint = (f"{s['sid']} — not a web source, update by hand: pfs source add --text-file <new>" if en else
+            f"{s['sid']} — не web-источник, обновите вручную: pfs source add --text-file <новый>")
+    return f"{hint}{' --url ' + s['url'] if s.get('url') else ''} — {tail}"
 
 
 def due_text(res: dict) -> str:
+    lang = res.get("lang", "ru")
+    en = lang == "en"
     out = []
     if res["awaiting_human"]:
-        out.append(f"РЕШИТЬ СЕЙЧАС: {res['awaiting_human']['question']}")
+        out.append(f"{'DECIDE NOW' if en else 'РЕШИТЬ СЕЙЧАС'}: {res['awaiting_human']['question']}")
     if res.get("stale_sources"):
-        out.append(f"Устаревшие источники в основаниях решений (> {res.get('stale_days', 180)} дн. без проверки):")
-        out += [f"  - {stale_source_line(s)}" for s in res["stale_sources"]]
-    for key, title in (("overdue", "Просроченные обязательства"), ("review_now", "Пора пересмотреть"),
-                       ("review_soon", "Пересмотр в ближайшие 14 дней"), ("stale_grounds", "Устаревшие основания")):
+        days = res.get("stale_days", 180)
+        out.append(f"Stale sources behind decisions (not checked for over {days} days):" if en else
+                   f"Устаревшие источники в основаниях решений (> {days} дн. без проверки):")
+        out += [f"  - {stale_source_line(s, lang)}" for s in res["stale_sources"]]
+    for key, ru, eng in (("overdue", "Просроченные обязательства", "Overdue commitments"),
+                         ("review_now", "Пора пересмотреть", "Due for review"),
+                         ("review_soon", "Пересмотр в ближайшие 14 дней", "Review within 14 days"),
+                         ("stale_grounds", "Устаревшие основания", "Stale grounds")):
         if res.get(key):
-            out.append(title + ":")
+            out.append((eng if en else ru) + ":")
             out += [f"  - {x}" for x in res[key]]
-    return "\n".join(out) or "Нет просроченных обязательств, пересмотров и устаревших оснований."
+    return "\n".join(out) or ("No overdue commitments, reviews or stale grounds." if en else
+                              "Нет просроченных обязательств, пересмотров и устаревших оснований.")
 
 
 def table(rows: list[dict], lang: str = "ru") -> str:

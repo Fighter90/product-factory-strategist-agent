@@ -16,7 +16,15 @@ BASE_REPO="https://github.com/Fighter90/product-factory-strategist-base.git"
 SITE_REPO="https://github.com/Fighter90/product-factory-strategist-site.git"
 
 # язык сообщений: ./scripts/install.sh --lang en или PFS_LANG=en (по умолчанию — русский)
-[ "${1:-}" = "--lang" ] && [ -n "${2:-}" ] && PFS_LANG="$2"
+# сайт (~70 МБ) агенту не нужен: --no-site или PFS_NO_SITE=1 пропускает его загрузку
+NO_SITE="${PFS_NO_SITE:-}"
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --lang) [ -n "${2:-}" ] && { PFS_LANG="$2"; shift; } ;;
+    --no-site) NO_SITE=1 ;;
+  esac
+  shift
+done
 PFS_LANG="${PFS_LANG:-ru}"; export PFS_LANG
 L() { if [ "$PFS_LANG" = "en" ]; then printf "%s" "$2"; else printf "%s" "$1"; fi; }  # L "рус" "eng"
 
@@ -38,13 +46,16 @@ else
   [ -f knowledge/INDEX.md ] || fail "$(L "база не подтянулась: проверьте сеть и доступ к github.com
 (прокси, VPN) и запустите install.sh ещё раз." "the knowledge base was not fetched: check the network and access to github.com
 (proxy, VPN) and run install.sh again.")"
-  ok "$(L "knowledge/ подтянута (111 карт RU + 111 EN, шаблоны, рубрики)" "knowledge/ fetched (111 RU + 111 EN cards, templates, rubrics)")"
+  N_RU="$(ls knowledge/methods/*.md | wc -l | tr -d ' ')"; N_EN="$(ls knowledge/methods_en/*.md | wc -l | tr -d ' ')"
+  ok "$(L "knowledge/ подтянута (карт: $N_RU RU + $N_EN EN; шаблоны, рубрики)" "knowledge/ fetched ($N_RU RU + $N_EN EN cards; templates, rubrics)")"
 fi
 
 # ---------- 2. Сайт (публичный репозиторий) ----------
 step "$(L "2/4 Сайт: product-factory-strategist-site (публичный)" "2/4 Site: product-factory-strategist-site (public)")"
 if [ -f site/index.html ]; then
   ok "$(L "site/ уже на месте (обновить: cd site && git pull)" "site/ already in place (update: cd site && git pull)")"
+elif [ -n "$NO_SITE" ]; then
+  ok "$(L "пропущен (--no-site)" "skipped (--no-site)")"
 else
   git clone --depth 1 "$SITE_REPO" site
   [ -f site/index.html ] || fail "$(L "сайт не подтянулся" "the site was not fetched")"
@@ -76,10 +87,10 @@ step "$(L "4/4 Проверка" "4/4 Check")"
 FAILS=0
 command -v pfs >/dev/null 2>&1 && ok "$(L "pfs — глобальная команда" "pfs is a global command")" || { echo "✗ $(L "pfs не в PATH" "pfs is not in PATH")"; FAILS=1; }
 [ -f knowledge/INDEX.md ] && ok "$(L "база знаний: knowledge/INDEX.md на месте" "knowledge base: knowledge/INDEX.md in place")" || { echo "✗ $(L "нет" "missing") knowledge/INDEX.md"; FAILS=1; }
-[ -f site/index.html ] && ok "$(L "сайт: site/index.html на месте" "site: site/index.html in place")" || { echo "✗ $(L "нет" "missing") site/index.html"; FAILS=1; }
+[ -n "$NO_SITE" ] && [ ! -f site/index.html ] || { [ -f site/index.html ] && ok "$(L "сайт: site/index.html на месте" "site: site/index.html in place")" || { echo "✗ $(L "нет" "missing") site/index.html"; FAILS=1; }; }
 python3 -c "import tools.pfs" >/dev/null 2>&1 && ok "$(L "tools.pfs импортируется" "tools.pfs imports")" || { echo "✗ $(L "tools.pfs не импортируется" "tools.pfs does not import")"; FAILS=1; }
 pfs doctor | tail -6 || true
-[ "$FAILS" -eq 0 ] && echo "" && echo "✓ $(L "Установка завершена: все три репозитория на месте, pfs готов." "Installation complete: all three repositories are in place, pfs is ready.")" \
+[ "$FAILS" -eq 0 ] && echo "" && echo "✓ $(L "Установка завершена, pfs готов." "Installation complete, pfs is ready.")" \
   && echo "  $(L "Запуск: pfs new \"<название>\" \"<запрос>\"  ·  Сайт локально: open site/index.html" "Start: pfs new --lang en \"<title>\" \"<request>\"  ·  Local site: open site/index.html")" \
   || exit 1
 echo ""

@@ -53,5 +53,5 @@ pfs --project демо check --strict    # гейт качества: 0 ошиб
 pfs --project демо finish            # пересобрать пакет одним вызовом
 ```
 
-Пошаговый сценарий с критериями — [QUICKSTART_RU.md](../docs/QUICKSTART_RU.md).
-Детальный видео-разбор — [video/](../video/) (RU/EN, озвучка и субтитры).
+Пошаговый сценарий с критериями — [QUICKSTART_RU.md](../../docs/QUICKSTART_RU.md).
+Детальный видео-разбор — [video/](../../scripts/video/) (RU/EN, озвучка и субтитры).

@@ -1,6 +1,6 @@
 # Product Factory Strategist — work description
 
-> **Current demo runs (version 1.5.1, 7 December 2026):** `projects/trial-to-paid-decline-in-invoicing-saas` (EN) and `projects/удержание-подписки-домашних-тренировок` (RU) — walkthrough at [strategyproduct.ru/en/demo.html](https://strategyproduct.ru/en/demo.html), six-pagers and reports in the [materials](https://strategyproduct.ru/en/materials.html). Below, Connection for Loved Ones is described as the response to the client brief, run with version 1.2.
+> **Current demo runs (version 1.5.1, 7 December 2026; revised 31 December):** `projects/trial-to-paid-decline-in-invoicing-saas` (EN) and `projects/удержание-подписки-домашних-тренировок` (RU) — walkthrough at [strategyproduct.ru/en/demo.html](https://strategyproduct.ru/en/demo.html), six-pagers and reports in the [materials](https://strategyproduct.ru/en/materials.html). Below, Connection for Loved Ones is described as the response to the client brief, run with version 1.2.
 
 > Document for the jury. Converts to PDF: `pandoc docs/SUBMISSION_EN.md -o submission_en.pdf` (or "Print → PDF" from GitHub).
 
@@ -53,7 +53,7 @@ See [ARCHITECTURE.md](ARCHITECTURE.md). In brief:
 | Environment WebSearch / WebFetch | search and reading of open sources | — |
 | pfs CLI + MCP server (Python stdlib) | verifiability guarantees, state, cost | tools/pfs |
 | pdftotext / pypdf (optional) | extracting text from PDFs | — |
-| unittest | 1015 tool tests | tests/ |
+| unittest | 1040 tool tests | tests/ |
 
 ## 4. Key prompts and instructions
 

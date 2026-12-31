@@ -31,13 +31,13 @@ How it differs from a plain chat:
 
 ## Version 1.5.1 demo runs
 
-To see what the agent produces before your own run, open two real runs (7 December 2026, Claude Code, autopilot mode):
+To see what the agent produces before your own run, open two real runs (7 December 2026, Claude Code, autopilot mode; the documents were rechecked and revised on 31 December, numbers below are from the new version):
 
 - **Trial-to-paid decline in invoicing SaaS** (EN): `pfs use trial-to-paid-decline-in-invoicing-saas` —
-  [six-pager PDF](https://strategyproduct.ru/assets/docs/invoicing/SIX_PAGER.pdf) · [report](https://strategyproduct.ru/assets/docs/invoicing/REPORT.docx); 16 sources, 54 claims, review 70/100.
+  [six-pager PDF](https://strategyproduct.ru/assets/docs/invoicing/SIX_PAGER.pdf) · [report](https://strategyproduct.ru/assets/docs/invoicing/REPORT.docx); 17 sources, 49 active claims, automatic check 98/100.
 - **Home-workout subscription retention** (RU, with an English six-pager): `pfs use удержание-подписки-домашних-тренировок` —
   [six-pager PDF (EN)](https://strategyproduct.ru/assets/docs/fitness/SIX_PAGER_EN.pdf) · [RU](https://strategyproduct.ru/assets/docs/fitness/SIX_PAGER.pdf) · [report](https://strategyproduct.ru/assets/docs/fitness/REPORT.docx);
-  13 sources, 68 claims, review 78/100.
+  16 sources, 60 active claims, automatic check 98/100.
 
 The step-by-step walkthrough of all 12 steps is at [strategyproduct.ru/en/demo.html](https://strategyproduct.ru/en/demo.html);
 every file and register is in the [materials](https://strategyproduct.ru/en/materials.html).

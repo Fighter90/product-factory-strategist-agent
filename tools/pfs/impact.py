@@ -55,15 +55,17 @@ def impact(pdir: Path, target: str) -> dict:
             "decisions": [{"id": d["id"], "title": d["title"], "owner": d.get("owner")} for d in decisions]}
 
 
-def impact_text(res: dict) -> str:
-    lines = [f"Влияние изменения {res['target']}:"]
-    lines.append(f"  Утверждения ({len(res['claims'])}): {', '.join(res['claims']) or '—'}")
+def impact_text(res: dict, lang: str = "ru") -> str:
+    en = lang == "en"
+    lines = [f"Impact of changing {res['target']}:" if en else f"Влияние изменения {res['target']}:"]
+    lines.append(f"  {'Claims' if en else 'Утверждения'} ({len(res['claims'])}): {', '.join(res['claims']) or '—'}")
     if res["doc_lines"]:
-        lines.append("  Места в документах, которые нужно пересмотреть:")
+        lines.append("  Document lines to revisit:" if en else "  Места в документах, которые нужно пересмотреть:")
         lines += [f"    {d['doc']}:{d['line']} [{d['id']}] {d['text']}" for d in res["doc_lines"]]
     else:
-        lines.append("  В документах ссылок нет.")
+        lines.append("  No references in the documents." if en else "  В документах ссылок нет.")
     if res["decisions"]:
-        lines.append("  Решения с затронутыми основаниями (нужен пересмотр):")
-        lines += [f"    {d['id']} {d['title']} — отв. {d['owner']}" for d in res["decisions"]]
+        lines.append("  Decisions with affected grounds (need a review):" if en else
+                     "  Решения с затронутыми основаниями (нужен пересмотр):")
+        lines += [f"    {d['id']} {d['title']} — {'owner' if en else 'отв.'} {d['owner']}" for d in res["decisions"]]
     return "\n".join(lines)

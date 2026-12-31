@@ -210,6 +210,8 @@ pfs claim rebase                              # point conclusions from supersede
 pfs impact C003                               # what a claim change affects: conclusions → documents → decisions
 pfs impact S002                               # the same for a source
 pfs check --strict                            # document quality gate (errors → rc≠0); --json for machine output
+pfs claim annotate --id C003 --note "where the number comes from"  # note/quote for a claim, no replacement
+pfs audit                                     # after pfs finish: self-check of the package against 120 criteria → outputs/08_audit.md; not an outside review
 pfs review lock                               # after the evidence-auditor review; registry edits after lock → "review verdict stale" — re-run review and lock
 pfs gap list                                  # research gaps from 02 "What we don't know"
 pfs gap close 3 --claim C069                  # gap closed synchronously in 01 and 02; check catches desync; --note "how it was closed"

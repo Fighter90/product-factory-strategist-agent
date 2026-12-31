@@ -361,7 +361,7 @@ def next_text(pdir: Path) -> str:
     if due.get("stale_sources"):
         # PRO-28: источники в основаниях решений, не проверявшиеся дольше нормы, — с готовой командой
         lines.append(tr("next_stale_sources", days=due.get("stale_days", 180)))
-        lines += ["  · " + decisions_mod.stale_source_line(s) for s in due["stale_sources"][:6]]
+        lines += ["  · " + decisions_mod.stale_source_line(s, due.get("lang", "ru")) for s in due["stale_sources"][:6]]
     if due.get("stale_grounds"):
         lines.append(tr("next_stale_grounds", n=len(due["stale_grounds"])))
     if due.get("review_now"):

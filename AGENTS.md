@@ -196,6 +196,8 @@ pfs claim rebase                              # перенаправить вы�
 pfs impact C003                               # что затронет изменение утверждения: выводы → документы → решения
 pfs impact S002                               # то же для источника
 pfs check --strict                            # quality gate документов (ошибки → rc≠0); --json — машинный вывод
+pfs claim annotate --id C003 --note "откуда число"  # пояснение/цитата к утверждению без замены
+pfs audit                                     # после pfs finish: самопроверка пакета по 120 критериям → outputs/08_audit.md; это не внешнее ревью
 pfs review lock                               # после ревизии evidence-auditor; правки реестра после lock → «вердикт review устарел» — повторите review и lock
 pfs gap list                                  # пробелы из 02 «Чего мы не знаем»
 pfs gap close 3 --claim C069                  # пробел закрыт синхронно в 01 и 02; check ловит рассинхрон; --note "чем закрыт"

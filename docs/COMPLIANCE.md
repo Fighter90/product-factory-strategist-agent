@@ -1,6 +1,6 @@
 # Матрица соответствия заданию «Стратег Фабрики продуктов»
 
-> **Актуальные демо-прогоны (версия 1.5.1, 7 декабря 2026):** `projects/удержание-подписки-домашних-тренировок` (RU) и `projects/trial-to-paid-decline-in-invoicing-saas` (EN) — разбор на [strategyproduct.ru/demo.html](https://strategyproduct.ru/demo.html), six-pager и отчёты — в [материалах](https://strategyproduct.ru/materials.html). Ниже «Связь для близких» описан как ответ на бриф заказчика, прогнанный версией 1.2.
+> **Актуальные демо-прогоны (версия 1.5.1, 7 декабря 2026; доработаны 31 декабря):** `projects/удержание-подписки-домашних-тренировок` (RU) и `projects/trial-to-paid-decline-in-invoicing-saas` (EN) — разбор на [strategyproduct.ru/demo.html](https://strategyproduct.ru/demo.html), six-pager и отчёты — в [материалах](https://strategyproduct.ru/materials.html). Ниже «Связь для близких» описан как ответ на бриф заказчика, прогнанный версией 1.2.
 
 > Дата проверки: 06.11.2026. **Правило:** каждая строка — проверяемое доказательство (файл или команда),
 > а не декларация. Счётчики репозитория сверены командами из раздела «Как проверить».
@@ -9,7 +9,7 @@
 
 | Счётчик | Значение | Проверка |
 |---|---|---|
-| Тесты | 1015 (`OK`) | `python3 -m unittest discover -s tests` |
+| Тесты | 1040 (`OK`) | `python3 -m unittest discover -s tests` |
 | Карты знаний | 119 RU (`knowledge/methods/`) + 119 EN-зеркал — полная двуязычная база (`knowledge/methods_en/`) + `knowledge/INDEX_EN.md` | `ls knowledge/methods \| wc -l` → 119; `ls knowledge/methods_en \| wc -l` → 119 |
 | Навыки | 102 | `ls .claude/skills \| wc -l` → 102 |
 | Субагенты | 10 | `ls .claude/agents \| wc -l` → 10 (PRO-46: +six-pager-writer) |
@@ -84,7 +84,7 @@
 ## 4. Как проверить
 
 ```bash
-# 1. Тесты инструментов (1015, без установки пакетов)
+# 1. Тесты инструментов (1040, без установки пакетов)
 python3 -m unittest discover -s tests
 
 # 2. Quality gate демо-проекта (100/100)

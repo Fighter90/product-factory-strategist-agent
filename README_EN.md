@@ -37,8 +37,8 @@ is in the [materials](https://strategyproduct.ru/en/materials.html).
 
 | Run | Language | Outcome | Gate 1 six-pager | More |
 |---|---|---|---|---|
-| **Trial-to-paid decline in invoicing SaaS** — `projects/trial-to-paid-decline-in-invoicing-saas` | EN | 16 sources, 54 claims, 6 options, 10 red-team objections; decision: an agency billing-cycle trial behind a two-week diagnostic gate (B); review 70/100, 0 errors; about 19 min | [PDF](https://strategyproduct.ru/assets/docs/invoicing/SIX_PAGER.pdf) · [DOCX](https://strategyproduct.ru/assets/docs/invoicing/SIX_PAGER.docx) | [Report](https://strategyproduct.ru/assets/docs/invoicing/REPORT.docx) · [Excel](https://strategyproduct.ru/assets/docs/invoicing/unit_economics.xlsx) · [Deck](https://strategyproduct.ru/assets/docs/invoicing/deck.html) |
-| **Home-workout subscription retention** — `projects/удержание-подписки-домашних-тренировок` | RU (+ EN six-pager) | 13 sources, 68 claims, 6 options, 7 red-team objections; decision: diagnostics first (B), then a "First 6 weeks" programme (C); review 78/100, 0 errors; about 25 min | [PDF EN](https://strategyproduct.ru/assets/docs/fitness/SIX_PAGER_EN.pdf) · [PDF RU](https://strategyproduct.ru/assets/docs/fitness/SIX_PAGER.pdf) · [DOCX EN](https://strategyproduct.ru/assets/docs/fitness/SIX_PAGER_EN.docx) | [Report](https://strategyproduct.ru/assets/docs/fitness/REPORT.docx) · [Excel](https://strategyproduct.ru/assets/docs/fitness/unit_economics.xlsx) · [Deck](https://strategyproduct.ru/assets/docs/fitness/deck.html) |
+| **Trial-to-paid decline in invoicing SaaS** — `projects/trial-to-paid-decline-in-invoicing-saas` | EN | 17 sources, 49 active claims, 6 options, 10 red-team objections; proposal: an agency billing-cycle trial behind a two-week diagnostic gate (B), awaiting approval; automatic check 98/100, 0 errors; the run took about 19 min. Documents revised on 31 December | [PDF](https://strategyproduct.ru/assets/docs/invoicing/SIX_PAGER.pdf) · [DOCX](https://strategyproduct.ru/assets/docs/invoicing/SIX_PAGER.docx) | [Report](https://strategyproduct.ru/assets/docs/invoicing/REPORT.docx) · [Excel](https://strategyproduct.ru/assets/docs/invoicing/unit_economics.xlsx) · [Deck](https://strategyproduct.ru/assets/docs/invoicing/deck.html) |
+| **Home-workout subscription retention** — `projects/удержание-подписки-домашних-тренировок` | RU (+ EN six-pager) | 16 sources, 60 active claims, 6 options, 7 red-team objections; proposal: diagnostics first (B), then a "First 6 weeks" programme (C), awaiting approval; automatic check 98/100, 0 errors; the run took about 25 min. Documents revised on 31 December | [PDF EN](https://strategyproduct.ru/assets/docs/fitness/SIX_PAGER_EN.pdf) · [PDF RU](https://strategyproduct.ru/assets/docs/fitness/SIX_PAGER.pdf) · [DOCX EN](https://strategyproduct.ru/assets/docs/fitness/SIX_PAGER_EN.docx) | [Report](https://strategyproduct.ru/assets/docs/fitness/REPORT.docx) · [Excel](https://strategyproduct.ru/assets/docs/fitness/unit_economics.xlsx) · [Deck](https://strategyproduct.ru/assets/docs/fitness/deck.html) |
 | Online tutors — the run from the video overview (1.5.0) | RU and EN | EN run: 10 sources, 46 claims, 5 options | [PDF EN](https://strategyproduct.ru/assets/docs/tutors/SIX_PAGER_EN.pdf) · [PDF RU](https://strategyproduct.ru/assets/docs/tutors/SIX_PAGER.pdf) | [Video](https://youtu.be/hSKOalYlPNY) |
 
 ```bash
@@ -79,7 +79,7 @@ Details, PEP 668, updates, uninstall, testing and troubleshooting — [docs/INST
 git clone https://github.com/Fighter90/product-factory-strategist-agent.git
 cd product-factory-strategist-agent
 python3 -m tools.pfs doctor                    # environment check
-python3 -m unittest discover -s tests          # 1015 tests
+python3 -m unittest discover -s tests          # 1040 tests
 # in Claude Code (run `claude` in the folder) write the task:
 # "Our paid anti-spam service is losing subscribers. What do we do and what do we tell customers?"
 ```
@@ -284,6 +284,8 @@ Full evidence lives in REPORT.md (claims register, sources, decisions, cost, Exc
 | `pfs source refresh S###` | refresh a web source: sha256 delta, backup, impact |
 | `pfs claim add/list/supersede/retract/rebase/retag [--kind --source --from --grade]` | claims C###; `retag --from C003 --to C059` renumbers claim tags across all outputs in one command |
 | `pfs check [--strict --json] · pfs impact C###` | quality and change impact |
+| `pfs claim annotate --id C003 [--note --quote]` | add an origin note or a quote to a claim without replacing it |
+| `pfs audit [--json] [--min N]` | self-check of the finished package against 120 criteria in 12 groups → `outputs/08_audit.md`; 110 are checked by code, 10 come from `outputs/audit_expert.json` |
 | `pfs review lock` | lock the review verdict; registry edits after the lock → "verdict stale" in check/status/export |
 | `pfs decision add/list/due/done/status/rebase` | decisions and monitoring |
 | `pfs data profile/cohort <csv> [--save]` | table profile, cohorts |
@@ -335,5 +337,5 @@ projects/<slug>/
 site/ (deployed via site-repo, not stored here)
 docs/       HELP×2 · ARCHITECTURE · SKILLS · SUBMISSION · VERIFICATION · COMPLIANCE · docx/ · demo/
             1.5.1 demo runs: trial-to-paid-decline-in-invoicing-saas (EN) · удержание-подписки-домашних-тренировок (RU)
-tests/      (1015)
+tests/      (1040)
 ```

@@ -24,19 +24,19 @@ Four layers to distinguish:
 | Tools | `python3 -m tools.pfs …` | CLI and MCP server with guarantees: no fact without a source |
 
 The agent drives the process and calls `pfs` itself. Your job: answer questions and decide at three checkpoints —
-**brief** (step 0), **option choice** (step 6), **decision approval** (step 10).
+**brief** (step 1), **option choice** (step 7), **decision approval** (step 11).
 
 ---
 
 ## Version 1.5.1 demo runs
 
-To see what the agent produces before your own run, open two real runs (7 December 2026, Claude Code, autopilot mode):
+To see what the agent produces before your own run, open two real runs (7 December 2026, Claude Code, autopilot mode; the documents were rechecked and revised on 31 December, numbers below are from the new version):
 
 - **Trial-to-paid decline in invoicing SaaS** (EN): `pfs use trial-to-paid-decline-in-invoicing-saas` —
-  [six-pager PDF](https://strategyproduct.ru/assets/docs/invoicing/SIX_PAGER.pdf) · [report](https://strategyproduct.ru/assets/docs/invoicing/REPORT.docx); 16 sources, 54 claims, review 70/100.
+  [six-pager PDF](https://strategyproduct.ru/assets/docs/invoicing/SIX_PAGER.pdf) · [report](https://strategyproduct.ru/assets/docs/invoicing/REPORT.docx); 17 sources, 49 active claims, automatic check 98/100.
 - **Home-workout subscription retention** (RU, with an English six-pager): `pfs use удержание-подписки-домашних-тренировок` —
   [six-pager PDF (EN)](https://strategyproduct.ru/assets/docs/fitness/SIX_PAGER_EN.pdf) · [RU](https://strategyproduct.ru/assets/docs/fitness/SIX_PAGER.pdf) · [report](https://strategyproduct.ru/assets/docs/fitness/REPORT.docx);
-  13 sources, 68 claims, review 78/100.
+  16 sources, 60 active claims, automatic check 98/100.
 
 The step-by-step walkthrough of all 12 steps is at [strategyproduct.ru/en/demo.html](https://strategyproduct.ru/en/demo.html);
 every file and register is in the [materials](https://strategyproduct.ru/en/materials.html).
@@ -87,20 +87,20 @@ CLI needs no API keys. Keys (e.g., Linear API) go into `.env` — it is git-igno
 
 | # | Step | What happens | Your role |
 |---|---|---|---|
-| 0 | intake | Clarify question, goal, constraints, data → `00_brief.md` | **approve the brief** |
-| 1 | sources | Register your files and public sources → `sources/S###.md` | provide materials |
-| 2 | research | Plan from decision-changing questions; search; calculations; interviews | answer questions |
-| 3 | discovery | Personas, JTBD, user alternatives → "Segments" section in 02 | answer discovery block |
-| 4 | situation | Known/unknown, contradictions → `02_situation.md` | — |
-| 5 | options | ≥3 distinct options + objections (red team) → `03_options.md` | — |
-| 6 | choice | Comparison and recommendation | **you pick** |
-| 7 | strategy | Product + communication strategies → `04/05_*.md` | — |
-| 8 | validation | Test plan: metric, baseline, duration, counter-metrics → `06_validation_plan.md` | — |
-| 9 | review | `pfs check` + rubric review → `07_quality_review.md`; lock the verdict: `pfs review lock` | — |
-| 10 | decision | Grounds, owners, metrics, commitments → `decisions.jsonl` | **you approve** |
-| 11 | monitoring | Deadlines, new data, revision of affected conclusions | receive reminders |
+| 1 | intake | Clarify question, goal, constraints, data → `00_brief.md` | **approve the brief** |
+| 2 | sources | Register your files and public sources → `sources/S###.md` | provide materials |
+| 3 | research | Plan from decision-changing questions; search; calculations; interviews | answer questions |
+| 4 | discovery | Personas, JTBD, user alternatives → "Segments" section in 02 | answer discovery block |
+| 5 | situation | Known/unknown, contradictions → `02_situation.md` | — |
+| 6 | options | ≥3 distinct options + objections (red team) → `03_options.md` | — |
+| 7 | choice | Comparison and recommendation | **you pick** |
+| 8 | strategy | Product + communication strategies → `04/05_*.md` | — |
+| 9 | validation | Test plan: metric, baseline, duration, counter-metrics → `06_validation_plan.md` | — |
+| 10 | review | `pfs check` + rubric review → `07_quality_review.md`; lock the verdict: `pfs review lock` | — |
+| 11 | decision | Grounds, owners, metrics, commitments → `decisions.jsonl` | **you approve** |
+| 12 | monitoring | Deadlines, new data, revision of affected conclusions | receive reminders |
 
-After step 9 (review) you can build the **six-pager with Excel attachments** (section 7) — a committee-ready report
+After step 10 (review) you can build the **six-pager with Excel attachments** (section 7) — a committee-ready report
 in the FAQ-1…FAQ-6 growth-strategy reference structure (detailed format spec — knowledge/templates/SIX_PAGER_PROMPT.md).
 
 ---
@@ -178,6 +178,7 @@ pfs claim add-batch claims.jsonl        # register a batch from JSONL (text/kind
 pfs claim list [--kind fact] [--all]
 pfs claim retract --id C005 --reason "methodology error"
 pfs claim supersede "Market is 45 B RUB" --id C005 --reason "new report" [--source S009]
+pfs claim annotate --id C005 --note "where the number comes from" [--quote "…"]   # note or quote, no replacement
 pfs claim rebase [--id C012]            # redirect conclusions to the replacements of their grounds
 pfs claim retag --from C003 --to C059   # renumber [C###] tags across all outputs in one command,
                                         # validated before writing and journalled
@@ -205,6 +206,8 @@ users/subscribers/customers, weeks/months/days, years, companies; mirrors RU) �
                                 # numeric cross-check (PRO-26): numbers of active claims vs numbers in the
                                 # titles of their sources, and quote numbers vs sources/S###.md text —
                                 # a mismatch ("claim says 19, title says 17") adds a warning with the C###/S### pair
+pfs audit [--json] [--min 110]  # self-check of the package against 120 criteria → outputs/08_audit.md
+                                # (110 checked by code, 10 expert ones from outputs/audit_expert.json)
 pfs review lock                 # lock the review verdict: registry snapshot (sha256 of claims/sources and docs 00–07)
                                 # into outputs/.review_state.json; registry edits after the lock add a
                                 # "review verdict stale — the registry changed after the review; re-run evidence-auditor"

@@ -1,6 +1,6 @@
 # Стратег Фабрики продуктов — описание работы
 
-> **Актуальные демо-прогоны (версия 1.5.1, 7 декабря 2026):** `projects/удержание-подписки-домашних-тренировок` (RU) и `projects/trial-to-paid-decline-in-invoicing-saas` (EN) — разбор на [strategyproduct.ru/demo.html](https://strategyproduct.ru/demo.html), six-pager и отчёты — в [материалах](https://strategyproduct.ru/materials.html). Ниже «Связь для близких» описан как ответ на бриф заказчика, прогнанный версией 1.2.
+> **Актуальные демо-прогоны (версия 1.5.1, 7 декабря 2026; доработаны 31 декабря):** `projects/удержание-подписки-домашних-тренировок` (RU) и `projects/trial-to-paid-decline-in-invoicing-saas` (EN) — разбор на [strategyproduct.ru/demo.html](https://strategyproduct.ru/demo.html), six-pager и отчёты — в [материалах](https://strategyproduct.ru/materials.html). Ниже «Связь для близких» описан как ответ на бриф заказчика, прогнанный версией 1.2.
 
 > Документ для жюри. Конвертируется в PDF: `pandoc docs/SUBMISSION.md -o submission.pdf` (или «Печать → PDF» из GitHub).
 ![Архитектура: 12 шагов + слои знаний](../assets/architecture.png)
@@ -53,7 +53,7 @@
 | WebSearch / WebFetch среды | поиск и чтение открытых источников | — |
 | pfs CLI + MCP-сервер (Python stdlib) | гарантии проверяемости, состояние, стоимость | tools/pfs |
 | pdftotext / pypdf (необязательно) | извлечение текста из PDF | — |
-| unittest | 1015 тестов инструментов | tests/ |
+| unittest | 1040 тестов инструментов | tests/ |
 
 ## 4. Ключевые промпты и инструкции
 

@@ -67,6 +67,11 @@ def cmd_lang(a):
     print(i18n.t(lang, "lang_current", lang=lang, **i18n.pointers(lang)))
 
 
+def _say(pdir: Path, ru: str, en: str) -> None:
+    """Короткое подтверждение на языке проекта."""
+    print(en if i18n.lang_of(pdir) == "en" else ru)
+
+
 def cmd_use(a):
     core.project_dir(a.slug)
     core.set_active(a.slug)
@@ -76,7 +81,8 @@ def cmd_use(a):
 def cmd_list(a):
     for p in project.list_projects():
         mark = "*" if p["slug"] == core.active_slug() else " "
-        print(f"{mark} {p['slug']:<40} шаг: {project.step_label(p['stage']):<16} {p['title']}")
+        word = "step" if i18n.active_lang() == "en" else "шаг"
+        print(f"{mark} {p['slug']:<40} {word}: {project.step_label(p['stage']):<16} {p['title']}")
 
 
 def cmd_status(a):
@@ -166,8 +172,10 @@ def cmd_answer(a):
 
 
 def cmd_question(a):
-    project.add_open_question(_p(a), a.text, close=a.close)
-    print("Открытый вопрос " + ("закрыт" if a.close else "добавлен"))
+    pdir = _p(a)
+    project.add_open_question(pdir, a.text, close=a.close)
+    _say(pdir, "Открытый вопрос " + ("закрыт" if a.close else "добавлен"),
+         "Open question " + ("closed" if a.close else "added"))
 
 
 def cmd_gap(a):
@@ -178,7 +186,7 @@ def cmd_gap(a):
     if a.num is None or not (a.claim or "").strip():
         raise core.PfsError("gap close: укажите номер пробела и --claim C### (список: pfs gap list)")
     print(gaps.close(pdir, a.num, a.claim, a.note or "")["message"])
-    print("Сверка синхронности: pfs check")
+    _say(pdir, "Сверка синхронности: pfs check", "Now verify the documents are in sync: pfs check")
 
 
 def cmd_source(a):
@@ -294,7 +302,7 @@ def cmd_source(a):
         print("```")
         print(res["preview"])
         print("```")
-        print(impact.impact_text(impact.impact(pdir, res["sid"])))
+        print(impact.impact_text(impact.impact(pdir, res["sid"]), i18n.lang_of(pdir)))
 
 
 def cmd_claim(a):
@@ -311,10 +319,10 @@ def cmd_claim(a):
             print(i18n.t(_bl, "batch_new", ids=", ".join(res["created"])))
     elif a.action == "list":
         rows = [c for c in claims.load(pdir) if (a.all or c["status"] == "active") and (not a.kind or c["kind"] == a.kind)]
-        print(claims.table(rows))
+        print(claims.table(rows, i18n.lang_of(pdir)))
     elif a.action == "retract":
         claims.retract(pdir, a.id, a.reason)
-        print(impact.impact_text(impact.impact(pdir, a.id)))
+        print(impact.impact_text(impact.impact(pdir, a.id), i18n.lang_of(pdir)))
     elif a.action == "rebase":
         ids = [a.id] if a.id else [c["id"] for c in claims.load(pdir) if c["status"] == "active"]
         for cid in ids:
@@ -330,7 +338,7 @@ def cmd_claim(a):
         new = claims.supersede(pdir, a.id, a.text, a.kind, _split(a.source) or None, a.confidence, a.reason or "",
                                _split(a.from_ref) if a.from_ref else None, grade=a.grade, note=a.note, quote=a.quote)
         print(i18n.t(i18n.lang_of(pdir), "claim_superseded", old=a.id, new=new["id"]))
-        print(impact.impact_text(impact.impact(pdir, a.id)))
+        print(impact.impact_text(impact.impact(pdir, a.id), i18n.lang_of(pdir)))
     elif a.action == "annotate":
         rec = claims.annotate(pdir, a.id, a.note, a.quote)
         print(f"{rec['id']}: " + ("note/quote saved" if i18n.lang_of(pdir) == "en" else "пояснение/цитата записаны"))
@@ -356,36 +364,46 @@ def cmd_check(a):
 
 
 def cmd_review(a):
-    snap = review.lock(_p(a))
+    pdir = _p(a)
+    snap = review.lock(pdir)
     docs = sum(1 for sha in snap["documents"].values() if sha)
-    print(f"Вердикт review зафиксирован: снимок реестра в outputs/{review.STATE} "
-          f"(claims, sources, документов на месте: {docs}/8). Правки реестра после lock "
-          "будут помечены «вердикт review устарел» в check/status/export — "
-          "после повторной ревизии зафиксируйте снова: pfs review lock.")
+    _say(pdir, f"Вердикт review зафиксирован: снимок реестра в outputs/{review.STATE} "
+         f"(claims, sources, документов на месте: {docs}/8). Правки реестра после lock "
+         "будут помечены «вердикт review устарел» в check/status/export — "
+         "после повторной ревизии зафиксируйте снова: pfs review lock.",
+         f"Review verdict locked: registry snapshot in outputs/{review.STATE} "
+         f"(claims, sources, documents in place: {docs}/8). Registry edits after the lock will be flagged "
+         "as a stale review in check/status/export; after another review lock again: pfs review lock.")
 
 
 def cmd_impact(a):
-    print(impact.impact_text(impact.impact(_p(a), a.id)))
+    pdir = _p(a)
+    print(impact.impact_text(impact.impact(pdir, a.id), i18n.lang_of(pdir)))
 
 
 def cmd_decision(a):
     pdir = _p(a)
+    if a.action in ("done", "rebase", "status") and not a.id:
+        raise core.PfsError(f"decision {a.action}: --id D### is required (see: pfs decision list)"
+                            if i18n.lang_of(pdir) == "en" else
+                            f"decision {a.action}: укажите решение через --id D### (список: pfs decision list)")
     if a.action == "add":
         d = decisions.add(pdir, a.title, a.decision, a.owner, _split(a.grounds), a.option, a.metric, a.review,
                           a.trigger, a.commit, _split(a.rejected))
         print(i18n.t(i18n.lang_of(pdir), "decision_recorded", did=d['id']))
     elif a.action == "list":
-        print(decisions.table(decisions.load(pdir)))
+        print(decisions.table(decisions.load(pdir), i18n.lang_of(pdir)))
     elif a.action == "due":
         print(decisions.due_text(decisions.due(pdir, a.on)))
     elif a.action == "done":
         decisions.update_commitment(pdir, a.id, a.commitment, "done", a.note)
-        print("Обязательство выполнено")
+        _say(pdir, "Обязательство выполнено", "Commitment done")
     elif a.action == "rebase":
-        print(", ".join(decisions.rebase(pdir, a.id, a.note or "")) or "Основания актуальны")
+        ch = ", ".join(decisions.rebase(pdir, a.id, a.note or ""))
+        _say(pdir, ch or "Основания актуальны", ch or "Grounds are up to date")
     elif a.action == "status":
         decisions.set_status(pdir, a.id, a.status, a.note or "")
-        print("Статус решения обновлён")
+        _say(pdir, "Статус решения обновлён", "Decision status updated")
 
 
 def cmd_log(a):
@@ -628,13 +646,17 @@ def cmd_export(a):
 
 
 def cmd_calc(a):
+    pdir = _p(a)
     if a.which == "scaffold":
-        _, found, total = calc.scaffold(_p(a))
-        print(f"Каркас calcs.json: {found}/{total} чисел найдено в 02/04/06/07; "
-              f"null-поля допишите вручную, затем pfs calc all")
+        _, found, total = calc.scaffold(pdir)
+        _say(pdir, f"Каркас calcs.json: {found}/{total} чисел найдено в 02/04/06/07; "
+             "null-поля допишите вручную, затем pfs calc all",
+             f"calcs.json scaffold: {found}/{total} numbers found in 02/04/06/07; "
+             "fill the null fields by hand, then run pfs calc all")
         return
-    for p in calc.run(_p(a), a.which):
-        print(f"{'Таблица' if p.suffix == '.md' else 'Excel-приложение'}: {p}")
+    for p in calc.run(pdir, a.which):
+        _say(pdir, f"{'Таблица' if p.suffix == '.md' else 'Excel-приложение'}: {p}",
+             f"{'Table' if p.suffix == '.md' else 'Excel workbook'}: {p}")
 
 
 def cmd_docx(a):

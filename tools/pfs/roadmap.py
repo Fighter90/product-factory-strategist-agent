@@ -61,8 +61,12 @@ _DATE_RES = (
 
 # Этап outcome-роадмапа в 04: «- **Этап 1 (бета):** тактики … **Результат …:** …»
 _STAGE_RE = re.compile(r"^-\s*\*\*(.+?):\*\*\s*(.+)$")
-_RESULT_RE = re.compile(r"\*\*Результат[^*]*\*\*:?\s*", re.IGNORECASE)
-_STAGE_PREFIX = ("этап", "инициатив", "драйвер", "фаза")
+_RESULT_RE = re.compile(r"\*\*(?:Результат|Result|Outcome)[^*]*\*\*:?\s*", re.IGNORECASE)
+_STAGE_PREFIX = ("этап", "инициатив", "драйвер", "фаза", "stage", "initiative", "phase", "driver")
+# срок в тексте 04: «Q1 2027», «Q2–Q3 2027», «Q4 2026 – Q1 2027», «2027-01-18 — 2027-01-29»
+_SPAN_RE = re.compile(r"Q([1-4])\s*(\d{4})?\s*[–—-]\s*Q([1-4])\s*(\d{4})", re.IGNORECASE)
+_QUARTER_RE = re.compile(r"Q([1-4])\s*(\d{4})", re.IGNORECASE)
+_DAYS_RE = re.compile(r"(\d{4}-\d{2}-\d{2})(?:\s*[–—-]\s*(\d{4}-\d{2}-\d{2}))?")
 
 MAX_PERIODS = 120  # предохранитель: шире — опечатка в датах, а не роудмап
 
@@ -221,10 +225,22 @@ def _features_from_tactics(blob: str) -> list[dict]:
     return [{"name": t, "status": "план"} for t in (t for t in map(_clean, blob.split(";")) if t)]
 
 
+def _timing(text: str) -> tuple[str, str] | None:
+    """Срок этапа, написанный в 04; None — срока в тексте нет."""
+    m = _SPAN_RE.search(text)
+    if m:
+        return f"{m.group(2) or m.group(4)}-Q{m.group(1)}", f"{m.group(4)}-Q{m.group(3)}"
+    m = _QUARTER_RE.search(text)
+    if m:
+        return (f"{m.group(2)}-Q{m.group(1)}",) * 2
+    m = _DAYS_RE.search(text)
+    return (m.group(1), m.group(2) or m.group(1)) if m else None
+
+
 def spec_from_strategy(pdir: Path) -> dict:
     """Спецификация из 04: этапы outcome-роадмапа → проекты, тактики → фичи.
-    Дат в 04 нет: этапы раскладываются по последовательным кварталам от текущего,
-    статус «план» (уточняйте в roadmap.json — см. Легенду в книге)."""
+    Срок берётся из названия этапа («Q1 2027», «Q2–Q3 2027», даты); если его нет, этапы
+    раскладываются по последовательным кварталам от текущего. Статус — «план»."""
     path = pdir / "outputs" / "04_product_strategy.md"
     if not path.exists():
         raise core.PfsError(f"нет входных данных роудмапа: нет {path} и нет roadmap.json "
@@ -243,13 +259,14 @@ def spec_from_strategy(pdir: Path) -> dict:
         parts = _RESULT_RE.split(body, maxsplit=1)
         blob, gate = parts[0].strip(), (parts[1].strip() if len(parts) > 1 else "")
         k = len(projects)
+        start, end = _timing(label) or (_q_label(today, k),) * 2
         projects.append({
             "name": label,
             "initiative": title,
-            "start": _q_label(today, k), "end": _q_label(today, k),
+            "start": start, "end": end,
             "status": "план",
             "description": _clean(re.split(r"[.]", blob)[0]) if blob else "",
-            "comment": f"Результат: {_clean(gate)}" if gate else "",
+            "comment": f"{'Result' if i18n.lang_of(pdir) == 'en' else 'Результат'}: {_clean(gate)}" if gate else "",
             "features": _features_from_tactics(blob),
         })
     if not projects:
@@ -294,10 +311,11 @@ def _stages_from_table(text: str, today: dt.date) -> list[dict]:
         outcome = (r[i_out] if i_out is not None and i_out < len(r) else "").strip()
         timing = (r[i_time] if i_time is not None and i_time < len(r) else "").strip()
         k = len(projects)
+        start, end = _timing(timing) or _timing(name) or (_q_label(today, k),) * 2
         projects.append({
             "name": f"Этап {k + 1} ({name})",
             "initiative": name,
-            "start": _q_label(today, k), "end": _q_label(today, k),
+            "start": start, "end": end,
             "status": "план",
             "description": _clean(outcome) or _clean(name),
             "comment": f"Срок из 04: {timing}" if timing else "",
@@ -462,7 +480,7 @@ def build_workbook(spec: dict, granularity: str | None = None) -> Workbook:
                      "отмечены заливкой в колонках периодов справа")
     lg.row("Периоды", f"шаг колонок: {gran}; меняется флагом pfs roadmap --granularity week|month|quarter")
     lg.row("Данные", "источник: projects/<slug>/roadmap.json или этапы outcome-роадмапа из "
-                     "04_product_strategy.md; для этапов из 04 даты — раскладка по кварталам (план)")
+                     "04_product_strategy.md; сроки — из названий этапов, без срока — подряд по кварталам")
     lg.row({"v": "план", "fill": "blue", "bold": True}, "синий — запланировано (not started / planned)")
     lg.row({"v": "в работе", "fill": "yellow", "bold": True}, "жёлтый — в работе (in progress)")
     lg.row({"v": "сделано", "fill": "green", "bold": True}, "зелёный — сделано (done / completed)")

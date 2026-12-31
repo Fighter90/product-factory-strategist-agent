@@ -337,7 +337,7 @@ class XlsxFillStyleTests(unittest.TestCase):
         self.assertEqual(sheet.count('s="11"'), 1)  # синий + жирный = 4 + 3*2 + 1
         self.assertEqual(sheet.count('s="4"'), 1)   # зелёный обычный = 4 + 0*2
         self.assertIn('<fills count="7">', styles)   # none, gray125 + 5 цветов
-        self.assertIn('<cellXfs count="14">', styles)  # 4 базовых + 10 заливок
+        self.assertIn('<cellXfs count="15">', styles)  # 4 базовых + 10 заливок + текст с переносом
 
     def test_unknown_fill_raises(self):
         with self.assertRaises(ValueError):

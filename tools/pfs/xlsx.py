@@ -35,8 +35,10 @@ def _styles_xml() -> str:
     extra_fills = "".join('<fill><patternFill patternType="solid">'
                           f'<fgColor rgb="{rgb}"/><bgColor indexed="64"/></patternFill></fill>'
                           for rgb in STYLE_FILLS.values())
-    fill_xfs = "".join(f'<xf fillId="{i + 2}" applyFill="1"/>'
-                       f'<xf fillId="{i + 2}" fontId="1" applyFill="1" applyFont="1"/>'
+    # перенос по словам: длинные подписи и примечания видны целиком, без обрезки соседней ячейкой
+    al = ' applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf>'
+    fill_xfs = "".join(f'<xf fillId="{i + 2}" applyFill="1"{al}'
+                       f'<xf fillId="{i + 2}" fontId="1" applyFill="1" applyFont="1"{al}'
                        for i in range(len(STYLE_FILLS)))
     return f"""<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <styleSheet xmlns="{NS_MAIN}">
@@ -45,7 +47,7 @@ def _styles_xml() -> str:
 <fills count="{2 + len(STYLE_FILLS)}"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>{extra_fills}</fills>
 <borders count="1"><border/></borders>
 <cellStyleXfs count="1"><xf/></cellStyleXfs>
-<cellXfs count="{4 + 2 * len(STYLE_FILLS)}"><xf/><xf fontId="1" applyFont="1"/><xf numFmtId="164" applyNumberFormat="1"/><xf fontId="1" numFmtId="164" applyFont="1" applyNumberFormat="1"/>{fill_xfs}</cellXfs>
+<cellXfs count="{5 + 2 * len(STYLE_FILLS)}"><xf/><xf fontId="1" applyFont="1"{al}<xf numFmtId="164" applyNumberFormat="1"{al}<xf fontId="1" numFmtId="164" applyFont="1" applyNumberFormat="1"{al}{fill_xfs}<xf{al}</cellXfs>
 <cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles>
 </styleSheet>"""
 
@@ -108,6 +110,9 @@ class Sheet:
             f = formula[1:] if formula.startswith("=") else formula
             v = f"<v>{_fmt_number(cached)}</v>" if cached is not None else ""
             return f'<c r="{ref}"{s_attr}><f>{escape(f)}</f>{v}</c>'
+        if value is None:  # пустая ячейка с заливкой (полоса роудмапа)
+            return f'<c r="{ref}"{s_attr}/>'
+        s_attr = s_attr or f' s="{4 + 2 * len(STYLE_FILLS)}"'  # обычные ячейки — по верху и с переносом слов
         if isinstance(value, (int, float)):
             return f'<c r="{ref}"{s_attr}><v>{_fmt_number(value)}</v></c>'
         if isinstance(value, str) and value.startswith("="):
@@ -118,13 +123,19 @@ class Sheet:
     def xml(self) -> str:
         rows_xml = []
         for r, cells in enumerate(self.rows, 1):
+            if r == 1 and len(cells) > 1 and all(isinstance(v, str) for v in cells):
+                cells = [{"v": v, "bold": True} for v in cells]  # шапка таблицы
             inner = "".join(self._cell_xml(v, r, c) for c, v in enumerate(cells, 1))
             rows_xml.append(f'<row r="{r}">{inner}</row>')
         cols = "".join(f'<col min="{c}" max="{c}" width="{w}" customWidth="1"/>'
                        for c, w in sorted(self.widths.items()))
         col_xml = f"<cols>{cols}</cols>" if cols else ""
         return (f'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'
-                f'<worksheet xmlns="{NS_MAIN}">{col_xml}<sheetData>{"".join(rows_xml)}</sheetData></worksheet>')
+                f'<worksheet xmlns="{NS_MAIN}"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr>'
+                '<sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" '
+                'state="frozen"/></sheetView></sheetViews>'
+                f'{col_xml}<sheetData>{"".join(rows_xml)}</sheetData>'
+                '<pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/></worksheet>')
 
 
 class Workbook:
@@ -169,7 +180,7 @@ class Workbook:
                 '</Relationships>',
             "xl/workbook.xml":
                 f'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
-                f'<workbook xmlns="{NS_MAIN}" xmlns:r="{NS_REL}"><sheets>{sheet_tags}</sheets></workbook>',
+                f'<workbook xmlns="{NS_MAIN}" xmlns:r="{NS_REL}"><bookViews><workbookView/></bookViews><sheets>{sheet_tags}</sheets></workbook>',
             "xl/_rels/workbook.xml.rels":
                 f'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
                 f'<Relationships xmlns="{NS_PKG_REL}">{rels}</Relationships>',

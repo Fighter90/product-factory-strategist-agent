@@ -221,19 +221,27 @@ def close(pdir: Path, num: int, claim_id: str, note: str = "") -> dict:
 
 
 def list_text(pdir: Path) -> str:
-    """Список пробелов с номерами для `pfs gap close <номер>`."""
+    """Список пробелов с номерами для `pfs gap close <номер>` (на языке проекта)."""
+    from . import i18n
+    en = i18n.lang_of(pdir) == "en"
     sit = pdir / "outputs" / "02_situation.md"
     if not sit.exists():
-        return "02_situation.md ещё не создан — пробелов нет."
+        return ("02_situation.md does not exist yet, so there are no gaps." if en else
+                "02_situation.md ещё не создан — пробелов нет.")
     gs = _gaps02(sit.read_text(encoding="utf-8"))
     if not gs:
-        return "В 02_situation.md нет таблицы пробелов («Чего мы не знаем»)."
-    out = ["Пробелы (02_situation.md, «Чего мы не знаем»):"]
+        return ("02_situation.md has no gaps table (\"What we do not know\")." if en else
+                "В 02_situation.md нет таблицы пробелов («Чего мы не знаем»).")
+    out = ["Gaps (02_situation.md, \"What we do not know\"):" if en else
+           "Пробелы (02_situation.md, «Чего мы не знаем»):"]
     for g in gs:
         row = " ".join(g["cells"]).lower()
-        mark = "закрыт" if g["closed"] else ("частично" if "частично" in row else "открыт")
+        part = "частично" in row or "partial" in row
+        mark = (("closed" if en else "закрыт") if g["closed"] else
+                ("partial" if en else "частично") if part else ("open" if en else "открыт"))
         out.append(f"  {g['n']}. [{mark}] {g['title']}")
-    out.append('Закрыть: pfs gap close <номер> --claim C### [--note "чем закрыт"]')
+    out.append('Close: pfs gap close <number> --claim C### [--note "what closed it"]' if en else
+               'Закрыть: pfs gap close <номер> --claim C### [--note "чем закрыт"]')
     return "\n".join(out)
 
 
