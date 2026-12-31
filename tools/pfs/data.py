@@ -5,7 +5,7 @@ import csv
 import io
 import statistics
 from collections import defaultdict
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 
 from . import core, extract
@@ -113,7 +113,7 @@ def profile_text(res: dict) -> str:
             rng = f"{c['min']} … {c['max']} ({c['months']} мес.)"
         else:
             rng = ", ".join(str(x)[:20] for x in c.get("top", []))
-        out.append(f"| {c['name']} | {c['type']} | {c['missing']} ({c['missing_pct']}%) | {c['unique']} | {rng} |")
+        out.append(f"| {str(c['name']).replace('|', '/')} | {c['type']} | {c['missing']} ({c['missing_pct']}%) | {c['unique']} | {rng} |")
     if res["warnings"]:
         out.append("\nПредупреждения:")
         out += [f"- {w}" for w in res["warnings"]]
@@ -126,12 +126,13 @@ def cohort_retention(path: Path, user_col: str, date_col: str, sheet: str | None
     if not rows or user_col not in rows[0] or date_col not in rows[0]:
         raise PfsError(f"Нужны столбцы {user_col!r} и {date_col!r}. Есть: {list(rows[0]) if rows else []}")
     events: dict[str, set[int]] = defaultdict(set)
-    bad = 0
+    bad, latest = 0, None
     for r in rows:
         d = _date(r[date_col])
         if not d or not r[user_col].strip():
             bad += 1
             continue
+        latest = max(latest or d, d)
         events[r[user_col].strip()].add(d.year * 12 + d.month - 1)
     if not events:  # N-04: ни одной парсируемой даты — понятная ошибка вместо ValueError
         raise PfsError(f"В столбце {date_col!r} не найдено дат (пропущено строк: {bad}) — "
@@ -148,7 +149,9 @@ def cohort_retention(path: Path, user_col: str, date_col: str, sheet: str | None
         for k in range(0, min(max_periods, last - start) + 1):
             row["retention"].append(round(100 * sum(1 for ms in users if start + k in ms) / len(users), 1))
         table.append(row)
+    partial = latest is not None and (latest + timedelta(days=2)).month == latest.month and latest.day > 1
     return {"cohorts": table, "users": len(events), "skipped_rows": bad,
+            "partial_last_month": f"{latest:%Y-%m-%d}" if partial else None,
             "method": f"Месячные когорты по первому событию; активность = хотя бы одно событие в месяце; столбцы {user_col}, {date_col}"}
 
 
@@ -159,6 +162,9 @@ def cohort_text(res: dict) -> str:
     for r in res["cohorts"]:
         cells = [f"{v}%" for v in r["retention"]] + [""] * (width - len(r["retention"]))
         out.append(f"| {r['cohort']} | {r['size']} | " + " | ".join(cells) + " |")
+    if res.get("partial_last_month"):
+        out.append(f"Последняя дата в данных — {res['partial_last_month']}: месяц неполный, последний столбец каждой "
+                   "когорты занижен, выводы по нему не делать.")
     return "\n".join(out)
 
 
@@ -262,6 +268,16 @@ def _pctl(xs: list[float], p: float) -> float:
     return xs[lo] + (pos - lo) * (xs[lo + 1] - xs[lo])
 
 
+def _t95(df: int) -> float:
+    """Квантиль Стьюдента (двусторонние 95 %): при n = 5 нормальные 1,96 вместо 2,78 сужают интервал в полтора раза."""
+    if df <= 2:
+        return {1: 12.7062, 2: 4.3027}[max(df, 1)]
+    z = 1.959964
+    g = ((z**3 + z) / 4, (5 * z**5 + 16 * z**3 + 3 * z) / 96, (3 * z**7 + 19 * z**5 + 17 * z**3 - 15 * z) / 384,
+         (79 * z**9 + 776 * z**7 + 1482 * z**5 - 1920 * z**3 - 945 * z) / 92160)
+    return z + sum(c / df ** (i + 1) for i, c in enumerate(g))
+
+
 def _stats_of(xs: list[float]) -> dict:
     xs = sorted(xs)
     stdev = statistics.stdev(xs) if len(xs) >= 2 else 0.0
@@ -271,7 +287,7 @@ def _stats_of(xs: list[float]) -> dict:
             "stdev": round(stdev, 4),
             "p05": round(_pctl(xs, 5), 4), "p50": round(_pctl(xs, 50), 4), "p95": round(_pctl(xs, 95), 4),
             "min": xs[0], "max": xs[-1],
-            "ci95": round(1.96 * stdev / len(xs) ** 0.5, 4) if len(xs) >= 2 else 0.0}
+            "ci95": round(_t95(len(xs) - 1) * stdev / len(xs) ** 0.5, 4) if len(xs) >= 2 else 0.0}
 
 
 def stats(path: Path, col: str, group: str | None = None, sheet: str | None = None) -> dict:

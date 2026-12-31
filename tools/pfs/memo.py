@@ -28,7 +28,7 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-from . import core
+from . import core, i18n
 
 FORMATS = ("gate", "memo", "faq")
 DEFAULT_NEW = "gate"      # формат новых проектов (pfs new): 6 Pager защиты Gate 1
@@ -165,14 +165,19 @@ def traffic_light(pdir: Path, lang: str = "ru") -> str:
     calcs = core.read_json(pdir / "calcs.json", {}) or {}
     books = core.files((pdir / "outputs" / "attachments"), "*.xlsx")
     example = "ПРИМЕР" in str(calcs) or "EXAMPLE" in str(calcs)
+    ue = calcs.get("unit_econ") or {}
+    gaps_ue = [n for k, n in (("arpu", "ARPU"), ("vc_share", "VC"), ("cac", "CAC"), ("churn_month", "churn"))
+               if ue and ue.get(k) is None and not (k == "arpu" and ue.get("tiers"))]
     rows.append((
         "Calculations and financial model" if en else "Расчёты и финансовая модель",
         "data analyst (calc)" if en else "аналитик данных (pfs calc)",
-        _light(bool(calcs) and bool(books) and not example, bool(calcs), lang),
+        _light(bool(calcs) and bool(books) and not example and not gaps_ue, bool(calcs), lang),
         (f"calcs.json: {'yes' if calcs else 'no'}; Excel workbooks: {len(books)}"
-         + ("; contains EXAMPLE values" if example else "") if en else
+         + ("; contains EXAMPLE values" if example else "")
+         + (f"; no data: {', '.join(gaps_ue)}" if gaps_ue else "") if en else
          f"calcs.json: {'есть' if calcs else 'нет'}; Excel-книг: {len(books)}"
-         + ("; есть значения «ПРИМЕР»" if example else ""))))
+         + ("; есть значения «ПРИМЕР»" if example else "")
+         + (f"; нет данных: {', '.join(gaps_ue)}" if gaps_ue else ""))))
     opt = pdir / "outputs" / "03_options.md"
     otext = opt.read_text(encoding="utf-8") if opt.exists() else ""
     red = bool(re.search(r"(?i)red[ -]team|возражени|objection", otext))
@@ -184,6 +189,7 @@ def traffic_light(pdir: Path, lang: str = "ru") -> str:
         ("возражения учтены в анализе вариантов" if red else "возражения не записаны")))
     try:
         sit = (pdir / "outputs" / "02_situation.md")
+        sit_ok = sit.exists()
         gl = gaps._gaps02(sit.read_text(encoding="utf-8")) if sit.exists() else []
         open_gaps = [g for g in gl if not g.get("closed")]
     except Exception:  # noqa: BLE001
@@ -191,7 +197,8 @@ def traffic_light(pdir: Path, lang: str = "ru") -> str:
     rows.append((
         "Data gaps" if en else "Пробелы данных",
         "product lead" if en else "руководитель продукта",
-        _light(not open_gaps, len(open_gaps) <= 5, lang),
+        _light(sit_ok and not open_gaps, sit_ok and len(open_gaps) <= 5, lang),
+        ("the situation document (02) is not written" if en else "картина ситуации (02) не написана") if not sit_ok else
         (f"open gaps: {len(open_gaps)} (to be closed by the validation plan)" if en else
          f"открытых пробелов: {len(open_gaps)} (закрываются планом проверки)")))
     decs = core.read_jsonl(pdir / "decisions.jsonl")
@@ -262,8 +269,8 @@ def renumber_footnotes(pdir: Path, text: str, lang: str = "ru") -> str:
     заново). Сноска без S### в определении (написана руками) — список не трогаем."""
     from . import export as ex  # локально: export импортирует memo
     heads = [h for h in (H2_EN if lang == "en" else H2_RU) if h.startswith(("СПИСОК", "REFERENCES"))]
-    if not heads or lang == "en":
-        return text  # EN-сноски пишет автор по-английски: формат ГОСТ 7.0.100 — русский
+    if not heads or (lang == "en" and i18n.lang_of(pdir) != "en"):
+        return text  # EN-версия русского проекта: названия источников в реестре русские, список переводит автор
     m = re.search(rf"^##\s+{re.escape(heads[0])}\s*$", text, re.M)
     if not m:
         return text
@@ -271,20 +278,25 @@ def renumber_footnotes(pdir: Path, text: str, lang: str = "ru") -> str:
     end = m.end() + nxt.start() if nxt else len(text)
     section = text[m.end():end]
     nmap: dict[str, str] = {}
+    known: dict[str, str] = {}  # сила доказательства из прошлой сборки: теги [C###] в тексте уже стали [^N]
     for n, rest in _FN_DEF.findall(section):
         sid = _FN_SID.search(rest)
         if not sid:
             return text
         nmap[n] = sid.group(1)
+        g = re.search(r"(?:сила доказательства|evidence grade) ([A-D])\b", rest)
+        if g:
+            known[sid.group(1)] = g.group(1)
     body = text[:m.start()] + _SENTINEL + text[end:]
     if not nmap and not re.search(r"\[[CS]\d{3,}\]", body):
         return text
     body = re.sub(r"(?<!\])( ?)\[\^(\d+)\]|\[\^(\d+)\]",
                   lambda x: (x.group(1) or "") + f"[{nmap[x.group(2) or x.group(3)]}]"
                   if (x.group(2) or x.group(3)) in nmap else x.group(0), body)
-    body, foot = ex._footnote_plan(pdir, body, gost=True)
-    refs = (f"## {heads[0]}\n\n" + (foot or "> Нет процитированных источников: проставьте теги [C###] "
-                                             "в тексте и выполните pfs check --six-pager.") + "\n\n")
+    body, foot = ex._footnote_plan(pdir, body, gost=True, lang=lang, known=known)
+    refs = (f"## {heads[0]}\n\n" + (foot or (
+        "> No sources cited: put [C###] tags in the text and run pfs check --six-pager." if lang == "en" else
+        "> Нет процитированных источников: проставьте теги [C###] в тексте и выполните pfs check --six-pager.")) + "\n\n")
     return body.replace(_SENTINEL, refs, 1)
 
 
@@ -375,6 +387,7 @@ def build(pdir: Path, lang: str = "ru") -> Path:
     owner = owner[:1].upper() + owner[1:]  # ячейка титульной таблицы — с прописной
     p: list[str] = []
     title = meta.get("title", "")
+    cell_title = title.replace("|", "/")  # черта в названии ломает таблицу
     p += [f"# {title}: {'strategy memo (six-pager)' if en else 'стратегический меморандум (six-pager)'}", ""]
     if en:
         p += [f"{core.EN_DRAFT_MARK} Assembled {core.now()[:16]} by `pfs export --six-pager` "
@@ -393,7 +406,7 @@ def build(pdir: Path, lang: str = "ru") -> Path:
     p += [("| Field | Value |" if en else "| Поле | Значение |"), "|---|---|",
           (f"| Document | Strategy memo (six-pager) |" if en else
            "| Вид документа | Стратегический меморандум (six-pager) |"),
-          (f"| Product / initiative | {title} |" if en else f"| Продукт / инициатива | {title} |"),
+          (f"| Product / initiative | {cell_title} |" if en else f"| Продукт / инициатива | {cell_title} |"),
           (f"| Owner | {owner} |" if en else f"| Ответственный | {owner} |"),
           (f"| Date | {core.today()} |" if en else f"| Дата | {core.today()} |"), ""]
     p += [f"**{'Request' if en else 'Запрос'}:** {meta.get('question', '')}", ""]
@@ -563,7 +576,7 @@ def build(pdir: Path, lang: str = "ru") -> Path:
                "внешние (клиент, рынок, конкуренты) и внутренние (деньги, люди, риски, "
                "что если не получится). Детали, не вошедшие в шесть страниц, — здесь.",
                "at least 8 committee questions with answers (### per question)"), ""]
-    att = ex.attachments_table(pdir) if not en else None
+    att = ex.attachments_table(pdir, lang)
     p += [f"## {'APPENDIX B Excel models' if en else 'ПРИЛОЖЕНИЕ Б Excel-модели'}", "",
           att or ("> Not yet: `pfs calc all`." if en else "> Ещё нет: `pfs calc all`."), "",
           ("> Formulas recalculate on open (Excel / Numbers / LibreOffice). Full evidence — REPORT.md."
@@ -683,6 +696,7 @@ def build_gate(pdir: Path, lang: str = "ru") -> Path:
         owner = "product lead"
     owner = owner[:1].upper() + owner[1:]
     title = meta.get("title", "")
+    cell_title = title.replace("|", "/")  # черта в названии ломает таблицу
     today = core.today()
     try:
         start = _dt.date.fromisoformat(str(meta.get("created", today))[:10])
@@ -704,13 +718,13 @@ def build_gate(pdir: Path, lang: str = "ru") -> Path:
               "`outputs/six_pager_pack.md`; обязательный цикл: написать → `pfs check --six-pager` → "
               "0 ошибок. Полная версия с доказательствами — REPORT.md.", ""]
     if en:
-        p += ["| Field | Value |", "|---|---|", f"| Project | {title} |",
-              f"| Frontman (PM) | {owner} |", f"| Gate and review date | Gate 1, {today} |",
+        p += ["| Field | Value |", "|---|---|", f"| Project | {cell_title} |",
+              f"| Frontman (PM) | {owner.replace(chr(124), "/")} |", f"| Gate and review date | Gate 1, {today} |",
               f"| Product development life time (from kickoff to current gate) | {life} days |",
               "| Review result | pending |", f"| Date | {today} |", ""]
     else:
-        p += ["| Поле | Значение |", "|---|---|", f"| Проект | {title} |",
-              f"| Фронтмен (PM) | {owner} |", f"| Гейт и дата ревью | Gate 1, {today} |",
+        p += ["| Поле | Значение |", "|---|---|", f"| Проект | {cell_title} |",
+              f"| Фронтмен (PM) | {owner.replace(chr(124), "/")} |", f"| Гейт и дата ревью | Gate 1, {today} |",
               f"| Срок от старта до текущего гейта (product development life time) | {life} дн. |",
               "| Результат ревью | на рассмотрении |", f"| Дата | {today} |", ""]
     # Executive Summary
@@ -739,7 +753,7 @@ def build_gate(pdir: Path, lang: str = "ru") -> Path:
           ("Table 1 — Target segments and value proposition" if en else
            "Таблица 1 — Целевые сегменты и ценностное предложение"), "",
           "| Segment | Needs | Value proposition |", "|---|---|---|",
-          ("| " + ex._en_pending("segment") + " | | |") if en else
+          "| <!-- slot: segment --> | <!-- slot: 2–4 needs --> | <!-- slot: value --> |" if en else
           "| <!-- slot: сегмент --> | <!-- slot: 2–4 потребности --> | <!-- slot: ценность --> |", ""]
     # FAQ 2
     p += [f"## {gate_heading(2, lang, company)}", "",
@@ -749,9 +763,9 @@ def build_gate(pdir: Path, lang: str = "ru") -> Path:
           ("Table 2 — Three-year impact forecast (excluding VAT, not a budget)" if en else
            "Таблица 2 — Прогноз эффекта на три года (без НДС, в бюджет не идёт)"), "",
           f"| Metrics | {y1} | {y1 + 1} | {y1 + 2} | Total |", "|---|---|---|---|---|",
-          ("| Output: revenue uplift, m (state the currency) | | | | |" if en else
+          ("| Output: revenue uplift, m (state the currency) | <!-- slot: year 1 --> | <!-- slot --> | <!-- slot: or 'estimate by Gate 2' --> | <!-- slot --> |" if en else
            "| Output: прирост выручки, млн руб. | <!-- slot: год 1 --> | <!-- slot --> | <!-- slot: или «оценка к Gate 2» --> | <!-- slot --> |"),
-          ("| Input: audience | | | | — |" if en else
+          ("| Input: <!-- slot: audience, conversion, price, churn; one row per driver --> | <!-- slot --> | <!-- slot --> | <!-- slot --> | — |" if en else
            "| Input: <!-- slot: аудитория, конверсия, чек, отток — по строке на драйвер --> | <!-- slot --> | <!-- slot --> | <!-- slot --> | — |"), "",
           slot("Затраты этапа discovery и известные затраты (команда, инфраструктура) без НДС.",
                "discovery-stage and other known costs, excluding VAT"), ""]
@@ -810,13 +824,13 @@ def build_gate(pdir: Path, lang: str = "ru") -> Path:
         p += [foot or "> Нет процитированных источников: проставьте теги [C###] и пересоберите.", ""]
     # ПРИЛОЖЕНИЕ А — расчёты
     p += [f"## {H[9]} {'Calculations' if en else 'Расчёты'}", ""]
-    ue = None if en else ex._unit_econ_block(pdir, lang)
+    ue = ex._unit_econ_block(pdir, lang) if not en or i18n.lang_of(pdir) == "en" else None
     if ue:
         p += [ue, ""]
     p += [slot("Трекшн-модель, юнит-экономика и сценарии «базовый / сдержанный / "
                "неблагоприятный»: формула → подстановка → результат; числа совпадают с FAQ 2 и Excel.",
                "traction model, unit economics, scenarios"), ""]
-    att = ex.attachments_table(pdir) if not en else None
+    att = ex.attachments_table(pdir, lang)
     p += [f"## {'APPENDIX B Excel models' if en else 'ПРИЛОЖЕНИЕ Б Excel-модели'}", ""]
     if att:
         p += [("Abbreviations in sheet names: MAU — monthly active users; LTV — lifetime value; CAC — "

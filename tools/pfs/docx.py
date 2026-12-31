@@ -138,8 +138,9 @@ def _compact_refs(nums: list[int]) -> str:
     return ", ".join(out)
 
 
-def _p(text: str, style: str | None = None, fn_ids: set[int] | None = None) -> str:
-    ppr = f'<w:pPr><w:pStyle w:val="{style}"/></w:pPr>' if style else ""
+def _p(text: str, style: str | None = None, fn_ids: set[int] | None = None, new_page: bool = False) -> str:
+    brk = "<w:pageBreakBefore/>" if new_page else ""
+    ppr = f'<w:pPr><w:pStyle w:val="{style}"/>{brk}</w:pPr>' if style else ""
     return f"<w:p>{ppr}{_runs(text, fn_ids)}</w:p>"
 
 
@@ -459,9 +460,9 @@ def md_to_docx_xml(md_text: str, base_dir: Path | None = None,
                     yr = re.search(r"\|\s*(?:Дата|Date)\s*\|\s*((?:19|20)\d\d)", md_text)
                     if yr:
                         body.append(_p(yr.group(1), "TitleYear"))
-                if body:
-                    body.append(_PAGE_BREAK)  # структурный элемент — с новой страницы
-                body.append(_p(title.upper(), "Heading2Center", fn_ids=fn_ids))
+                # структурный элемент — с новой страницы; отдельный абзац-разрыв давал пустой лист,
+                # когда предыдущая страница заполнена до конца
+                body.append(_p(title.upper(), "Heading2Center", fn_ids=fn_ids, new_page=bool(body)))
             else:
                 body.append(_p(title, f"Heading{lvl}", fn_ids=fn_ids))
             if lvl == 2:

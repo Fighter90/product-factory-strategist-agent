@@ -33,9 +33,26 @@ from . import core, i18n, memo
 
 _CYRILLIC = re.compile(r"[а-яёА-ЯЁ]")
 _CODE_SPAN = re.compile(r"`[^`]*`")
-_NUM = r"\d+(?:[.,]\d+)?"
+_NUM = r"(?:\d{1,3}(?:[ \u00a0\u202f]\d{3})+(?!\d)(?:[.,]\d+)?|\d{1,3}(?:,\d{3})+(?:\.\d+)?(?![\d,])|\d+(?:[.,]\d+)?)"
+
+
+def _val(raw: str, en: bool = False) -> float:
+    """«12 000», «1 200,50», «0,105» и английские «1,200.00», «12,000» → число. Запятая с тремя знаками без точки
+    в русском тексте — дробь («0,105», «1,234»), в английском — разряд."""
+    t = re.sub(r"[ \u00a0\u202f]", "", raw)
+    if en or ("," in t and "." in t) or t.count(",") > 1:
+        return float(t.replace(",", ""))
+    return float(t.replace(",", "."))
+
+
 _OPS_SKIP = "×·*/−–—+=≈<>≥≤"
 _CUR_SKIP = " \t$€₽"
+
+
+_AGREED = re.compile(r"(?i)\bсогласован[оаы]?\b|\bодобр(?:ен[оаы]?|или|ил|ила)\b|\bподтверди(?:л|ла|ли)\b|\bдоговорились\b"
+                     r"|\b(?:agreed|approved|confirmed|signed[- ]off)\b")
+_AGREED_OK = re.compile(r"(?i)\[[CSD]\d{3}|\[\^\d|\b[KD]\d+\b|не проведен|не состоял|не согласован|не одобр|не подтвер|запланир"
+                        r"|not held|not (?:yet )?(?:agreed|approved|confirmed)|planned")
 
 
 def _cfg() -> dict:
@@ -109,6 +126,7 @@ def run(pdir: Path) -> dict:
     if not path.exists() or not cfg:
         return result
     lang = i18n.lang_of(pdir)
+    en = lang == "en"
     tr = lambda key, **kw: i18n.t(lang, key, **kw)
     text = path.read_text(encoding="utf-8")
     # формат: по самому документу (FAQ-1 или РЕФЕРАТ+ВВЕДЕНИЕ), иначе — по project.json
@@ -240,7 +258,7 @@ def run(pdir: Path) -> dict:
             m = re.search(rf"({_NUM})\s*%", nxt)
             if not m:
                 break
-            vals.append(float(m.group(1).replace(",", ".")))
+            vals.append(_val(m.group(1), en))
         if vals:
             total = sum(vals)
             if abs(total - 100) > 0.5:
@@ -267,7 +285,7 @@ def run(pdir: Path) -> dict:
                 if any(ch not in _CUR_SKIP for ch in sep):
                     continue
                 found.setdefault(m.group(1).upper(), {}) \
-                    .setdefault(float(nm.group(0).replace(",", ".")), []).append(i)
+                    .setdefault(_val(nm.group(0), en), []).append(i)
     for label, by_val in sorted(found.items()):
         lo, hi = min(by_val), max(by_val)
         if len(by_val) > 1 and (lo == 0 or hi / lo > 1.01):
@@ -295,7 +313,7 @@ def run(pdir: Path) -> dict:
                 m = re.search(rf"({_NUM})\s*([×·*x÷:/−–—-])\s*({_NUM})", tail)
                 if not m:
                     continue
-                a, b = (float(m.group(k).replace(",", ".")) for k in (1, 3))
+                a, b = (_val(m.group(k), en) for k in (1, 3))
                 op = ops.get(m.group(2))
                 if not op:
                     continue
@@ -303,7 +321,7 @@ def run(pdir: Path) -> dict:
                 rm = re.search(_NUM, cells[ri])
                 if not rm:
                     continue
-                res = float(rm.group(0).replace(",", "."))
+                res = _val(rm.group(0), en)
                 if abs(got - res) > max(0.011, 0.01 * abs(res)):
                     err(6, tr("err_sp_calc_mismatch", i=i,
                               expr=f"{_fmt_num(a)} {m.group(2)} {_fmt_num(b)} = {_fmt_num(got)}",
@@ -322,7 +340,11 @@ def run(pdir: Path) -> dict:
         # в тексте и определения `[^N]: **S###** …` внизу. Источники определений —
         # цитированные наравне с прямыми тегами [S###]: документ комитета проходит
         # пункт 7, когда список источников совпадает с процитированным.
-        body_text = "\n".join(lines[:fn_idx])
+        fn_end = len(lines)
+        if fmt in ("memo", "gate"):  # список источников — до следующего H2 (дальше приложения)
+            fn_end = next((k for k in range(fn_idx + 1, len(lines))
+                           if lines[k].startswith("## ")), len(lines))
+        body_text = "\n".join(lines[:fn_idx] + lines[fn_end:])  # приложения стоят после списка и тоже цитируют
         # определение сноски: «[^N]: **S###** — …» (FAQ) или «[^N]: Название / издатель. — … —
         # **S###**, сила X.» (ГОСТ 7.0.100, меморандум) — S### ищем в любом месте строки;
         # процитирован источник, чей маркер [^N] стоит в тексте выше списка
@@ -334,10 +356,6 @@ def run(pdir: Path) -> dict:
         used = set(re.findall(r"\[\^(\d+)\](?!:)", body_text))
         cited = set(re.findall(r"\[(S\d{3})\]", body_text)) \
             | {sid for n, sid in defs.items() if n in used or fmt not in ("memo", "gate")}
-        fn_end = len(lines)
-        if fmt in ("memo", "gate"):  # список источников — до следующего H2 (дальше приложения)
-            fn_end = next((k for k in range(fn_idx + 1, len(lines))
-                           if lines[k].startswith("## ")), len(lines))
         listed = set(re.findall(r"\bS\d{3}\b", "\n".join(lines[fn_idx:fn_end])))
         if cited - listed:
             err(7, tr("err_sp_footnote_not_listed", ids=", ".join(sorted(cited - listed))))
@@ -536,6 +554,10 @@ def _gate_structure(lines: list[str], sec: dict, cfg: dict, lang: str, err, warn
                    and re.search(r"^\s*\|\s*Output", f2, re.M | re.I)
                    and re.search(r"^\s*\|\s*Input", f2, re.M | re.I)):
         err(1, tr("err_gate_forecast"))
+    # согласование — факт о людях: без тега источника или номера обязательства это выдумка
+    for row in re.findall(r"^\s*\|(.+)\|\s*$", section("FAQ 3"), re.M):
+        if _AGREED.search(row) and not _AGREED_OK.search(row):
+            err(1, tr("err_gate_agreed", row=" | ".join(c.strip() for c in row.split("|"))[:110]))
     f4 = section("FAQ 4")
     if f4 and not re.search(r"(?i)\bnon[- ]blocking\b|\bblocking\b", "\n".join(
             l for l in f4.splitlines() if l.lstrip().startswith("|") and "Blocking/Non" not in l)):
@@ -547,14 +569,16 @@ def _gate_structure(lines: list[str], sec: dict, cfg: dict, lang: str, err, warn
     elif m:
         rv = re.search(r"Gate 1,\s*(\d{4}-\d{2}-\d{2}|\d{2}\.\d{2}\.\d{4})", "\n".join(lines))
         def _d(s: str):
-            return (_dt.date.fromisoformat(s) if "-" in s
-                    else _dt.date(int(s[6:]), int(s[3:5]), int(s[:2])))
-        if rv:
-            lo, hi = gc.get("gate2_days", [60, 120])
-            days = (_d(m.group(1)) - _d(rv.group(1))).days
-            if not lo <= days <= hi:
-                err(1, tr("err_gate_date", lo=lo, hi=hi))
-        why = non_working_day(_d(m.group(1)), lang)
+            try:
+                return (_dt.date.fromisoformat(s) if "-" in s
+                        else _dt.date(int(s[6:]), int(s[3:5]), int(s[:2])))
+            except ValueError:  # 31.02 — такой даты нет
+                return None
+        lo, hi = gc.get("gate2_days", [60, 120])
+        g2, g1 = _d(m.group(1)), _d(rv.group(1)) if rv else None
+        if g2 is None or (g1 and not lo <= (g2 - g1).days <= hi):
+            err(1, tr("err_gate_date", lo=lo, hi=hi))
+        why = non_working_day(g2, lang) if g2 else None
         if why:
             err(1, tr("err_gate_day_off", date=m.group(1), why=why))
     dup = sorted({d.group(1) for l in lines for d in re.finditer(r"(\[\^\d+\])\1", l)})

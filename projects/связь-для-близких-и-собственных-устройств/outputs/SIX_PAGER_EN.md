@@ -209,12 +209,11 @@ Counter-metrics — one per red-team hit, thresholds recorded before any data:
 
 ## Appendices (Excel)
 
-> Appendices are built by `pfs calc all` into outputs/attachments/: unit_economics.xlsx, growth_model.xlsx, cohort_retention.xlsx, market_sizing.xlsx. Formulas recalculate on open (Excel / Numbers / LibreOffice); the input sheet inside each workbook carries RU labels — edit the values there.
+> Appendices are built by `pfs calc all` into outputs/attachments/: unit_economics.xlsx, cohort_retention.xlsx, market_sizing.xlsx. Formulas recalculate on open (Excel / Numbers / LibreOffice); the input sheet inside each workbook carries RU labels — edit the values there.
 
 | File | Sheets | What to edit |
 |---|---|---|
 | cohort_retention.xlsx | Input · Cohorts · Retention metrics | cohort sizes, retention curve |
-| growth_model.xlsx | Input · 12-month model | MAU (monthly active users), growth, conversion, AOV (average order value), take rate |
 | market_sizing.xlsx | Input · Funnel · PESTEL | PAM (potential addressable market), funnel shares, environment factors |
 | unit_economics.xlsx | Input · Unit economics · LTV and CAC sensitivity | ARPU (average revenue per number), VC (variable costs), CAC (customer acquisition cost), churn |
 

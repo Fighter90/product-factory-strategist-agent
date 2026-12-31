@@ -1,6 +1,6 @@
 # Связь для близких и собственных устройств: стратегия и обоснование
 
-> Собрано 2026-11-20T06:32 командой `pfs export`. Теги [C###] — утверждения, [S###] — источники, [D###] — решения (см. приложения).
+> Собрано 2026-12-31T21:24 командой `pfs export`. Теги [C###] — утверждения, [S###] — источники, [D###] — решения (см. приложения).
 
 ## 00 · Бриф — Связь для близких и собственных устройств
 
@@ -959,7 +959,6 @@ KPI — ключевой показатель эффективности (key pe
 | Файл | Листы | Что редактировать |
 |---|---|---|
 | cohort_retention.xlsx | Ввод · Когорты · Метрики удержания | размеры когорт, кривая удержания |
-| growth_model.xlsx | Ввод · Модель 12 мес | MAU — месячная активная аудитория (monthly active users), рост, конверсия, AOV — средний чек (average order value), take rate — доля выручки модели |
 | market_sizing.xlsx | Ввод · Воронка · PESTEL | PAM, доли воронки, факторы среды |
 | unit_economics.xlsx | Ввод · Юнит-экономика · Чувствительность LTV CAC | ARPU (средняя выручка на номер), VC (переменные затраты), CAC — стоимость привлечения клиента (customer acquisition cost), отток |
 
@@ -1181,12 +1180,11 @@ Counter-metrics — one per red-team hit, thresholds recorded before any data:
 
 ## Appendices (Excel)
 
-> Appendices are built by `pfs calc all` into outputs/attachments/: unit_economics.xlsx, growth_model.xlsx, cohort_retention.xlsx, market_sizing.xlsx. Formulas recalculate on open (Excel / Numbers / LibreOffice); the input sheet inside each workbook carries RU labels — edit the values there.
+> Appendices are built by `pfs calc all` into outputs/attachments/: unit_economics.xlsx, cohort_retention.xlsx, market_sizing.xlsx. Formulas recalculate on open (Excel / Numbers / LibreOffice); the input sheet inside each workbook carries RU labels — edit the values there.
 
 | File | Sheets | What to edit |
 |---|---|---|
 | cohort_retention.xlsx | Input · Cohorts · Retention metrics | cohort sizes, retention curve |
-| growth_model.xlsx | Input · 12-month model | MAU (monthly active users), growth, conversion, AOV (average order value), take rate |
 | market_sizing.xlsx | Input · Funnel · PESTEL | PAM (potential addressable market), funnel shares, environment factors |
 | unit_economics.xlsx | Input · Unit economics · LTV and CAC sensitivity | ARPU (average revenue per number), VC (variable costs), CAC (customer acquisition cost), churn |
 
@@ -1247,10 +1245,16 @@ Notation: LTV — customer lifetime value. Derived LTV/CAC ratios stay out of th
 # Приложение D. Прозрачность
 
 ```
-Итого: фактически $0.00 (~0 ₽) | эквивалент по API-ценам $0.00 (~0 ₽) | сессий 0 | токенов 0 | время сессий 0 мин | время человека 0 мин
-Контроль качества: 98/100 | ошибок 0, предупреждений 1
+Итого: фактически $0.00 (~0 ₽) | эквивалент по API-ценам $0.00 (~0 ₽) | сессий 0 | токенов 0 | время сессий 0 мин | время человека 20 мин
+Контроль качества: 86/100 | ошибок 0, предупреждений 7
 ✔ Без ошибок: 02_situation.md, 03_options.md, 04_product_strategy.md, 05_comms_strategy.md, 06_validation_plan.md
-⚠ Источники с пометкой «мало содержательного текста» (навигационная оболочка или текст без предложений): S001 — проверьте sources/<S###> и при необходимости замените выпиской (pfs source add --text-file --excerpt)
+⚠ 02_situation.md: нет раздела «Рынок» — стратегия неполна для комитета (шаблон knowledge/templates)
+⚠ 02_situation.md: нет раздела «Конкуренты» — стратегия неполна для комитета (шаблон knowledge/templates)
+⚠ 04_product_strategy.md: нет раздела «Видение» — стратегия неполна для комитета (шаблон knowledge/templates)
+⚠ 04_product_strategy.md: нет раздела «Метрики» — стратегия неполна для комитета (шаблон knowledge/templates)
+⚠ 04_product_strategy.md: нет раздела «Дорожная карта» — стратегия неполна для комитета (шаблон knowledge/templates)
+⚠ 04_product_strategy.md: нет раздела «Необходимые возможности» — стратегия неполна для комитета (шаблон knowledge/templates)
+⚠ 04_product_strategy.md: нет раздела «Риски» — стратегия неполна для комитета (шаблон knowledge/templates)
 ```
 
 # Приложение E. Excel-расчёты
@@ -1258,6 +1262,5 @@ Notation: LTV — customer lifetime value. Derived LTV/CAC ratios stay out of th
 | Файл | Листы | Что редактировать |
 |---|---|---|
 | cohort_retention.xlsx | Ввод · Когорты · Метрики удержания | размеры когорт, кривая удержания |
-| growth_model.xlsx | Ввод · Модель 12 мес | MAU, рост, конверсия, AOV, take rate |
 | market_sizing.xlsx | Ввод · Воронка · PESTEL | PAM, доли воронки, факторы среды |
 | unit_economics.xlsx | Ввод · Юнит-экономика · Чувствительность LTV CAC | ARPU, VC, CAC, отток |

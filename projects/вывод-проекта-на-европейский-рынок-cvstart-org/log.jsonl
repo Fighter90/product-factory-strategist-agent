@@ -228,3 +228,13 @@
 {"ts": "2026-11-17T08:06:13+03:00", "kind": "action", "msg": "Собран outputs/REPORT.md", "tool": "pfs export"}
 {"ts": "2026-11-17T08:06:13+03:00", "kind": "action", "msg": "Роудмап: outputs/roadmap-вывод-проекта-на-европейский-рынок-cvstart-org.xlsx (проектов: 4, фич: 15; источник: 04_product_strategy.md)", "tool": "pfs roadmap"}
 {"ts": "2026-11-17T08:06:15+03:00", "kind": "action", "msg": "Собран outputs/presentations/deck.html", "tool": "pfs export --deck"}
+{"ts": "2026-12-31T21:04:01+03:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/unit_economics.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-31T21:04:01+03:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/growth_model.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-31T21:04:01+03:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/cohort_retention.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-31T21:04:01+03:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/market_sizing.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-31T21:24:34+03:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/unit_economics.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-31T21:24:34+03:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/growth_model.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-31T21:24:34+03:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/cohort_retention.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-31T21:24:34+03:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/market_sizing.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-31T21:24:34+03:00", "kind": "action", "msg": "Собран outputs/REPORT.md", "tool": "pfs export"}
+{"ts": "2026-12-31T21:24:34+03:00", "kind": "action", "msg": "Роудмап: outputs/roadmap-вывод-проекта-на-европейский-рынок-cvstart-org.xlsx (проектов: 4, фич: 15; источник: 04_product_strategy.md)", "tool": "pfs roadmap"}

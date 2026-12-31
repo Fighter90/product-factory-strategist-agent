@@ -1,0 +1,1 @@
+ObjC.import('Quartz');function run(a){const d=$.PDFDocument.alloc.initWithURL($.NSURL.fileURLWithPath(a[0]));let o='';for(let i=0;i<d.pageCount;i++)o+=ObjC.unwrap(d.pageAtIndex(i).string)+'\f';return o}

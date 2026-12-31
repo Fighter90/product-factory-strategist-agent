@@ -49,6 +49,95 @@ DEFAULTS: dict[str, dict] = {
 }
 
 MONTHS = 12
+NO_DATA = "нет данных"
+EXAMPLE = "ПРИМЕР: данных проекта нет, замените"
+
+
+def _fill_retention(got: list, example: list) -> list:
+    """Кривая удержания между известными точками — геометрическая интерполяция, после последней — затухание
+    как в примере. Чужие точки примера в кривую проекта не вставляются: удержание выросло бы со временем."""
+    vals = (list(got) + [None] * MONTHS)[:MONTHS]
+    vals[0] = 1.0 if vals[0] is None else vals[0]
+    known = [i for i, v in enumerate(vals) if v is not None]
+    for a, b in zip(known, known[1:]):
+        for i in range(a + 1, b):
+            k = (i - a) / (b - a)
+            vals[i] = round(vals[a] ** (1 - k) * vals[b] ** k, 4) if vals[a] > 0 and vals[b] > 0 else vals[b]
+    last = known[-1]
+    for i in range(last + 1, MONTHS):
+        vals[i] = round(vals[last] * example[i] / example[last], 4)
+    return vals
+
+
+def params(section: str, cfg: dict | None) -> dict:
+    """Параметры книги. Секции в calcs.json нет — учебный пример целиком. Секция есть — пропуски видны:
+    в юнит-экономике «нет данных» (LTV/CAC на выдуманном CAC хуже пустой ячейки), в остальных книгах
+    значение примера с пометкой в комментарии (_example)."""
+    cfg = cfg or {}
+    base = DEFAULTS[section]
+    given = {k for k, v in cfg.items() if not k.startswith("_") and k != "note" and v is not None}
+    keys = [k for k in base if k != "note"]
+    out = _merge(base, cfg)
+    out["_notes"] = cfg.get("_notes") or {}
+    if not given:
+        return {**out, "_example": set(keys)}
+    missing = {k for k in keys if k not in given}
+    if section == "unit_econ":
+        if "tiers" in given:
+            missing.discard("arpu")
+        out.update({k: None for k in missing})
+        out["note"] = cfg.get("note") or ""
+        missing = set()
+    elif section == "cohort" and "retention" in given:
+        got = list(cfg["retention"])
+        out["_filled"] = [i for i in range(MONTHS) if i and (i >= len(got) or got[i] is None)]
+        out["retention"] = _fill_retention(got, base["retention"])
+    out["_example"] = missing
+    return out
+
+
+_SHARES = {"unit_econ": ("vc_share", "churn_month", "cr_free_paid"),
+           "growth": ("mau_growth_month", "conv_order", "take_rate", "margin"),
+           "market": ("tam_share", "sam_share", "som_share")}
+
+
+def validate(cfg: dict) -> None:
+    """Доли — от 0 до 1. «25» вместо 0,25 давало LTV −420 000 без единого замечания (живой прогон 31.12.2026)."""
+    bad: list[str] = []
+
+    def share(name: str, v, low: float = 0.0) -> None:
+        if isinstance(v, bool) or not isinstance(v, (int, float)):
+            return
+        if not low <= v <= 1:
+            bad.append(f"{name} = {v:g}" + (f" (если это {v:g}%, запишите {v / 100:g})" if 1 < v <= 100 else ""))
+
+    for sec, keys in _SHARES.items():
+        for k in keys:
+            share(f"{sec}.{k}", (cfg.get(sec) or {}).get(k), -1.0 if k in ("mau_growth_month", "margin") else 0.0)
+    ue = cfg.get("unit_econ") or {}
+    for name, sc in (ue.get("scenarios") or {}).items():
+        for k in _SHARES["unit_econ"]:
+            share(f"unit_econ.scenarios.{name}.{k}", (sc or {}).get(k))
+    for i, t in enumerate(ue.get("tiers") or [], 1):
+        share(f"unit_econ.tiers[{i}].share", (t or {}).get("share"))
+    for i, v in enumerate((cfg.get("cohort") or {}).get("retention") or []):
+        share(f"cohort.retention[M{i}]", v)
+    for sec, keys in (("unit_econ", ("arpu", "cac")), ("growth", ("mau_start", "aov")), ("market", ("pam",))):
+        for k in keys:
+            v = (cfg.get(sec) or {}).get(k)
+            if isinstance(v, (int, float)) and v < 0:
+                bad.append(f"{sec}.{k} = {v:g}: отрицательным не бывает")
+    if bad:
+        raise core.PfsError("calcs.json: доли пишутся числом от 0 до 1 — " + "; ".join(bad))
+
+
+def _why(p: dict, key: str, text: str = "") -> str:
+    """Комментарий к параметру: пример, источник числа из документов или пояснение."""
+    if key in (p.get("_example") or ()):
+        return EXAMPLE
+    note = str((p.get("_notes") or {}).get(key) or "")
+    auto = re.match(r"(\d\d_\w+\.md) (\[[CS]\d+\]):", note)  # каркас хранит строку документа — в книгу идёт только ссылка
+    return f"{auto.group(2)} · {auto.group(1)}" if auto else (note or text)
 
 
 # ---------- юнит-экономика ----------
@@ -82,11 +171,32 @@ def unit_metrics(p: dict) -> dict:
             "payback": (cac_eff / cm if cm and cac_eff else None)}
 
 
+def _around(v, default: list[float], step: float, top: float) -> list[float]:
+    """Пять значений с шагом step, среди которых есть v; нет данных — сетка по умолчанию."""
+    if not isinstance(v, (int, float)) or not 0 <= v <= top or any(abs(v - x) < 1e-9 for x in default):
+        return default
+    below = min(2, int(round(v / step, 6) - (1e-9 if v else 0)))
+    start = round(v - below * step, 4)
+    if start <= 0:
+        start, below = round(v, 4), 0
+    grid = [round(start + i * step, 4) for i in range(5)]
+    return [x for x in grid if x <= top]
+
+
 def unit_econ(p: dict) -> Workbook:
     m = unit_metrics(p)
     tiers = [t for t in (p.get("tiers") or []) if isinstance(t, dict)]
     cr = p.get("cr_free_paid")
     wb = Workbook()
+
+    def val(v, **flags):  # пропуск виден в книге; вписанное число сразу оживляет формулы
+        return NO_DATA if v is None else ({"v": v, **flags} if flags else v)
+
+    def calc_cell(f, v, digits=2, **flags):
+        if v is None:
+            return {"f": f'IFERROR({f},"{NO_DATA}")', "cached": NO_DATA, **flags}
+        return {"f": f, "cached": round(v, digits), **flags}
+
     v = wb.sheet("Ввод", widths={1: 36, 2: 13, 3: 52})
     v.row("Параметр", "Значение", "Комментарий")
     r = {"arpu": 2}  # номера строк «Ввод» для формул — зависят от секций
@@ -102,44 +212,48 @@ def unit_econ(p: dict) -> Workbook:
               "Σ(цена × доля) — не цена топ-тарифа (M-unit-economics)")
         r["arpu"] = 2 + 2 * len(tiers)
     else:
-        v.row("ARPU — выручка с юнита, ₽/мес", m["arpu"], "выручка на одного активного платящего")
+        v.row("ARPU — выручка с юнита, ₽/мес", val(p.get("arpu")), _why(p, "arpu", "выручка на одного активного платящего"))
     r["vc"] = r["arpu"] + 1
-    v.row("Доля переменных затрат (VC)", {"v": p["vc_share"], "pct": True},
-          "себестоимость обслуживания, платежные комиссии")
+    v.row("Доля переменных затрат (VC)", val(p.get("vc_share"), pct=True),
+          _why(p, "vc_share", "себестоимость обслуживания, платежные комиссии"))
     r["cac"] = r["vc"] + 1
-    v.row("CAC — привлечение юнита, ₽", p["cac"], "маркетинг и промо на одного нового юнита")
+    v.row("CAC — привлечение юнита, ₽", val(p.get("cac")), _why(p, "cac", "маркетинг и промо на одного нового юнита"))
     if cr is not None:  # PRO-51: freemium — конверсия free→paid реально применяется
         r["cr"] = r["cac"] + 1
         v.row("Конверсия free → paid", {"v": cr, "pct": True},
               "доля платящих среди привлечённых (freemium)")
         r["cac_eff"] = r["cr"] + 1
         v.row("CAC платящего (freemium), ₽",
-              {"f": f"'Ввод'!B{r['cac']}/'Ввод'!B{r['cr']}", "cached": round(m["cac_paying"], 2)},
+              calc_cell(f"'Ввод'!B{r['cac']}/'Ввод'!B{r['cr']}", m["cac_paying"] if p.get("cac") else None),
               "CAC / конверсия free→paid — деление LTV на «маркетинговый» CAC завышает LTV/CAC")
     else:
         r["cac_eff"] = r["cac"]
     r["churn"] = r["cac_eff"] + 1
-    v.row("Отток в месяц (churn)", {"v": p["churn_month"], "pct": True}, "доля ушедших за месяц")
-    v.row("Примечание", p.get("note", ""))
+    v.row("Отток в месяц (churn)", val(p.get("churn_month"), pct=True), _why(p, "churn_month", "доля ушедших за месяц"))
+    if p.get("note"):
+        v.row("Примечание", None, p["note"])
     u = wb.sheet("Юнит-экономика", widths={1: 34, 2: 13, 3: 44})
     u.row("Показатель", "Значение", "Как считается")
     arpu_c, vc_c = f"'Ввод'!B{r['arpu']}", f"'Ввод'!B{r['vc']}"
     cac_c, churn_c = f"'Ввод'!B{r['cac_eff']}", f"'Ввод'!B{r['churn']}"
-    u.row("Валовая маржа юнита (CM), ₽/мес",
-          {"f": f"{arpu_c}*(1-{vc_c})", "cached": round(m["cm"], 2)}, "ARPU × (1 − доля VC)")
-    u.row("Средний срок жизни юнита, мес", {"f": f"1/{churn_c}", "cached": round(m["life"], 2)}, "1 / отток")
-    u.row("LTV, ₽", {"f": "B2*B3", "cached": round(m["ltv"], 2)}, "CM × срок жизни")
+    cm = m["cm"] if m["arpu"] else None
+    life = m["life"] or None
+    ltv = m["ltv"] if cm is not None and life else None
+    has_cac = bool(m["cac_eff"])
+    u.row("Валовая маржа юнита (CM), ₽/мес", calc_cell(f"{arpu_c}*(1-{vc_c})", cm), "ARPU × (1 − доля VC)")
+    u.row("Средний срок жизни юнита, мес", calc_cell(f"1/{churn_c}", life), "1 / отток")
+    u.row("LTV, ₽", calc_cell("B2*B3", ltv), "CM × срок жизни")
     u.row("LTV / CAC платящего" if cr is not None else "LTV / CAC",
-          {"f": f"B4/{cac_c}", "cached": round(m["ltv_cac"], 2) if m["ltv_cac"] else 0, "bold": True},
+          calc_cell(f"B4/{cac_c}", ltv / m["cac_eff"] if ltv is not None and has_cac else None, bold=True),
           "ориентир: ≥ 3; freemium — от CAC платящего" if cr is not None else "ориентир: ≥ 3")
-    u.row("Пейбек CAC, мес", {"f": f"{cac_c}/B2", "cached": round(m["payback"], 2) if m["payback"] else 0},
+    u.row("Пейбек CAC, мес", calc_cell(f"{cac_c}/B2", m["cac_eff"] / cm if cm and has_cac else None),
           "CAC / CM; ориентир ≤ 12 мес")
-    u.row("Доля CAC в LTV",
-          {"f": f"{cac_c}/B4", "cached": round(m["cac_eff"] / m["ltv"], 3) if m["ltv"] else 0, "pct": True},
+    u.row("Доля CAC в LTV", calc_cell(f"{cac_c}/B4", m["cac_eff"] / ltv if ltv and has_cac else None, 3, pct=True),
           "расход на привлечение в lifetime-выручке юнита")
     s = wb.sheet("Чувствительность LTV/CAC", widths={1: 18})
-    vcs = [0.1, 0.2, 0.3, 0.4, 0.5]
-    churns = [0.04, 0.06, 0.08, 0.10, 0.12]
+    # сетка — вокруг значений проекта: своя точка обязана быть в таблице (отток 3% при сетке от 4% в неё не попадал)
+    vcs = _around(p.get("vc_share"), [0.1, 0.2, 0.3, 0.4, 0.5], 0.1, 0.9)
+    churns = _around(p.get("churn_month") or None, [0.04, 0.06, 0.08, 0.10, 0.12], 0.02, 1.0)
     header = ["Отток ↓ / VC →"] + [{"v": x, "pct": True, "bold": True} for x in vcs]
     s.row(*header)
     for ch in churns:
@@ -147,8 +261,8 @@ def unit_econ(p: dict) -> Workbook:
         row = [{"v": ch, "pct": True, "bold": True}]
         for i in range(len(vcs)):
             col = col_ref(i + 2)  # B..F — доли VC в заголовке
-            row.append({"f": f"'Ввод'!$B${r['arpu']}*(1-{col}$2)/($A{row_no}*'Ввод'!$B${r['cac_eff']})",
-                        "cached": round(m["arpu"] * (1 - vcs[i]) / (ch * m["cac_eff"]), 2) if m["cac_eff"] else 0})
+            row.append(calc_cell(f"'Ввод'!$B${r['arpu']}*(1-{col}$1)/($A{row_no}*'Ввод'!$B${r['cac_eff']})",
+                                 m["arpu"] * (1 - vcs[i]) / (ch * m["cac_eff"]) if m["arpu"] and has_cac else None))
         s.row(*row)
     scen = p.get("scenarios")
     if isinstance(scen, dict) and scen:  # PRO-51: сценарии в одном листе, а не смешение допущений
@@ -188,13 +302,13 @@ def growth(p: dict) -> Workbook:
     wb = Workbook()
     v = wb.sheet("Ввод", widths={1: 40, 2: 13, 3: 46})
     v.row("Параметр", "Значение", "Комментарий")
-    v.row("MAU на старте", mau)
-    v.row("Рост MAU, %/мес", {"v": g, "pct": True})
-    v.row("Конверсия активного в заказ, %/мес", {"v": conv, "pct": True})
-    v.row("Заказов на активного, шт/мес", freq)
-    v.row("Средний чек (AOV), ₽", aov)
-    v.row("Take rate — доля платформы в GMV", {"v": take, "pct": True})
-    v.row("Валовая маржа, % от выручки", {"v": marg, "pct": True})
+    v.row("MAU на старте", mau, _why(p, "mau_start"))
+    v.row("Рост MAU, %/мес", {"v": g, "pct": True}, _why(p, "mau_growth_month"))
+    v.row("Конверсия активного в заказ, %/мес", {"v": conv, "pct": True}, _why(p, "conv_order"))
+    v.row("Заказов на активного, шт/мес", freq, _why(p, "orders_per_active"))
+    v.row("Средний чек (AOV), ₽", aov, _why(p, "aov"))
+    v.row("Take rate — доля платформы в GMV", {"v": take, "pct": True}, _why(p, "take_rate"))
+    v.row("Валовая маржа, % от выручки", {"v": marg, "pct": True}, _why(p, "margin"))
     m = wb.sheet("Модель 12 мес", widths={1: 26})
     head = ["Показатель"] + [f"M{i}" for i in range(1, MONTHS + 1)] + ["Σ 12 мес"]
     m.row(*head)
@@ -258,11 +372,18 @@ def cohort(p: dict) -> Workbook:
     v.row("Удержание, % от когорты", *[{"v": r, "pct": True, "bold": True} for r in ret])
     for i, sz in enumerate(sizes):
         v.row(f"Размер когорты {i + 1} (вход в M{i})", sz)
+    for key, label in (("retention", "Удержание"), ("sizes", "Размеры когорт")):
+        why = _why(p, key)
+        if why:
+            v.row(label, why)
+    if p.get("_filled"):
+        v.row("Расчётные точки удержания", ", ".join(f"M{i}" for i in p["_filled"])
+              + ": в документах их нет, кривая достроена между известными точками")
     c = wb.sheet("Когорты", widths={1: 24, 2: 10})
     c.row("Когорта", "Размер", *[f"M{i}" for i in range(MONTHS)])
     for ci, sz in enumerate(sizes):
         r = ci + 2
-        cells = [f"Когорта {ci + 1}", {"f": f"'Ввод'!B{4 + ci}", "cached": sz}]
+        cells = [f"Когорта {ci + 1}", {"f": f"'Ввод'!B{3 + ci}", "cached": sz}]
         for j in range(MONTHS):
             from .xlsx import col_letter
             ret_col = col_letter(j + 2)  # B..M в «Ввод»
@@ -296,10 +417,10 @@ def market(p: dict) -> Workbook:
     wb = Workbook()
     v = wb.sheet("Ввод", widths={1: 40, 2: 14, 3: 50})
     v.row("Параметр", "Значение", "Комментарий")
-    v.row("PAM — рынок-родитель, ₽/год", pam, "внешние обзоры: численность × частота × цена")
-    v.row("Доля TAM от PAM", {"v": tam, "pct": True}, "доля рынка, которую закрывает класс решений")
-    v.row("Доля SAM от TAM", {"v": sam, "pct": True}, "целевые сегменты, каналы и гео")
-    v.row("Доля SOM от SAM", {"v": som, "pct": True}, "реалистичная доля за 3 года при текущих ресурсах")
+    v.row("PAM — рынок-родитель, ₽/год", pam, _why(p, "pam", "внешние обзоры: численность × частота × цена"))
+    v.row("Доля TAM от PAM", {"v": tam, "pct": True}, _why(p, "tam_share", "доля рынка, которую закрывает класс решений"))
+    v.row("Доля SAM от TAM", {"v": sam, "pct": True}, _why(p, "sam_share", "целевые сегменты, каналы и гео"))
+    v.row("Доля SOM от SAM", {"v": som, "pct": True}, _why(p, "som_share", "реалистичная доля за 3 года при текущих ресурсах"))
     v.row("Примечание", "SOM сверьте с bottom-up: модель роста не должна противоречить")
     f = wb.sheet("Воронка", widths={1: 38, 2: 18, 3: 52})
     f.row("Уровень", "₽/год", "Как считаем")
@@ -340,29 +461,32 @@ def options_totals(p: dict) -> list[tuple[str, float, str | None]]:
     return out
 
 
-def options_table(p: dict) -> str:
+def options_table(p: dict, lang: str = "ru") -> str:
     """Markdown-таблица сравнения с числовыми весами и взвешенной суммой —
     вставляется в «Сравнение» 03_options.md; веса видны."""
+    tr = xlsx_en._text if lang == "en" else (lambda x: x)
+    cell = lambda x: tr(str(x)).replace("|", "/")
     criteria = p.get("criteria") or []
     variants = p.get("variants") or []
-    rows = ["| " + " | ".join(["Критерий (из цели брифа)", "Вес"] +
-                              [v.get("name") or f"Вариант {i + 1}" for i, v in enumerate(variants)]) + " |",
-            "|---|" + "---|" * len(variants)]
+    rows = [["Критерий (из цели брифа)", "Вес"] + [v.get("name") or f"Вариант {i + 1}" for i, v in enumerate(variants)]]
     for i, c in enumerate(criteria):
         w = c.get("weight") if isinstance(c.get("weight"), (int, float)) else 1
-        cells = [c.get("name") or f"Критерий {i + 1}",
-                 str(w) + (f" (порог ≥ {c['filter']})" if c.get("filter") is not None else "")]
+        flt = c.get("filter")
+        mark = "" if flt is None else f" ({'threshold' if lang == 'en' else 'порог'} ≥ {flt})"
+        cells = [c.get("name") or f"Критерий {i + 1}", f"{w}{mark}"]
         for v in variants:
             scores = list(v.get("scores") or [])
             cells.append(str(scores[i]) if i < len(scores) else "0")
-        rows.append("| " + " | ".join(cells) + " |")
+        rows.append(cells)
     totals = options_totals(p)
-    rows.append("| **Сумма (взвешенная: Σ вес × балл)** | | " + " | ".join(
-        (f"**{t:g}**" if r is None else f"~~{t:g}~~") for _, t, r in totals) + " |")
     best = max((t for _, t, r in totals if r is None), default=None)
-    rows.append("| Статус | | " + " | ".join(
-        ("лидер" if r is None and t == best else (r or "")) for _, t, r in totals) + " |")
-    return "\n".join(rows)
+    out = ["| " + " | ".join(cell(x) for x in r) + " |" for r in rows]
+    out.insert(1, "|---|---|" + "---|" * len(variants))
+    out.append(f"| **{tr('Сумма (взвешенная: Σ вес × балл)')}** | | " + " | ".join(
+        (f"**{t:g}**" if r is None else f"~~{t:g}~~") for _, t, r in totals) + " |")
+    out.append(f"| {tr('Статус')} | | " + " | ".join(
+        cell("лидер" if r is None and t == best else (r or "")) for _, t, r in totals) + " |")
+    return "\n".join(out)
 
 
 def options(p: dict) -> Workbook:
@@ -384,7 +508,8 @@ def options(p: dict) -> Workbook:
     totals = options_totals(p)
     best = max((t for _, t, r in totals if r is None), default=None)
     s.row("Сумма (взвешенная: Σ вес × балл)", None,
-          *[{"v": t, "bold": r is None} for _, t, r in totals])
+          *[{"f": f"SUMPRODUCT($B2:$B{len(criteria) + 1},{col_ref(k)}2:{col_ref(k)}{len(criteria) + 1})", "cached": t,
+             "bold": r is None} if criteria else 0 for k, (_, t, r) in enumerate(totals, 3)])
     s.row("Статус", None,
           *[("лидер" if r is None and t == best else (r or "")) for _, t, r in totals])
     s.row("Примечание", p.get("note",
@@ -395,55 +520,67 @@ def options(p: dict) -> Workbook:
 # ---------- каркас calcs.json из документов ----------
 
 DOCS = ("02_situation.md", "04_product_strategy.md", "06_validation_plan.md", "07_quality_review.md")
-ECON_HEADING = re.compile(r"^#{1,6}\s+.*эконом", re.IGNORECASE)
+ECON_HEADING = re.compile(r"^#{1,6}\s+.*(?:эконом|econom)", re.IGNORECASE)
 NUMTOK = r"\d[\d\u00a0\u202f ]*(?:[.,]\d+)?"
 TAG_RE = re.compile(r"\[(C|S)(\d{1,4})\]")
 RET_ANCHOR = re.compile(r"(?:удержани\w*|retention\w*)[^%\d\[]{0,12}M\s*(?P<m>\d{1,2})", re.IGNORECASE)
 RET_PCT = re.compile(rf"({NUMTOK})\s*%")
-MULT = {"млрд": 1e9, "млн": 1e6, "тысяч": 1e3, "тыс": 1e3}
+MULT = {"млрд": 1e9, "млн": 1e6, "тысяч": 1e3, "тыс": 1e3,
+        "billion": 1e9, "bn": 1e9, "million": 1e6, "thousand": 1e3, "k": 1e3}
+UNIT = r"(?P<u>тысяч\w*|тыс|млн|млрд|billion|bn\b|million|thousand|k\b)"
+NOT_PCT = r"(?!\s*%|\d|[.,]\d)"  # «ARPU +15%» — не значение; без \d шаблон отступил бы и взял «1» из «15»
+RANGE = rf"(?P<n>{NUMTOK}(?:[^%\d\[]{{0,4}}{NUMTOK})?)"
+MONEY = r"(?=₽|\$|€|£|руб|долл|евро)"
+NOT_MONTHLY = r"годов|/\s*год|(?:в|за) год|квартал|annual|yearly|(?:per|a|/)\s*(?:year|quarter)|quarterly"
 
 # Спецификации поиска: секция → ключи calcs.json. re — шаблоны с группами n (число)
 # и опциональной u (единица: %, млрд, млн…); docs — документы по приоритету,
 # econ_first — сначала раздел «Экономика» в 04, потом весь документ.
 PARAM_SPECS: dict[str, list[dict]] = {
     "unit_econ": [
-        dict(key="arpu", pct=False,
-             re=[rf"ARPU[^%\d\[]{{0,12}}(?P<n>{NUMTOK})(?!\s*%)"],
+        dict(key="arpu", pct=False, skip=NOT_MONTHLY,
+             re=[rf"ARPU[^%\d\[]{{0,12}}(?P<n>{NUMTOK}){NOT_PCT}\s*{UNIT}?"],
              docs=[("04_product_strategy.md", True), ("06_validation_plan.md", False)],
              hint="ARPU с C-тегом из «Экономики» 04, напр.: «ARPU 350 ₽/мес [C001]»"),
         dict(key="vc_share", pct=True,
-             re=[rf"(?:переменн\w*|себестоимост\w*|\bVC\b)[^%\d\[]{{0,40}}(?P<n>{NUMTOK}(?:[^%\d\[]{{0,4}}{NUMTOK})?)\s*(?P<u>%)"],
+             re=[rf"(?:переменн\w*|себестоимост\w*|\bVC\b)[^%\d\[]{{0,40}}(?P<n>{NUMTOK}(?:[^%\d\[]{{0,4}}{NUMTOK})?)\s*(?P<u>%)",
+                 rf"variable\s+cost\w*[^%\d\[]{{0,40}}{RANGE}\s*(?P<u>%)"],
              docs=[("04_product_strategy.md", True), ("06_validation_plan.md", False)],
              hint="доля переменных затрат, % — «переменные затраты 25% [C001]»; коридор → середина"),
         dict(key="cac", pct=False,
-             re=[rf"\bCAC\b[^%\d\[]{{0,12}}(?P<n>{NUMTOK})\s*(?=₽|\$|руб)"],
+             re=[rf"\bCAC\b[^%\d\[]{{0,12}}(?P<n>{NUMTOK})\s*{UNIT}?\.?\s*{MONEY}",
+                 rf"\bCAC\b[^%\d\[/]{{0,12}}[$€£]\s*(?P<n>{NUMTOK})\s*{UNIT}?"],
              docs=[("04_product_strategy.md", True), ("06_validation_plan.md", False)],
              hint="CAC с валютой — «CAC 700 ₽ [C001]»; LTV/CAC и окупаемость CAC не подходят"),
-        dict(key="churn_month", pct=True,
+        dict(key="churn_month", pct=True, skip=NOT_MONTHLY,
              re=[rf"(?:churn|отток\w*)[^%\d\[]{{0,30}}(?P<n>{NUMTOK}(?:[^%\d\[]{{0,4}}{NUMTOK})?)\s*(?P<u>%)?"],
              docs=[("04_product_strategy.md", True), ("06_validation_plan.md", False)],
              hint="отток в месяц, % — «churn 8%/мес [C001]» или из критериев 06; коридор → середина"),
     ],
     "growth": [
         dict(key="mau_start", pct=False,
-             re=[rf"\bMAU\b[^%\d\[]{{0,25}}(?P<n>{NUMTOK})(?!\s*%)"],
+             re=[rf"\bMAU\b[^%\d\[]{{0,25}}(?P<n>{NUMTOK}){NOT_PCT}\s*{UNIT}?"],
              docs=[("04_product_strategy.md", True), ("06_validation_plan.md", False)],
              hint="MAU на старте — «MAU на старте 50 000 [C001]»"),
-        dict(key="mau_growth_month", pct=True,
-             re=[rf"(?:рост\w*[^%\d\[]{{0,20}}\bMAU\b|\bMAU\b[^%\d\[]{{0,20}}рост\w*)[^%\d\[]{{0,20}}(?P<n>{NUMTOK}(?:[^%\d\[]{{0,4}}{NUMTOK})?)\s*(?P<u>%)?"],
+        dict(key="mau_growth_month", pct=True, skip=NOT_MONTHLY,
+             re=[rf"(?:рост\w*[^%\d\[]{{0,20}}\bMAU\b|\bMAU\b[^%\d\[]{{0,20}}рост\w*)[^%\d\[]{{0,20}}(?P<n>{NUMTOK}(?:[^%\d\[]{{0,4}}{NUMTOK})?)\s*(?P<u>%)?",
+                 rf"(?:grow\w*[^%\d\[]{{0,20}}\bMAU\b|\bMAU\b[^%\d\[]{{0,20}}grow\w*)[^%\d\[]{{0,20}}{RANGE}\s*(?P<u>%)"],
              docs=[("04_product_strategy.md", True), ("06_validation_plan.md", False)],
              hint="рост MAU, %/мес — «рост MAU 8%/мес [C001]»; коридор → середина"),
         dict(key="conv_order", pct=True,
-             re=[rf"конверс\w*[^%\d\[]{{0,60}}(?P<n>{NUMTOK}(?:[^%\d\[]{{0,8}}{NUMTOK})?)\s*(?P<u>%)?"],
+             re=[rf"конверс\w*[^%\d\[]{{0,60}}(?P<n>{NUMTOK}(?:[^%\d\[]{{0,8}}{NUMTOK})?)\s*(?P<u>%)?",
+                 rf"conversion\w*[^%\d\[]{{0,60}}{RANGE}\s*(?P<u>%)"],
              docs=[("04_product_strategy.md", True), ("06_validation_plan.md", False)],
              hint="конверсия активного в заказ, %/мес — «конверсия 4%/мес [C001]»; базлайны из "
                   "«С чем сравниваем» 06 не план (пропускаются); коридор → середина"),
         dict(key="orders_per_active", pct=False,
-             re=[rf"заказ\w*[^%\d\[]{{0,30}}активн\w*[^%\d\[]{{0,20}}(?P<n>{NUMTOK})(?!\s*%)"],
+             re=[rf"заказ\w*[^%\d\[]{{0,30}}активн\w*[^%\d\[]{{0,20}}(?P<n>{NUMTOK})(?!\s*%)",
+                 rf"orders\s+per\s+active\w*[^%\d\[]{{0,20}}(?P<n>{NUMTOK}){NOT_PCT}"],
              docs=[("04_product_strategy.md", True), ("06_validation_plan.md", False)],
              hint="заказов на активного, шт/мес — «заказов на активного 1,5 [C001]»"),
         dict(key="aov", pct=False,
-             re=[rf"(?:средн\w*\s*чек\w*|\bAOV\b)[^%\d\[]{{0,15}}(?P<n>{NUMTOK})\s*(?=₽|\$|руб)"],
+             re=[rf"(?:средн\w*\s*чек\w*|\bAOV\b)[^%\d\[]{{0,15}}(?P<n>{NUMTOK})\s*{UNIT}?\.?\s*{MONEY}",
+                 rf"(?:average\s+order(?:\s+value)?|\bAOV\b)[^%\d\[]{{0,15}}[$€£]\s*(?P<n>{NUMTOK})"],
              docs=[("04_product_strategy.md", True), ("06_validation_plan.md", False)],
              hint="средний чек с валютой — «средний чек 1 200 ₽ [C001]»"),
         dict(key="take_rate", pct=True,
@@ -451,7 +588,8 @@ PARAM_SPECS: dict[str, list[dict]] = {
              docs=[("04_product_strategy.md", True), ("06_validation_plan.md", False)],
              hint="take rate платформы, % — «take rate 12% [C001]»; коридор → середина"),
         dict(key="margin", pct=True,
-             re=[rf"марж\w*[^%\d\[]{{0,40}}(?P<n>{NUMTOK}(?:[^%\d\[]{{0,4}}{NUMTOK})?)\s*(?P<u>%)?"],
+             re=[rf"марж\w*[^%\d\[]{{0,40}}(?P<n>{NUMTOK}(?:[^%\d\[]{{0,4}}{NUMTOK})?)\s*(?P<u>%)?",
+                 rf"margin\w*[^%\d\[]{{0,40}}{RANGE}\s*(?P<u>%)"],
              docs=[("04_product_strategy.md", True), ("06_validation_plan.md", False)],
              hint="валовая маржа, % — «валовая маржа 70% [C001]»; коридор → середина"),
     ],
@@ -463,7 +601,9 @@ PARAM_SPECS: dict[str, list[dict]] = {
     ],
     "market": [
         dict(key="pam", pct=False,
-             re=[rf"(?:\bPAM\b|рынок\w*)[^%\d\[]{{0,50}}(?P<n>{NUMTOK}(?:[^%\d\[]{{0,4}}{NUMTOK})?)\s*(?P<u>тысяч\w*|тыс|млн|млрд)?"],
+             re=[rf"(?:\bPAM\b|рынок\w*|рынка)[^%\d\[]{{0,50}}{RANGE}\s*{UNIT}\w*\.?\s*{MONEY}",
+                 rf"(?:\bPAM\b|market\w*)[^%\d\[]{{0,50}}[$€£]\s*{RANGE}\s*{UNIT}",
+                 rf"\bPAM\b[^%\d\[]{{0,20}}{RANGE}{NOT_PCT}\s*{UNIT}?"],
              docs=[("02_situation.md", False), ("07_quality_review.md", False)],
              hint="рынок-родитель (PAM) — «рынок — 1,2–2,4 млрд ₽/год [S001]»; коридор → середина"),
         dict(key="tam_share", pct=True,
@@ -488,8 +628,7 @@ def _num(text: str) -> float:
     return parse_number(text)
 
 
-_THOUSANDS_COMMA = re.compile(r"^\d{1,3}(,\d{3})+$")
-_THOUSANDS_TAIL = re.compile(r"(\d),(\d{3})(?!\d)")
+_THOUSANDS_COMMA = re.compile(r"^[1-9]\d{0,2}(,\d{3})+$")
 
 
 def parse_number(text: str) -> float:
@@ -499,22 +638,27 @@ def parse_number(text: str) -> float:
     t = (text.replace("\u00a0", "").replace("\u202f", "").replace(" ", ""))
     if _THOUSANDS_COMMA.match(t):
         return float(t.replace(",", ""))
-    t = _THOUSANDS_TAIL.sub(r"\1\2", t)  # «1,234.5» → «1234.5»
+    if "." in t:  # «1,234.5», «1,234,567.8» — запятая отделяет тысячи
+        return float(t.replace(",", ""))
     return float(t.replace(",", "."))
 
 
-def _grab(line: str, pattern: str) -> tuple[float, str, int] | None:
+def _grab(line: str, pattern: str, pct: bool = False, skip: str = "") -> tuple[float, str, int] | None:
     """Первое число по шаблону: (значение, единица, позиция числа в строке).
     Позиция (старт группы n) нужна, чтобы приписать числу ближайший C/S-тег:
     у числа в этой строке свой тег стоит сразу после него. Коридор «2–5» → середина."""
-    m = re.search(pattern, line, re.IGNORECASE)
-    if not m:
-        return None
-    nums = [_num(t) for t in re.findall(NUMTOK, m.group("n"))]
-    if not nums:
-        return None
-    raw = round(nums[0] if len(nums) == 1 else (nums[0] + nums[-1]) / 2, 6)
-    return raw, (m.groupdict().get("u") or ""), m.start("n")
+    for m in re.finditer(pattern, line, re.IGNORECASE):
+        if skip and re.search(skip, line[max(0, m.start() - 12):m.end() + 12], re.IGNORECASE):
+            continue  # годовой отток или выручка — не месячный параметр
+        nums = [_num(t) for t in re.findall(NUMTOK, m.group("n"))]
+        if not nums:
+            continue
+        raw = round(nums[0] if len(nums) == 1 else (nums[0] + nums[-1]) / 2, 6)
+        unit = (m.groupdict().get("u") or "").lower()
+        if pct and "%" not in unit and raw >= 1:
+            continue  # «отток 3 000 абонентов», «TAM 12 млрд» — не доля
+        return raw, unit, m.start("n")
+    return None
 
 
 def _normalize(raw: float, unit: str, pct: bool) -> float:
@@ -556,7 +700,7 @@ def _econ_lines(lines: list[str]) -> list[str]:
     return out
 
 
-COMPARE_HEADING = re.compile(r"^#{1,6}\s+.*сравнива", re.IGNORECASE)
+COMPARE_HEADING = re.compile(r"^#{1,6}\s+.*(?:сравнива|compar)", re.IGNORECASE)
 
 
 def _plan_lines(lines: list[str]) -> list[str]:
@@ -688,7 +832,7 @@ def scaffold(pdir: Path) -> tuple[dict, int, int]:
                 for pool in pools:
                     for line in pool:
                         for pat in spec["re"]:
-                            grabbed = _grab(line, pat)
+                            grabbed = _grab(line, pat, spec["pct"], spec.get("skip", ""))
                             if grabbed is None:
                                 continue
                             raw, unit, pos = grabbed
@@ -710,12 +854,15 @@ def scaffold(pdir: Path) -> tuple[dict, int, int]:
             if not hit:
                 sec[key], hints[key] = None, spec["hint"]
         if section == "unit_econ" and "note" not in sec:
-            sec["note"] = ("каркас pfs calc scaffold из 02/04/06/07: найденные числа — с тегом в _notes; "
-                           "null — заполните вручную, недостающее подставится примером с пометкой «ПРИМЕР»")
+            sec["note"] = ("числа взяты из документов проекта, источник указан в комментарии; «нет данных» — "
+                           "впишите значение, показатели пересчитаются")
         if notes or old_notes:  # provenance ручных и прошлых значений переживает повторный запуск
             kept = {k: v for k, v in old_notes.items()
                     if k in sec and k not in notes and sec.get(k) is not None}
             sec["_notes"] = {**kept, **notes}
+        pct_keys = {sp["key"] for sp in PARAM_SPECS[section] if sp["pct"]}
+        hints = {k: h + (" · в calcs.json пишите долю: 25% → 0.25" if k in pct_keys and "0.25" not in h else "")
+                 for k, h in hints.items()}
         if hints or old_hints:  # пользовательскую подсказку всё ещё-null ключа не перетираем
             sec["_hints"] = {**hints,
                              **{k: v for k, v in old_hints.items() if k in sec and sec.get(k) is None}}
@@ -748,34 +895,38 @@ def run(pdir: Path, which: str = "all") -> list[Path]:
     if which not in allowed:
         raise core.PfsError(f"какой расчёт: {', '.join(allowed)}")
     cfg = core.read_json(pdir / "calcs.json", {})
+    validate(cfg)
     lang = i18n.lang_of(pdir)
     sign = xlsx_en.currency(pdir, cfg, lang)
     out = pdir / "outputs" / "attachments"
     out.mkdir(parents=True, exist_ok=True)
     if which == "options":  # PRO-51: вне «all» — осмыслен, когда сравнение вариантов уже есть
-        params = _merge(DEFAULTS["options"], cfg.get("options"))
-        paths = [xlsx_en.localize(options(params), lang, sign).save(out / "options_scoring.xlsx")]
+        opts = _merge(DEFAULTS["options"], cfg.get("options"))
+        paths = [xlsx_en.localize(options(opts), lang, sign).save(out / "options_scoring.xlsx")]
         md = out / "options_scoring.md"
-        md.write_text(options_table(params) + "\n", encoding="utf-8")
+        md.write_text(options_table(opts, lang) + "\n", encoding="utf-8")
         paths.append(md)
         core.log(pdir, "action", "Скоринг вариантов: outputs/attachments/options_scoring.xlsx, "
                  "options_scoring.md", tool="pfs calc options")
         return paths
     keys = list(BUILDERS) if which == "all" else [which]
-    if which == "all" and any(cfg.get(KEYS_BY_SECTION[k]) for k in keys):
+    def filled(k: str) -> bool:  # каркас с одними null и подсказками — ещё не данные
+        return any(v is not None for n, v in (cfg.get(KEYS_BY_SECTION[k]) or {}).items()
+                   if n != "note" and not n.startswith("_"))
+    if which == "all" and any(filled(k) for k in keys):
         # в «all» книга без своей секции в calcs.json — чистый пример «ПРИМЕР», к задаче не относится:
         # в пакет комитета не кладём (находка сквозного прогона); явный pfs calc <книга> строит её всегда
-        keep = [k for k in keys if cfg.get(KEYS_BY_SECTION[k]) or (k == "growth" and cfg.get("funnel"))]
+        keep = [k for k in keys if filled(k) or (k == "growth" and cfg.get("funnel"))]
         for k in set(keys) - set(keep):  # книга-пример от прошлой сборки — тоже не в пакете
             (out / BUILDERS[k][1]).unlink(missing_ok=True)
         keys = keep
     paths = []
     for key in keys:
         fn, fname = BUILDERS[key]
-        params = _merge(DEFAULTS[KEYS_BY_SECTION[key]], cfg.get(KEYS_BY_SECTION[key]))
+        p = params(KEYS_BY_SECTION[key], cfg.get(KEYS_BY_SECTION[key]))
         if key == "growth":  # PRO-51: воронка с явными единицами шагов — секция funnel
-            params["funnel"] = cfg.get("funnel") or {}
-        path = xlsx_en.localize(fn(params), lang, sign).save(out / fname)
+            p["funnel"] = cfg.get("funnel") or {}
+        path = xlsx_en.localize(fn(p), lang, sign).save(out / fname)
         core.log(pdir, "action", f"Excel-приложение: outputs/attachments/{fname}", tool="pfs calc")
         paths.append(path)
     return paths

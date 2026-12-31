@@ -79,6 +79,7 @@ def en_sync_warnings(pdir: Path) -> list[str]:
 # цифра, запятая и 1–2 цифры НЕ в составе тысячного разряда: «8,5» — нарушение,
 # «42,635» (тысячи) и «1,234.5» (EN-формат) — нет.
 _CYRILLIC = re.compile(r"[а-яёА-ЯЁ]")
+_CJK = re.compile(r"[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]")
 _RU_DECIMAL = re.compile(r"\d,\d{1,2}(?!\d)")
 
 
@@ -92,6 +93,8 @@ def en_style_warnings(pdir: Path) -> list[str]:
         return []
     tr = lambda key, **kw: i18n.t(i18n.lang_of(pdir), key, **kw)
     lines = path.read_text(encoding="utf-8").splitlines()
+    if any(core.EN_DRAFT_MARK in ln for ln in lines):  # ненаписанный черновик: русское название в нём ожидаемо
+        return []
     out: list[str] = []
 
     def hit(regex: re.Pattern, key: str) -> None:
@@ -437,9 +440,22 @@ def run(pdir: Path, strict: bool = False, sixpager: bool = False) -> dict:
     #    «серьёзное расхождение» и выдуманная цитата — ошибки, не предупреждения
     for kind, msg in numeric_items(pdir, claims, srcs):
         (errors if strict and kind in ("serious", "quote") else warnings).append(msg)
+    # 6. Иероглифы посреди русского или английского текста — сбой языковой модели («из二十 блюд»)
+    for name in [*block.get("documents", {}), "SIX_PAGER.md", "SIX_PAGER_EN.md"]:
+        doc = pdir / "outputs" / name
+        hits = [(i, ln.strip()) for i, ln in enumerate(doc.read_text(encoding="utf-8").splitlines(), 1)
+                if _CJK.search(ln)] if doc.exists() else []
+        if hits:
+            m = _CJK.search(hits[0][1])
+            errors.append(tr("err_foreign_script", doc=name, lines=", ".join(str(i) for i, _ in hits[:5]),
+                             sample=hits[0][1][max(0, m.start() - 25):m.end() + 25]))
     # 6a. PRO-51: производные числа (LTV, LTV/CAC, CAC платящего) пересчитываются из calcs.json;
     #     расхождение числа в тексте с пересчётом — ошибка
-    errors.extend(calcs_mismatch_errors(pdir))
+    try:
+        calc_mod.validate(core.read_json(pdir / "calcs.json", {}) or {})
+        errors.extend(calcs_mismatch_errors(pdir))
+    except core.PfsError as exc:
+        errors.append(str(exc))
     # 7. PRO-52: языковой линтер документа комитета — запрещённые англицизмы, жаргон
     #    и аббревиатуры без расшифровки (quality_gate.json → banned_terms)
     warnings.extend(language_warnings(pdir, block, tr))

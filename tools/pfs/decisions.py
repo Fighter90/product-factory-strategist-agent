@@ -1,6 +1,8 @@
 """Поддержка решений: основания, ответственные, показатели, условия пересмотра, обязательства."""
 from __future__ import annotations
 
+import os
+import re
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
@@ -12,17 +14,52 @@ def load(pdir: Path) -> list[dict]:
     return core.read_jsonl(pdir / "decisions.jsonl")
 
 
+STATUSES = ("proposed", "accepted", "revisit", "rejected", "superseded", "closed")
+_ISO = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+
+
+def _iso(v: str | None, strict: bool = False) -> str | None:
+    """«15.01.2027» → «2027-01-15»: сроки сравниваются как строки ISO. Срок словами («II квартал»)
+    остаётся как есть и в просроченные не попадает; strict — нужна именно дата."""
+    v = (v or "").strip()
+    if not v:
+        return None
+    m = re.match(r"^(\d{1,2})\.(\d{1,2})\.(\d{4})$", v)
+    iso = f"{m.group(3)}-{int(m.group(2)):02d}-{int(m.group(1)):02d}" if m else v
+    if _ISO.match(iso):
+        try:
+            date.fromisoformat(iso)
+            return iso
+        except ValueError:
+            raise PfsError(f"Даты {v} нет в календаре / no such date: {v}") from None
+    if strict:
+        raise PfsError(f"Дата пересмотра: нужна ГГГГ-ММ-ДД или ДД.ММ.ГГГГ, получено «{v}» / review date must be YYYY-MM-DD")
+    return v
+
+
+def _iso_quiet(v: str | None) -> str | None:
+    """То же для уже записанных решений: старый реестр с кривой датой не роняет команду."""
+    try:
+        return _iso(v)
+    except PfsError:
+        return None
+
+
+def _reached(v: str | None, today: str) -> bool:
+    return bool(v and _ISO.match(v) and v <= today)
+
+
 def _parse_metric(s: str) -> dict:
     # "Удержание M1: 38% -> 45% @2027-03-01"
     name, _, rest = s.partition(":")
     target_part, _, by = rest.partition("@")
     base, _, target = target_part.partition("->")
-    return {"name": name.strip(), "baseline": base.strip(), "target": target.strip(), "by": by.strip() or None}
+    return {"name": name.strip(), "baseline": base.strip(), "target": target.strip(), "by": _iso(by)}
 
 
 def _parse_commitment(s: str, idx: int) -> dict:
     what, owner, due = (s.split("|") + ["", ""])[:3]
-    return {"id": f"K{idx}", "what": what.strip(), "owner": owner.strip() or None, "due": due.strip() or None, "status": "open"}
+    return {"id": f"K{idx}", "what": what.strip(), "owner": owner.strip() or None, "due": _iso(due), "status": "open"}
 
 
 def add(pdir: Path, title: str, decision: str, owner: str, grounds: list[str], option: str | None = None,
@@ -33,12 +70,14 @@ def add(pdir: Path, title: str, decision: str, owner: str, grounds: list[str], o
         if c["status"] != "active":
             raise PfsError(f"{cid} не активно — решение нельзя основывать на отозванном утверждении")
     rows = load(pdir)
+    # автопрогон: человека не было — решение остаётся предложением, утвердить его должен владелец
+    auto = os.environ.get("PFS_AUTOPILOT") == "1"
     rec = {"id": core.next_id("D", rows), "title": title, "decision": decision, "option": option, "owner": owner,
-           "grounds": grounds, "rejected_options": rejected or [], "status": "accepted", "created": core.now(),
-           "metrics": [_parse_metric(m) for m in (metrics or [])], "review": {"date": review_date, "triggers": triggers or []},
+           "grounds": grounds, "rejected_options": rejected or [], "status": "proposed" if auto else "accepted", "created": core.now(),
+           "metrics": [_parse_metric(m) for m in (metrics or [])], "review": {"date": _iso(review_date, strict=True), "triggers": triggers or []},
            "commitments": [_parse_commitment(c, i + 1) for i, c in enumerate(commitments or [])]}
     core.append_jsonl(pdir / "decisions.jsonl", rec)
-    core.log(pdir, "decision", f"{rec['id']} принято: {title} (отв. {owner})", step="decision")
+    core.log(pdir, "decision", f"{rec['id']} {'предложено' if auto else 'принято'}: {title} (отв. {owner})", step="decision")
     return rec
 
 
@@ -58,6 +97,8 @@ def update_commitment(pdir: Path, did: str, kid: str, status: str, note: str | N
 
 
 def set_status(pdir: Path, did: str, status: str, reason: str) -> None:
+    if status not in STATUSES:
+        raise PfsError(f"--status: {', '.join(STATUSES)}")
     rows = load(pdir)
     for d in rows:
         if d["id"] == did:
@@ -116,18 +157,22 @@ def due(pdir: Path, on: str | None = None) -> dict:
     stale_days = meta.get("stale_after_days", 180)
     claims = {c["id"]: c for c in claims_mod.load(pdir)}
     srcs = {s["id"]: s for s in src_mod.load(pdir)}
-    out = {"overdue": [], "review_now": [], "review_soon": [], "stale_grounds": [], "stale_sources": [],
+    out = {"proposed": [], "overdue": [], "review_now": [], "review_soon": [], "stale_grounds": [], "stale_sources": [],
            "stale_days": stale_days, "awaiting_human": None, "lang": meta.get("lang") or "ru"}
     en = out["lang"] == "en"
     stale_by_sid: dict[str, int] = {}
     for d in load(pdir):
-        if d["status"] not in ("accepted", "revisit"):
+        if d["status"] == "proposed":
+            out["proposed"].append(f"{d['id']} \"{d['title']}\" — owner {d['owner']}: pfs decision status --id {d['id']} --status accepted" if en else
+                                   f"{d['id']} «{d['title']}» — отв. {d['owner']}: pfs decision status --id {d['id']} --status accepted")
+        if d["status"] not in ("accepted", "revisit", "proposed"):
             continue
         for k in d["commitments"]:
-            if k["status"] == "open" and k.get("due") and k["due"] <= today:
+            if k["status"] == "open" and _reached(_iso_quiet(k.get("due")), today):
                 out["overdue"].append(f"{d['id']}/{k['id']} \"{k['what']}\" — owner {k['owner']}, due {k['due']}" if en else
                                       f"{d['id']}/{k['id']} «{k['what']}» — отв. {k['owner']}, срок {k['due']}")
-        rev = d["review"].get("date")
+        rev = _iso_quiet(d["review"].get("date"))
+        rev = rev if rev and _ISO.match(rev) else None
         if rev and rev <= today:
             out["review_now"].append((f"{d['id']} \"{d['title']}\": review date {rev}; triggers: " if en else
                                       f"{d['id']} «{d['title']}»: дата пересмотра {rev}; триггеры: ")
@@ -181,7 +226,8 @@ def due_text(res: dict) -> str:
         out.append(f"Stale sources behind decisions (not checked for over {days} days):" if en else
                    f"Устаревшие источники в основаниях решений (> {days} дн. без проверки):")
         out += [f"  - {stale_source_line(s, lang)}" for s in res["stale_sources"]]
-    for key, ru, eng in (("overdue", "Просроченные обязательства", "Overdue commitments"),
+    for key, ru, eng in (("proposed", "Ждут утверждения владельцем", "Awaiting the owner's approval"),
+                         ("overdue", "Наступившие и просроченные обязательства", "Commitments due or overdue"),
                          ("review_now", "Пора пересмотреть", "Due for review"),
                          ("review_soon", "Пересмотр в ближайшие 14 дней", "Review within 14 days"),
                          ("stale_grounds", "Устаревшие основания", "Stale grounds")):
@@ -203,5 +249,5 @@ def table(rows: list[dict], lang: str = "ru") -> str:
             for m in d["metrics"]
         )
         rev = (d["review"].get("date") or "") + ("; " + "; ".join(d["review"]["triggers"]) if d["review"]["triggers"] else "")
-        out.append(f"| {d['id']} | {d['title']}: {d['decision']} | {d['owner']} | {', '.join(d['grounds'])} | {mets} | {rev} | {d['status']} |")
+        out.append(f"| {d['id']} | {(d['title'] + ': ' + d['decision']).replace('|', '/')} | {d['owner'].replace('|', '/')} | {', '.join(d['grounds'])} | {mets} | {rev} | {d['status']} |")
     return "\n".join(out)

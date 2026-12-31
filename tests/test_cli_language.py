@@ -40,7 +40,7 @@ class CliLanguage(unittest.TestCase):
         (self.pdir / "outputs").mkdir(exist_ok=True)
         text = self.pdir / "src.txt"
         text.write_text("Trials convert at 18 percent in the reference sample. " * 5, encoding="utf-8")
-        self.run_cli("source", "add", "--text-file", str(text), "--title", "Reference")
+        self.run_cli("source", "add", "--text-file", str(text), "--title", "Reference", "--origin", "own")
         self.run_cli("claim", "add", "Trials convert at 18 percent", "--kind", "fact", "--source", "S001",
                      "--grade", "B", "--quote", "Trials convert at 18 percent")
         self.run_cli("decision", "add", "--title", "Test", "--decision", "Run it", "--owner", "PM",

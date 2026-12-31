@@ -249,6 +249,8 @@ def cmd_source(a):
         target = a.target if is_url else (str(core.resolve_input(a.target, pdir)) if a.target else None)
         text_path = core.resolve_input(a.text_file, pdir) if a.text_file else None
         text = sources.assert_safe_local(text_path).read_text(encoding="utf-8") if text_path else None
+        if not is_url:
+            sources.require_origin(pdir, text_path or (Path(target) if target else None), a.url, a.origin)
         rec, new = sources.add(pdir, target, text=text, url=a.url, title=a.title, origin=a.origin or "public",
                                note=a.note, published=a.published, force=a.force, text_path=text_path)
         flag = f" ⚠ подозрительных фраз: {len(rec['injection_flags'])}" if rec.get("injection_flags") else ""

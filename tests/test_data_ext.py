@@ -66,7 +66,7 @@ class StatsTests(unittest.TestCase):
         self.assertAlmostEqual(res["p95"], 8.8, places=3)
         self.assertEqual(res["min"], 1)
         self.assertEqual(res["max"], 10)
-        self.assertAlmostEqual(res["ci95"], 3.099, places=3)  # 1.96 * 3.5355 / sqrt(5)
+        self.assertAlmostEqual(res["ci95"], 4.39, places=2)  # t(4)=2.776 · 3.5355 / sqrt(5)
         self.assertIn("среднее", data.stats_text(res))
 
     def test_stats_group(self):

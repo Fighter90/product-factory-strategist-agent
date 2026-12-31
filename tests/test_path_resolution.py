@@ -71,7 +71,7 @@ class CliPathResolutionTests(unittest.TestCase):
         (self.pdir / "raw" / "x.md").write_text("выписка из отчёта", encoding="utf-8")
         old = os.getcwd(); os.chdir(self.empty)
         try:
-            rc, out, err = _run(["--project", self.pdir.name, "source", "add", "raw/x.md"])
+            rc, out, err = _run(["--project", self.pdir.name, "source", "add", "raw/x.md", "--origin", "own"])
         finally:
             os.chdir(old)
         self.assertEqual(rc, 0)

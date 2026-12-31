@@ -208,6 +208,22 @@ def _local_excerpt(pdir: Path, path: Path | None) -> tuple[Path | None, Path | N
     return raw_path, external
 
 
+def require_origin(pdir: Path, path: Path | None, url: str | None, origin: str | None) -> None:
+    """Текст без ссылки, лежащий внутри проекта, обычно написал сам агент: в живом прогоне 31.12.2026 модель
+    сохранила свои соображения в файл, назвала «открытыми источниками» и записала по ним факт.
+    Такой файл регистрируется только с явным происхождением."""
+    if url or path is None:
+        return
+    if origin == "public":
+        raise PfsError("Открытый источник без ссылки не проверить: добавьте --url. Текст написал агент — --origin agent "
+                       "(подтверждает только гипотезы), материал заказчика — --origin own")
+    inside = Path(path).resolve().is_relative_to(pdir.resolve())
+    if origin is None and inside and Path(path).suffix.lower() in (".md", ".txt"):
+        raise PfsError("Файл лежит в проекте и без ссылки: укажите, откуда текст. --url <адрес> — открытый источник; "
+                       "--origin own — материал заказчика; --origin interview — интервью; "
+                       "--origin agent — написал агент (подтверждает только гипотезы)")
+
+
 def add(pdir: Path, target: str | None = None, *, text: str | None = None, url: str | None = None,
         title: str | None = None, origin: str = "public", note: str | None = None,
         published: str | None = None, force: bool = False, text_path: Path | None = None) -> tuple[dict, bool]:

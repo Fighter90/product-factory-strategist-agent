@@ -625,7 +625,7 @@
       "id": "I9",
       "title": "The forecast shows costs, not only revenue",
       "status": "pass",
-      "basis": "| Input: build cost, $k [C051] | 150–220 | not estimated | not estimated | 150–2",
+      "basis": "| Input: build cost, $k | 150–220 | not estimated | not estimated | 150–220 |",
       "by": "code"
     },
     {
@@ -646,7 +646,7 @@
       "id": "J2",
       "title": "Executive Summary is within 220 words",
       "status": "pass",
-      "basis": "199",
+      "basis": "197",
       "by": "code"
     },
     {
@@ -688,7 +688,7 @@
       "id": "J8",
       "title": "DOCX and PDF are built",
       "status": "pass",
-      "basis": "SIX_PAGER.docx: 16 KB, SIX_PAGER.pdf: 279 KB",
+      "basis": "SIX_PAGER.docx: 16 KB, SIX_PAGER.pdf: 278 KB",
       "by": "code"
     },
     {

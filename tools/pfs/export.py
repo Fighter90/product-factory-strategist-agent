@@ -1,13 +1,14 @@
 """Сборка итогового отчёта: документы + реестр утверждений + источники + решения + стоимость."""
 from __future__ import annotations
 
+import datetime as _dt
 import hashlib
 import json
 import re
 from pathlib import Path
 from urllib.parse import urlparse
 
-from . import calc, check, claims as claims_mod, core, cost, decisions, i18n, memo, sources as src_mod
+from . import calc, check, claims as claims_mod, core, cost, decisions, i18n, memo, sources as src_mod, xlsx_en
 from .xlsx import sheet_names
 
 ORDER = ["00_brief.md", "01_research_plan.md", "02_situation.md", "03_options.md", "04_product_strategy.md",
@@ -111,6 +112,8 @@ def build(pdir: Path) -> Path:
     lang = i18n.lang_of(pdir)
     tr = lambda key, **kw: i18n.t(lang, key, **kw)
     meta = core.read_json(pdir / "project.json", {})
+    memo.refresh(pdir / "outputs" / "SIX_PAGER.md", lang)  # в отчёт — документ с готовым списком источников
+    memo.refresh(pdir / "outputs" / "SIX_PAGER_EN.md", "en")
     parts = [tr("report_title", title=meta.get("title")), "",
              tr("report_built", ts=core.now()[:16]), ""]
     outs = pdir / "outputs"
@@ -120,6 +123,8 @@ def build(pdir: Path) -> Path:
         p = outs / name
         if p.exists():
             body = p.read_text(encoding="utf-8")
+            if core.EN_DRAFT_MARK in body:  # ненаписанная английская версия — не для отчёта
+                continue
             note = tr("report_sixpager_note", spec=i18n.SIX_PAGER_SPEC[lang]) if p.name == "SIX_PAGER.md" else ""
             parts += [note + body.replace("\n# ", "\n## ") if not body.startswith("# ") else "#" + body, "", "---", ""]
     active = [c for c in claims_mod.load(pdir)]
@@ -149,12 +154,14 @@ ATTACHMENTS = [
     ("growth_model.xlsx", "MAU, рост, конверсия, AOV, take rate"),
     ("cohort_retention.xlsx", "размеры когорт, кривая удержания"),
     ("market_sizing.xlsx", "PAM, доли воронки, факторы среды"),
+    ("options_scoring.xlsx", "веса критериев и баллы вариантов"),
 ]
 ATTACHMENTS_EN = {
     "unit_economics.xlsx": "ARPU, variable costs, CAC, churn",
     "growth_model.xlsx": "MAU, growth, conversion, AOV, take rate",
     "cohort_retention.xlsx": "cohort sizes, retention curve",
     "market_sizing.xlsx": "PAM, funnel shares, environment factors",
+    "options_scoring.xlsx": "criterion weights and option scores",
 }
 
 
@@ -162,13 +169,18 @@ def attachments_table(pdir: Path, lang: str = "ru") -> str | None:
     """Маркдаун-таблица ВСЕХ книг из outputs/attachments/*.xlsx или None, если пусто.
     Листы читаются из самих книг; для стандартных расчётов — подсказка, что править."""
     books = core.files((pdir / "outputs" / "attachments"), "*.xlsx")
+    if not (core.read_json(pdir / "calcs.json", {}) or {}).get("options"):  # веса не заданы — книга-пример, не для комитета
+        books = [b for b in books if b.name != "options_scoring.xlsx"]
     if not books:
         return None
     hints = ATTACHMENTS_EN if lang == "en" else dict(ATTACHMENTS)
     rows = []
     for p in books:
         try:
-            sheets = " · ".join(sheet_names(p)) or "—"
+            names = sheet_names(p)
+            if lang == "en":
+                names = [xlsx_en.SHEETS.get(n, n) for n in names]
+            sheets = " · ".join(names) or "—"
         except Exception:
             sheets = "—"
         rows.append(f"| {p.name} | {sheets} | {hints.get(p.name, '—')} |")
@@ -331,7 +343,31 @@ def _pack_md(pack: dict, lang: str = "ru") -> str:
         if grounds:
             line += f"; основания: {grounds}"
         p.append(line)
-    return "\n".join(p) + "\n"
+    text = "\n".join(p) + "\n"
+    if lang == "en":
+        for ru, en in _PACK_EN:
+            text = re.sub(ru, en, text, flags=re.M)
+    return text
+
+
+_PACK_EN = (
+    (r"^# Пакет данных six-pager — ", "# Six-pager data pack — "),
+    (r"^> Собран (\S+)\. Единственный вход текста six-pager-writer: пишите по слотам `(.+?)` из этого пакета по "
+     r"спецификации `(.+?)`\. Рабочие документы 02–07 не вставляются: полная версия с доказательствами — REPORT\.md\. "
+     r"Чего в пакете нет — честный пробел\.$",
+     r"> Built \1. The only text input for the six-pager-writer: fill the slots of `\2` from this pack following `\3`. "
+     r"Working documents 02–07 are not pasted in; the full version with evidence is REPORT.md. "
+     r"Whatever is missing here is an honest gap."),
+    (r"^## Запрос$", "## Request"), (r"^## Ситуация$", "## Situation"), (r"^Барьер пользователя \(JTBD\): ", "User barrier (JTBD): "),
+    (r"^## Расчёты \(calcs\)$", "## Calculations (calcs)"), (r"^- \*\*производные:\*\* ", "- **derived:** "),
+    (r"^## Варианты$", "## Options"), (r"^## Продуктовая стратегия \(выписка\)$", "## Product strategy (extract)"),
+    (r"^## Выбор руководителя$", "## The lead's choice"), (r"^## Инициативы \(Outcome-роадмап\)$", "## Initiatives (outcome roadmap)"),
+    (r"^Потребности пользователя: ", "User needs: "),
+    (r"^(- \*\*.+?\*\*) — фокус: (.*?)\. Тактики: (.*)$", r"\1 — focus: \2. Tactics: \3"), (r"\. Гейт: ", ". Gate: "),
+    (r"^## Решения$", "## Decisions"), (r"^(- \*\*D\d+\*\* — .*) \(отв\. (.+?)\)", r"\1 (owner \2)"),
+    (r"; основания: ((?:C\d+(?:, )?)+)$", r"; grounds: \1"),
+    (r'"note": "числа взяты из документов проекта[^"]*"', '"note": "figures come from the project documents"'),
+)
 
 
 def _flat(v) -> str:
@@ -378,11 +414,33 @@ def _footnote_line(n: int, s: dict, grade: str | None) -> str:
     return line
 
 
-def _footnote_line_gost(n: int, s: dict, grade: str | None) -> str:
+_EN_MONTHS = ("January", "February", "March", "April", "May", "June", "July", "August", "September",
+              "October", "November", "December")
+_SYNTH_NOTE_EN = "**Synthetic materials** (AI respondents): hypotheses, not evidence."
+
+
+def _footnote_line_gost(n: int, s: dict, grade: str | None, lang: str = "ru") -> str:
     """Запись списка источников по ГОСТ 7.0.100 (электронный ресурс, упрощённо):
     «Название / издатель. — Дата. — URL: … (дата обращения: ДД.ММ.ГГГГ). — S###, сила X».
-    S### остаётся в строке: линтер сверяет список с процитированным (PRO-49)."""
+    S### остаётся в строке: линтер сверяет список с процитированным (PRO-49).
+    lang=en — та же запись английскими словами, даты прописью: 07.12 в англоязычном документе читается двояко."""
     title = _flat(s.get("title")) or s.get("id", "S###")
+    if lang == "en":
+        def day(v) -> str:
+            v = _flat(v)[:10]
+            try:
+                d = _dt.date.fromisoformat(v)
+            except ValueError:
+                return v
+            return f"{d.day} {_EN_MONTHS[d.month - 1]} {d.year}"
+        pub, when, url = _publisher(s), day(s.get("published")), _flat(s.get("url"))
+        out = f"[^{n}]: {title}" + (f" / {pub}" if pub else "") + "." + (f" — {when}." if when else "")
+        if url:
+            got = day(s.get("retrieved"))
+            out += f" — URL: {url}" + (f" (accessed {got})" if got else "") + "."
+        elif _flat(s.get("path")):
+            out += " — Unpublished customer material."
+        return out + f" — **{s.get('id', 'S###')}**" + (f", evidence grade {grade}" if grade else "") + "."
     pub = _publisher(s)
     out = f"[^{n}]: {title}" + (f" / {pub}" if pub else "") + "."
     pubdate = _flat(s.get("published"))[:10]
@@ -431,7 +489,8 @@ def _claim_sources(cid: str, claims: dict, srcs: dict, depth: int = 6) -> list[s
     return out
 
 
-def _footnote_plan(pdir: Path, body: str, gost: bool = False) -> tuple[str, str | None]:
+def _footnote_plan(pdir: Path, body: str, gost: bool = False, lang: str = "ru",
+                   known: dict[str, str] | None = None) -> tuple[str, str | None]:
     """PRO-49: теги [C###]/[S###] в собранном six-pager → сквозные сноски [^N] в порядке
     первого упоминания. Связка C → S — реестр утверждений (поле sources); прямые теги
     [S###] цитируются напрямую. В сносках — только процитированные источники; синтетика
@@ -481,12 +540,14 @@ def _footnote_plan(pdir: Path, body: str, gost: bool = False) -> tuple[str, str 
     body = re.sub(r" ?((?:\[[CS]\d{3,}\])+)", sub, body)
     # «[C046], [C047]» с общими источниками давали «[^1][^2], [^1][^2]» — повтор группы схлопываем
     body = re.sub(r"((?:\[\^\d+\])+)(?:,?\s*\1)+", r"\1", body)
-    line = _footnote_line_gost if gost else _footnote_line
+    for sid, g in (known or {}).items():
+        worst[sid] = max(worst.get(sid) or g, g)
+    line = (lambda *a: _footnote_line_gost(*a, lang)) if gost else _footnote_line
     lines = [line(num[sid], srcs[sid], worst.get(sid))
              for sid in cited if sid not in syn]
     out = "\n".join(lines)
     if syn:
-        out += ("\n\n" + _SYNTH_NOTE + "\n\n"
+        out += ("\n\n" + (_SYNTH_NOTE_EN if lang == "en" else _SYNTH_NOTE) + "\n\n"
                 + "\n".join(line(num[sid], srcs[sid], worst.get(sid)) for sid in syn))
     return body, out
 
@@ -722,7 +783,18 @@ def _unit_econ_block(pdir: Path, lang: str = "ru") -> str | None:
     table = _t("| Формула | Расчёт | Результат |", lang) + "\n|---|---|---|\n" + \
         "\n".join(f"| {f} | {c} | {r} |" for f, c, r in rows)
     note = _flat(cfg.get("note"))
-    if lang == "en":
+    if note.startswith("числа взяты из документов проекта"):  # пометка каркаса — для Excel; здесь нужны сами теги
+        tags = cfg.get("_notes") or {}
+        names = {"arpu": "ARPU", "vc_share": "variable cost share", "cac": "CAC", "churn_month": "monthly churn"} \
+            if lang == "en" else \
+            {"arpu": "ARPU", "vc_share": "доля переменных затрат", "cac": "CAC", "churn_month": "отток в месяц"}
+        got = [(nm, re.search(r"\[[CS]\d+\]", str(tags.get(k) or ""))) for k, nm in names.items()]
+        note = "; ".join(f"{nm} {m.group(0)}" for nm, m in got if m) + "." if any(m for _, m in got) else ""
+    ru_text = re.search(r"[а-яё]", note + "".join(str(t.get("name")) for t in ue.get("tiers") or [] if isinstance(t, dict)), re.I)
+    own_en = lang == "en" and i18n.lang_of(pdir) == "en" and not ru_text  # английский проект: допущения уже по-английски
+    if own_en:
+        head = f"Assumptions: {note}" if note else "Assumptions: see the Input sheet of unit_economics.xlsx."
+    elif lang == "en":
         # BUG B-05: RU-note из calcs.json нельзя вставлять в EN-каркас —
         # гейт кириллицы отклонит SIX_PAGER_EN.md сразу после export.
         head = ("Assumptions [rewrite in English from the calcs note / unit_economics.xlsx "
@@ -733,7 +805,10 @@ def _unit_econ_block(pdir: Path, lang: str = "ru") -> str | None:
         head = "Допущения [укажите теги]: ARPU, переменные, CAC, churn — лист «Ввод» unit_economics.xlsx."
     tiers = [t for t in (ue.get("tiers") or []) if isinstance(t, dict)]
     if tiers:  # PRO-51: объяснённый микс тарифов вместо цены топ-тарифа
-        if lang == "en":
+        if own_en:
+            mix = " + ".join(f"{t.get('name')} {n(t.get('price') or 0)} × {n((t.get('share') or 0) * 100)}%" for t in tiers)
+            head += f"\nWeighted ARPU across plans: {mix} = **{n(arpu)}**."
+        elif lang == "en":
             # имена тарифов из calcs.json на языке проекта — в EN плейсхолдер (BUG B-05)
             head += ("\nWeighted ARPU by plans [list each plan: price × share from "
                      "unit_economics.xlsx]: [plans mix] = **" + n(arpu) + "**.")
@@ -767,7 +842,9 @@ def _decision_block(pdir: Path, lang: str = "ru") -> str | None:
     d = rows[-1]
     did = d.get("id", "D###")
     title = _flat(d.get("title"))
-    commit = _flat(d.get("commitment"))
+    commit = _flat(d.get("commitment")) or "; ".join(
+        ", ".join(x for x in (_flat(k.get("what")), _flat(k.get("owner")), _flat(k.get("due"))) if x)
+        for k in d.get("commitments") or [] if k.get("status") == "open")
     rv = d.get("review")
     if isinstance(rv, dict):
         date = _flat(rv.get("date"))
@@ -1141,7 +1218,7 @@ def build_six_pager(pdir: Path, with_calcs: bool = True, lang: str = "ru",
     else:
         parts += [foot or _t("> Нет процитированных источников: проставьте теги [C###] в документах "
                              "00–07 и пересоберите six-pager.", lang), ""]
-    appendix = attachments_table(pdir) if lang != "en" else None
+    appendix = attachments_table(pdir, lang)
     parts += [_t("## Приложения (Excel)", lang), "",
               appendix or _t("> Ещё нет: `pfs calc all`.", lang), "",
               "", _t("> Формулы пересчитываются при открытии (Excel / Numbers / LibreOffice). "

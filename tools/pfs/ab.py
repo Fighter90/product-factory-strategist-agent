@@ -2,7 +2,7 @@
 
 1. Дизайн-документ по шаблону `M-ab-test-design-template` — секции заполняются из гипотез
    стратегии (реестр C###) и 06_validation_plan.md; MDE/выборка/длительность считаются по
-   формулам `M-ab-testing` и `M-quant-methods` (n = (z_α+z_β)²·2σ²/MDE², σ² = p(1−p)).
+   формулам `M-ab-testing` и `M-quant-methods` (n = (z_α+z_β)²·[p₁(1−p₁)+p₂(1−p₂)]/MDE², p₂ = p₁ ± MDE).
 2. Отчёт по чек-листу `M-ab-test-checklist`: блоки 1–4 проверяются до запуска
    (до отдачи документа), блоки 5–7 заложены структурой секции «Результаты»;
    незакрытые пункты перечисляются явно.
@@ -30,8 +30,10 @@ HEAD = re.compile(r"^(#{1,6})\s")
 # ---------- статистика по M-ab-testing / M-quant-methods ----------
 
 def sample_size(baseline: float, mde: float, alpha: float = 0.05, power: float = 0.8) -> int:
-    """Размер выборки на группу: n = (z_α+z_β)²·2σ²/MDE², σ² = p(1−p); округление вверх
-    (вниз округляет в пользу пропуска эффекта — M-ab-testing)."""
+    """Размер выборки на группу: n = (z_α+z_β)²·[p₁(1−p₁)+p₂(1−p₂)]/MDE², p₂ = p₁ ± MDE; округление вверх
+    (вниз округляет в пользу пропуска эффекта — M-ab-testing). Дисперсия — обеих групп: с одной
+    базовой p при малых долях мощность выходит 65–70% вместо 80%. Знак эффекта заранее неизвестен,
+    берём худший (бóльшая дисперсия)."""
     if not 0 < baseline < 1:
         raise PfsError(f"baseline: доля 0<p<1, получено {baseline}")
     if not 0 < mde < 1:
@@ -40,9 +42,13 @@ def sample_size(baseline: float, mde: float, alpha: float = 0.05, power: float =
         raise PfsError(f"alpha: 0<α<1, получено {alpha}")
     if not 0.5 <= power < 1:
         raise PfsError(f"power: 0.5≤мощность<1, получено {power}")
+    seconds = [p for p in (baseline + mde, baseline - mde) if 0 < p < 1]
+    if not seconds:
+        raise PfsError(f"mde: при базе {baseline} эффект {mde} выводит долю за пределы 0–1")
     z_a = NormalDist().inv_cdf(1 - alpha / 2)
     z_b = NormalDist().inv_cdf(power)
-    return math.ceil((z_a + z_b) ** 2 * 2 * baseline * (1 - baseline) / mde ** 2)
+    var = baseline * (1 - baseline) + max(p * (1 - p) for p in seconds)
+    return math.ceil(round((z_a + z_b) ** 2 * var / mde ** 2, 6))
 
 
 def duration_days(n_group: int, traffic: float, share: float = 0.5) -> int:
@@ -175,8 +181,8 @@ T = {
         "mde": "**MDE:** {mde} (абсолютные доли) — [обоснуйте размер: минимальный эффект, окупающий изменение]",
         "mde_none": "**MDE:** [задайте минимальный эффект и пересчитайте выборку: pfs ab --baseline <p> --mde <d>]",
         "n": "**Размер выборки:** {n} пользователей на группу (p = {baseline}, MDE = {mde}, α = {alpha}, мощность {power})",
-        "n_formula": "  Формула `M-ab-testing`: n = (z_α+z_β)²·2σ²/MDE², σ² = p(1−p); z_α = {z_a:.2f}, z_β = {z_b:.2f}.",
-        "n_none": ("**Размер выборки:** [заполните] формула `M-ab-testing`: n = (z_α+z_β)²·2σ²/MDE², σ² = p(1−p); "
+        "n_formula": "  Формула `M-ab-testing`: n = (z_α+z_β)²·[p₁(1−p₁)+p₂(1−p₂)]/MDE², p₂ = p₁ ± MDE; z_α = {z_a:.2f}, z_β = {z_b:.2f}.",
+        "n_none": ("**Размер выборки:** [заполните] формула `M-ab-testing`: n = (z_α+z_β)²·[p₁(1−p₁)+p₂(1−p₂)]/MDE², p₂ = p₁ ± MDE; "
                    "рассчитайте, задав baseline и MDE: pfs ab --baseline <p> --mde <d>"),
         "days": "**Длительность теста:** {days} дн. при трафике {traffic:g}/сут и доле на группу {share:g} "
                 "(кратно полной неделе — накрыть недельный цикл)",
@@ -331,8 +337,8 @@ T = {
         "mde": "**MDE:** {mde} (absolute share) — [justify the size: the minimal effect that pays for the change]",
         "mde_none": "**MDE:** [set the minimal effect and recompute the sample: pfs ab --baseline <p> --mde <d>]",
         "n": "**Sample size:** {n} users per group (p = {baseline}, MDE = {mde}, α = {alpha}, power {power})",
-        "n_formula": "  Formula from `M-ab-testing`: n = (z_α+z_β)²·2σ²/MDE², σ² = p(1−p); z_α = {z_a:.2f}, z_β = {z_b:.2f}.",
-        "n_none": ("**Sample size:** [fill in] formula from `M-ab-testing`: n = (z_α+z_β)²·2σ²/MDE², σ² = p(1−p); "
+        "n_formula": "  Formula from `M-ab-testing`: n = (z_α+z_β)²·[p₁(1−p₁)+p₂(1−p₂)]/MDE², p₂ = p₁ ± MDE; z_α = {z_a:.2f}, z_β = {z_b:.2f}.",
+        "n_none": ("**Sample size:** [fill in] formula from `M-ab-testing`: n = (z_α+z_β)²·[p₁(1−p₁)+p₂(1−p₂)]/MDE², p₂ = p₁ ± MDE; "
                    "compute it by setting baseline and MDE: pfs ab --baseline <p> --mde <d>"),
         "days": "**Test duration:** {days} days at {traffic:g}/day traffic and {share:g} share per group "
                 "(whole weeks — cover the weekly behavior cycle)",

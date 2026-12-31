@@ -121,7 +121,11 @@
 
 **Автопрогон (QA и CI):** при `PFS_AUTOPILOT=1` паузы не ждут человека — принимай рекомендованный вариант
 (`pfs answer "<вариант>"`, пометка «QA autopilot») и продолжай; каждая пауза и ответ логируются, прогон
-доводится до `pfs finish`.
+доводится до `pfs finish`. Решение в автопрогоне записывается как «предложено»: утверждает его владелец
+(`pfs decision status --id D### --status accepted`).
+
+**Нет доступа к интернету** — так и напиши в 02. Свои знания о рынке не выдавай за источник: текст, который написал
+ты, регистрируется только с `--origin agent` и подтверждает гипотезы, а не факты.
 
 ### Как вести человека
 - В начале каждого ответа одна строка: `Шаг N/12 · <шаг> · что сделано · что дальше`
@@ -183,6 +187,7 @@ pfs source add https://example.com/report     # источник-URL: скачи
 pfs source add interview.md --origin interview   # своё интервью (без персональных данных)
 pfs source add transcript.md --origin synthetic  # ИИ-респондент: только гипотезы
 pfs source add --text-file f.md --url https://example.com/report --title "…"   # выписка, если сайт блокирует загрузку
+pfs source add notes.md --origin agent           # текст написал агент: только гипотезы
 pfs source list                               # реестр источников
 pfs source show S002                          # карточка источника
 pfs source refresh S002                       # перезагрузить web-источник; изменился sha256 — impact по утверждениям
@@ -219,7 +224,7 @@ pfs decision list                             # реестр решений
 pfs decision done --id D001 --commitment K1   # закрыть обязательство
 pfs decision rebase --id D001 --note "…"      # пересмотреть решение при новых данных
 pfs cost                                      # стоимость работы; --transcript <jsonl>, --since/--until <ISO>, --window
-pfs calc scaffold                             # каркас calcs.json из 02/04/06/07 (null-поля — дописать); затем pfs calc all
+pfs calc scaffold                             # каркас calcs.json из 02/04/06/07 (null-поля — дописать, доли числом 0–1: 25% → 0.25); затем pfs calc all
 pfs calc all                                  # Excel-приложения: unit-econ, growth, cohort, market → outputs/attachments/
 pfs export                                    # REPORT.md; --no-calcs — без Excel-приложений
 pfs export --six-pager                        # пакет данных (six_pager_pack.json/md) + каркас 6 Pager Gate 1 (Executive Summary, Press Release, FAQ 1–6; --format memo — меморандум (narrative memo) по ГОСТ 7.32, --format faq — прежний FAQ-1…6) со слотами; текст по слотам пишет субагент six-pager-writer, цикл «написать → pfs check --six-pager → 0 ошибок»

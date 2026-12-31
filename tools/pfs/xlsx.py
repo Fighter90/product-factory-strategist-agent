@@ -108,6 +108,8 @@ class Sheet:
             s_attr = f' s="{style}"' if style else ""
         if formula is not None:
             f = formula[1:] if formula.startswith("=") else formula
+            if isinstance(cached, str):  # текстовый результат формулы
+                return f'<c r="{ref}"{s_attr} t="str"><f>{escape(f)}</f><v>{escape(cached)}</v></c>'
             v = f"<v>{_fmt_number(cached)}</v>" if cached is not None else ""
             return f'<c r="{ref}"{s_attr}><f>{escape(f)}</f>{v}</c>'
         if value is None:  # пустая ячейка с заливкой (полоса роудмапа)

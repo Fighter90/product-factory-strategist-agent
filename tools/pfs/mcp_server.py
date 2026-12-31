@@ -28,7 +28,7 @@ TOOLS = [
     _tool("pfs_route", "Определить сценарий запроса, методические карты и модели по шагам", {"request": S, "override": S}),
     _tool("pfs_kb_search", "Поиск по базе методических знаний (BM25)", {"query": S, "with_project": {"type": "boolean"}}, ["query"]),
     _tool("pfs_source_add", "Зарегистрировать источник: URL или путь к файлу (pdf, docx, xlsx, csv, html, md)",
-          {"target": S, "title": S, "origin": {"type": "string", "enum": ["public", "own", "interview", "synthetic"]}, "published": S}, ["target"]),
+          {"target": S, "title": S, "origin": {"type": "string", "enum": ["public", "own", "interview", "synthetic", "agent"]}, "published": S}, ["target"]),
     _tool("pfs_claim_add", "Записать утверждение в реестр (факт требует источник)",
           {"text": S, "kind": {"type": "string", "enum": ["fact", "hypothesis", "forecast", "assumption", "inference"]},
            "source": S, "derived_from": S, "confidence": {"type": "string", "enum": ["high", "medium", "low"]}, "quote": S},
@@ -64,7 +64,7 @@ def _argv(name: str, a: dict) -> list[str]:
     if name == "pfs_kb_search":
         return ["kb", "search", a["query"]] + (["--with-project"] if a.get("with_project") else [])
     if name == "pfs_source_add":
-        argv = ["source", "add", a["target"], "--origin", a.get("origin", "public")]
+        argv = ["source", "add", a["target"]] + (["--origin", a["origin"]] if a.get("origin") else [])
         for k in ("title", "published"):
             if a.get(k):
                 argv += [f"--{k}", a[k]]

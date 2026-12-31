@@ -1,6 +1,6 @@
 # Удержание подписки домашних тренировок: стратегия и обоснование
 
-> Собрано 2026-12-31T17:34 командой `pfs export`. Теги [C###] — утверждения, [S###] — источники, [D###] — решения (см. приложения).
+> Собрано 2026-12-31T21:24 командой `pfs export`. Теги [C###] — утверждения, [S###] — источники, [D###] — решения (см. приложения).
 
 ## Бриф: Удержание подписки домашних тренировок
 
@@ -832,7 +832,7 @@ M1→M2 без падения ARPPU.
 | Направление | Кто подтверждает | Статус | Основание |
 |---|---|---|---|
 | Доказательная база | аудитор доказательств (evidence-auditor), pfs check | зелёный | контроль качества 98/100, ошибок 0; ревизия зафиксирована: да |
-| Расчёты и финансовая модель | аналитик данных (pfs calc) | жёлтый | calcs.json: есть; Excel-книг: 2; есть значения «ПРИМЕР» |
+| Расчёты и финансовая модель | аналитик данных (pfs calc) | жёлтый | calcs.json: есть; Excel-книг: 2; нет данных: CAC |
 | Возражения red team | субагент red-team | зелёный | возражения учтены в анализе вариантов |
 | Пробелы данных | руководитель продукта | жёлтый | открытых пробелов: 5 (закрываются планом проверки) |
 | Решение и обязательства | владелец решения | жёлтый | предложено, ждёт утверждения |
@@ -1089,7 +1089,7 @@ Table 1 — Readiness traffic light (computed from the registry and checks)
 | Area | Who confirms | Status | Basis |
 |---|---|---|---|
 | Evidence base | evidence-auditor, pfs check | green | quality score 98/100, errors 0; review lock: yes |
-| Calculations and financial model | data analyst (calc) | amber | calcs.json: yes; Excel workbooks: 2; contains EXAMPLE values |
+| Calculations and financial model | data analyst (calc) | amber | calcs.json: yes; Excel workbooks: 2; no data: CAC |
 | Red team objections | red-team subagent | green | objections recorded in the options analysis |
 | Data gaps | product lead | amber | open gaps: 5 (to be closed by the validation plan) |
 | Decision and commitments | decision owner | amber | proposed, awaiting approval |

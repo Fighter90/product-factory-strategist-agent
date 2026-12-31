@@ -136,7 +136,7 @@ Groups A–K are checked by code, group L is a written judgement of the author o
 | I6 | Payback time is calculated | yes | — |
 | I7 | There are scenarios or a sensitivity check | yes | — |
 | I8 | There is a three-year forecast | yes | 3 |
-| I9 | The forecast shows costs, not only revenue | yes | / Input: build cost, $k [C051] / 150–220 / not estimated / not estimated / 150–2 |
+| I9 | The forecast shows costs, not only revenue | yes | / Input: build cost, $k / 150–220 / not estimated / not estimated / 150–220 / |
 | I10 | It says when the plan does not pay back | yes | — |
 
 ## J. Committee document: 10/10
@@ -144,13 +144,13 @@ Groups A–K are checked by code, group L is a written judgement of the author o
 | # | Criterion | Met | Basis |
 |---|---|---|---|
 | J1 | All six FAQ sections are present | yes | 6 (≥ 6) |
-| J2 | Executive Summary is within 220 words | yes | 199 |
+| J2 | Executive Summary is within 220 words | yes | 197 |
 | J3 | There is a future press release | yes | — |
 | J4 | The document structure has no errors | yes | 0 |
 | J5 | No remarks on language or length | yes | 0 |
 | J6 | All footnotes resolve | yes | 15/15 |
 | J7 | Every reference has a URL | yes | 15/15 |
-| J8 | DOCX and PDF are built | yes | SIX_PAGER.docx: 16 KB, SIX_PAGER.pdf: 279 KB |
+| J8 | DOCX and PDF are built | yes | SIX_PAGER.docx: 16 KB, SIX_PAGER.pdf: 278 KB |
 | J9 | Excel workbooks are attached | yes | 4 (≥ 2) |
 | J10 | Risks are marked blocking or not | yes | — |
 

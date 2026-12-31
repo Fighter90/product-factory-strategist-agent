@@ -147,6 +147,17 @@ class GateFormatTests(unittest.TestCase):
         errs = " | ".join(sixpager_lint.run(self.pdir)["errors"])
         self.assertIn("FAQ 4", errs)
         self.assertIn("GATE2 date", errs)
+        sp.write_text(GOOD.replace("2027-03-10", "2027-02-31"), "utf-8")  # такой даты нет — замечание, а не падение
+        self.assertIn("GATE2 date", " | ".join(sixpager_lint.run(self.pdir)["errors"]))
+
+    def test_source_cited_only_in_appendix_is_cited(self):
+        text = GOOD + "\n\n## ПРИЛОЖЕНИЕ А Расчёты\n\nДопущение [S999].\n"
+        i = text.index("## СПИСОК ИСПОЛЬЗОВАННЫХ ИСТОЧНИКОВ")
+        text = text[:i] + text[i:].replace("\n\n", "\n\n[^99]: Отчёт. — **S999**.\n", 1)
+        sp = self.pdir / "outputs" / "SIX_PAGER.md"
+        sp.parent.mkdir(exist_ok=True)
+        sp.write_text(text, "utf-8")
+        self.assertFalse([e for e in sixpager_lint.run(self.pdir)["errors"] if "лишние сноски" in e and "S999" in e])
 
     def test_language_warning_allows_gate_term(self):
         sp = self.pdir / "outputs" / "SIX_PAGER.md"

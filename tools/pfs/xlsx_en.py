@@ -99,7 +99,18 @@ CELLS = {
     "Сумма (взвешенная: Σ вес × балл)": "Total (weighted: Σ weight × score)", "Статус": "Status", "лидер": "leader",
     "вариант с баллом ниже порога фильтра исключается до сравнения сумм":
         "an option scoring below a filter threshold is excluded before totals are compared",
+    "нет данных": "no data", "ПРИМЕР: данных проекта нет, замените": "EXAMPLE: no project data, replace it",
+    "Размеры когорт": "Cohort sizes", "Удержание": "Retention", "Расчётные точки удержания": "Estimated retention points",
+    "числа взяты из документов проекта, источник указан в комментарии; «нет данных» — "
+    "впишите значение, показатели пересчитаются":
+        "figures come from the project documents, the source is in the comment; where it says \"no data\", "
+        "enter a value and the metrics recalculate",
     # примеры-заглушки
+    "реализуемость": "feasibility", "эффект на метрику цели": "effect on the goal metric",
+    "риски и затраты": "risks and costs", "A — оставить как есть": "A — keep as is",
+    "B — ставка на сегмент": "B — bet on one segment", "C — закрыть направление": "C — shut the product down",
+    "ПРИМЕР — замените веса и баллы на критерии цели брифа; pfs calc options строит таблицу и лист Excel":
+        "EXAMPLE: replace the weights and scores with criteria from the brief",
     "ПРИМЕР — замените на данные проекта в calcs.json; каждое значение подкрепите C###":
         "EXAMPLE — replace with project data in calcs.json; back every value with a C### tag",
     # роудмап
@@ -131,6 +142,8 @@ CELLS = {
 }
 
 PATTERNS = [
+    (re.compile(r"^((?:M\d+(?:, )?)+): в документах их нет, кривая достроена между известными точками$"),
+     r"\1: not in the documents, the curve is estimated between the known points"),
     (re.compile(r"^Тариф (.+) — цена, ₽/мес$"), r"Plan \1 — price, ₽/month"),
     (re.compile(r"^доля тарифа (.+)$"), r"share of plan \1"),
     (re.compile(r"^Шаг (\d+)$"), r"Step \1"),
@@ -151,13 +164,11 @@ def currency(pdir: Path, cfg: dict, lang: str) -> str:
     """Знак валюты книги: явный в calcs.json → из экономики 04 → по языку проекта."""
     if isinstance(cfg.get("currency"), str) and cfg["currency"].strip():
         return cfg["currency"].strip()
-    if lang != "en":
-        return "₽"
     doc = pdir / "outputs" / "04_product_strategy.md"
     text = re.sub(r"<!--.*?-->", "", doc.read_text(encoding="utf-8"), flags=re.S) if doc.is_file() else ""
-    m = re.search(r"^#{1,6}\s+.*econom.*$", text, re.IGNORECASE | re.MULTILINE)
+    m = re.search(r"^#{1,6}\s+.*(?:econom|эконом).*$", text, re.IGNORECASE | re.MULTILINE)
     found = re.search(f"[{re.escape(SIGNS)}]", text[m.start():] if m else text)
-    return found.group(0) if found else "$"
+    return found.group(0) if found else ("$" if lang == "en" else "₽")
 
 
 def _text(s: str) -> str:
@@ -172,7 +183,7 @@ def _text(s: str) -> str:
 def _formula(f: str) -> str:
     for ru, en in SHEETS.items():
         f = f.replace(f"'{ru}'!", f"'{en}'!")
-    return f
+    return f.replace('"нет данных"', '"no data"')
 
 
 def localize(wb: Workbook, lang: str, sign: str = "₽") -> Workbook:
@@ -198,5 +209,7 @@ def localize(wb: Workbook, lang: str, sign: str = "₽") -> Workbook:
                         new["v"] = text(new["v"])
                     if lang == "en" and isinstance(new.get("f"), str):
                         new["f"] = _formula(new["f"])
+                        if isinstance(new.get("cached"), str):
+                            new["cached"] = text(new["cached"])
                     row[i] = new
     return wb

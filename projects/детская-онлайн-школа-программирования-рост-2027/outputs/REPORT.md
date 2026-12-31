@@ -1,6 +1,6 @@
 # Детская онлайн-школа программирования: рост 2027: стратегия и обоснование
 
-> Собрано 2026-12-06T18:42 командой `pfs export`. Теги [C###] — утверждения, [S###] — источники, [D###] — решения (см. приложения).
+> Собрано 2026-12-31T21:24 командой `pfs export`. Теги [C###] — утверждения, [S###] — источники, [D###] — решения (см. приложения).
 
 ## Бриф: Детская онлайн-школа программирования: рост 2027
 
@@ -567,7 +567,7 @@
 
 | Направление | Кто подтверждает | Статус | Основание |
 |---|---|---|---|
-| Доказательная база | аудитор доказательств (evidence-auditor), pfs check | зелёный | контроль качества 92/100, ошибок 0; ревизия зафиксирована: да |
+| Доказательная база | аудитор доказательств (evidence-auditor), pfs check | зелёный | контроль качества 94/100, ошибок 0; ревизия зафиксирована: да |
 | Расчёты и финансовая модель | аналитик данных (pfs calc) | жёлтый | calcs.json: есть; Excel-книг: 5; есть значения «ПРИМЕР» |
 | Возражения red team | субагент red-team | зелёный | возражения учтены в анализе вариантов |
 | Пробелы данных | руководитель продукта | жёлтый | открытых пробелов: 4 (закрываются планом проверки) |
@@ -822,11 +822,11 @@ Table 1 — Readiness traffic light (computed from the registry and checks)
 
 | Area | Who confirms | Status | Basis |
 |---|---|---|---|
-| Evidence base | evidence-auditor, pfs check | green | quality score 92/100, errors 0; review lock: yes |
+| Evidence base | evidence-auditor, pfs check | green | quality score 94/100, errors 0; review lock: yes |
 | Calculations and financial model | data analyst (calc) | amber | calcs.json: yes; Excel workbooks: 5; contains EXAMPLE values |
 | Red team objections | red-team subagent | green | objections recorded in the options analysis |
-| Data gaps | product lead | amber | open gaps: 4 (closed by the validation plan) |
-| Decision and commitments | decision owner | green | accepted by the product lead |
+| Data gaps | product lead | amber | open gaps: 4 (to be closed by the validation plan) |
+| Decision and commitments | decision owner | green | accepted by the decision owner |
 
 ## Press Release
 
@@ -1171,5 +1171,5 @@ Abbreviations in sheet names: MAU — monthly active users (for the school, payi
 | cohort_retention.xlsx | Ввод · Когорты · Метрики удержания | размеры когорт, кривая удержания |
 | growth_model.xlsx | Ввод · Модель 12 мес | MAU, рост, конверсия, AOV, take rate |
 | market_sizing.xlsx | Ввод · Воронка · PESTEL | PAM, доли воронки, факторы среды |
-| options_scoring.xlsx | Сравнение | — |
+| options_scoring.xlsx | Сравнение | веса критериев и баллы вариантов |
 | unit_economics.xlsx | Ввод · Юнит-экономика · Чувствительность LTV CAC | ARPU, VC, CAC, отток |

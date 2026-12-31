@@ -1,6 +1,6 @@
 """PRO-71: `pfs ab` — дизайн A/B-теста по шаблону M-ab-test-design-template, проход
 чек-листа M-ab-test-checklist и контекст AI-ревьюера M-ai-experiment-review-context.
-MDE/выборка — формула из M-ab-testing (n = (z_α+z_β)²·2σ²/MDE², σ² = p(1−p)) и M-quant-methods.
+MDE/выборка — формула из M-ab-testing (n = (z_α+z_β)²·[p₁(1−p₁)+p₂(1−p₂)]/MDE², p₂ = p₁ ± MDE) и M-quant-methods.
 
 Запуск: python3 -m unittest tests.test_ab -v
 """
@@ -47,8 +47,8 @@ def with_hypothesis(pdir):
 
 class SampleSizeTests(unittest.TestCase):
     def test_formula_matches_map_example(self):
-        # мини-пример из M-ab-testing: p=1,8%, MDE=1 п.п., α=5%, мощность 80% → ≈2 770 на группу
-        self.assertTrue(2700 <= ab.sample_size(0.018, 0.01, 0.05, 0.8) <= 2850,
+        # мини-пример из M-ab-testing: p=1,8%, MDE=1 п.п., α=5%, мощность 80% → ≈3 520 на группу
+        self.assertTrue(3500 <= ab.sample_size(0.018, 0.01, 0.05, 0.8) <= 3550,
                         ab.sample_size(0.018, 0.01, 0.05, 0.8))
 
     def test_more_power_larger_sample(self):
