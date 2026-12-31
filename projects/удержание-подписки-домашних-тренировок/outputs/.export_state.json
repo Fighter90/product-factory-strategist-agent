@@ -1,14 +1,14 @@
 {
-  "at": "2026-12-31T17:03:29+03:00",
+  "at": "2026-12-31T17:05:43+03:00",
   "claims": 81,
   "sources": 16,
   "claims_sha": "58a9594265df74cabcfccd9977756b1f540bb838df6b8edc8f4d781982c3c79f",
-  "sources_sha": "5da846d74c561540559b797a11335cec96770f041d179e7dc08f58efc15f629a",
+  "sources_sha": "e01ab6b0abdf20fe5e2af812c3f10284f80c94616ee2ac97b95465c712ac521b",
   "calcs_sha": "356edfe24c8b4bca2e915b9fdf384fb3f5e59a357d5657bee526f5214c1f6d98",
   "att_shas": {
-    "cohort_retention.xlsx": "47934ba0acc7e11add7ba16ab4a5aacb0892c4faab3cba1bbc5bb8cb5976c4e0",
-    "unit_economics.xlsx": "1feaf8db4321453a729262b25b63dd69ec9110fc21db8f8a80fd08e75cf5f540"
+    "cohort_retention.xlsx": "a14007651cdbf4fdbabc848ef5e610ad6b402d37a3bd079bc04573ca8601687a",
+    "unit_economics.xlsx": "f3f75b7df3cbba61d2de1fd0ddce07adde85d4df1496dd0ae684de54b3016392"
   },
   "calcs_mtime": 1798721013.544829,
-  "attachments_mtime": 1798725809.7106104
+  "attachments_mtime": 1798725943.2250814
 }

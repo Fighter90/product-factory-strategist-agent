@@ -150,7 +150,7 @@ Groups A–K are checked by code, group L is a written judgement of the author o
 | J5 | No remarks on language or length | yes | 0 |
 | J6 | All footnotes resolve | yes | 15/15 |
 | J7 | Every reference has a URL | yes | 15/15 |
-| J8 | DOCX and PDF are built | yes | SIX_PAGER.docx: 16 KB, SIX_PAGER.pdf: 277 KB |
+| J8 | DOCX and PDF are built | yes | SIX_PAGER.docx: 16 KB, SIX_PAGER.pdf: 279 KB |
 | J9 | Excel workbooks are attached | yes | 4 (≥ 2) |
 | J10 | Risks are marked blocking or not | yes | — |
 

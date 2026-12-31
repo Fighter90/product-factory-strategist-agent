@@ -87,6 +87,11 @@ def _fn_ref_run(fid: str) -> str:
             f'<w:footnoteReference w:id="{fid}"/></w:r>')
 
 
+# Дата не рвётся на переносе строки («2027-04-/15»): обычный дефис → неразрывный.
+# Даты внутри адресов не трогаем — ссылку должно быть можно скопировать.
+_ISO_DATE_RE = re.compile(r"(?<![\w/.-])(\d{4})-(\d{2})-(\d{2})(?![\w/-])")
+
+
 def _runs(text: str, fn_ids: set[int] | None = None) -> str:
     """Абзацный текст с **жирным**, `кодом` и сносками [^N] → набор w:r.
     fn_ids — номера определённых в документе сносок: только они становятся
@@ -94,7 +99,8 @@ def _runs(text: str, fn_ids: set[int] | None = None) -> str:
     остаётся литеральным текстом — ссылка на несуществующую сноску делает DOCX
     невалидным (Word предлагает «восстановить»)."""
     out = []
-    text = _COMMENT_RE.sub("", text)
+    text = _ISO_DATE_RE.sub("\\1\u2011\\2\u2011\\3", _COMMENT_RE.sub("", text))
+    text = re.sub(r"(?<=\d) (?=\d{3}(?!\d))", "\u00a0", text)  # «10 000» не рвётся на переносе
     if fn_ids == "gost":  # ГОСТ 7.32: [1][2][3][5] → [1–3, 5]
         text = re.sub(r"(?:\[\^\d+\]\s*,?\s*){2,}", lambda m: "[" + _compact_refs(
             [int(x) for x in re.findall(r"\d+", m.group(0))]) + "]" + (" " if m.group(0)[-1:] == " " else ""), text)

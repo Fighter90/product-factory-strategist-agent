@@ -191,7 +191,7 @@ Google Play неиспользование (37%) немного опережае
 | S006 | Failed Payment Recovery: What the Data Shows | https://recurly.com/blog/failed-payment-recovery-data-based-strategy/ | public | 2026-12-07 |
 | S007 | How to tackle New Year’s subscription churn / RevenueCat | https://www.revenuecat.com/blog/growth/how-to-tackle-new-year-subscription-churn | public | 2026-12-07 |
 | S008 | How to form a habit / BPSThe British Psychological SocietyThe British Psychological SocietyTwitterFacebookYouTubeLinkedIn | https://bps.org.uk/research-digest/how-form-habit | public | 2026-12-07 |
-| S009 | Challenges in Participant Engagement and Retention Using Mobile Health Apps: Literature Review - PMCLock | https://pmc.ncbi.nlm.nih.gov/articles/PMC9092233/ | public | 2026-12-07 |
+| S009 | Challenges in Participant Engagement and Retention Using Mobile Health Apps: Literature Review | https://pmc.ncbi.nlm.nih.gov/articles/PMC9092233/ | public | 2026-12-07 |
 | S010 | How Long Does It Really Take to Form a Habit? / Scientific American | https://www.scientificamerican.com/article/how-long-does-it-really-take-to-form-a-habit/ | public | 2026-12-07 |
 | S011 | Pause Subscription: A Powerful Retention Tactic | https://recurly.com/blog/why-pausing-a-subscription-can-be-a-powerful-retention-tactic | public | 2026-12-07 |
 | S012 | Three completely free fitness services that are actually worth using / TechRadarTech Radar ProTech Radar GamingTech Radar ProTech Radar GamingTech Radar | https://www.techradar.com/features/3-free-fitness-apps-and-software-actually-worth-your-time | public | 2026-12-07 |

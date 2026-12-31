@@ -1,7 +1,7 @@
 {
-  "at": "2026-12-31T17:03:36+03:00",
+  "at": "2026-12-31T17:05:50+03:00",
   "claims_sha": "58a9594265df74cabcfccd9977756b1f540bb838df6b8edc8f4d781982c3c79f",
-  "sources_sha": "5da846d74c561540559b797a11335cec96770f041d179e7dc08f58efc15f629a",
+  "sources_sha": "e01ab6b0abdf20fe5e2af812c3f10284f80c94616ee2ac97b95465c712ac521b",
   "documents": {
     "00_brief.md": "c5abaa4188a7f1955e3b743f1240376d6d5995e1809f8ff9a01baec16e1c7653",
     "01_research_plan.md": "217d7502c0f4c3b8321cbdb609f433a728af539996bba68201e4f096b18d6e5a",

@@ -93,7 +93,7 @@ class _HTMLText(HTMLParser):
     def handle_starttag(self, tag, attrs):
         if tag in self.SKIP:
             self.skip += 1
-        if tag == "title":
+        if tag == "title" and not self.title:  # дальше идут <title> иконок SVG: «Logo», «Lock», «Facebook»
             self._in_title = True
         if tag in self.BLOCK:
             self.parts.append("\n")

@@ -1,6 +1,6 @@
 # Удержание подписки домашних тренировок: стратегия и обоснование
 
-> Собрано 2026-12-31T17:03 командой `pfs export`. Теги [C###] — утверждения, [S###] — источники, [D###] — решения (см. приложения).
+> Собрано 2026-12-31T17:05 командой `pfs export`. Теги [C###] — утверждения, [S###] — источники, [D###] — решения (см. приложения).
 
 ## Бриф: Удержание подписки домашних тренировок
 
@@ -977,14 +977,14 @@ M1→M2 без падения ARPPU.
 
 [^1]: Curse of the first renewal: how to cure churn for each subscription duration | RevenueCat / www.revenuecat.com. — [Электронный ресурс]. — URL: https://www.revenuecat.com/blog/growth/first-renewal-churn (дата обращения: 07.12.2026). — **S002**.
 [^2]: Churn in subscription apps: top 5 cancelation reasons (and what to do about them) | RevenueCat / www.revenuecat.com. — [Электронный ресурс]. — URL: https://www.revenuecat.com/blog/growth/subscription-app-churn-reasons-how-to-fix (дата обращения: 07.12.2026). — **S001**.
-[^3]: How to form a habit | BPSThe British Psychological SocietyThe British Psychological SocietyTwitterFacebookYouTubeLinkedIn / bps.org.uk. — [Электронный ресурс]. — URL: https://bps.org.uk/research-digest/how-form-habit (дата обращения: 07.12.2026). — **S008**.
+[^3]: How to form a habit | British Psychological Society / bps.org.uk. — [Электронный ресурс]. — URL: https://bps.org.uk/research-digest/how-form-habit (дата обращения: 07.12.2026). — **S008**.
 [^4]: How Long Does It Really Take to Form a Habit? | Scientific American / www.scientificamerican.com. — [Электронный ресурс]. — URL: https://www.scientificamerican.com/article/how-long-does-it-really-take-to-form-a-habit/ (дата обращения: 07.12.2026). — **S010**.
-[^5]: Challenges in Participant Engagement and Retention Using Mobile Health Apps: Literature Review - PMCLock / pmc.ncbi.nlm.nih.gov. — [Электронный ресурс]. — URL: https://pmc.ncbi.nlm.nih.gov/articles/PMC9092233/ (дата обращения: 07.12.2026). — **S009**.
+[^5]: Challenges in Participant Engagement and Retention Using Mobile Health Apps: Literature Review / pmc.ncbi.nlm.nih.gov. — [Электронный ресурс]. — URL: https://pmc.ncbi.nlm.nih.gov/articles/PMC9092233/ (дата обращения: 07.12.2026). — **S009**.
 [^6]: State of Subscription Apps 2025 | RevenueCat / www.revenuecat.com. — [Электронный ресурс]. — URL: https://www.revenuecat.com/state-of-subscription-apps-2025/ (дата обращения: 07.12.2026). — **S004**.
 [^7]: Google Play's billion-dollar billing leak: How to recover the subscribers you're losing to payment failures | RevenueCat / www.revenuecat.com. — [Электронный ресурс]. — URL: https://www.revenuecat.com/blog/growth/google-play-billing-error-churn-how-to-fix (дата обращения: 07.12.2026). — **S005**.
 [^8]: State of Subscription Apps 2026 | RevenueCat / www.revenuecat.com. — [Электронный ресурс]. — URL: https://www.revenuecat.com/state-of-subscription-apps-2026/ (дата обращения: 07.12.2026). — **S013**.
 [^9]: 'Not Enough Usage' vs. Price: How to Diagnose Subscription Churn | RevenueCat / www.revenuecat.com. — [Электронный ресурс]. — URL: https://www.revenuecat.com/blog/growth/not-enough-usage-churn (дата обращения: 07.12.2026). — **S003**.
-[^10]: Three completely free fitness services that are actually worth using | TechRadarTech Radar ProTech Radar GamingTech Radar ProTech Radar GamingTech Radar / www.techradar.com. — [Электронный ресурс]. — URL: https://www.techradar.com/features/3-free-fitness-apps-and-software-actually-worth-your-time (дата обращения: 07.12.2026). — **S012**.
+[^10]: Three completely free fitness services that are actually worth using | TechRadar / www.techradar.com. — [Электронный ресурс]. — URL: https://www.techradar.com/features/3-free-fitness-apps-and-software-actually-worth-your-time (дата обращения: 07.12.2026). — **S012**.
 [^11]: Time to Form a Habit: A Systematic Review and Meta-Analysis of Health Behaviour Habit Formation (2024) / pmc.ncbi.nlm.nih.gov. — [Электронный ресурс]. — URL: https://pmc.ncbi.nlm.nih.gov/articles/PMC11641623/ (дата обращения: 31.12.2026). — **S016**.
 [^12]: Enable billing grace period for auto-renewable subscriptions | App Store Connect Help / developer.apple.com. — [Электронный ресурс]. — URL: https://developer.apple.com/help/app-store-connect/manage-subscriptions/enable-billing-grace-period-for-auto-renewable-subscriptions/ (дата обращения: 31.12.2026). — **S015**.
 [^13]: Subscription lifecycle | Google Play's billing system | Android Developers / developer.android.com. — [Электронный ресурс]. — URL: https://developer.android.com/google/play/billing/lifecycle/subscriptions (дата обращения: 31.12.2026). — **S014**.
@@ -1417,11 +1417,11 @@ Red team objections that changed the recommendation:
 | S005 | Google Play's billion-dollar billing leak: How to recover the subscribers you're losing to payment failures / RevenueCat | https://www.revenuecat.com/blog/growth/google-play-billing-error-churn-how-to-fix | public | 2026-12-07 |
 | S006 | Failed Payment Recovery: What the Data Shows | https://recurly.com/blog/failed-payment-recovery-data-based-strategy/ | public | 2026-12-07 |
 | S007 | How to tackle New Year’s subscription churn / RevenueCat | https://www.revenuecat.com/blog/growth/how-to-tackle-new-year-subscription-churn | public | 2026-12-07 |
-| S008 | How to form a habit / BPSThe British Psychological SocietyThe British Psychological SocietyTwitterFacebookYouTubeLinkedIn | https://bps.org.uk/research-digest/how-form-habit | public | 2026-12-07 |
-| S009 | Challenges in Participant Engagement and Retention Using Mobile Health Apps: Literature Review - PMCLock | https://pmc.ncbi.nlm.nih.gov/articles/PMC9092233/ | public | 2026-12-07 |
+| S008 | How to form a habit / British Psychological Society | https://bps.org.uk/research-digest/how-form-habit | public | 2026-12-07 |
+| S009 | Challenges in Participant Engagement and Retention Using Mobile Health Apps: Literature Review | https://pmc.ncbi.nlm.nih.gov/articles/PMC9092233/ | public | 2026-12-07 |
 | S010 | How Long Does It Really Take to Form a Habit? / Scientific American | https://www.scientificamerican.com/article/how-long-does-it-really-take-to-form-a-habit/ | public | 2026-12-07 |
 | S011 | Pause Subscription: A Powerful Retention Tactic | https://recurly.com/blog/why-pausing-a-subscription-can-be-a-powerful-retention-tactic | public | 2026-12-07 |
-| S012 | Three completely free fitness services that are actually worth using / TechRadarTech Radar ProTech Radar GamingTech Radar ProTech Radar GamingTech Radar | https://www.techradar.com/features/3-free-fitness-apps-and-software-actually-worth-your-time | public | 2026-12-07 |
+| S012 | Three completely free fitness services that are actually worth using / TechRadar | https://www.techradar.com/features/3-free-fitness-apps-and-software-actually-worth-your-time | public | 2026-12-07 |
 | S013 | State of Subscription Apps 2026 / RevenueCat | https://www.revenuecat.com/state-of-subscription-apps-2026/ | public | 2026-12-07 |
 | S014 | Subscription lifecycle / Google Play's billing system / Android Developers | https://developer.android.com/google/play/billing/lifecycle/subscriptions | public | 2026-12-31 |
 | S015 | Enable billing grace period for auto-renewable subscriptions / App Store Connect Help | https://developer.apple.com/help/app-store-connect/manage-subscriptions/enable-billing-grace-period-for-auto-renewable-subscriptions/ | public | 2026-12-31 |
