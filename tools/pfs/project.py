@@ -284,7 +284,7 @@ def status_text(pdir: Path, brief: bool = False) -> str:
         if logs:
             lines.append(tr("status_recent"))
             lines += [f"  {r['ts'][:16]} [{r['kind']}] {r['msg'][:110]}" for r in logs]
-        outs = sorted(p.name for p in (pdir / "outputs").glob("*.md"))
+        outs = sorted(p.name for p in core.files((pdir / "outputs"), "*.md"))
         lines.append(tr("status_documents", docs=", ".join(outs)))
     return "\n".join(lines)
 

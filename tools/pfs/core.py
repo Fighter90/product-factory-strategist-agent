@@ -109,6 +109,12 @@ def file_lock(path: Path):
                 fcntl.flock(fh, fcntl.LOCK_UN)
 
 
+def files(folder: Path, pattern: str) -> list[Path]:
+    """Файлы папки без служебных: macOS кладёт рядом «._имя» на внешних и сетевых дисках,
+    и такие двойники попадали в реестр источников и в счётчик Excel-книг."""
+    return sorted(p for p in folder.glob(pattern) if not p.name.startswith("."))
+
+
 def read_json(path: Path, default: Any = None) -> Any:
     if not path.exists():
         return default

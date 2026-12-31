@@ -17,17 +17,22 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-from . import claims as claims_mod, core
+from . import claims as claims_mod, core, i18n
 from .core import PfsError
 
-CLOSED_RE = re.compile(r"закрыт(?:о|ы)?(?![а-яё])", re.IGNORECASE)
+CLOSED_RE = re.compile(r"закрыт(?:о|ы)?(?![а-яё])|\bclosed\b(?! by)", re.IGNORECASE)
+# EN-проекты: раздел «What we don't know», столбцы Gap/Status — раньше не разбирались,
+# и светофор six-pager показывал «open gaps: 0» при шести открытых пробелах
+UNKNOWN_HEADS = ("не знаем", "don't know", "don’t know", "do not know")
+GAP_HEADS = ("пробел", "gap")
+OPEN_WORDS = ("открыт", "пробел", "open", "gap")
 SEP_RE = re.compile(r"\|[\s\-:|]*\|")
 PLACEHOLDERS = {"", "—", "…", "-"}
 
 
 def _is_closed(text: str) -> bool:
     t = text.lower()
-    if "частично" in t or "не закрыт" in t:
+    if any(w in t for w in ("частично", "не закрыт", "partially", "partly", "not closed")):
         return False
     return bool(CLOSED_RE.search(t))
 
@@ -91,13 +96,13 @@ def _table_rows(lines: list[str]) -> list[tuple[int, list[str]]]:
 
 def _gaps02(text: str) -> list[dict]:
     """Пробелы из таблицы «Чего мы не знаем»: номер, заголовок, закрыт ли, строка."""
-    span = _section_span(text, "не знаем")
+    span = next((s for s in (_section_span(text, h) for h in UNKNOWN_HEADS) if s), None)
     if not span:
         return []
     body = text.splitlines()[span[0]:span[1]]
     out, n = [], 0
     for i, cells in _table_rows(body):
-        if len(cells) < 2 or cells[0].lower() == "пробел":  # шапка таблицы
+        if len(cells) < 2 or cells[0].lower() in GAP_HEADS:  # шапка таблицы
             continue
         n += 1
         out.append({"n": n, "title": cells[0], "cells": cells, "line": span[0] + i + 1,
@@ -107,7 +112,7 @@ def _gaps02(text: str) -> list[dict]:
 
 def _gap_items01(text: str) -> list[dict]:
     """Нумерованные пункты раздела «Пробелы…» из 01."""
-    span = _section_span(text, "пробел")
+    span = next((s for s in (_section_span(text, h) for h in GAP_HEADS) if s), None)
     if not span:
         return []
     out = []
@@ -131,8 +136,8 @@ def _status_rows(text: str) -> list[dict]:
         cells = _cells(s)
         low = [c.lower() for c in cells]
         if col is None:
-            if "статус" in low:
-                col = low.index("статус")
+            if "статус" in low or "status" in low:
+                col = low.index("статус" if "статус" in low else "status")
                 qcol = 1 if len(cells) > 1 else 0
             continue
         if len(cells) <= max(col, qcol) or cells[qcol] in PLACEHOLDERS:
@@ -166,7 +171,8 @@ def close(pdir: Path, num: int, claim_id: str, note: str = "") -> dict:
     if g is None:
         raise PfsError(f"Пробел №{num} не найден в 02_situation.md (всего {len(gs)}) — см. pfs gap list")
     already_closed = g["closed"]
-    marker = f"**закрыто {core.today()} [{claim_id}]**" + (f": {note}" if note else "")
+    en = i18n.lang_of(pdir) == "en"
+    marker = f"**{'closed' if en else 'закрыто'} {core.today()} [{claim_id}]**" + (f": {note}" if note else "")
     if already_closed:
         row_ids = {m.upper() for m in re.findall(r"\[(C\d+)\]", " ".join(g["cells"]), re.IGNORECASE)}
         if claim_id not in row_ids:
@@ -194,10 +200,10 @@ def close(pdir: Path, num: int, claim_id: str, note: str = "") -> dict:
                 changed = True
         for r in _status_rows(plan):
             st = r["status"].lower()
-            if _matches(g["title"], r["question"]) and ("открыт" in st or "пробел" in st) \
+            if _matches(g["title"], r["question"]) and any(w in st for w in OPEN_WORDS) \
                     and not _is_closed(r["status"]):
                 cells = list(r["cells"])
-                cells[r["col"]] = f"отвечен [{claim_id}]"
+                cells[r["col"]] = f"{'answered' if en else 'отвечен'} [{claim_id}]"
                 plines[r["line"] - 1] = "| " + " | ".join(cells) + " |"
                 touched.append(f"строка {r['line']} (статус → отвечен)")
                 changed = True
@@ -253,13 +259,13 @@ def sync_warnings(pdir: Path) -> list[str]:
                   "отметьте закрытие в строке 01_research_plan.md вручную — "
                   "в строке 02 нет [C###], команде нечем сверить")
         for it in items:
-            if _matches(g["title"], it["text"]) and "открыт" in it["text"].lower() \
+            if _matches(g["title"], it["text"]) and any(w in it["text"].lower() for w in ("открыт", "open")) \
                     and not _is_closed(it["text"]):
                 out.append(f"01_research_plan.md:{it['line']}: пробел «{g['title']}» закрыт в 02_situation.md, "
                            f"но в плане числится «открыт» — {remedy}")
         for r in rows:
             st = r["status"].lower()
-            if _matches(g["title"], r["question"]) and ("открыт" in st or "пробел" in st) \
+            if _matches(g["title"], r["question"]) and any(w in st for w in OPEN_WORDS) \
                     and not _is_closed(r["status"]):
                 out.append(f"01_research_plan.md:{r['line']}: статус вопроса «{r['question'][:60]}» — "
                            f"«{r['status']}», хотя пробел закрыт в 02_situation.md — {remedy}")

@@ -473,6 +473,20 @@ def _memo_structure(lines: list[str], sec: dict, cfg: dict, lang: str, err, warn
             err(1, tr("err_memo_faq", n=n, m=need))
 
 
+# нерабочие дни РФ с постоянной датой: ревью и комитет в такой день не соберутся
+_RU_HOLIDAYS = {(1, d) for d in range(1, 9)} | {(2, 23), (3, 8), (5, 1), (5, 9), (6, 12), (11, 4), (12, 31)}
+
+
+def non_working_day(day, lang: str = "ru") -> str | None:
+    """Почему в этот день нельзя назначать ревью: выходной или праздник; рабочий день — None."""
+    en = lang == "en"
+    if day.weekday() >= 5:
+        return ("Saturday", "Sunday")[day.weekday() - 5] if en else ("суббота", "воскресенье")[day.weekday() - 5]
+    if (not en and (day.month, day.day) in _RU_HOLIDAYS) or (day.month, day.day) in {(1, 1), (12, 25)}:
+        return "public holiday" if en else "праздничный день"
+    return None
+
+
 def _gate_structure(lines: list[str], sec: dict, cfg: dict, lang: str, err, warns: list[str], tr) -> None:
     """Структура 6 Pager Gate 1: Executive Summary → Press Release → FAQ 1–6 по порядку →
     список источников → приложения; таблицы шаблона в FAQ 1, 3, 4, 5 (по заголовкам столбцов),
@@ -540,6 +554,12 @@ def _gate_structure(lines: list[str], sec: dict, cfg: dict, lang: str, err, warn
             days = (_d(m.group(1)) - _d(rv.group(1))).days
             if not lo <= days <= hi:
                 err(1, tr("err_gate_date", lo=lo, hi=hi))
+        why = non_working_day(_d(m.group(1)), lang)
+        if why:
+            err(1, tr("err_gate_day_off", date=m.group(1), why=why))
+    dup = sorted({d.group(1) for l in lines for d in re.finditer(r"(\[\^\d+\])\1", l)})
+    if dup:
+        warns.append(tr("warn_dup_footnote", notes=", ".join(dup)))
     es = section("Executive Summary")
     if es:
         n = len(re.findall(r"[0-9A-Za-zА-Яа-яЁё]+", "\n".join(

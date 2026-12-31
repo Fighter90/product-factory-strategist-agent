@@ -15,6 +15,15 @@ STOP = set("и в во не что он на я с со как а то все о
            "нее были куда зачем всех никогда можно при об другой хоть после над больше тот через эти нас про всего них "
            "какая много разве три эту моя впрочем хорошо свою этой перед иногда лучше чуть том нельзя такой им более "
            "всегда конечно всю между the a an of to in is for on and or".split())
+# слова вопроса, а не темы: в запросе руководителя они только зашумляют поиск
+QUERY_STOP = set("почему просто сделать делать нужно нужен нужны хотим хочу стоит ли наш наша наше наши нашем нашего нашей "
+                 "сейчас также очень какие каков каким каком сколько пока помоги помогите дальше ещё первую очередь "
+                 "why what how who which should do does did we our us you your it its this that these those with from by at as be "
+                 "are was were not no but if so than then them they their there here can could would will have has had after "
+                 "before when where into about more most first next make change should need want help me my going up out "
+                 "over per every".split())
+_ENDINGS = ("иями ями ами иях ях ах ией ой ей ом ем ов ев ия ие ий ый ая яя ое ее ые ых их ую юю "
+            "ешь ет ют ут ит ат ят ть а я ы и у ю е о ь").split()
 
 
 
@@ -24,7 +33,13 @@ def _area(card: dict) -> str:
 
 def stem(w: str) -> str:
     w = w.lower().replace("ё", "е")
-    return w[:6] if len(w) > 6 else w  # грубый, но устойчивый стемминг для русского
+    if len(w) > 6:
+        return w[:6]  # грубый, но устойчивый стемминг для русского
+    if len(w) > 3 and "а" <= w[0] <= "я":  # короткие слова: «цена», «цену», «цены» — одна основа
+        for end in _ENDINGS:
+            if w.endswith(end) and len(w) - len(end) >= 3:
+                return w[:-len(end)]
+    return w
 
 
 def tokens(text: str) -> list[str]:
@@ -65,46 +80,100 @@ def _chunks(path: Path, base: Path) -> list[dict]:
         out.append({"path": str(path.relative_to(base)), "id": meta.get("id", path.stem), "section": head, "text": "\n".join(buf)})
     for ch in out:
         ch["tags"] = " ".join(meta.get("tags", []) if isinstance(meta.get("tags"), list) else [])
+        ch["title"] = meta.get("title", path.stem)
     return out
 
 
-def search(query: str, project: Path | None = None, k: int = 8) -> list[dict]:
-    docs = []
+def _search_files(lang: str | None) -> list[Path]:
+    """Файлы поиска: карты и шаблоны нужного языка. Индексы и промпты сборки — навигация и служебные
+    тексты, в выдаче они вытесняли сами методики."""
+    out = []
     for p in sorted(core.KNOWLEDGE.rglob("*.md")):
-        docs += _chunks(p, core.ROOT)
+        rel = p.relative_to(core.KNOWLEDGE).parts
+        if p.name.startswith(("INDEX", "README", "SIX_PAGER_PROMPT", ".")):
+            continue
+        is_en = rel[0] == "methods_en" or "en" in rel[1:-1] or p.stem.endswith("_EN")
+        if lang == "en" and not is_en or lang == "ru" and is_en:
+            continue
+        out.append(p)
+    return out
+
+
+def query_lang(query: str) -> str:
+    """Язык запроса: есть кириллица — русский."""
+    return "ru" if re.search(r"[а-яё]", query, re.IGNORECASE) else "en"
+
+
+def search(query: str, project: Path | None = None, k: int = 8, lang: str | None = "auto",
+           scenario: str | None = None) -> list[dict]:
+    """BM25 по разделам карт + заголовок и теги с повышенным весом + связь со сценарием запроса.
+
+    lang: auto — по языку запроса (аббревиатуры «LTV CAC» ищутся на обоих языках), ru/en — явно,
+    None — без фильтра. scenario — сценарий, закреплённый в проекте: он важнее угаданного по словам.
+    Одна карта показывается один раз — лучшим разделом."""
+    from . import route  # локально: route не зависит от kb
+
+    if lang == "auto":
+        lang = None if re.fullmatch(r"[A-Z0-9 /+-]+", query.strip()) else query_lang(query)
+    docs = []
+    for p in _search_files(lang):
+        docs += _chunks(p, core.ROOT if core.ROOT in p.parents else core.KNOWLEDGE.parent)
     if project:
-        for p in sorted((project / "sources").glob("S*.md")) + sorted((project / "outputs").glob("*.md")):
-            docs += _chunks(p, core.ROOT if core.ROOT in p.parents else project)
+        for p in core.files((project / "sources"), "S*.md") + core.files((project / "outputs"), "*.md"):
+            docs += [{**d, "own": True} for d in _chunks(p, core.ROOT if core.ROOT in p.parents else project)]
     if not docs:
         return []
-    toks = [tokens(d["section"] + " " + d["tags"] + " " + d["text"]) for d in docs]
+    toks = [tokens(" ".join([d["title"]] * 2 + [d["section"], d["tags"], d["tags"], d["text"]])) for d in docs]
     n, avg = len(docs), sum(len(t) for t in toks) / len(docs)
     df: dict[str, int] = {}
     for t in toks:
         for w in set(t):
             df[w] = df.get(w, 0) + 1
-    q = tokens(query)
+    words = [w for w in WORD.findall(query) if w.lower() not in QUERY_STOP]
+    q = list(dict.fromkeys(tokens(" ".join(words) or query)))
+    # запрос руководителя редко называет метод: «уходят через месяц» — это кривые удержания и дюннинг.
+    # Карты найденного сценария получают надбавку, соседний сценарий — меньшую.
+    boost: dict[str, float] = {}
+    ranked = route.classify(query)[:2]
+    if scenario in route.SCENARIOS:
+        ranked = [(scenario, 9)] + [r for r in ranked if r[0] != scenario][:1]
+    for rank, (sid, weight) in enumerate(ranked):
+        if weight < 2:
+            continue
+        for pos, card in enumerate(route.SCENARIOS[sid]["cards"][:6]):
+            boost[card] = max(boost.get(card, 0.0), (0.9 if rank == 0 else 0.35) - 0.08 * pos)
+    top_idf = max((math.log(1 + (n - df.get(w, 0) + 0.5) / (df.get(w, 0) + 0.5)) for w in q if w in df), default=0.0)
     res = []
     for d, t in zip(docs, toks):
         tf: dict[str, int] = {}
         for w in t:
             tf[w] = tf.get(w, 0) + 1
-        score = 0.0
+        score, hit = 0.0, 0
         for w in q:
             if w not in tf:
                 continue
+            hit += 1
             idf = math.log(1 + (n - df[w] + 0.5) / (df[w] + 0.5))
             score += idf * tf[w] * 2.2 / (tf[w] + 1.2 * (0.25 + 0.75 * len(t) / avg))
+        if q and hit:
+            score *= 0.6 + 0.4 * hit / len(q)  # совпало больше слов запроса — ближе по смыслу
+        if boost.get(d["id"]) and q:
+            score += boost[d["id"]] * max(top_idf, 1.0) * 2.2
         if score > 0:
-            snippet = next((l.strip() for l in d["text"].splitlines()
-                            if any(stem(w) in tokens(l) for w in query.split())), d["text"].strip()[:160])
+            if "/templates/" in "/" + d["path"].replace("\\", "/"):
+                score *= 0.6  # шаблон документа — не методика
+            snippet = next((l.strip() for l in d["text"].splitlines() if set(tokens(l)) & set(q)), "") \
+                or d["text"].strip().splitlines()[0][:160] if d["text"].strip() else d["title"]
             res.append({**{k2: d[k2] for k2 in ("path", "id", "section")}, "score": round(score, 2), "snippet": snippet[:200]})
-    return sorted(res, key=lambda r: -r["score"])[:k]
+    best: dict[str, dict] = {}
+    for r in sorted(res, key=lambda r: -r["score"]):
+        best.setdefault(r["path"], r)
+    return list(best.values())[:k]
 
 
 def cards() -> list[dict]:
     out = []
-    for p in sorted((core.KNOWLEDGE / "methods").glob("*.md")):
+    for p in core.files((core.KNOWLEDGE / "methods"), "*.md"):
         meta = frontmatter(p.read_text(encoding="utf-8"))
         meta["file"] = p.name
         out.append(meta)
@@ -273,7 +342,7 @@ def lint() -> list[str]:
     all_ids: set[str] = set()
     files: dict[str, list[Path]] = {"methods": [], "methods_en": []}
     for d in files:
-        files[d] = sorted((core.KNOWLEDGE / d).glob("*.md"))
+        files[d] = core.files((core.KNOWLEDGE / d), "*.md")
         for p in files[d]:
             meta = frontmatter(p.read_text(encoding="utf-8"))
             if meta.get("id"):

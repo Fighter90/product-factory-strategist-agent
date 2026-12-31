@@ -144,7 +144,7 @@ def traffic_light(pdir: Path, lang: str = "ru") -> str:
     Статусы считаются из реестра и проверок, а не вписываются рукой:
     доказательства — pfs check; расчёты — calcs.json и Excel; red team — раздел
     возражений в 03; пробелы — открытые строки «Чего мы не знаем»; решение — D###."""
-    from . import check, gaps  # локально: check импортирует sixpager_lint → memo
+    from . import check, gaps, sources  # локально: check импортирует sixpager_lint → memo
     en = lang == "en"
     rows: list[tuple[str, str, str, str]] = []
     try:
@@ -153,14 +153,17 @@ def traffic_light(pdir: Path, lang: str = "ru") -> str:
     except Exception:  # noqa: BLE001 — светофор не должен ронять сборку
         errs, score = 1, None
     rev = core.read_json(pdir / "outputs" / ".review_state.json")
+    conc = sources.concentration(pdir)
     rows.append((
         "Evidence base" if en else "Доказательная база",
         "evidence-auditor, pfs check" if en else "аудитор доказательств (evidence-auditor), pfs check",
-        _light(errs == 0 and bool(rev), errs == 0, lang),
+        _light(errs == 0 and bool(rev) and not conc, errs == 0, lang),
         (f"quality score {score}/100, errors {errs}; review lock: {'yes' if rev else 'no'}" if en else
-         f"контроль качества {score}/100, ошибок {errs}; ревизия зафиксирована: {'да' if rev else 'нет'}")))
+         f"контроль качества {score}/100, ошибок {errs}; ревизия зафиксирована: {'да' if rev else 'нет'}")
+        + ((f"; {conc[1]} of {conc[2]} cited sources come from {conc[0]}" if en else
+            f"; {conc[1]} из {conc[2]} цитируемых источников — {conc[0]}") if conc else "")))
     calcs = core.read_json(pdir / "calcs.json", {}) or {}
-    books = list((pdir / "outputs" / "attachments").glob("*.xlsx"))
+    books = core.files((pdir / "outputs" / "attachments"), "*.xlsx")
     example = "ПРИМЕР" in str(calcs) or "EXAMPLE" in str(calcs)
     rows.append((
         "Calculations and financial model" if en else "Расчёты и финансовая модель",
@@ -189,7 +192,7 @@ def traffic_light(pdir: Path, lang: str = "ru") -> str:
         "Data gaps" if en else "Пробелы данных",
         "product lead" if en else "руководитель продукта",
         _light(not open_gaps, len(open_gaps) <= 5, lang),
-        (f"open gaps: {len(open_gaps)} (closed by the validation plan)" if en else
+        (f"open gaps: {len(open_gaps)} (to be closed by the validation plan)" if en else
          f"открытых пробелов: {len(open_gaps)} (закрываются планом проверки)")))
     decs = core.read_jsonl(pdir / "decisions.jsonl")
     last = decs[-1] if decs else {}

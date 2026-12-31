@@ -329,7 +329,9 @@ def run(pdir: Path, strict: bool = False, sixpager: bool = False) -> dict:
         stale = [d for d in c["derived_from"] if claims.get(d, {}).get("status") != "active"]
         if stale:
             warnings.append(tr("warn_stale_grounds", cid=c["id"], stale=", ".join(stale)))
-        if c["kind"] in ("hypothesis", "forecast", "assumption") and not (c["sources"] or c["derived_from"]):
+        # допущение по определению без источника — достаточно пояснения, откуда оно (бриф, условная база)
+        if c["kind"] in ("hypothesis", "forecast", "assumption") and not (c["sources"] or c["derived_from"]) \
+                and not (c["kind"] == "assumption" and (c.get("note") or "").strip()):
             warnings.append(tr("warn_no_grounds", cid=c["id"], kind=kind_label(c["kind"])))
         # PRO-59: вывод опирается только на выписки (origin=excerpt) — сила ограничена C,
         # текст мог быть искажён при ручном переносе, нужен refresh первоисточника.
@@ -338,7 +340,13 @@ def run(pdir: Path, strict: bool = False, sixpager: bool = False) -> dict:
         basis = claims_mod.basis_sources(claims, c["sources"], c["derived_from"])
         if basis and all(srcs.get(s, {}).get("origin") == "excerpt" for s in basis):
             warnings.append(tr("warn_excerpt_only", cid=c["id"], sources=", ".join(basis)))
-    flagged = [s["id"] for s in srcs.values() if s.get("injection_flags")]
+    # пометки хранятся с момента регистрации — сверяем с текстом: эвристики уточняются, текст обновляется
+    def body(sid: str) -> str | None:
+        f = pdir / "sources" / f"{sid}.md"
+        return _source_body(pdir, sid) if f.exists() else None
+
+    flagged = [s["id"] for s in srcs.values() if s.get("injection_flags")
+               and (body(s["id"]) is None or src_mod.scan_injection(body(s["id"])))]
     if flagged:
         warnings.append(tr("warn_injection", ids=", ".join(flagged)))
     # PRO-83: «битые» источники — тело страницы 404/403 (пометка broken_404 при fetch/add)
@@ -346,9 +354,14 @@ def run(pdir: Path, strict: bool = False, sixpager: bool = False) -> dict:
     broken = [s["id"] for s in srcs.values() if s.get("broken_404") or src_mod.is_404_title(s.get("title"))]
     if broken:
         warnings.append(tr("warn_source_404", ids=", ".join(broken)))
-    weak = [s["id"] for s in srcs.values() if s.get("weak_content")]
+    weak = [s["id"] for s in srcs.values() if s.get("weak_content")
+            and (body(s["id"]) is None or src_mod.weak_content(body(s["id"])))]
     if weak:  # BUG B-01: навигационная оболочка / мало содержательного текста
         warnings.append(tr("warn_weak_content", ids=", ".join(weak)))
+
+    conc = src_mod.concentration(pdir)
+    if conc:
+        warnings.append(tr("warn_source_concentration", host=conc[0], n=conc[1], total=conc[2]))
 
     # 2. Документы
     for name, rules in block.get("documents", {}).items():

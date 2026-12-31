@@ -12,7 +12,7 @@ TAG = re.compile(r"\[((?:C|S|D)\d{3,})\]")
 def doc_refs(pdir: Path) -> dict[str, list[tuple[str, int, str]]]:
     """ID → [(документ, строка, текст строки)] по всем outputs/*.md."""
     refs: dict[str, list[tuple[str, int, str]]] = {}
-    for doc in sorted((pdir / "outputs").glob("*.md")):
+    for doc in core.files((pdir / "outputs"), "*.md"):
         for i, line in enumerate(doc.read_text(encoding="utf-8").splitlines(), 1):
             for m in TAG.finditer(line):
                 refs.setdefault(m.group(1), []).append((doc.name, i, line.strip()))

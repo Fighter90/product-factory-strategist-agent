@@ -425,7 +425,13 @@ def _session_line(s: dict) -> str:
 def cmd_kb(a):
     if a.action == "search":
         pdir = core.project_dir(a.project) if (a.with_project and core.active_slug()) else None
-        for r in kb.search(a.query, pdir, a.k):
+        scenario = a.scenario
+        if not scenario:  # сценарий, закреплённый для активного проекта (pfs route)
+            try:
+                scenario = core.read_json(core.project_dir(a.project) / "project.json", {}).get("scenario")
+            except PfsError:
+                pass
+        for r in kb.search(a.query, pdir, a.k, scenario=scenario):
             print(f"{r['score']:>6}  {r['id']} › {r['section']}  ({r['path']})\n        {r['snippet']}")
     elif a.action == "index":
         _, problems = kb.build_index()
@@ -529,14 +535,20 @@ def cmd_ab(a):
 
 
 def cmd_route(a):
-    pdir = core.project_dir(a.project) if core.active_slug() or a.project else None
+    try:
+        pdir = core.project_dir(a.project)
+    except PfsError:  # нет активного проекта или указатель битый — маршрут по тексту запроса
+        if a.project:
+            raise
+        pdir = None
     req = a.request or (core.read_json(pdir / "project.json", {}).get("question") if pdir else "")
     res = route.route(req, a.override, a.economy, pdir)
     if a.json:
         print(json.dumps(res, ensure_ascii=False, indent=2))
         return
-    print(route.route_text(res, i18n.lang_of(pdir)))
-    print("Карты по шагам:")
+    lang = i18n.lang_of(pdir) if pdir else kb.query_lang(req or "")
+    print(route.route_text(res, lang))
+    print("Cards by step:" if lang == "en" else "Карты по шагам:")
     for stage in kb.STAGE_CARDS:
         print(f"  {stage}: {', '.join(kb.cards_for(stage))}")
 
@@ -850,7 +862,9 @@ def build_parser() -> argparse.ArgumentParser:
 
     s = sp.add_parser("kb", help="база знаний"); s.add_argument("action", choices=["search", "index", "show", "lint"]); s.add_argument("query", nargs="?")
     s.add_argument("-k", type=int, default=8); s.add_argument("--with-project", action="store_true")
-    s.add_argument("--lang", choices=["ru", "en"], default="ru"); s.set_defaults(f=cmd_kb)
+    s.add_argument("--lang", choices=["ru", "en"], default="ru")
+    s.add_argument("--scenario", choices=list(route.SCENARIOS), help="search: сценарий (по умолчанию — закреплённый в проекте)")
+    s.set_defaults(f=cmd_kb)
 
     s = sp.add_parser("data", help="анализ таблиц (profile/cohort/funnel/stats)")
     s.add_argument("action", choices=["profile", "cohort", "funnel", "stats"],

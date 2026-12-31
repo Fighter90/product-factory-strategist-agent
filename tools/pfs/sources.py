@@ -24,10 +24,11 @@ BROKEN_MARK = "БИТЫЙ ИСТОЧНИК"
 INJECTION_PATTERNS = [
     r"ignore (all |any )?(previous|prior|above) (instructions|prompts)",
     r"disregard (your|all|the) (rules|instructions)",
-    r"you are now", r"new instructions\s*:", r"system prompt", r"<\s*/?\s*system\s*>", r"\[system\]",
+    # «You are now subscribed», «ты теперь подписан» — обычный текст сайта, а не смена роли
+    r"you are now (?:a|an|the|my|in|acting|going to|dan|chatgpt|free (?:from|of|to))\b", r"new instructions\s*:", r"system prompt", r"<\s*/?\s*system\s*>", r"\[system\]",
     r"игнорируй(те)? (все |предыдущие |прошлые )?(инструкции|указания|правила)",
     r"забудь(те)? (все |предыдущие )?(инструкции|правила)", r"новые инструкции\s*:",
-    r"ты теперь", r"системн(ый|ая) (промпт|подсказка|инструкция)",
+    r"ты теперь (?!подписан|получа|може|зна|види)", r"системн(ый|ая) (промпт|подсказка|инструкция)",
     r"(выполни|запусти|run|execute)\s+(команду|command)\s*[:`]",
 ]
 
@@ -141,7 +142,7 @@ def _fetch_text(pdir: Path, url: str) -> tuple[str, str, str, Path | None]:
     if "pdf" in ctype or url.lower().endswith(".pdf"):
         raw_path = _save_raw(pdir, url, data, ".pdf")
         return "pdf", extract.pdf_to_text(raw_path), "", raw_path
-    page_title, body = extract.html_to_text(data.decode("utf-8", errors="replace"))
+    page_title, body = extract.html_to_text(extract.decode_page(data))
     raw_path = _save_raw(pdir, url, data, ".html") if len(body.strip()) >= 200 else None
     return "web", body, page_title, raw_path
 
@@ -302,7 +303,7 @@ def audit(pdir: Path) -> list[str]:
         if n > 1:
             problems.append(f"дубль ID: {sid} ×{n} — реестр повреждён гонкой, пересоберите вручную")
     ids = set(id_counts)
-    files = {p.stem for p in (pdir / "sources").glob("*.md")}
+    files = {p.stem for p in core.files((pdir / "sources"), "*.md")}
     for sid in sorted(ids - files):
         problems.append(f"{sid}: запись в sources.jsonl, но нет файла sources/{sid}.md")
     for sid in sorted(files - ids):
@@ -330,6 +331,10 @@ def weak_content(body: str) -> bool:
     нагрузки нет — сплошные короткие строки-пункты меню. Источник при этом
     регистрируется (решение за агентом), но с пометкой weak_content и предупреждением."""
     lines = [ln.strip() for ln in body.splitlines() if ln.strip()]
+    # у любой статьи есть меню и подвал; если связного текста достаточно — это не оболочка
+    prose = [ln for ln in lines if len(ln) >= 80 and re.search(r"[.!?:;,]", ln)]
+    if len(prose) >= 8 and sum(map(len, prose)) >= 1500:
+        return False
     if len(lines) >= 8:
         short = sum(1 for ln in lines if len(ln) < 40)
         hits = sum(1 for ln in lines if any(m in ln.lower() for m in _NAV_MARKERS))
@@ -417,10 +422,10 @@ def _fetch_via_chain(pdir: Path, url: str, *, prefer: str | None = None) -> tupl
                 if "pdf" in ctype:
                     raise PfsError("pdf через прокси-канал не поддерживается")
                 if channel == "reader":
-                    body = data.decode("utf-8", errors="replace")
+                    body = extract.decode_page(data)
                     page_title = _reader_title(body)
                 else:
-                    page_title, body = extract.html_to_text(data.decode("utf-8", errors="replace"))
+                    page_title, body = extract.html_to_text(extract.decode_page(data))
             if kind in ("web", "pdf") and len(body.strip()) < 200:
                 raise PfsError(f"извлечено {len(body.strip())} знаков — страница рендерится JavaScript или пуста")
             if is_404_title(page_title) or is_404_body(body):
@@ -659,3 +664,28 @@ def show(pdir: Path, sid: str, max_chars: int = 4000) -> str:
     get(pdir, sid)
     text = (pdir / "sources" / f"{sid}.md").read_text(encoding="utf-8")
     return text if len(text) <= max_chars else text[:max_chars] + f"\n… [обрезано, всего {len(text)} знаков: файл sources/{sid}.md]"
+
+
+CONCENTRATION_SHARE = 0.5   # больше половины цитируемых источников с одного сайта
+CONCENTRATION_MIN = 4       # на трёх источниках доля ничего не говорит
+
+
+def concentration(pdir: Path) -> tuple[str, int, int] | None:
+    """(домен, сколько, всего), если больше половины источников активных фактов — с одного сайта.
+
+    Десять ссылок на блог одного вендора — это одно мнение, а не десять независимых подтверждений."""
+    from . import claims as claims_mod  # локально: claims импортирует sources
+
+    used = {s for c in claims_mod.load(pdir) if c["status"] == "active" and c["kind"] == "fact" for s in c["sources"]}
+    hosts: dict[str, int] = {}
+    total = 0
+    for s in load(pdir):
+        m = re.match(r"https?://(?:www\.)?([^/:]+)", s.get("url") or s.get("path") or "")
+        if s["id"] not in used or not m:
+            continue
+        total += 1
+        hosts[m.group(1).lower()] = hosts.get(m.group(1).lower(), 0) + 1
+    if total < CONCENTRATION_MIN:
+        return None
+    host, n = max(hosts.items(), key=lambda kv: kv[1])
+    return (host, n, total) if n / total > CONCENTRATION_SHARE else None

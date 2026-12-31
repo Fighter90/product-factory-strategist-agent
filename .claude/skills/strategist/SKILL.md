@@ -9,7 +9,7 @@ description: Точка входа агента «Стратег Фабрики 
    - Есть активный проект и пользователь продолжает → прочитай `outputs/` текущего шага, перейди к шагу из `next_action`.
      Если `awaiting_human` не пуст — сначала получи ответ (`pfs answer`).
    - Новая задача → `pfs new "<короткое название>" "<запрос дословно>"`.
-2. `pfs route` → сценарий, карты, план моделей. При `confidence: low` — один уточняющий вопрос.
+2. `pfs route` → сценарий, карты, план моделей. При `confidence: low` выбери сценарий сам по смыслу и закрепи `--override`.
 3. Выполняй шаги по таблице из AGENTS.md §3 (нумерация 1–12), перед каждым читая навык:
    intake → research (вкл. sources) → situation → options → (choice: человек) → strategy → validation-plan →
    review → decision-support (decision: человек). Точки остановки — только intake, choice, decision и finish;
@@ -35,7 +35,7 @@ description: Точка входа агента «Стратег Фабрики 
    - Active project and the user continues → read the current step's `outputs/`, jump to the step named in
      `next_action`. If `awaiting_human` is set — get the answer first (`pfs answer`).
    - New task → `pfs new "<short title>" "<request verbatim>"` (add `--lang en` for an English engagement).
-2. `pfs route` → scenario, maps, model plan. If `confidence: low` — ask one clarifying question.
+2. `pfs route` → scenario, maps, model plan. If `confidence: low` — pick the scenario by meaning yourself and pin it with `--override`.
 3. Run the steps per the table in AGENTS.md §3 (numbering 1–12), reading the matching skill before each:
    intake → research (incl. sources) → situation → options → (choice: human) → strategy → validation-plan →
    review → decision-support (decision: human). Stop points — only intake, choice, decision and finish;

@@ -100,9 +100,11 @@ quality-gate headings, and localized CLI messages; question blocks (`pfs questio
 step (PRO-132). A few deeper CLI strings and Excel attachment captions still print in Russian — a documented cosmetic
 limitation, not a workflow blocker.
 
-Before starting: `pfs route` — the scenario (retention, go-to-market, communication, monetization, growth,
-shut down / keep), the list of maps, and the model plan. If confidence is `low`, clarify with the leader or fix it
-with `--override`.
+Before starting: `pfs route` — the scenario (retention, go-to-market, communication, monetization, activation and conversion,
+growth, shut down / keep), the list of maps, and the model plan. Check the scenario against the meaning of the request:
+the command goes by wording and is often unsure about new phrasing. If confidence is `low` or the scenario is wrong,
+pick it yourself and pin it with `pfs route --override <scenario>`; ask the leader only if two scenarios lead to
+different decisions.
 
 | # | Step (`pfs step`) | What you do | Skill / subagent | Output | Gate |
 |---|---|---|---|---|---|

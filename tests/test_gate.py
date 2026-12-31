@@ -67,7 +67,7 @@ GOOD = """# Школа: 6 Pager — Gate 1
 |---|---|---|
 | Выберут подписку | Предложение 10% заявок | Конверсия не ниже контроля |
 
-**GATE2 date:** 2027-03-06
+**GATE2 date:** 2027-03-10
 
 ## FAQ 6: Do you have any requests between Gate 1 and Gate 2? (Какие запросы?)
 
@@ -140,7 +140,7 @@ class GateFormatTests(unittest.TestCase):
 
     def test_lint_catches_missing_table_and_bad_gate2_date(self):
         bad = GOOD.replace("| Risks | Blocking/Non blocking* | Mitigation Plan |", "| Риск | Мера | Срок |") \
-                  .replace("2027-03-06", "2027-09-01")
+                  .replace("2027-03-10", "2027-09-01")
         sp = self.pdir / "outputs" / "SIX_PAGER.md"
         sp.parent.mkdir(exist_ok=True)
         sp.write_text(bad, "utf-8")

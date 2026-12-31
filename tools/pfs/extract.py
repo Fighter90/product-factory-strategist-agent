@@ -15,6 +15,7 @@ import time
 import urllib.request
 import urllib.error
 import zipfile
+import zlib
 from concurrent.futures import ThreadPoolExecutor
 from html.parser import HTMLParser
 from pathlib import Path
@@ -150,6 +151,53 @@ class _SafeRedirect(urllib.request.HTTPRedirectHandler):
         return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
+def _decompress(data: bytes, encoding: str | None, max_bytes: int = 20_000_000) -> bytes:
+    """Распаковать gzip/deflate: часть серверов сжимает ответ, даже если клиент этого не просил,
+    и без распаковки в карточку источника попадал двоичный мусор. Лимит объёма действует и после распаковки."""
+    enc = (encoding or "").strip().lower()
+    if data[:2] == b"\x1f\x8b":
+        modes = (zlib.MAX_WBITS | 16,)
+    elif enc == "deflate":
+        modes = (zlib.MAX_WBITS, -zlib.MAX_WBITS)
+    elif enc in ("", "identity", "gzip", "x-gzip"):
+        return data
+    else:
+        raise PfsError(f"сжатие ответа «{enc}» не поддерживается")
+    for mode in modes:
+        try:
+            return zlib.decompressobj(mode).decompress(data, max_bytes)
+        except zlib.error:
+            continue
+    raise PfsError("ответ сервера сжат, но не распаковывается")
+
+
+_META_CHARSET = re.compile(rb"""charset\s*=\s*["']?\s*([\w-]+)""", re.I)
+
+
+def decode_page(data: bytes) -> str:
+    """Текст страницы: UTF-8 → кодировка из <meta charset> → windows-1251 (старые русские сайты).
+    Двоичные данные вместо текста — ошибка, а не источник из символов-заменителей."""
+    try:
+        text = data.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        m = _META_CHARSET.search(data[:4096])
+        declared = m.group(1).decode("ascii", "ignore").lower() if m else ""
+        text = data.decode("utf-8", errors="replace")
+        # единичные битые байты в UTF-8 странице не повод менять кодировку
+        if text.count("\ufffd") > max(3, len(text) // 200):
+            for enc in (declared, "windows-1251"):
+                if enc and enc not in ("utf-8", "utf8"):
+                    try:
+                        text = data.decode(enc)
+                        break
+                    except (LookupError, UnicodeDecodeError):
+                        continue
+    control = sum(1 for ch in text[:20_000] if ch == "\ufffd" or (ord(ch) < 32 and ch not in "\t\n\r\f"))
+    if control > max(5, len(text[:20_000]) // 50):
+        raise PfsError("получены двоичные данные вместо текста страницы")
+    return text
+
+
 def fetch_url(url: str, timeout: int = 30, max_bytes: int = 20_000_000, attempts: int = 3) -> tuple[bytes, str]:
     """Загрузка с повторами: до 3 попыток с паузами 1с/2с при сетевых сбоях (URLError/OSError/таймаут)
     и HTTP 429/5xx. SSRF-проверка выполняется до запросов; при неудаче — прежнее сообщение об ошибке.
@@ -161,7 +209,8 @@ def fetch_url(url: str, timeout: int = 30, max_bytes: int = 20_000_000, attempts
     for attempt in range(attempts):
         try:
             with opener.open(req, timeout=timeout) as resp:  # noqa: S310 — адрес проверен assert_public_url
-                return resp.read(max_bytes), resp.headers.get_content_type() or ""
+                data = _decompress(resp.read(max_bytes), resp.headers.get("Content-Encoding"), max_bytes)
+                return data, resp.headers.get_content_type() or ""
         except PfsError:
             raise
         except Exception as exc:  # сеть недоступна, 429/5xx, таймаут — повторяем; прочее сообщаем явно, не молчим
@@ -356,14 +405,14 @@ def file_to_text(path: Path) -> tuple[str, str]:
         sheets = xlsx_rows(path)
         return "xlsx", "\n\n".join(f"## Лист: {n}\n\n{rows_to_md(r)}" for n, r in sheets.items())
     if ext in (".csv", ".tsv"):
-        raw = path.read_text(encoding="utf-8-sig", errors="replace")
+        raw = decode_page(path.read_bytes())
         dialect = csv.excel_tab if ext == ".tsv" else csv.Sniffer().sniff(raw[:4096], delimiters=",;\t")
         return "table", rows_to_md(list(csv.reader(io.StringIO(raw), dialect)))
     if ext in (".html", ".htm"):
-        title, text = html_to_text(path.read_text(encoding="utf-8", errors="replace"))
+        title, text = html_to_text(decode_page(path.read_bytes()))
         return "html", (f"# {title}\n\n" if title else "") + text
     if ext in (".md", ".txt", ".json", ".vtt", ".srt"):
-        return "text", path.read_text(encoding="utf-8", errors="replace")
+        return "text", decode_page(path.read_bytes())
     if ext in (".png", ".jpg", ".jpeg", ".gif", ".webp", ".mp3", ".mp4", ".wav", ".m4a", ".mov"):
         return "media", (f"[Медиафайл {path.name}. Текст не извлекается автоматически: агент описывает только то, "
                          f"что видит/слышит (мультимодальная модель или расшифровка), и добавляет описание через --text-file]")

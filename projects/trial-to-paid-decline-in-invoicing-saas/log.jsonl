@@ -152,3 +152,4 @@
 {"ts": "2026-12-07T12:25:13+01:00", "kind": "action", "msg": "Собран outputs/REPORT.md", "tool": "pfs export"}
 {"ts": "2026-12-07T12:25:20+01:00", "kind": "action", "msg": "Собран outputs/presentations/deck.html", "tool": "pfs export --deck"}
 {"ts": "2026-12-07T12:25:20+01:00", "kind": "action", "msg": "Собран финальный пакет: unit_economics.xlsx, growth_model.xlsx, cohort_retention.xlsx, market_sizing.xlsx, REPORT.md, SIX_PAGER.md, REPORT.docx, SIX_PAGER.docx, SIX_PAGER.pdf, deck.html", "tool": "pfs finish"}
+{"ts": "2026-12-31T16:01:28+03:00", "kind": "source", "msg": "S005 обновлён (изменился sha256, chars 34930→4748)", "tool": "pfs source refresh", "url": "https://support.freshbooks.com/hc/en-us/articles/360006873232-What-is-the-pricing"}

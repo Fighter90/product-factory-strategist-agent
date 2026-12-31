@@ -221,7 +221,7 @@ def retag(pdir: Path, from_id: str, to_id: str) -> dict:
     if from_id == to_id:
         raise PfsError("retag: --from и --to совпадают — заменять нечего")
     get(pdir, to_id)  # цель должна быть в реестре: иначе в документах останутся висячие теги
-    docs = sorted((pdir / "outputs").glob("*.md"))
+    docs = core.files((pdir / "outputs"), "*.md")
     tag = re.compile(r"\[" + re.escape(from_id) + r"\]")
     planned = []
     replacements = 0

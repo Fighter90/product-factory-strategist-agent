@@ -348,8 +348,10 @@ class MojibakeTests(unittest.TestCase):
 
     def _tracked_texts(self):
         import subprocess
-        files = subprocess.run(["git", "ls-files"], cwd=str(ROOT), capture_output=True,
-                               text=True).stdout.split()
+        # -z: имена с кириллицей и пробелами приходят как есть (без него git их экранирует,
+        # и русские проекты молча выпадали из проверки)
+        files = subprocess.run(["git", "ls-files", "-z"], cwd=str(ROOT), capture_output=True,
+                               text=True).stdout.split("\0")
         for f in files:
             if f.endswith(self.EXT):
                 yield ROOT / f

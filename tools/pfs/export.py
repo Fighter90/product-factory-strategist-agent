@@ -27,7 +27,7 @@ def _registry_snapshot(pdir: Path) -> dict:
     файлов невоспроизводимо при git clone (чистый клон давал ложное «Excel
     пересобран»). mtime-поля сохраняются для совместимости со старыми снимками."""
     calcs = pdir / "calcs.json"
-    att_mtime = max((p.stat().st_mtime for p in (pdir / "outputs" / "attachments").glob("*.xlsx")),
+    att_mtime = max((p.stat().st_mtime for p in core.files((pdir / "outputs" / "attachments"), "*.xlsx")),
                     default=None)
     return {"at": core.now(),
             "claims": len(core.read_jsonl(pdir / "claims.jsonl")),
@@ -36,7 +36,7 @@ def _registry_snapshot(pdir: Path) -> dict:
             "sources_sha": _file_sha(pdir / "sources.jsonl"),
             "calcs_sha": _file_sha(calcs),
             "att_shas": {p.name: _file_sha(p)
-                         for p in sorted((pdir / "outputs" / "attachments").glob("*.xlsx"))},
+                         for p in core.files((pdir / "outputs" / "attachments"), "*.xlsx")},
             "calcs_mtime": calcs.stat().st_mtime if calcs.exists() else None,
             "attachments_mtime": att_mtime}
 
@@ -68,11 +68,11 @@ def _excel_changed(pdir: Path, snap: dict) -> bool:
         if snap.get("calcs_sha") != _file_sha(calcs):
             return True
         cur = {p.name: _file_sha(p)
-               for p in sorted((pdir / "outputs" / "attachments").glob("*.xlsx"))}
+               for p in core.files((pdir / "outputs" / "attachments"), "*.xlsx")}
         return cur != (snap.get("att_shas") or {})
     if (calcs.stat().st_mtime if calcs.exists() else None) != snap.get("calcs_mtime"):
         return True
-    att_mtime = max((p.stat().st_mtime for p in (pdir / "outputs" / "attachments").glob("*.xlsx")),
+    att_mtime = max((p.stat().st_mtime for p in core.files((pdir / "outputs" / "attachments"), "*.xlsx")),
                     default=None)
     return att_mtime != snap.get("attachments_mtime")
 
@@ -157,7 +157,7 @@ ATTACHMENTS_EN = {
 def attachments_table(pdir: Path, lang: str = "ru") -> str | None:
     """Маркдаун-таблица ВСЕХ книг из outputs/attachments/*.xlsx или None, если пусто.
     Листы читаются из самих книг; для стандартных расчётов — подсказка, что править."""
-    books = sorted((pdir / "outputs" / "attachments").glob("*.xlsx"))
+    books = core.files((pdir / "outputs" / "attachments"), "*.xlsx")
     if not books:
         return None
     hints = ATTACHMENTS_EN if lang == "en" else dict(ATTACHMENTS)
