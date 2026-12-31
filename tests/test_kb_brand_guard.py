@@ -66,7 +66,7 @@ BRANDS = [
 ]
 
 RU_REQUIRED = ["Когда применять", "Суть", "Процедура", "Критерии качества", "Типичные ошибки"]
-EN_REQUIRED = ["When to use", "Core idea", "Procedure", "Quality criteria"]
+EN_REQUIRED = ["When to apply", "Core idea", "Procedure", "Quality criteria"]
 EN_ERRORS = ["Typical mistakes", "Common mistakes"]  # два равноправных варианта заголовка
 
 

@@ -28,7 +28,7 @@
 
 ```bash
 git clone https://github.com/Fighter90/product-factory-strategist-agent.git && cd product-factory-strategist-agent
-bash scripts/install.sh && python3 -m tools.pfs doctor   # 111 карт
+bash scripts/install.sh && python3 -m tools.pfs doctor   # 119 карт
 python3 -m unittest discover -s tests                    # 969 тестов
 python3 -m tools.pfs use связь-для-близких-и-собственных-устройств
 python3 -m tools.pfs check --strict                      # 0 ошибок, 98/100

@@ -106,7 +106,8 @@ class FetchRetryTests(unittest.TestCase):
             def read(self, n):
                 return b"ok"
 
-            headers = type("H", (), {"get_content_type": staticmethod(lambda: "text/html")})()
+            headers = type("H", (), {"get_content_type": staticmethod(lambda: "text/html"),
+                                     "get": staticmethod(lambda name, default=None: default)})()
 
         class Opener:
             def open(self, req, timeout=None):

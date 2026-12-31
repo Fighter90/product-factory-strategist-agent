@@ -843,7 +843,7 @@ class SubmissionEnCountersTests(unittest.TestCase):
             (f"102 skills / {c['hooks'] + 1} hooks / {c['agents']} subagents "
              "(router, researcher, …)",
              str(c['hooks']), "счётчик хуков EN не обновляется"),
-            (f"{c['maps_ru'] or 111} RU maps + {(c['maps_en'] or 111) + 3} EN mirrors "
+            (f"{c['maps_ru'] or 119} RU maps + {(c['maps_en'] or 119) + 3} EN mirrors "
              "— a fully bilingual base",
              str(c['maps_en']), "счётчик EN-карт не обновляется"),
         ]

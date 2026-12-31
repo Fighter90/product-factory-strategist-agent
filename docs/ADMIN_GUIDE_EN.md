@@ -9,7 +9,7 @@
 | Repository | Access | Contents | Installed to |
 |---|---|---|---|
 | `product-factory-strategist-agent` | public | `pfs` CLI, skills, subagents, hooks, MCP server, tests | root |
-| `product-factory-strategist-base` | public | 111 RU + 111 EN method cards, templates (incl. six-pager Gate 1), rubrics | `knowledge/` |
+| `product-factory-strategist-base` | public | 119 RU + 119 EN method cards, templates (incl. six-pager Gate 1), rubrics | `knowledge/` |
 | `product-factory-strategist-site` | public | strategyproduct.ru: landing, help, materials, reports, video | `site/` |
 
 `knowledge/` and `site/` inside the agent repository are clones listed in `.gitignore`.

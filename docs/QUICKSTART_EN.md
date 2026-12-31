@@ -12,7 +12,7 @@ and a pass criterion.
 rm -rf ~/agent-test && mkdir ~/agent-test && cd ~/agent-test
 git clone https://github.com/Fighter90/product-factory-strategist-agent.git agent
 cd agent && bash scripts/install.sh --lang en    # 3 repos + global pfs + doctor
-pfs doctor                             # PATH, Python, TLS, 111 maps, projects
+pfs doctor                             # PATH, Python, TLS, 119 maps, projects
 ```
 
 ✅ criterion: "Installation complete", doctor with no errors, `pfs --help` lists all commands.

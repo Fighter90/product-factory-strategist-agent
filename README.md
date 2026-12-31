@@ -2,7 +2,7 @@
 
 **[RU](README.md) · [EN](README_EN.md)**
 
-![skills](https://img.shields.io/badge/skills-102-1B998B) ![subagents](https://img.shields.io/badge/subagents-10-6C5CE7) ![hooks](https://img.shields.io/badge/hooks-5-F4A259) ![knowledge cards](https://img.shields.io/badge/knowledge%20cards-111-2D6CDF) ![python](https://img.shields.io/badge/python-3.9%2B-14213D) ![dependencies](https://img.shields.io/badge/dependencies-0-2E9E5B)
+![skills](https://img.shields.io/badge/skills-102-1B998B) ![subagents](https://img.shields.io/badge/subagents-10-6C5CE7) ![hooks](https://img.shields.io/badge/hooks-5-F4A259) ![knowledge cards](https://img.shields.io/badge/knowledge%20cards-119-2D6CDF) ![python](https://img.shields.io/badge/python-3.9%2B-14213D) ![dependencies](https://img.shields.io/badge/dependencies-0-2E9E5B)
 
 > **Новичок?** Начните с полного руководства «Быстрый старт» (47 страниц со схемами):
 > **[📘 Быстрый старт — русская версия (PDF)](docs/Strategist_Quickstart_RU.pdf)** ·
@@ -87,7 +87,7 @@ pfs --help
 git clone https://github.com/Fighter90/product-factory-strategist-agent.git
 cd product-factory-strategist-agent
 python3 -m tools.pfs doctor                    # установка и окружение: Python, pdftotext, база знаний
-python3 -m unittest discover -s tests          # 1004 теста
+python3 -m unittest discover -s tests          # 1015 тестов
 # в Claude Code (команда claude в папке) напишите задачу:
 # «Платная защита от спама теряет подписчиков. Что делать и что говорить абонентам?»
 ```
@@ -191,7 +191,7 @@ flowchart TB
     CH --> EX
     DEC["decisions D###<br/>основания · обязательства"] --> MON["decision due<br/>что решать сейчас"]
   end
-  KB["knowledge/ — 111 карт по категориям (RU) + 111 EN-зеркал — полная двуязычная база (methods_en/) + INDEX_EN.md<br/>+ фреймворки: Double Diamond · Lean Canvas · RICE/ICE/WSJF · AARRR/HEART/Кано"]
+  KB["knowledge/ — 119 карт по категориям (RU) + 119 EN-зеркал — полная двуязычная база (methods_en/) + INDEX_EN.md<br/>+ фреймворки: Double Diamond · Lean Canvas · RICE/ICE/WSJF · AARRR/HEART/Кано"]
   ENV -->|kb search / route| KB
   FEY["Feynman (feynman.is)<br/>deepresearch · lit · compare"] -->|"provenance → первоисточники → S###"| S
   SUB -->|"отчёты"| ENV
@@ -269,7 +269,7 @@ flowchart LR
   IMP --> REV["пересмотр: supersede · rebase"]
 ```
 
-### 2. База знаний (111 карт по категориям (RU) + 111 EN-зеркал — полная двуязычная база и EN-индекс)
+### 2. База знаний (119 карт по категориям (RU) + 119 EN-зеркал — полная двуязычная база и EN-индекс)
 Наборы знаний по категориям: стратегия и рост · юнит-экономика и монетизация · продуктовый менеджмент ·
 UX и клиентские метрики · анализ данных и A/B · платформенные решения · Gen AI в продукте. Поверх —
 фреймворки: Double Diamond, Lean Canvas, RICE/ICE/WSJF, HADI, AARRR/HEART/Кано. Только методики —
@@ -378,5 +378,5 @@ projects/<slug>/     sources/ · state.json · claims.jsonl · decisions.jsonl �
                      демо-прогоны 1.5.1: удержание-подписки-домашних-тренировок (RU) · trial-to-paid-decline-in-invoicing-saas (EN)
 docs/                HELP.md · HELP_EN.md · ARCHITECTURE · SKILLS · COMPLIANCE · SUBMISSION ·
                      VERIFICATION · docx/ · demo/ · lovable-brief…
-tests/               (1004)
+tests/               (1015)
 ```

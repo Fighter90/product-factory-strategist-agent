@@ -333,6 +333,18 @@ def _lint_card(p: Path, d: str, all_ids: set[str]) -> tuple[list[str], str | Non
     for head, content in _h2_sections(re.sub(r"^---\n.*?\n---\n", "", text, flags=re.DOTALL)):
         if not [l for l in content.splitlines() if l.strip() and not l.strip().startswith("#")]:
             problems.append(f"{d}/{p.name}: пустой раздел «{head}»")
+    heads = {h.strip() for h, _ in _h2_sections(text)}
+    need = ("Worked example", "When it does not fit", "Sources") if d == "methods_en" \
+        else ("Разбор на числах", "Когда не подходит", "Источники")
+    for h in need:  # полная карта: пример с расчётом, границы применимости, проверяемые источники
+        if h not in heads:
+            problems.append(f"{d}/{p.name}: нет раздела «{h}»")
+    if need[2] in heads and "](http" not in text.split(f"## {need[2]}", 1)[1]:
+        problems.append(f"{d}/{p.name}: в разделе «{need[2]}» нет ни одной ссылки")
+    # «prototипы», «разборa»: латиница внутри русского слова ломает поиск и выдаёт небрежность
+    mixed = sorted(set(re.findall(r"\b(?=\w*[а-яё])(?=\w*[a-z])[a-zа-яё]{3,}\b", text, re.IGNORECASE)))
+    if mixed:
+        problems.append(f"{d}/{p.name}: латиница и кириллица в одном слове: {', '.join(mixed[:5])}")
     return problems, cid, meta, text
 
 
@@ -377,7 +389,7 @@ STAGE_CARDS = {
     "research": ["M-research-types", "M-quant-methods", "M-ab-testing", "M-sql-for-pm", "M-ai-in-research"],
     "discovery": ["M-jtbd", "M-audience-research", "M-in-depth-interviews", "M-customers", "M-product-frameworks"],
     "situation": ["M-source-criticism", "M-external-environment", "M-competitors", "M-trends-scenarios"],
-    "options": ["M-strategy-growth", "M-goals-drivers-bets", "M-risks", "M-cannibalization",
+    "options": ["M-strategy-growth", "M-goals-drivers-bets", "M-risks", "M-cannibalization", "M-data-privacy-check",
                 "M-product-frameworks", "M-lean-canvas", "M-double-diamond"],
     "choice": ["M-decision-daci", "M-product-frameworks"],
     "strategy": ["M-usp", "M-product-communication", "M-monetization", "M-unit-economics",

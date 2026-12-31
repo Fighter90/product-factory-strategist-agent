@@ -9,7 +9,7 @@
 | Репозиторий | Доступ | Содержимое | Куда ставится |
 |---|---|---|---|
 | `product-factory-strategist-agent` | публичный | CLI `pfs`, навыки, субагенты, хуки, MCP-сервер, тесты | корень |
-| `product-factory-strategist-base` | открытый | 111 карт RU + 111 EN, шаблоны (в т. ч. six-pager Gate 1), рубрики | `knowledge/` |
+| `product-factory-strategist-base` | открытый | 119 карт RU + 119 EN, шаблоны (в т. ч. six-pager Gate 1), рубрики | `knowledge/` |
 | `product-factory-strategist-site` | публичный | сайт strategyproduct.ru: лендинг, справка, материалы, отчёты, видео | `site/` |
 
 `knowledge/` и `site/` в репозитории агента — клоны, они в `.gitignore`.

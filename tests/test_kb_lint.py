@@ -143,13 +143,35 @@ class LintSyntheticTests(unittest.TestCase):
         text = "---\n" + "\n".join(fm_lines) + "\n---\n" + body
         (core.KNOWLEDGE / dir_name / f"{name}.md").write_text(text, encoding="utf-8")
 
+    RU_TAIL = ("\n## Разбор на числах\n\nУсловный пример: 100 из 400 — это 25%.\n\n## Когда не подходит\n\n- Данных нет совсем.\n"
+               "\n## Источники\n\n- [Первоисточник](https://example.org/a)\n")
+    EN_TAIL = ("\n## Worked example\n\nIllustrative: 100 of 400 is 25%, checked by hand.\n\n## When it does not fit\n\n- There is no data at all.\n"
+               "\n## Sources\n\n- [Primary source](https://example.org/a)\n")
+
     def ok_pair(self, en_body: str = None) -> None:
-        ru_body = "## Когда применять\n\nКарта про метод и его шаги применения у агента.\n\n## Суть\n\nСуть метода в нескольких плотных абзацах с формулами и правилами.\n"
+        ru_body = "## Когда применять\n\nКарта про метод и его шаги применения у агента.\n\n## Суть\n\nСуть метода в нескольких плотных абзацах с формулами и правилами.\n" + self.RU_TAIL
         self.card("methods", "alpha", ["id: M-alpha", "title: Альфа", "stages: [options]",
                                        "tags: [метод, альфа]", "related: [M-alpha]"], ru_body)
-        en = en_body if en_body is not None else "## When to apply\n\nThe card covers the method and the agent workflow steps.\n\n## Core\n\nThe core of the method in a few dense paragraphs with formulas and rules.\n"
+        en = en_body if en_body is not None else "## When to apply\n\nThe card covers the method and the agent workflow steps.\n\n## Core\n\nThe core of the method in a few dense paragraphs with formulas and rules.\n" + self.EN_TAIL
         self.card("methods_en", "alpha", ["id: M-alpha", "lang: en", "title: Alpha", "stages: [options]",
                                           "tags: [method, alpha]", "related: [M-alpha]"], en)
+
+    def test_card_without_example_limits_or_sources_is_reported(self):
+        self.ok_pair()
+        p = core.KNOWLEDGE / "methods" / "alpha.md"
+        full = p.read_text(encoding="utf-8")
+        p.write_text(full.replace(self.RU_TAIL, ""), encoding="utf-8")
+        found = "\n".join(kb.lint())
+        for head in ("Разбор на числах", "Когда не подходит", "Источники"):
+            self.assertIn(f"нет раздела «{head}»", found)
+        p.write_text(full.replace("[Первоисточник](https://example.org/a)", "Книга без ссылки"), encoding="utf-8")
+        self.assertIn("нет ни одной ссылки", "\n".join(kb.lint()))
+
+    def test_latin_letter_inside_russian_word_is_reported(self):
+        self.ok_pair()
+        p = core.KNOWLEDGE / "methods" / "alpha.md"
+        p.write_text(p.read_text(encoding="utf-8").replace("Суть метода", "Суть метoда"), encoding="utf-8")
+        self.assertIn("латиница и кириллица в одном слове: метoда", "\n".join(kb.lint()))
 
     def test_clean_pair_passes(self):
         self.ok_pair()

@@ -34,7 +34,7 @@ See [ARCHITECTURE.md](ARCHITECTURE.md). In brief:
   deduplication, an injected-instruction detector, allowed domains, SSRF protection), the claims registry with rules,
   a quality gate, impact analysis, decisions, cost from transcripts, knowledge-base search, data profiling and cohorts,
   scenario and model routing. The same functions work over MCP (`.mcp.json`).
-- **Context and knowledge:** instructions (AGENTS.md, skills, agents) / method knowledge (knowledge/, 111 RU maps + 111 EN mirrors — a fully bilingual base in methods_en/ + INDEX_EN.md) / settings
+- **Context and knowledge:** instructions (AGENTS.md, skills, agents) / method knowledge (knowledge/, 119 RU maps + 119 EN mirrors — a fully bilingual base in methods_en/ + INDEX_EN.md) / settings
   (config/) / project materials (projects/*/sources) / state (state.json, *.jsonl) / outputs (outputs/) — kept separate.
   The agent never loads the whole base: `pfs route` lists the maps, `pfs kb search` returns map sections (BM25).
 - **Hooks:** SessionStart (project context in a new chat), PreToolUse/WebFetch (allowed domains),
@@ -53,7 +53,7 @@ See [ARCHITECTURE.md](ARCHITECTURE.md). In brief:
 | Environment WebSearch / WebFetch | search and reading of open sources | — |
 | pfs CLI + MCP server (Python stdlib) | verifiability guarantees, state, cost | tools/pfs |
 | pdftotext / pypdf (optional) | extracting text from PDFs | — |
-| unittest | 1004 tool tests | tests/ |
+| unittest | 1015 tool tests | tests/ |
 
 ## 4. Key prompts and instructions
 
@@ -65,7 +65,7 @@ See [ARCHITECTURE.md](ARCHITECTURE.md). In brief:
 - Subagents: [.claude/agents/](../.claude/agents) — `researcher`, `red-team`, `evidence-auditor`, `synthetic-respondent`,
   `data-analyst`, `ux-analyst`, `comms-strategist`, `router`, `six-pager-writer` (PRO-46), `editor`.
 - Quality rubric: [knowledge/rubrics/strategy_quality.md](../knowledge/rubrics/strategy_quality.md); output templates: [knowledge/templates/](../knowledge/templates).
-- Method base: 111 maps (RU) + 111 EN mirrors — a fully bilingual base (methods_en/) and an EN index (INDEX_EN.md) in [knowledge/](../knowledge) — knowledge sets by category (strategy, economics, product, UX, data, platforms, Gen AI) + the "PM approaches" set (Continuous Discovery, PMF Survey, Lean Startup, North Star Playbook, Crossing the Chasm, Dual-Track Agile, Wardley Mapping, the product life cycle):
+- Method base: 119 maps (RU) + 119 EN mirrors — a fully bilingual base (methods_en/) and an EN index (INDEX_EN.md) in [knowledge/](../knowledge) — knowledge sets by category (strategy, economics, product, UX, data, platforms, Gen AI) + the "PM approaches" set (Continuous Discovery, PMF Survey, Lean Startup, North Star Playbook, Crossing the Chasm, Dual-Track Agile, Wardley Mapping, the product life cycle):
   strategy and growth · unit economics and monetization · product management · UX and customer metrics · data analysis ·
   platform decisions · Gen AI (methods only, no brands); navigation — [INDEX.md](../knowledge/INDEX.md).
 
@@ -82,7 +82,7 @@ See [ARCHITECTURE.md](ARCHITECTURE.md). In brief:
 | Routing | `pfs route` (scenario, maps, questions), `config/models.json` (a model per task, escalation, economy, profiles), the `--override` fix | the model plan in the demo |
 | Skills, hooks, subagents | 102 skills / 5 hooks / 10 subagents (router, researcher, data-analyst, synthetic-respondent, ux-analyst, red-team, comms-strategist, evidence-auditor, six-pager-writer, editor) | the whole demo run |
 | MCP and CLI | the `pfs` CLI (25+ commands) + the `pfs-strategist` MCP server (18 tools) | the demo run goes through CLI+MCP |
-| Knowledge base | 111 maps (RU) + 111 EN mirrors — a fully bilingual base and an EN index, BM25 search, `related` links, a broken-link check; project memory without turning inferences into facts; record retraction | `pfs kb search` |
+| Knowledge base | 119 maps (RU) + 119 EN mirrors — a fully bilingual base and an EN index, BM25 search, `related` links, a broken-link check; project memory without turning inferences into facts; record retraction | `pfs kb search` |
 | Resilience | atomic writes, idempotent commands, explicit network errors, a journal | an interruption in the demo run: a new chat → `pfs status` → continuation from the same place (shown in the video, §7) |
 | Portability | state in files; AGENTS.md + .cursor/rules + copilot-instructions + MCP | — |
 | Comparison with the original way | `docs/demo/compare.py` against a plain-chat answer | [demo/comparison.md](demo/comparison.md) — the baseline vs the agent (BRIEF_RESPONSE) on 7 measurable criteria |

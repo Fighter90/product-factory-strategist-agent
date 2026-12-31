@@ -23,10 +23,10 @@ Table 1 — Readiness traffic light (computed from the registry and checks)
 
 | Area | Who confirms | Status | Basis |
 |---|---|---|---|
-| Evidence base | evidence-auditor, pfs check | green | quality score 70/100, errors 0; review lock: yes |
-| Calculations and financial model | data analyst (calc) | amber | calcs.json: yes; Excel workbooks: 8; contains EXAMPLE values |
+| Evidence base | evidence-auditor, pfs check | green | quality score 76/100, errors 0; review lock: yes |
+| Calculations and financial model | data analyst (calc) | amber | calcs.json: yes; Excel workbooks: 4; contains EXAMPLE values |
 | Red team objections | red-team subagent | green | objections recorded in the options analysis |
-| Data gaps | product lead | green | open gaps: 0 (closed by the validation plan) |
+| Data gaps | product lead | red | open gaps: 6 (to be closed by the validation plan) |
 | Decision and commitments | decision owner | green | accepted by the decision owner |
 
 ## Press Release

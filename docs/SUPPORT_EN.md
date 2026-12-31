@@ -30,7 +30,7 @@ The distillation process (details in `knowledge/inbox/external-methodology/READM
 3. RU/EN parity is checked by `pfs kb lint` (sections and volume).
 4. `INDEX.md`/`INDEX_EN.md` are updated by `pfs kb index`.
 
-Current state: 111 RU maps + 111 EN maps, templates (including the six-pager PROMPT and
+Current state: 119 RU maps + 119 EN maps, templates (including the six-pager PROMPT and
 the reference outline), rubrics. Institutional terms, brands and personal data — 0.
 
 ## 4. The Swarm: pipeline maintenance

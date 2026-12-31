@@ -34,7 +34,7 @@
   дедупликация, детектор внедрённых инструкций, разрешённые домены, защита от SSRF), реестр утверждений с правилами,
   quality gate, анализ влияния, решения, стоимость по транскриптам, поиск по базе знаний, профиль данных и когорты,
   маршрутизация сценариев и моделей. Те же функции — по MCP (`.mcp.json`).
-- **Контекст и знания:** инструкции (AGENTS.md, skills, agents) / методические знания (knowledge/, 111 карт RU + 111 EN-зеркал — полная двуязычная база в methods_en/ + INDEX_EN.md) / настройки
+- **Контекст и знания:** инструкции (AGENTS.md, skills, agents) / методические знания (knowledge/, 119 карт RU + 119 EN-зеркал — полная двуязычная база в methods_en/ + INDEX_EN.md) / настройки
   (config/) / материалы проекта (projects/*/sources) / состояние (state.json, *.jsonl) / результаты (outputs/) — раздельно.
   Агент не грузит базу целиком: `pfs route` даёт список карт, `pfs kb search` — разделы карт (BM25).
 - **Хуки:** SessionStart (контекст проекта при новом чате), PreToolUse/WebFetch (разрешённые домены),
@@ -53,7 +53,7 @@
 | WebSearch / WebFetch среды | поиск и чтение открытых источников | — |
 | pfs CLI + MCP-сервер (Python stdlib) | гарантии проверяемости, состояние, стоимость | tools/pfs |
 | pdftotext / pypdf (необязательно) | извлечение текста из PDF | — |
-| unittest | 1004 теста инструментов | tests/ |
+| unittest | 1015 тестов инструментов | tests/ |
 
 ## 4. Ключевые промпты и инструкции
 
@@ -64,7 +64,7 @@
 - Субагенты: [.claude/agents/](../.claude/agents) — `researcher`, `red-team`, `evidence-auditor`, `synthetic-respondent`,
   `data-analyst`, `ux-analyst`, `comms-strategist`, `router`, `six-pager-writer` (PRO-46), `editor`.
 - Рубрика качества: [knowledge/rubrics/strategy_quality.md](../knowledge/rubrics/strategy_quality.md); шаблоны выходов: [knowledge/templates/](../knowledge/templates).
-- Методическая база: 111 карт (RU) + 111 EN-зеркал — полная двуязычная база (methods_en/) и EN-индекс (INDEX_EN.md) в [knowledge/](../knowledge) — наборы знаний по категориям (стратегия, экономика, продукт, UX, данные, платформы, Gen AI) + набор «PM approaches» (Continuous Discovery, PMF Survey, Lean Startup, North Star Playbook, Crossing the Chasm, Dual-Track Agile, Wardley Mapping, жизненный цикл продукта):
+- Методическая база: 119 карт (RU) + 119 EN-зеркал — полная двуязычная база (methods_en/) и EN-индекс (INDEX_EN.md) в [knowledge/](../knowledge) — наборы знаний по категориям (стратегия, экономика, продукт, UX, данные, платформы, Gen AI) + набор «PM approaches» (Continuous Discovery, PMF Survey, Lean Startup, North Star Playbook, Crossing the Chasm, Dual-Track Agile, Wardley Mapping, жизненный цикл продукта):
   стратегия и рост · юнит-экономика и монетизация · продуктовый менеджмент · UX и клиентские метрики · анализ данных ·
   платформенные решения · Gen AI (только методики, без брендов); навигация — [INDEX.md](../knowledge/INDEX.md).
 
@@ -81,7 +81,7 @@
 | Маршрутизация | `pfs route` (сценарий, карты, вопросы), `config/models.json` (модель под задачу, эскалация, экономия, профили), исправление `--override` | план моделей в демо |
 | Навыки, хуки, субагенты | 102 навыка / 5 хуков / 10 субагентов (router, researcher, data-analyst, synthetic-respondent, ux-analyst, red-team, comms-strategist, evidence-auditor, six-pager-writer, editor) | весь демо-прогон |
 | MCP и CLI | CLI `pfs` (25+ команд) + MCP-сервер `pfs-strategist` (18 инструментов) | демо-прогон идёт через CLI+MCP |
-| База знаний | 111 карт (RU) + 111 EN-зеркал — полная двуязычная база и EN-индекс, BM25-поиск, связи `related`, проверка битых ссылок; память проекта без превращения выводов в факты; отзыв записей | `pfs kb search` |
+| База знаний | 119 карт (RU) + 119 EN-зеркал — полная двуязычная база и EN-индекс, BM25-поиск, связи `related`, проверка битых ссылок; память проекта без превращения выводов в факты; отзыв записей | `pfs kb search` |
 | Устойчивость к сбоям | атомарная запись, идемпотентные команды, явные ошибки сети, журнал | перерыв в демо-прогоне: новый чат → `pfs status` → продолжение с того же места (показано в ролике §7) |
 | Переносимость | состояние в файлах; AGENTS.md + .cursor/rules + copilot-instructions + MCP | — |
 | Сравнение с исходным способом | `docs/demo/compare.py` против ответа обычного чата | [demo/comparison.md](demo/comparison.md) — baseline против агента (BRIEF_RESPONSE) по 7 измеримым критериям |

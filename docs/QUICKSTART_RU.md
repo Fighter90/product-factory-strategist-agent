@@ -11,7 +11,7 @@
 rm -rf ~/agent-test && mkdir ~/agent-test && cd ~/agent-test
 git clone https://github.com/Fighter90/product-factory-strategist-agent.git agent
 cd agent && bash scripts/install.sh    # 3 репо + pfs глобально + doctor
-pfs doctor                             # PATH, Python, TLS, 111 карт, проекты
+pfs doctor                             # PATH, Python, TLS, 119 карт, проекты
 ```
 
 ✅ критерий: «Установка завершена», doctor без ошибок, `pfs --help` показывает все команды.
