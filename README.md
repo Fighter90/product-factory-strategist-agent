@@ -87,7 +87,7 @@ pfs --help
 git clone https://github.com/Fighter90/product-factory-strategist-agent.git
 cd product-factory-strategist-agent
 python3 -m tools.pfs doctor                    # установка и окружение: Python, pdftotext, база знаний
-python3 -m unittest discover -s tests          # 1040 тестов
+python3 -m unittest discover -s tests          # 1041 тест
 # в Claude Code (команда claude в папке) напишите задачу:
 # «Платная защита от спама теряет подписчиков. Что делать и что говорить абонентам?»
 ```
@@ -377,8 +377,8 @@ tools/pfs/           core · project · route · sources · claims · check · i
                      data · calc · xlsx · docx · export · cost · kb · models · mcp_server · cli
 projects/<slug>/     sources/ · state.json · claims.jsonl · decisions.jsonl · log.jsonl · costs.json ·
                      outputs/ (00…07 · REPORT · SIX_PAGER · attachments/*.xlsx · presentations/)
-                     демо-прогоны 1.5.1: удержание-подписки-домашних-тренировок (RU) · trial-to-paid-decline-in-invoicing-saas (EN)
+                     демо-кейсы (обновлены в 1.6): удержание-подписки-домашних-тренировок (RU) · trial-to-paid-decline-in-invoicing-saas (EN)
 docs/                HELP.md · HELP_EN.md · ARCHITECTURE · SKILLS · COMPLIANCE · SUBMISSION ·
                      VERIFICATION · docx/ · demo/ · lovable-brief…
-tests/               (1040)
+tests/               (1041)
 ```

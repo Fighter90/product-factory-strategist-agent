@@ -60,6 +60,26 @@ class CliLanguage(unittest.TestCase):
                 self.assertTrue(out.strip(), "пустой вывод")
                 self.assertIsNone(CYR.search(out), out[:400])
 
+    def test_data_errors_and_scaffold_in_english(self):
+        self.make("en")
+        csv = Path(self.tmp.name) / "e.csv"
+        csv.write_text("user,date,event\n" + "".join(
+            f"u{i},2026-0{8 + i % 2}-1{i % 9},{e}\n" for i in range(30) for e in ("visit", "pay")), encoding="utf-8")
+        for argv in (["data", "profile", str(csv)], ["data", "cohort", str(csv), "--user", "user", "--date", "date"],
+                     ["data", "funnel", str(csv), "--steps", "visit,pay", "--user", "user"],
+                     ["data", "funnel", str(csv), "--steps", "x,y", "--user", "user"],
+                     ["data", "stats", str(csv), "--col", "date"], ["data", "cohort", str(csv)],
+                     ["claim", "add", "No source", "--kind", "fact"], ["claim", "add", "x", "--kind", "fact", "--source", "S999"],
+                     ["source", "show", "S001"], ["source", "add", "http://127.0.0.1/"], ["roadmap"], ["models"],
+                     ["ab", "--hypothesis", "C999", "--metric", "m"], ["status"], ["next"], ["doctor"]):
+            with self.subTest(" ".join(argv)):
+                out = self.run_cli(*argv)
+                self.assertTrue(out.strip(), "пустой вывод")
+                self.assertEqual([ln for ln in out.splitlines() if CYR.search(ln)], [])
+        self.run_cli("export", "--six-pager")
+        text = (self.pdir / "outputs" / "SIX_PAGER.md").read_text(encoding="utf-8")
+        self.assertIsNone(CYR.search(text), [ln for ln in text.splitlines() if CYR.search(ln)][:3])
+
     def test_russian_project_keeps_russian(self):
         self.make("ru")
         self.assertIn("Вердикт review зафиксирован", self.run_cli("review", "lock"))

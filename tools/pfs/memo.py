@@ -749,7 +749,7 @@ def build_gate(pdir: Path, lang: str = "ru") -> Path:
           ("Table 2 — Three-year impact forecast (excluding VAT, not a budget)" if en else
            "Таблица 2 — Прогноз эффекта на три года (без НДС, в бюджет не идёт)"), "",
           f"| Metrics | {y1} | {y1 + 1} | {y1 + 2} | Total |", "|---|---|---|---|---|",
-          ("| Output: revenue uplift, RUB m | | | | |" if en else
+          ("| Output: revenue uplift, m (state the currency) | | | | |" if en else
            "| Output: прирост выручки, млн руб. | <!-- slot: год 1 --> | <!-- slot --> | <!-- slot: или «оценка к Gate 2» --> | <!-- slot --> |"),
           ("| Input: audience | | | | — |" if en else
            "| Input: <!-- slot: аудитория, конверсия, чек, отток — по строке на драйвер --> | <!-- slot --> | <!-- slot --> | <!-- slot --> | — |"), "",
@@ -765,7 +765,7 @@ def build_gate(pdir: Path, lang: str = "ru") -> Path:
            "Таблица 3 — Стейкхолдеры и обязательства"), "",
           "| Stakeholder department | Whom you have spoken to | Concerns, takeaways, agreements |",
           "|---|---|---|"]
-    p += [f"| {d} | <!-- slot: роль или «встреча не проведена» --> | <!-- slot --> |"
+    p += [f"| {d} | <!-- slot: {'role, or not held yet' if en else 'роль или «встреча не проведена»'} --> | <!-- slot --> |"
           for d in GATE_STAKEHOLDERS_RU] + [""]
     # FAQ 4
     p += [f"## {gate_heading(4, lang, company)}", "",
@@ -774,7 +774,7 @@ def build_gate(pdir: Path, lang: str = "ru") -> Path:
                "risks for customers (CX, T&S) and the company; blocking ones with a mitigation plan"), "",
           ("Table 4 — Risks and mitigation" if en else "Таблица 4 — Риски и план снижения"), "",
           "| Risks | Blocking/Non blocking* | Mitigation Plan |", "|---|---|---|",
-          "| <!-- slot: риск --> | <!-- slot: Blocking / Non blocking --> | <!-- slot --> |", "",
+          f"| <!-- slot: {'risk' if en else 'риск'} --> | <!-- slot: Blocking / Non blocking --> | <!-- slot --> |", "",
           BLOCKING_NOTE_EN if en else BLOCKING_NOTE_RU, ""]
     # FAQ 5
     p += [f"## {gate_heading(5, lang, company)}", "",
@@ -784,7 +784,8 @@ def build_gate(pdir: Path, lang: str = "ru") -> Path:
           ("Table 5 — Hypotheses and success criteria" if en else
            "Таблица 5 — Гипотезы и критерии успеха"), "",
           "| Hypothesis | Verification method | Success criteria |", "|---|---|---|",
-          "| <!-- slot: гипотеза --> | <!-- slot: метод --> | <!-- slot: порог --> |", "",
+          ("| <!-- slot: hypothesis --> | <!-- slot: method --> | <!-- slot: threshold --> |" if en else
+           "| <!-- slot: гипотеза --> | <!-- slot: метод --> | <!-- slot: порог --> |"), "",
           ("Table 6 — Timeline to Gate 2" if en else "Таблица 6 — Таймлайн до Gate 2"), "",
           "| Period | Key outputs |" if en else "| Период | Ключевые результаты |", "|---|---|",
           "| <!-- slot --> | <!-- slot --> |", "",

@@ -91,7 +91,7 @@ command -v pfs >/dev/null 2>&1 && ok "$(L "pfs — глобальная кома
 python3 -c "import tools.pfs" >/dev/null 2>&1 && ok "$(L "tools.pfs импортируется" "tools.pfs imports")" || { echo "✗ $(L "tools.pfs не импортируется" "tools.pfs does not import")"; FAILS=1; }
 pfs doctor | tail -6 || true
 [ "$FAILS" -eq 0 ] && echo "" && echo "✓ $(L "Установка завершена, pfs готов." "Installation complete, pfs is ready.")" \
-  && echo "  $(L "Запуск: pfs new \"<название>\" \"<запрос>\"  ·  Сайт локально: open site/index.html" "Start: pfs new --lang en \"<title>\" \"<request>\"  ·  Local site: open site/index.html")" \
+  && echo "  $(L "Запуск: pfs new \"<название>\" \"<запрос>\"" "Start: pfs new --lang en \"<title>\" \"<request>\"")" \
   || exit 1
 echo ""
 pfs --help | head -3

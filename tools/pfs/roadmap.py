@@ -457,7 +457,7 @@ def build_workbook(spec: dict, granularity: str | None = None) -> Workbook:
                {"v": pr["status"], "fill": fill, "bold": True}, pr.get("comment") or "",
                *_gantt(periods, cov, fill))
 
-    fsh = wb.sheet("Фичи по проектам", widths={1: 20, 2: 36, 3: 12, 4: 12, 5: 12, 6: 10,
+    fsh = wb.sheet("Фичи по проектам", widths={1: 20, 2: 36, 3: 12, 4: 12, 5: 12, 6: 15,
                                                7: 12, 8: 12, 9: 26,
                                                **{9 + i: 11 for i in range(1, len(periods) + 1)}})
     fsh.row(*[{"v": h, "bold": True} for h in

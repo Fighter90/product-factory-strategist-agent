@@ -51,9 +51,13 @@ def escalate(pdir: Path | None, task: str, reason: str) -> dict:
     return res
 
 
-def table() -> str:
+def table(lang: str = "ru") -> str:
     cfg = load()
     prof = profile(cfg)
+    if lang == "en":  # пояснения «почему» и описание профиля ведутся по-русски — в EN-выводе их нет
+        out = [f"Profile: {cfg.get('active_profile')}", "| Task | Tier | Model | Effort |", "|---|---|---|---|"]
+        return "\n".join(out + [f"| {name} | {t['tier']} | {prof['tiers'][t['tier']]['model']} | {t.get('effort', '')} |"
+                                for name, t in cfg.get("tasks", {}).items()])
     out = [f"Профиль: {cfg.get('active_profile')} — {prof.get('description', '')}",
            "| Задача | Уровень | Модель | Effort | Почему |", "|---|---|---|---|---|"]
     for name, t in cfg.get("tasks", {}).items():

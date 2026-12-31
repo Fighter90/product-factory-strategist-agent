@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import builtins
 import importlib.metadata
 import json
 import os
@@ -10,7 +11,7 @@ import shutil
 import sys
 from pathlib import Path
 
-from . import (ab, audit, calc, check, claims, core, cost, data, decisions, docx, export, extract, finish, gaps, i18n, memo,
+from . import (ab, audit, calc, check, claims, core, cost, data, decisions, docx, export, extract, finish, gaps, i18n, memo, phrases_en,
                impact, kb, models, participate, project, review, roadmap, route, sources)
 from .core import PfsError
 
@@ -41,6 +42,15 @@ def _p_or_hint(args) -> Path | None:
         print("Создайте новый: pfs new \"<название>\" \"<запрос>\" или выберите: pfs use <slug>"
               " / Create one: pfs new --lang en \"<title>\" \"<request>\" or pick one: pfs use <slug>")
         return None
+
+
+_OUT_LANG = "ru"
+
+
+def print(*args, **kw):  # noqa: A001 — служебные строки собираются в разных модулях, перевод один — на выходе
+    if _OUT_LANG == "en" and not (args and str(args[0]).lstrip().startswith(("{", "["))):  # JSON не трогаем
+        args = tuple(phrases_en.tr(x) if isinstance(x, str) else x for x in args)
+    builtins.print(*args, **kw)
 
 
 def _split(v: str | None) -> list[str]:
@@ -508,6 +518,7 @@ def cmd_data(a):
             cmd += f" --sheet {a.sheet}"
     print(text)
     if pdir and a.save:
+        text = phrases_en.tr(text, _OUT_LANG)  # файл анализа — на языке проекта, как и вывод
         print(f"Сохранено: {data.save_analysis(pdir, a.save, text, cmd)}")
 
 
@@ -576,7 +587,7 @@ def cmd_route(a):
 
 def cmd_models(a):
     if a.action == "show":
-        print(models.table())
+        print(models.table(i18n.active_lang()))
     elif a.action == "pick":
         print(json.dumps(models.pick(a.task, economy=a.economy, critical=a.critical), ensure_ascii=False, indent=2))
     elif a.action == "escalate":
@@ -740,7 +751,12 @@ def install_lines(mod_file=_DEFAULT, dist_path=_DEFAULT, version=_DEFAULT,
 
 
 def cmd_doctor(a):
-    en = os.environ.get("PFS_LANG", "").lower() == "en"  # install.sh --lang en
+    # install.sh --lang en; без переменной — язык активного проекта
+    lang = os.environ.get("PFS_LANG", "").lower() or i18n.active_lang()
+    en = lang == "en"
+
+    global _OUT_LANG
+    _OUT_LANG = lang
 
     def L(ru: str, eng: str) -> str:
         return eng if en else ru
@@ -1018,6 +1034,17 @@ def build_parser() -> argparse.ArgumentParser:
     return ap
 
 
+def _out_lang(args) -> str:
+    """Язык вывода команды: --lang у pfs new, проект из --project, иначе активный проект; по умолчанию ru."""
+    try:
+        if getattr(args, "cmd", "") == "new":
+            return args.lang
+        slug = getattr(args, "project", None)
+        return i18n.lang_of(core.projects_dir() / slug) if slug else i18n.active_lang()
+    except Exception:  # язык не должен мешать команде и сообщению об ошибке
+        return "ru"
+
+
 def main(argv: list[str] | None = None) -> int:
     if argv is None and len(sys.argv) == 1:
         # дружелюбный запуск без аргументов: краткая шпаргалка вместо usage-ошибки
@@ -1038,14 +1065,12 @@ def main(argv: list[str] | None = None) -> int:
         print("Полная справка: pfs --help | Сценарий под задачу: pfs route \"<запрос>\"")
         return 0
     args = build_parser().parse_args(argv)
+    global _OUT_LANG
+    _OUT_LANG = _out_lang(args)
     try:
         args.f(args)
     except PfsError as exc:
         # PRO-57: язык активного проекта, если определим — иначе ru (сообщение об ошибке без трейсбека)
-        try:
-            lang = i18n.active_lang()
-        except Exception:
-            lang = "ru"
-        print(i18n.t(lang, "error_prefix", msg=exc), file=sys.stderr)
+        print(i18n.t(_OUT_LANG, "error_prefix", msg=exc), file=sys.stderr)
         return 2
     return 0

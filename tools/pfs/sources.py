@@ -175,7 +175,9 @@ def _source_md(rec: dict, body: str, flags: list[str], lang: str = "ru") -> str:
         header.append(f"- ⚠ {EXCERPT_MARK}: текст получен не напрямую с сайта — сверяйте с оригиналом.")
     if rec.get("external_path"):
         # Файл-выписка лежал вне проекта (PRO-58): в реестре виден оригинал, текст — в sources/raw/.
-        header.append(f"- ⚠ Файл зарегистрирован вне проекта: {rec['external_path']}. "
+        header.append(f"- ⚠ The file came from outside the project: {rec['external_path']}. A copy is kept in "
+                      f"{rec.get('path')}; the user must have provided the material explicitly." if en else
+                      f"- ⚠ Файл зарегистрирован вне проекта: {rec['external_path']}. "
                       f"Копия сохранена в {rec.get('path')} — материал должен быть явно передан пользователем.")
     if rec.get("via") and rec["via"] in VIA_LABELS:
         header.append(f"- Канал получения: {VIA_LABELS[rec['via']]}")

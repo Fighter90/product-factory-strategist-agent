@@ -5,7 +5,7 @@ import re
 import os
 from pathlib import Path
 
-from . import core, i18n
+from . import core, i18n, phrases_en
 from .core import PfsError, STAGES, STAGE_IDS
 
 OUTPUT_FILES = {
@@ -283,7 +283,7 @@ def status_text(pdir: Path, brief: bool = False) -> str:
         logs = core.read_jsonl(pdir / "log.jsonl")[-8:]
         if logs:
             lines.append(tr("status_recent"))
-            lines += [f"  {r['ts'][:16]} [{r['kind']}] {r['msg'][:110]}" for r in logs]
+            lines += [f"  {r['ts'][:16]} [{r['kind']}] {phrases_en.tr(r['msg'], i18n.lang_of(pdir))[:110]}" for r in logs]
         outs = sorted(p.name for p in core.files((pdir / "outputs"), "*.md"))
         lines.append(tr("status_documents", docs=", ".join(outs)))
     return "\n".join(lines)
