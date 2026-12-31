@@ -27,7 +27,7 @@ Table 1 — Readiness traffic light (computed from the registry and checks)
 | Calculations and financial model | data analyst (calc) | amber | calcs.json: yes; Excel workbooks: 2; contains EXAMPLE values |
 | Red team objections | red-team subagent | green | objections recorded in the options analysis |
 | Data gaps | product lead | amber | open gaps: 5 (to be closed by the validation plan) |
-| Decision and commitments | decision owner | green | accepted by the decision owner |
+| Decision and commitments | decision owner | amber | proposed, awaiting approval |
 
 ## Press Release
 

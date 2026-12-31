@@ -99,6 +99,11 @@ def freshness_warnings(pdir: Path) -> list[str]:
         parts.append("Excel пересобран")
     if not parts:
         return []
+    if i18n.lang_of(pdir) == "en":
+        en = {"изменено содержимое claims.jsonl": "claims.jsonl changed",
+              "изменено содержимое sources.jsonl": "sources.jsonl changed", "Excel пересобран": "Excel rebuilt"}
+        return ["⚠ The registry changed after the last export: " + ", ".join(en.get(p, p) for p in parts)
+                + " — REPORT/SIX_PAGER are out of date. Rebuild: `pfs export`."]
     return ["⚠ Реестр изменился после последнего экспорта: " + ", ".join(parts)
             + " — приложения REPORT/SIX_PAGER устарели. Пересоберите: `pfs export`."]
 
@@ -110,7 +115,7 @@ def build(pdir: Path) -> Path:
     parts = [tr("report_title", title=meta.get("title")), "",
              tr("report_built", ts=core.now()[:16]), ""]
     outs = pdir / "outputs"
-    for name in ORDER + sorted(p.name for p in outs.glob("*.md")
+    for name in ORDER + sorted(p.name for p in core.files(outs, "*.md")
                                if p.name not in ORDER and p.name != "REPORT.md"
                                and not p.name.startswith("six_pager_pack")):  # PRO-46: пакет — рабочий вход писателя
         p = outs / name
@@ -610,8 +615,7 @@ _EN: dict[str, str] = {
     "> Ещё нет: `pfs calc all`.":
         "> Appendices are built by `pfs calc all` into outputs/attachments/: unit_economics.xlsx, "
         "growth_model.xlsx, cohort_retention.xlsx, market_sizing.xlsx. Formulas recalculate on "
-        "open (Excel / Numbers / LibreOffice); the input sheet inside each workbook carries RU "
-        "labels — edit the values there.",
+        "open (Excel / Numbers / LibreOffice); edit the values on the Input sheet.",
     "> Формулы пересчитываются при открытии (Excel / Numbers / LibreOffice). "
     "Детализация по спецификации — knowledge/templates/SIX_PAGER_PROMPT.md. "
     "Полная версия с доказательствами — REPORT.md.":
@@ -621,7 +625,7 @@ _EN: dict[str, str] = {
     # и чувствительность); записей-синонимов (ключ → тот же ключ) здесь нет.
     "Допущения: {note}": "Assumptions: {note}",
     "Допущения [укажите теги]: ARPU, переменные, CAC, churn — лист «Ввод» unit_economics.xlsx.":
-        "Assumptions [add C-tags]: ARPU, variable costs, CAC, churn — the input sheet of "
+        "Assumptions [add C-tags]: ARPU, variable costs, CAC, churn — the Input sheet of "
         "unit_economics.xlsx.",
     "| Формула | Расчёт | Результат |": "| Formula | Calculation | Result |",
     "CM = ARPU × (1 − доля переменных)": "CM = ARPU × (1 − variable share)",

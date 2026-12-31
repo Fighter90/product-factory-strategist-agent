@@ -1,17 +1,17 @@
 # Validation plan: Trial-to-paid decline in invoicing SaaS
 
-> The experiment cards are filled in BEFORE launch. Decision criteria are fixed in advance. Numbers rest on the illustrative baseline [C047] and are re-computed once the diagnostic gate delivers real figures [C002].
+> The experiment cards are filled in BEFORE launch. Decision criteria are fixed in advance. Numbers rest on the illustrative baseline [C047] and are re-computed once the diagnostic gate delivers real figures [C061].
 
-## Hypothesis 0 (diagnostic gate): the decline is mainly mix, not activation [C023] vs [C024]
+## Hypothesis 0 (diagnostic gate): the decline is mainly mix, not activation [C057] vs [C070]
 
 ### Expected change
 - Not an intervention — a measurement. We expect the blended rate to have fallen by about 2 percentage points year on year (10% to 8% in the illustrative baseline [C047]), and we need to know how much of that is mix and how much is agency-segment conversion.
 
 ### Comparison baseline
-- Same calendar months last year vs this year; trials split by company size (signup field or enrichment), channel and country. Share of trials reaching "client paid an invoice" before trial end, both years.
+- Same calendar months last year vs this year; trials split by company size (signup field or enrichment), channel and country. Share of trials that sent a real client invoice before trial end, both years. Number of agency trials a month, by country.
 
 ### Observation window
-- Two weeks of analyst work in January 2027, before any build starts.
+- 18–29 January 2027, two weeks of analyst work, before any build starts. Decision recorded by 4 February.
 
 ### Counter-metrics
 | Counter-metric | Stop threshold |
@@ -20,24 +20,27 @@
 | Seasonality distortion (December/January trials) | Compare like-for-like months only |
 
 ### Decision criteria
-- Go B: agency-segment conversion fell by at least half of the blended drop, and the share of agency trials reaching a paid invoice in the trial is low.
+- Go B: agency-segment conversion fell by at least half of the blended drop, and fewer than half of agency trials send a real invoice in the trial (a team judgement threshold).
 - Go E (acquisition) + B messaging only: agency-segment conversion held within 1 percentage point and the freelancer/low-intent share rose.
-- Compliance first: the decline is concentrated in Belgium/Germany and the audit shows no Peppol/EN 16931 support [C025].
+- Compliance first: the decline is concentrated in Belgium/Germany and the audit shows no Peppol/EN 16931 support [C059].
 
 ### Test type, cost, owner
 - Desk analysis + product audit; about 0.5 analyst-month; owner: Head of Analytics.
 
-## Hypothesis 1: agency onboarding + billing-cycle trial lifts agency trial-to-paid [C048]
+### If the trial volume is not what we assumed
+- 600 or more agency trials a month: the plan stands. 300–600: only the first slice is built and the test needs up to twice as long. Below 300: no A/B test on conversion; we decide on the leading metric and the interviews (300 is half of the illustrative baseline [C047], a team judgement threshold).
+
+## Hypothesis 1: agency onboarding + billing-cycle trial lifts agency trial-to-paid [C071]
 
 ### Expected change
-- Agency-segment trial-to-paid up a relative 15–30% (12% to 13.8–15.6% in the illustrative baseline) within two quarters [C048] [C050]; leading metric: share of agency trials sending a first real invoice in week 1 up by at least a relative 30% (a team judgement threshold, not a sourced benchmark; to be recalibrated on gate data).
+- Agency-segment trial-to-paid up a relative 15–30% (12% to 13.8–15.6% in the illustrative baseline) by the read on 31 August 2027 [C071] [C050]; leading metric: share of agency trials sending a first real invoice in week 1 up by at least a relative 30% (a team judgement threshold, not a sourced benchmark; to be recalibrated on gate data).
 
 ### Comparison baseline
 - A/B test, 50/50 split of new agency trials (identified at signup); control = current 14-day trial and onboarding.
 - Sample size: about 5,400 agency trials per arm for a 15% relative lift, about 1,400 per arm for 30% (alpha 0.05, power 80%) [C045]. At about 300 agency trials per arm per month this is about 18 vs 5 months [C045]; therefore the final read targets the 30% effect, and the 6-week interim read uses the leading activation metric, which has a higher base rate and larger expected effect.
 
 ### Observation window
-- Interim read at 6 weeks (activation metric); conversion read at about 5 months (trial plus one billing cycle plus payment); 90-day retention read 3 months after conversion.
+- Enrolment 1 March – 31 July 2027. Read of the activation metric on 12 April; conversion read on 31 August, when the last 30-day trials have ended; 90-day retention read by 30 November.
 
 ### Counter-metrics
 | Counter-metric | Stop threshold |
@@ -72,7 +75,7 @@
 - Agency share of trial starts up from 60% (illustrative [C047]) toward 70% within one quarter, with total paid accounts not falling.
 
 ### Comparison baseline
-- Before/after on new landing pages, adjusted for seasonality using last year's same months; paid-keyword cut measured as a holdout by region where possible.
+- Before/after on new landing pages (live 15 March 2027), adjusted for seasonality using last year's same months; paid-keyword cut measured as a holdout by region where possible.
 
 ### Observation window
 - 8 weeks after launch of the new pages.
@@ -89,5 +92,5 @@
 ### Test type, cost, owner
 - Marketing change + analytics; owner: Head of Marketing.
 
-## Lost-trial interviews (qualitative check of C028 and C024)
-- 10–15 interviews with agencies whose trial ended without payment in the last 3 months; consent and no personal data in notes; questions: what they compared us with, what they tried to bill, where they stopped. Owner: Product lead; in weeks 1–3, in parallel with the gate.
+## Lost-trial interviews (qualitative check of C028 and C070)
+- 10–15 interviews with agencies whose trial ended without payment in the last 3 months; consent and no personal data in notes; questions: what they compared us with, what they tried to bill, where they stopped. Owner: Product lead; done by 5 February 2027, in parallel with the gate.

@@ -1,0 +1,24 @@
+2022 SUSB Annual Datasets by Establishment Industry. United States Census Bureau, Statistics of U.S. Businesses. Release date: April 10, 2025.
+File: us_state_naics_detailedsizes_2022.txt. Employer firms (with paid employees), by enterprise employment size. Rows for the United States, NAICS 54143 and 5418, copied verbatim.
+
+STATE,NAICS,ENTRSIZE,FIRM,ESTB,EMPL,EMPLFL_N,PAYR,PAYRFL_N,RCPT,RCPTFL_N,STATEDSCR,NAICSDSCR,ENTRSIZEDSCR
+00,54143,01,15801,15932,51426,G,3390281,G,9873226,G,United States,Graphic Design Services,01: Total
+00,54143,02,13359,13367,17870,H,923560,G,3462919,G,United States,Graphic Design Services,02: <5
+00,54143,03,1416,1428,9136,G,543962,G,1575166,G,United States,Graphic Design Services,03: 5-9
+00,54143,04,461,466,5319,G,333826,G,953076,G,United States,Graphic Design Services,04:10-14
+00,54143,05,195,202,3195,G,233342,G,561189,G,United States,Graphic Design Services,05: 15-19
+00,54143,33,15431,15463,35520,G,2034690,G,6552350,G,United States,Graphic Design Services,06: <20
+00,54143,06,89,92,1918,G,150733,G,415569,G,United States,Graphic Design Services,07: 20-24
+00,54143,07,57,69,1466,G,107519,G,261376,G,United States,Graphic Design Services,08: 25-29
+00,5418,01,34925,38694,467211,G,42175185,G,131000260,G,United States,"Advertising, Public Relations, and Related Services",01: Total
+00,5418,02,25190,25207,36198,H,2755719,G,12515661,G,United States,"Advertising, Public Relations, and Related Services",02: <5
+00,5418,03,4269,4313,28159,G,2064021,G,8024542,G,United States,"Advertising, Public Relations, and Related Services",03: 5-9
+00,5418,04,1730,1778,20208,G,1566052,G,5699445,G,United States,"Advertising, Public Relations, and Related Services",04:10-14
+00,5418,05,864,923,14337,G,1224592,G,4283361,G,United States,"Advertising, Public Relations, and Related Services",05: 15-19
+00,5418,33,32053,32221,98902,G,7610384,G,30523009,G,United States,"Advertising, Public Relations, and Related Services",06: <20
+00,5418,06,552,602,12107,G,957078,G,3473647,G,United States,"Advertising, Public Relations, and Related Services",07: 20-24
+00,5418,07,351,376,9391,G,852508,G,2943769,G,United States,"Advertising, Public Relations, and Related Services",08: 25-29
+
+Column FIRM is the number of firms. ENTRSIZE 33 is the subtotal for firms with fewer than 20 employees; 06 is 20 to 24 employees; 01 is the total for the industry.
+NAICS 5418 is Advertising, Public Relations, and Related Services. NAICS 54143 is Graphic Design Services.
+Firms with fewer than 20 employees: 32053 in NAICS 5418 and 15431 in NAICS 54143. Firms with 20 to 24 employees: 552 in NAICS 5418 and 89 in NAICS 54143.

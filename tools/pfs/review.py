@@ -76,5 +76,9 @@ def stale_warnings(pdir: Path) -> list[str]:
     ch = changed(pdir)
     if not ch:
         return []
+    from . import i18n
+    if i18n.lang_of(pdir) == "en":
+        return ["the review verdict is out of date: the registry or documents changed after the review; run "
+                f"evidence-auditor again (changed: {', '.join(ch)}), then record it: pfs review lock"]
     return ["вердикт review устарел — реестр изменился после ревизии; повторите evidence-auditor "
             f"(изменилось: {', '.join(ch)}); после повторной ревизии зафиксируйте снова: pfs review lock"]

@@ -226,7 +226,7 @@ def build_index_en() -> str:
     """INDEX_EN.md: навигация по EN-зеркалам (та же группировка по шагам, что в INDEX.md)."""
     en_cards = []
     en_dir = core.KNOWLEDGE / "methods_en"
-    for p in sorted(en_dir.glob("*.md")):
+    for p in core.files(en_dir, "*.md"):
         text = p.read_text(encoding="utf-8")
         meta = frontmatter(text)
         meta["file"] = p.name

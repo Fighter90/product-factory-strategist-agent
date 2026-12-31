@@ -153,3 +153,84 @@
 {"ts": "2026-12-07T12:25:20+01:00", "kind": "action", "msg": "Собран outputs/presentations/deck.html", "tool": "pfs export --deck"}
 {"ts": "2026-12-07T12:25:20+01:00", "kind": "action", "msg": "Собран финальный пакет: unit_economics.xlsx, growth_model.xlsx, cohort_retention.xlsx, market_sizing.xlsx, REPORT.md, SIX_PAGER.md, REPORT.docx, SIX_PAGER.docx, SIX_PAGER.pdf, deck.html", "tool": "pfs finish"}
 {"ts": "2026-12-31T16:01:28+03:00", "kind": "source", "msg": "S005 обновлён (изменился sha256, chars 34930→4748)", "tool": "pfs source refresh", "url": "https://support.freshbooks.com/hc/en-us/articles/360006873232-What-is-the-pricing"}
+{"ts": "2026-12-31T16:50:40+03:00", "kind": "source", "msg": "S017 добавлен: 2022 SUSB Annual Datasets by Establishment Industry (Statistics of U.S. Business", "tool": "pfs source add", "url": "https://www.census.gov/data/datasets/2022/econ/susb/2022-susb.html"}
+{"ts": "2026-12-31T16:50:40+03:00", "kind": "claim", "msg": "C055 [гипотеза] Primary job of a small creative agency (2–25 people): turn retainers, project milestones a"}
+{"ts": "2026-12-31T16:50:40+03:00", "kind": "claim", "msg": "C031 замещено C055: revision 2026-12-31: origin of the statement recorded"}
+{"ts": "2026-12-31T16:50:41+03:00", "kind": "claim", "msg": "retag: [C031] → [C055] — файлов 7, вхождений 37 (02_situation.md, 03_options.md, 04_product_strategy.md, 05_comms_strategy.md, REPORT.md, SIX_PAGER.md, six_pager_pack.md)"}
+{"ts": "2026-12-31T16:50:41+03:00", "kind": "claim", "msg": "C056 [гипотеза] Secondary segment: solo freelancers who mainly need a free invoice template; they rarely n"}
+{"ts": "2026-12-31T16:50:41+03:00", "kind": "claim", "msg": "C032 замещено C056: revision 2026-12-31: origin of the statement recorded"}
+{"ts": "2026-12-31T16:50:41+03:00", "kind": "claim", "msg": "retag: [C032] → [C056] — файлов 6, вхождений 22 (02_situation.md, 03_options.md, 04_product_strategy.md, REPORT.md, SIX_PAGER.md, six_pager_pack.md)"}
+{"ts": "2026-12-31T16:50:42+03:00", "kind": "claim", "msg": "C057 [гипотеза] Trial-signup mix has shifted toward low-intent signups (solo freelancers and searchers for"}
+{"ts": "2026-12-31T16:50:42+03:00", "kind": "claim", "msg": "C023 замещено C057: revision 2026-12-31: origin of the statement recorded"}
+{"ts": "2026-12-31T16:50:42+03:00", "kind": "claim", "msg": "retag: [C023] → [C057] — файлов 9, вхождений 38 (01_research_plan.md, 02_situation.md, 03_options.md, 04_product_strategy.md, 05_comms_strategy.md, 06_validation_plan.md, REPORT.md, SIX_PAGER.md, six_pager_pack.md)"}
+{"ts": "2026-12-31T16:50:42+03:00", "kind": "claim", "msg": "C058 [гипотеза] A 14-day trial is shorter than a typical agency billing cycle (monthly retainer or milesto"}
+{"ts": "2026-12-31T16:50:42+03:00", "kind": "claim", "msg": "C024 замещено C058: revision 2026-12-31: origin of the statement recorded"}
+{"ts": "2026-12-31T16:50:43+03:00", "kind": "claim", "msg": "retag: [C024] → [C058] — файлов 9, вхождений 45 (01_research_plan.md, 02_situation.md, 03_options.md, 04_product_strategy.md, 05_comms_strategy.md, 06_validation_plan.md, REPORT.md, SIX_PAGER.md, six_pager_pack.md)"}
+{"ts": "2026-12-31T16:50:43+03:00", "kind": "claim", "msg": "C059 [гипотеза] In EU markets with B2B e-invoicing mandates (Belgium live, Germany sending from 2027), an "}
+{"ts": "2026-12-31T16:50:43+03:00", "kind": "claim", "msg": "C025 замещено C059: revision 2026-12-31: origin of the statement recorded"}
+{"ts": "2026-12-31T16:50:43+03:00", "kind": "claim", "msg": "retag: [C025] → [C059] — файлов 8, вхождений 37 (01_research_plan.md, 02_situation.md, 04_product_strategy.md, 05_comms_strategy.md, 06_validation_plan.md, REPORT.md, SIX_PAGER.md, six_pager_pack.md)"}
+{"ts": "2026-12-31T16:50:43+03:00", "kind": "claim", "msg": "C060 [допущение] The product committee will choose one primary direction for the next 1–2 quarters; enginee"}
+{"ts": "2026-12-31T16:50:43+03:00", "kind": "claim", "msg": "C001 замещено C060: revision 2026-12-31: origin of the statement recorded"}
+{"ts": "2026-12-31T16:50:44+03:00", "kind": "claim", "msg": "retag: [C001] → [C060] — файлов 5, вхождений 19 (01_research_plan.md, 03_options.md, REPORT.md, SIX_PAGER.md, six_pager_pack.md)"}
+{"ts": "2026-12-31T16:50:44+03:00", "kind": "claim", "msg": "C061 [допущение] Internal product analytics (trial signups by channel, activation events, cohort conversion"}
+{"ts": "2026-12-31T16:50:44+03:00", "kind": "claim", "msg": "C002 замещено C061: revision 2026-12-31: origin of the statement recorded"}
+{"ts": "2026-12-31T16:50:44+03:00", "kind": "claim", "msg": "retag: [C002] → [C061] — файлов 8, вхождений 46 (01_research_plan.md, 02_situation.md, 03_options.md, 04_product_strategy.md, 06_validation_plan.md, REPORT.md, SIX_PAGER.md, six_pager_pack.md)"}
+{"ts": "2026-12-31T16:50:44+03:00", "kind": "claim", "msg": "C062 [допущение] Target customers are small creative agencies of roughly 2–25 people selling project- and r"}
+{"ts": "2026-12-31T16:50:44+03:00", "kind": "claim", "msg": "C003 замещено C062: revision 2026-12-31: origin of the statement recorded"}
+{"ts": "2026-12-31T16:50:45+03:00", "kind": "claim", "msg": "retag: [C003] → [C062] — файлов 7, вхождений 18 (02_situation.md, 03_options.md, 04_product_strategy.md, 05_comms_strategy.md, REPORT.md, SIX_PAGER.md, six_pager_pack.md)"}
+{"ts": "2026-12-31T16:50:45+03:00", "kind": "claim", "msg": "C063 [допущение] Changes must not break pricing for existing paying customers (grandfathering is required f"}
+{"ts": "2026-12-31T16:50:45+03:00", "kind": "claim", "msg": "C004 замещено C063: revision 2026-12-31: origin of the statement recorded"}
+{"ts": "2026-12-31T16:50:45+03:00", "kind": "claim", "msg": "retag: [C004] → [C063] — файлов 5, вхождений 29 (03_options.md, 04_product_strategy.md, REPORT.md, SIX_PAGER.md, six_pager_pack.md)"}
+{"ts": "2026-12-31T16:50:46+03:00", "kind": "claim", "msg": "C064 [допущение] Our own list price versus agency specialists (Productive, Bonsai, HoneyBook) is not known "}
+{"ts": "2026-12-31T16:50:46+03:00", "kind": "claim", "msg": "C039 замещено C064: revision 2026-12-31: origin of the statement recorded"}
+{"ts": "2026-12-31T16:50:46+03:00", "kind": "claim", "msg": "retag: [C039] → [C064] — файлов 6, вхождений 21 (03_options.md, 04_product_strategy.md, 05_comms_strategy.md, REPORT.md, SIX_PAGER.md, six_pager_pack.md)"}
+{"ts": "2026-12-31T16:50:46+03:00", "kind": "claim", "msg": "C065 [допущение] Example unit-economics inputs to be replaced with internal finance data: variable costs ab"}
+{"ts": "2026-12-31T16:50:46+03:00", "kind": "claim", "msg": "C046 замещено C065: revision 2026-12-31: origin of the statement recorded"}
+{"ts": "2026-12-31T16:50:46+03:00", "kind": "claim", "msg": "retag: [C046] → [C065] — файлов 3, вхождений 10 (REPORT.md, SIX_PAGER.md, six_pager_pack.md)"}
+{"ts": "2026-12-31T16:50:47+03:00", "kind": "claim", "msg": "C066 [факт] The United States had 48,125 employer firms with fewer than 25 employees in advertising, P", "sources": ["S017"]}
+{"ts": "2026-12-31T16:50:47+03:00", "kind": "claim", "msg": "C067 [вывод] At $40 a month the whole US universe of small agencies is worth at most about $23M a year "}
+{"ts": "2026-12-31T16:50:47+03:00", "kind": "claim", "msg": "C068 [допущение] Planning shares for the US market model: 40% of small agencies use or would consider a sep"}
+{"ts": "2026-12-31T16:50:47+03:00", "kind": "claim", "msg": "C069 [прогноз] With the trial redesign open to everyone from September 2027 and a 15-30% relative lift, e"}
+{"ts": "2026-12-31T16:50:47+03:00", "kind": "claim", "msg": "C038: основания перенаправлены C023→C057"}
+{"ts": "2026-12-31T16:50:47+03:00", "kind": "claim", "msg": "C040: основания перенаправлены C023→C057, C032→C056"}
+{"ts": "2026-12-31T16:50:47+03:00", "kind": "claim", "msg": "C048: основания перенаправлены C024→C058, C031→C055"}
+{"ts": "2026-12-31T16:50:47+03:00", "kind": "claim", "msg": "C053: основания перенаправлены C046→C065"}
+{"ts": "2026-12-31T16:51:44+03:00", "kind": "claim", "msg": "C070 [гипотеза] A 14-day trial is shorter than a typical agency billing cycle (a monthly retainer or a mil"}
+{"ts": "2026-12-31T16:51:44+03:00", "kind": "claim", "msg": "C058 замещено C070: clients pay on net-30 terms, so payment cannot fall inside a 14- or 30-day trial; the moment to reach is the first real invoice sent"}
+{"ts": "2026-12-31T16:51:44+03:00", "kind": "claim", "msg": "retag: [C058] → [C070] — файлов 9, вхождений 45 (01_research_plan.md, 02_situation.md, 03_options.md, 04_product_strategy.md, 05_comms_strategy.md, 06_validation_plan.md, REPORT.md, SIX_PAGER.md, six_pager_pack.md)"}
+{"ts": "2026-12-31T16:51:45+03:00", "kind": "claim", "msg": "C071 [прогноз] Agency billing-cycle trial (extended from 14 to 30 days once the first real client invoice"}
+{"ts": "2026-12-31T16:51:45+03:00", "kind": "claim", "msg": "C048 замещено C071: condition and dates corrected"}
+{"ts": "2026-12-31T16:51:45+03:00", "kind": "claim", "msg": "retag: [C048] → [C071] — файлов 7, вхождений 41 (03_options.md, 04_product_strategy.md, 05_comms_strategy.md, 06_validation_plan.md, REPORT.md, SIX_PAGER.md, six_pager_pack.md)"}
+{"ts": "2026-12-31T16:51:45+03:00", "kind": "claim", "msg": "C045: основания перенаправлены C048→C071"}
+{"ts": "2026-12-31T16:51:45+03:00", "kind": "claim", "msg": "C050: основания перенаправлены C048→C071"}
+{"ts": "2026-12-31T16:54:25+03:00", "kind": "decision", "msg": "D002 принято: Trial-to-paid recovery: diagnostic gate first, then the agency trial in two steps (отв. CPO)", "step": "decision"}
+{"ts": "2026-12-31T16:54:25+03:00", "kind": "decision", "msg": "D001 → superseded: Replaced by D002 on 2026-12-31: dates, first slice before the full build, trial volume check"}
+{"ts": "2026-12-31T16:54:26+03:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/unit_economics.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-31T16:54:26+03:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/growth_model.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-31T16:54:26+03:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/cohort_retention.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-31T16:54:26+03:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/market_sizing.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-31T16:54:27+03:00", "kind": "action", "msg": "Роудмап: outputs/roadmap-trial-to-paid-decline-in-invoicing-saas.xlsx (проектов: 4, фич: 11; источник: roadmap.json)", "tool": "pfs roadmap"}
+{"ts": "2026-12-31T16:54:42+03:00", "kind": "action", "msg": "Вердикт review зафиксирован: снимок реестра в outputs/.review_state.json", "tool": "pfs review lock"}
+{"ts": "2026-12-31T16:54:43+03:00", "kind": "action", "msg": "Вердикт review зафиксирован: снимок реестра в outputs/.review_state.json", "tool": "pfs review lock"}
+{"ts": "2026-12-31T16:55:01+03:00", "kind": "action", "msg": "Вердикт review зафиксирован: снимок реестра в outputs/.review_state.json", "tool": "pfs review lock"}
+{"ts": "2026-12-31T16:55:02+03:00", "kind": "action", "msg": "Вердикт review зафиксирован: снимок реестра в outputs/.review_state.json", "tool": "pfs review lock"}
+{"ts": "2026-12-31T16:55:03+03:00", "kind": "action", "msg": "Вердикт review зафиксирован: снимок реестра в outputs/.review_state.json", "tool": "pfs review lock"}
+{"ts": "2026-12-31T16:55:03+03:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/unit_economics.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-31T16:55:03+03:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/growth_model.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-31T16:55:03+03:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/cohort_retention.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-31T16:55:03+03:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/market_sizing.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-31T16:55:03+03:00", "kind": "action", "msg": "Собран outputs/REPORT.md", "tool": "pfs export"}
+{"ts": "2026-12-31T16:55:08+03:00", "kind": "action", "msg": "Собран outputs/presentations/deck.html", "tool": "pfs export --deck"}
+{"ts": "2026-12-31T16:55:08+03:00", "kind": "action", "msg": "Собран финальный пакет: unit_economics.xlsx, growth_model.xlsx, cohort_retention.xlsx, market_sizing.xlsx, REPORT.md, SIX_PAGER.md, REPORT.docx, SIX_PAGER.docx, SIX_PAGER.pdf, deck.html", "tool": "pfs finish"}
+{"ts": "2026-12-31T16:57:25+03:00", "kind": "decision", "msg": "D002 → proposed: Собрано в режиме автопрогона; утверждает владелец решения на комитете"}
+{"ts": "2026-12-31T16:58:03+03:00", "kind": "action", "msg": "Вердикт review зафиксирован: снимок реестра в outputs/.review_state.json", "tool": "pfs review lock"}
+{"ts": "2026-12-31T16:58:04+03:00", "kind": "action", "msg": "Вердикт review зафиксирован: снимок реестра в outputs/.review_state.json", "tool": "pfs review lock"}
+{"ts": "2026-12-31T16:58:04+03:00", "kind": "action", "msg": "Роудмап: outputs/roadmap-trial-to-paid-decline-in-invoicing-saas.xlsx (проектов: 4, фич: 11; источник: roadmap.json)", "tool": "pfs roadmap"}
+{"ts": "2026-12-31T16:58:04+03:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/unit_economics.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-31T16:58:04+03:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/growth_model.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-31T16:58:04+03:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/cohort_retention.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-31T16:58:04+03:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/market_sizing.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-31T16:58:04+03:00", "kind": "action", "msg": "Собран outputs/REPORT.md", "tool": "pfs export"}
+{"ts": "2026-12-31T16:58:09+03:00", "kind": "action", "msg": "Собран outputs/presentations/deck.html", "tool": "pfs export --deck"}
+{"ts": "2026-12-31T16:58:09+03:00", "kind": "action", "msg": "Собран финальный пакет: unit_economics.xlsx, growth_model.xlsx, cohort_retention.xlsx, market_sizing.xlsx, REPORT.md, SIX_PAGER.md, REPORT.docx, SIX_PAGER.docx, SIX_PAGER.pdf, deck.html", "tool": "pfs finish"}
+{"ts": "2026-12-31T16:58:10+03:00", "kind": "action", "msg": "Вердикт review зафиксирован: снимок реестра в outputs/.review_state.json", "tool": "pfs review lock"}

@@ -16,7 +16,7 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-from . import core
+from . import core, i18n, xlsx_en
 from .xlsx import Workbook
 
 DEFAULTS: dict[str, dict] = {
@@ -131,7 +131,7 @@ def unit_econ(p: dict) -> Workbook:
     u.row("LTV, ₽", {"f": "B2*B3", "cached": round(m["ltv"], 2)}, "CM × срок жизни")
     u.row("LTV / CAC платящего" if cr is not None else "LTV / CAC",
           {"f": f"B4/{cac_c}", "cached": round(m["ltv_cac"], 2) if m["ltv_cac"] else 0, "bold": True},
-          "орентир: ≥ 3; freemium — от CAC платящего" if cr is not None else "орентир: ≥ 3")
+          "ориентир: ≥ 3; freemium — от CAC платящего" if cr is not None else "ориентир: ≥ 3")
     u.row("Пейбек CAC, мес", {"f": f"{cac_c}/B2", "cached": round(m["payback"], 2) if m["payback"] else 0},
           "CAC / CM; ориентир ≤ 12 мес")
     u.row("Доля CAC в LTV",
@@ -286,6 +286,11 @@ def cohort(p: dict) -> Workbook:
 
 # ---------- размер рынка ----------
 
+PESTEL_KEYS = {"Политико-правовые": "political", "Экономические": "economic", "Социальные": "social",
+               "Технологические": "technological", "Экологические": "environmental",
+               "Рыночные и конкуренция": "market"}
+
+
 def market(p: dict) -> Workbook:
     pam, tam, sam, som = p["pam"], p["tam_share"], p["sam_share"], p["som_share"]
     wb = Workbook()
@@ -308,7 +313,9 @@ def market(p: dict) -> Workbook:
     p_ = wb.sheet("PESTEL", widths={1: 20, 2: 34, 3: 12, 4: 14, 5: 12, 6: 26, 7: 30})
     p_.row("Фактор", "Что происходит", "Тренд ↑/↓/→", "Влияние −3…+3", "Вероятность", "Возможность / угроза", "Действие")
     for dom in ("Политико-правовые", "Экономические", "Социальные", "Технологические", "Экологические", "Рыночные и конкуренция"):
-        p_.row(dom, "", "", "", "", "", "")
+        rows = (p.get("pestel") or {}).get(PESTEL_KEYS[dom]) or [[]]
+        for cells in rows:  # факторы среды из calcs.json → market.pestel; пусто — строка-заготовка
+            p_.row(dom, *(list(cells) + [""] * 6)[:6])
     return wb
 
 
@@ -741,11 +748,13 @@ def run(pdir: Path, which: str = "all") -> list[Path]:
     if which not in allowed:
         raise core.PfsError(f"какой расчёт: {', '.join(allowed)}")
     cfg = core.read_json(pdir / "calcs.json", {})
+    lang = i18n.lang_of(pdir)
+    sign = xlsx_en.currency(pdir, cfg, lang)
     out = pdir / "outputs" / "attachments"
     out.mkdir(parents=True, exist_ok=True)
     if which == "options":  # PRO-51: вне «all» — осмыслен, когда сравнение вариантов уже есть
         params = _merge(DEFAULTS["options"], cfg.get("options"))
-        paths = [options(params).save(out / "options_scoring.xlsx")]
+        paths = [xlsx_en.localize(options(params), lang, sign).save(out / "options_scoring.xlsx")]
         md = out / "options_scoring.md"
         md.write_text(options_table(params) + "\n", encoding="utf-8")
         paths.append(md)
@@ -766,7 +775,7 @@ def run(pdir: Path, which: str = "all") -> list[Path]:
         params = _merge(DEFAULTS[KEYS_BY_SECTION[key]], cfg.get(KEYS_BY_SECTION[key]))
         if key == "growth":  # PRO-51: воронка с явными единицами шагов — секция funnel
             params["funnel"] = cfg.get("funnel") or {}
-        path = fn(params).save(out / fname)
+        path = xlsx_en.localize(fn(params), lang, sign).save(out / fname)
         core.log(pdir, "action", f"Excel-приложение: outputs/attachments/{fname}", tool="pfs calc")
         paths.append(path)
     return paths

@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T16:48:58+03:00",
+  "at": "2026-12-31T16:58:18+03:00",
   "claims_sha": "d02ea1c38ed1559fb02d129973ce2d930f126eefbe3b306e34f768577d889a72",
   "sources_sha": "5da846d74c561540559b797a11335cec96770f041d179e7dc08f58efc15f629a",
   "documents": {
@@ -10,6 +10,6 @@
     "04_product_strategy.md": "ea5fd52ab62480923b950288e488d88c87881bfa9f1e9194562f33c06842d7ad",
     "05_comms_strategy.md": "b9b48f6226e0a4daabf6f89340f4b3676055598fc8d6f1fa9af483fcdba6efd5",
     "06_validation_plan.md": "db68075cd0de5f92bb993b0f7e669d6345502bbb98dd1697a359fff2599acf7c",
-    "07_quality_review.md": "2acce0b3072eec2a353b8c994f8c7dbb8584138022fde91309c78e5462f2a709"
+    "07_quality_review.md": "b8fea971aec7c8342070c88a0dc23b0e3bd049674b15a1a44b7eb4fde813d4f9"
   }
 }

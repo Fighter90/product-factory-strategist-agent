@@ -20,7 +20,7 @@ NS_REL = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
 NS_PKG_REL = "http://schemas.openxmlformats.org/package/2006/relationships"
 
 # Заливки статусов роудмапа (PRO-70): палитра Excel «хорошо/нейтрально/плохо» + синий/серый.
-STYLE_FILLS = {"green": "FFC6EFCE", "yellow": "FFFFEB9C", "red": "FFC7CE",
+STYLE_FILLS = {"green": "FFC6EFCE", "yellow": "FFFFEB9C", "red": "FFFFC7CE",
                "blue": "FFBDD7EE", "gray": "FFD9D9D9"}
 
 

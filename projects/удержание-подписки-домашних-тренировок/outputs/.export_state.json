@@ -1,14 +1,14 @@
 {
-  "at": "2026-12-31T16:49:08+03:00",
+  "at": "2026-12-31T16:58:11+03:00",
   "claims": 80,
   "sources": 16,
   "claims_sha": "d02ea1c38ed1559fb02d129973ce2d930f126eefbe3b306e34f768577d889a72",
   "sources_sha": "5da846d74c561540559b797a11335cec96770f041d179e7dc08f58efc15f629a",
   "calcs_sha": "356edfe24c8b4bca2e915b9fdf384fb3f5e59a357d5657bee526f5214c1f6d98",
   "att_shas": {
-    "cohort_retention.xlsx": "f4bebc9222bdf6b2c73eed3494b2f325ba0524a1240e29ffbdc18cf8d6a4d404",
-    "unit_economics.xlsx": "ba798bdf7971d56e2ce06f282b76552ff8d39835eaec67acc7764fbe1e4235be"
+    "cohort_retention.xlsx": "dd1a052014c9480a16926ebb67d9a6e4e3bf995b581aa43cfe6885a60e0e15b1",
+    "unit_economics.xlsx": "82ec764535c174b0ffdb8325e4b5c3d3875b1391f62022b3a11ed8ea4dfe3575"
   },
   "calcs_mtime": 1798721013.544829,
-  "attachments_mtime": 1798724948.4389427
+  "attachments_mtime": 1798725491.642244
 }

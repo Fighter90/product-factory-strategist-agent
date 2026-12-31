@@ -35,7 +35,7 @@ import datetime as dt
 import re
 from pathlib import Path
 
-from . import core
+from . import core, i18n, xlsx_en
 from .xlsx import Workbook
 
 GRANULARITIES = ("week", "month", "quarter")
@@ -476,7 +476,7 @@ def build_workbook(spec: dict, granularity: str | None = None) -> Workbook:
 def run(pdir: Path, spec: str | Path | None = None, granularity: str | None = None) -> Path:
     """Собрать outputs/roadmap-<slug>.xlsx и записать в журнал."""
     data, source = load_spec(pdir, spec)
-    wb = build_workbook(data, granularity)
+    wb = xlsx_en.localize(build_workbook(data, granularity), i18n.lang_of(pdir))
     out = wb.save(pdir / "outputs" / f"roadmap-{pdir.name}.xlsx")
     n_feats = sum(len(p["features"]) for p in data["projects"])
     core.log(pdir, "action", f"Роудмап: outputs/roadmap-{pdir.name}.xlsx "

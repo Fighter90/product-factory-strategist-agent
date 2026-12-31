@@ -4,12 +4,12 @@
     "vc_share": 0.2,
     "cac": 300,
     "churn_month": 0.03,
-    "note": "ARPA $40/month and churn 3%/month — illustrative baseline [C041]; variable cost share 20% and CAC $300 — EXAMPLE, replace with finance data [C046]",
+    "note": "ARPA $40/month and churn 3%/month — illustrative baseline [C047]; variable cost share 20% and CAC $300 — EXAMPLE, replace with finance data [C065]",
     "_notes": {
-      "arpu": "[C041]",
-      "churn_month": "[C041]",
-      "vc_share": "[C046] EXAMPLE",
-      "cac": "[C046] EXAMPLE"
+      "arpu": "[C047]",
+      "churn_month": "[C047]",
+      "vc_share": "[C065] EXAMPLE",
+      "cac": "[C065] EXAMPLE"
     },
     "_hints": {
       "arpu": "ARPU с C-тегом из «Экономики» 04, напр.: «ARPU 350 ₽/мес [C001]»",
@@ -34,7 +34,7 @@
       "take_rate": "take rate платформы, % — «take rate 12% [C001]»; коридор → середина",
       "margin": "валовая маржа, % — «валовая маржа 70% [C001]»; коридор → середина"
     },
-    "note": "Mapped to trials: 1,000 trial starts/month, blended 8% conversion, $40 per paid account [C041]; margin 80% = 1 − variable cost share [C046]. EXAMPLE mapping of the generic growth model."
+    "note": "Mapped to trials: 1,000 trial starts/month, blended 8% conversion, $40 per paid account [C047]; margin 80% = 1 − variable cost share [C065]. EXAMPLE mapping of the generic growth model."
   },
   "cohort": {
     "sizes": [
@@ -63,18 +63,97 @@
       "sizes": "размеры когорт по месяцам входа — перенесите из воронки 06 вручную, напр.: [150, 200, 260]",
       "retention": "кривая удержания M0–M11 — цели M1/M3/M6 из 06 заполняют свои слоты, остальное допишите"
     },
-    "note": "Monthly paid-account cohorts ramping from 80 to the forecast 102 per 1,000 trials [C042]; retention from 3% monthly churn [C041]"
+    "note": "Monthly paid-account cohorts ramping from 80 to the forecast 102 per 1,000 trials [C042]; retention from 3% monthly churn [C047]"
   },
   "market": {
-    "pam": null,
-    "tam_share": null,
-    "sam_share": null,
-    "som_share": null,
-    "_hints": {
-      "pam": "рынок-родитель (PAM) — «рынок — 1,2–2,4 млрд ₽/год [S001]»; коридор → середина",
-      "tam_share": "доля TAM от PAM, % — «TAM 60% [C001]»; коридор → середина",
-      "sam_share": "доля SAM от TAM, % — «SAM 40% [C001]»; коридор → середина",
-      "som_share": "доля SOM от SAM, % — «SOM 5% [C001]»; коридор → середина"
+    "pam": 23100000,
+    "tam_share": 1.0,
+    "sam_share": 0.4,
+    "som_share": 0.05,
+    "note": "US only: 48,125 employer firms with fewer than 25 employees × $40 × 12 [C066] [C067]; 40% and 5% are planning assumptions [C068]",
+    "_notes": {
+      "pam": "48,125 firms × $480 a year [C067]",
+      "tam_share": "all small agencies in NAICS 5418 and 54143 [C066]",
+      "sam_share": "would use a separate invoicing tool, assumption [C068]",
+      "som_share": "reachable in three years, assumption [C068]"
+    },
+    "pestel": {
+      "political": [
+        [
+          "Belgium: structured B2B e-invoicing mandatory since January 2026 [C017]",
+          "↑",
+          2,
+          "certain",
+          "Opportunity if we comply, threat if not",
+          "Compliance audit inside the gate"
+        ],
+        [
+          "Germany: sending mandatory from January 2027 above €800k turnover, from January 2028 for all [C018]",
+          "↑",
+          2,
+          "certain",
+          "Opportunity if we comply, threat if not",
+          "Same audit; message only after it passes"
+        ]
+      ],
+      "economic": [
+        [
+          "FreshBooks, QuickBooks and Harvest changed prices in 2025–2026 [C022]",
+          "↑",
+          1,
+          "high",
+          "Opportunity",
+          "Comparison pages for agencies at a renewal"
+        ]
+      ],
+      "social": [
+        [
+          "No data collected; no effect on the decision found",
+          "→",
+          0,
+          "—",
+          "—",
+          "—"
+        ]
+      ],
+      "technological": [
+        [
+          "Free tools cover basic invoicing [C021]",
+          "↑",
+          -2,
+          "high",
+          "Threat",
+          "Sell the agency job, not generic invoicing"
+        ]
+      ],
+      "environmental": [
+        [
+          "No effect on the decision found",
+          "→",
+          0,
+          "—",
+          "—",
+          "—"
+        ]
+      ],
+      "market": [
+        [
+          "Agency specialists sell retainers and milestones [C049]",
+          "↑",
+          -2,
+          "high",
+          "Threat",
+          "Back the message with suite sync; check our price [C064]"
+        ],
+        [
+          "The US niche is about 48,000 firms [C066]",
+          "→",
+          -1,
+          "high",
+          "Limits the size of the bet",
+          "First slice before the full build"
+        ]
+      ]
     }
   }
 }
