@@ -5,7 +5,7 @@ import re
 from pathlib import Path
 
 from . import calc as calc_mod, claims as claims_mod, core, gaps, i18n, review, sixpager_lint, sources as src_mod
-from .impact import TAG
+from .impact import TAG, normalize_tags
 
 # PRO-26: числовой кросс-чек. Число — целое или десятичное (в т.ч. русская запятая: «8,5»);
 # годы 1900–2099 — даты, а не показатели: без этого исключения любой заголовок
@@ -221,6 +221,33 @@ def _unit_scale(tail: str) -> float:
     return 1.0
 
 
+_DATA_FILE = re.compile(r"[\w./-]+\.(?:csv|tsv)\b")
+
+
+def unregistered_data(pdir: Path, srcs: dict[str, dict], block: dict, tr) -> list[str]:
+    """Документ ссылается на таблицу из папки проекта, которой нет в реестре (или её составил агент): модель без
+    доступа к данным сочиняла orders.csv и приводила долю из него как измеренную (живой прогон 31.12.2026)."""
+    known = {Path(str(s.get("external_path") or s.get("path") or "")).name: s for s in srcs.values()}
+    known.update({str(s.get("title")): s for s in srcs.values()})
+    out, seen = [], set()
+    for name in [*block.get("documents", {}), "SIX_PAGER.md"]:
+        doc = pdir / "outputs" / name
+        if not doc.exists():
+            continue
+        for i, line in enumerate(doc.read_text(encoding="utf-8").splitlines(), 1):
+            if re.search(r"(?i)синтетич|synthetic|учебн|illustrat|иллюстра", line):  # честно названо примером
+                continue
+            for m in _DATA_FILE.finditer(line):
+                f = Path(m.group(0)).name
+                if (name, f) in seen or not any(p.name == f for p in pdir.rglob(f)):
+                    continue
+                s = known.get(f) or known.get(Path(f).stem)
+                if s is None or s.get("origin") in ("agent", "synthetic"):
+                    seen.add((name, f))
+                    out.append(tr("err_data_unregistered", name=name, i=i, file=f))
+    return out
+
+
 def calcs_mismatch_errors(pdir: Path) -> list[str]:
     """PRO-51: каждое производное число в 03/04/06 и six-pager должно сходиться с пересчётом
     из calcs.json (единая математика unit_metrics); расхождение — ошибка, а не предупреждение:
@@ -367,6 +394,8 @@ def run(pdir: Path, strict: bool = False, sixpager: bool = False) -> dict:
         warnings.append(tr("warn_source_concentration", host=conc[0], n=conc[1], total=conc[2]))
 
     # 2. Документы
+    normalize_tags(pdir)
+    errors.extend(unregistered_data(pdir, srcs, block, tr))
     for name, rules in block.get("documents", {}).items():
         path = pdir / "outputs" / name
         if not path.exists():

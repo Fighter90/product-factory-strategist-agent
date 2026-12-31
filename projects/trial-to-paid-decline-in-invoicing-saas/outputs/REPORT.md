@@ -1,6 +1,6 @@
 # Trial-to-paid decline in invoicing SaaS: strategy and rationale
 
-> Assembled 2026-12-31T21:24 by `pfs export`. Tags [C###] — claims, [S###] — sources, [D###] — decisions (see appendices).
+> Assembled 2026-12-31T22:12 by `pfs export`. Tags [C###] — claims, [S###] — sources, [D###] — decisions (see appendices).
 
 ## Brief: Trial-to-paid decline in invoicing SaaS
 

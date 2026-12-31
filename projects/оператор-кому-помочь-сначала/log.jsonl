@@ -111,3 +111,12 @@
 {"ts": "2026-12-31T21:04:17+03:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/growth_model.xlsx", "tool": "pfs calc"}
 {"ts": "2026-12-31T21:04:17+03:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/cohort_retention.xlsx", "tool": "pfs calc"}
 {"ts": "2026-12-31T21:04:17+03:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/market_sizing.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-31T22:11:17+03:00", "kind": "action", "msg": "Собран outputs/REPORT.md", "tool": "pfs export"}
+{"ts": "2026-12-31T22:11:17+03:00", "kind": "action", "msg": "Роудмап: outputs/roadmap-оператор-кому-помочь-сначала.xlsx (проектов: 1, фич: 1; источник: 04_product_strategy.md)", "tool": "pfs roadmap"}
+{"ts": "2026-12-31T22:12:53+03:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/unit_economics.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-31T22:12:53+03:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/growth_model.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-31T22:12:53+03:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/cohort_retention.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-31T22:12:53+03:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/market_sizing.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-31T22:12:53+03:00", "kind": "action", "msg": "Вердикт review зафиксирован: снимок реестра в outputs/.review_state.json", "tool": "pfs review lock"}
+{"ts": "2026-12-31T22:12:53+03:00", "kind": "action", "msg": "Собран outputs/REPORT.md", "tool": "pfs export"}
+{"ts": "2026-12-31T22:12:53+03:00", "kind": "action", "msg": "Роудмап: outputs/roadmap-оператор-кому-помочь-сначала.xlsx (проектов: 1, фич: 1; источник: 04_product_strategy.md)", "tool": "pfs roadmap"}

@@ -360,3 +360,36 @@
 {"ts": "2026-12-31T21:24:40+03:00", "kind": "action", "msg": "Собран финальный пакет: unit_economics.xlsx, growth_model.xlsx, cohort_retention.xlsx, market_sizing.xlsx, REPORT.md, SIX_PAGER.md, REPORT.docx, SIX_PAGER.docx, SIX_PAGER.pdf, deck.html", "tool": "pfs finish"}
 {"ts": "2026-12-31T21:24:41+03:00", "kind": "action", "msg": "Вердикт review зафиксирован: снимок реестра в outputs/.review_state.json", "tool": "pfs review lock"}
 {"ts": "2026-12-31T21:25:00+03:00", "kind": "action", "msg": "Оценка по критериям: 118/120, limit 2", "tool": "pfs audit"}
+{"ts": "2026-12-31T21:59:40+03:00", "kind": "action", "msg": "Вердикт review зафиксирован: снимок реестра в outputs/.review_state.json", "tool": "pfs review lock"}
+{"ts": "2026-12-31T21:59:41+03:00", "kind": "action", "msg": "Вердикт review зафиксирован: снимок реестра в outputs/.review_state.json", "tool": "pfs review lock"}
+{"ts": "2026-12-31T21:59:41+03:00", "kind": "action", "msg": "Роудмап: outputs/roadmap-trial-to-paid-decline-in-invoicing-saas.xlsx (проектов: 4, фич: 11; источник: roadmap.json)", "tool": "pfs roadmap"}
+{"ts": "2026-12-31T21:59:41+03:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/unit_economics.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-31T21:59:41+03:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/growth_model.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-31T21:59:41+03:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/cohort_retention.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-31T21:59:41+03:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/market_sizing.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-31T21:59:41+03:00", "kind": "action", "msg": "Собран outputs/REPORT.md", "tool": "pfs export"}
+{"ts": "2026-12-31T21:59:46+03:00", "kind": "action", "msg": "Собран outputs/presentations/deck.html", "tool": "pfs export --deck"}
+{"ts": "2026-12-31T21:59:46+03:00", "kind": "action", "msg": "Собран финальный пакет: unit_economics.xlsx, growth_model.xlsx, cohort_retention.xlsx, market_sizing.xlsx, REPORT.md, SIX_PAGER.md, REPORT.docx, SIX_PAGER.docx, SIX_PAGER.pdf, deck.html", "tool": "pfs finish"}
+{"ts": "2026-12-31T21:59:46+03:00", "kind": "action", "msg": "Вердикт review зафиксирован: снимок реестра в outputs/.review_state.json", "tool": "pfs review lock"}
+{"ts": "2026-12-31T22:01:16+03:00", "kind": "action", "msg": "Вердикт review зафиксирован: снимок реестра в outputs/.review_state.json", "tool": "pfs review lock"}
+{"ts": "2026-12-31T22:01:18+03:00", "kind": "action", "msg": "Вердикт review зафиксирован: снимок реестра в outputs/.review_state.json", "tool": "pfs review lock"}
+{"ts": "2026-12-31T22:01:18+03:00", "kind": "action", "msg": "Роудмап: outputs/roadmap-trial-to-paid-decline-in-invoicing-saas.xlsx (проектов: 4, фич: 11; источник: roadmap.json)", "tool": "pfs roadmap"}
+{"ts": "2026-12-31T22:01:19+03:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/unit_economics.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-31T22:01:19+03:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/growth_model.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-31T22:01:19+03:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/cohort_retention.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-31T22:01:19+03:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/market_sizing.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-31T22:01:19+03:00", "kind": "action", "msg": "Собран outputs/REPORT.md", "tool": "pfs export"}
+{"ts": "2026-12-31T22:01:23+03:00", "kind": "action", "msg": "Собран outputs/presentations/deck.html", "tool": "pfs export --deck"}
+{"ts": "2026-12-31T22:01:23+03:00", "kind": "action", "msg": "Собран финальный пакет: unit_economics.xlsx, growth_model.xlsx, cohort_retention.xlsx, market_sizing.xlsx, REPORT.md, SIX_PAGER.md, REPORT.docx, SIX_PAGER.docx, SIX_PAGER.pdf, deck.html", "tool": "pfs finish"}
+{"ts": "2026-12-31T22:01:24+03:00", "kind": "action", "msg": "Вердикт review зафиксирован: снимок реестра в outputs/.review_state.json", "tool": "pfs review lock"}
+{"ts": "2026-12-31T22:12:29+03:00", "kind": "action", "msg": "Вердикт review зафиксирован: снимок реестра в outputs/.review_state.json", "tool": "pfs review lock"}
+{"ts": "2026-12-31T22:12:29+03:00", "kind": "action", "msg": "Вердикт review зафиксирован: снимок реестра в outputs/.review_state.json", "tool": "pfs review lock"}
+{"ts": "2026-12-31T22:12:30+03:00", "kind": "action", "msg": "Роудмап: outputs/roadmap-trial-to-paid-decline-in-invoicing-saas.xlsx (проектов: 4, фич: 11; источник: roadmap.json)", "tool": "pfs roadmap"}
+{"ts": "2026-12-31T22:12:31+03:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/unit_economics.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-31T22:12:31+03:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/growth_model.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-31T22:12:31+03:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/cohort_retention.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-31T22:12:31+03:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/market_sizing.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-31T22:12:31+03:00", "kind": "action", "msg": "Собран outputs/REPORT.md", "tool": "pfs export"}
+{"ts": "2026-12-31T22:12:34+03:00", "kind": "action", "msg": "Собран outputs/presentations/deck.html", "tool": "pfs export --deck"}
+{"ts": "2026-12-31T22:12:34+03:00", "kind": "action", "msg": "Собран финальный пакет: unit_economics.xlsx, growth_model.xlsx, cohort_retention.xlsx, market_sizing.xlsx, REPORT.md, SIX_PAGER.md, REPORT.docx, SIX_PAGER.docx, SIX_PAGER.pdf, deck.html", "tool": "pfs finish"}
+{"ts": "2026-12-31T22:12:35+03:00", "kind": "action", "msg": "Вердикт review зафиксирован: снимок реестра в outputs/.review_state.json", "tool": "pfs review lock"}

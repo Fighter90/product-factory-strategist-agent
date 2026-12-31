@@ -15,7 +15,7 @@ from __future__ import annotations
 import hashlib
 from pathlib import Path
 
-from . import core, project
+from . import core, impact, project
 
 STATE = ".review_state.json"
 
@@ -42,6 +42,7 @@ def read_state(pdir: Path) -> dict | None:
 
 def lock(pdir: Path) -> dict:
     """Зафиксировать снимок реестра (после ревизии evidence-auditor или повторной)."""
+    impact.normalize_tags(pdir)  # иначе ближайшая проверка перепишет теги и вердикт «устареет» без правок
     snap = snapshot(pdir)
     core.write_json(pdir / "outputs" / STATE, snap)
     core.log(pdir, "action", "Вердикт review зафиксирован: снимок реестра в outputs/" + STATE,

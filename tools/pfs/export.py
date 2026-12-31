@@ -8,7 +8,7 @@ import re
 from pathlib import Path
 from urllib.parse import urlparse
 
-from . import calc, check, claims as claims_mod, core, cost, decisions, i18n, memo, sources as src_mod, xlsx_en
+from . import calc, check, claims as claims_mod, core, cost, decisions, i18n, impact, memo, sources as src_mod, xlsx_en
 from .xlsx import sheet_names
 
 ORDER = ["00_brief.md", "01_research_plan.md", "02_situation.md", "03_options.md", "04_product_strategy.md",
@@ -112,6 +112,7 @@ def build(pdir: Path) -> Path:
     lang = i18n.lang_of(pdir)
     tr = lambda key, **kw: i18n.t(lang, key, **kw)
     meta = core.read_json(pdir / "project.json", {})
+    impact.normalize_tags(pdir)  # до сборки: иначе в отчёт попадут списки тегов, а документы разойдутся с ним
     memo.refresh(pdir / "outputs" / "SIX_PAGER.md", lang)  # в отчёт — документ с готовым списком источников
     memo.refresh(pdir / "outputs" / "SIX_PAGER_EN.md", "en")
     parts = [tr("report_title", title=meta.get("title")), "",
@@ -142,7 +143,7 @@ def build(pdir: Path) -> Path:
     if att:
         parts += ["", tr("appx_e_excel"), "", att]
     path = outs / "REPORT.md"
-    core.atomic_write(path, "\n".join(parts) + "\n")
+    core.atomic_write(path, impact.split_tags("\n".join(parts)) + "\n")
     core.log(pdir, "action", "Собран outputs/REPORT.md", tool="pfs export")
     return path
 

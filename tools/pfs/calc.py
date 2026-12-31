@@ -387,12 +387,12 @@ def cohort(p: dict) -> Workbook:
         for j in range(MONTHS):
             from .xlsx import col_letter
             ret_col = col_letter(j + 2)  # B..M в «Ввод»
-            cells.append({"f": f"$B{r}*'Ввод'!{ret_col}$2", "cached": round(sz * ret[j], 1)})
+            cells.append({"f": f"$B{r}*'Ввод'!{ret_col}$2", "cached": round(sz * ret[j], 2)})
         c.row(*cells)
     totals = ["Активные, все когорты", None]
     for j in range(MONTHS):
         letter = col_ref(j + 3)  # C..N в «Когорты»
-        total = round(sum(sz * ret[j] for sz in sizes), 1)
+        total = round(sum(sz * ret[j] for sz in sizes), 2)
         totals.append({"f": f"SUM({letter}2:{letter}{len(sizes) + 1})", "cached": total, "bold": True})
     c.row(*totals)
     k = wb.sheet("Метрики удержания", widths={1: 40, 2: 12, 3: 50})

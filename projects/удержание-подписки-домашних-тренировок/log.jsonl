@@ -394,3 +394,30 @@
 {"ts": "2026-12-31T21:24:49+03:00", "kind": "action", "msg": "Собран финальный пакет: unit_economics.xlsx, cohort_retention.xlsx, REPORT.md, SIX_PAGER.md, REPORT.docx, SIX_PAGER.docx, SIX_PAGER_EN.md, SIX_PAGER_EN.docx, SIX_PAGER.pdf, SIX_PAGER_EN.pdf, deck.html", "tool": "pfs finish"}
 {"ts": "2026-12-31T21:24:50+03:00", "kind": "action", "msg": "Вердикт review зафиксирован: снимок реестра в outputs/.review_state.json", "tool": "pfs review lock"}
 {"ts": "2026-12-31T21:25:01+03:00", "kind": "action", "msg": "Оценка по критериям: 118/120, limit 2", "tool": "pfs audit"}
+{"ts": "2026-12-31T21:59:47+03:00", "kind": "action", "msg": "Вердикт review зафиксирован: снимок реестра в outputs/.review_state.json", "tool": "pfs review lock"}
+{"ts": "2026-12-31T21:59:47+03:00", "kind": "action", "msg": "Вердикт review зафиксирован: снимок реестра в outputs/.review_state.json", "tool": "pfs review lock"}
+{"ts": "2026-12-31T21:59:47+03:00", "kind": "action", "msg": "Роудмап: outputs/roadmap-удержание-подписки-домашних-тренировок.xlsx (проектов: 4, фич: 15; источник: 04_product_strategy.md)", "tool": "pfs roadmap"}
+{"ts": "2026-12-31T21:59:48+03:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/unit_economics.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-31T21:59:48+03:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/cohort_retention.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-31T21:59:48+03:00", "kind": "action", "msg": "Собран outputs/REPORT.md", "tool": "pfs export"}
+{"ts": "2026-12-31T21:59:54+03:00", "kind": "action", "msg": "Собран outputs/presentations/deck.html", "tool": "pfs export --deck"}
+{"ts": "2026-12-31T21:59:54+03:00", "kind": "action", "msg": "Собран финальный пакет: unit_economics.xlsx, cohort_retention.xlsx, REPORT.md, SIX_PAGER.md, REPORT.docx, SIX_PAGER.docx, SIX_PAGER_EN.md, SIX_PAGER_EN.docx, SIX_PAGER.pdf, SIX_PAGER_EN.pdf, deck.html", "tool": "pfs finish"}
+{"ts": "2026-12-31T21:59:55+03:00", "kind": "action", "msg": "Вердикт review зафиксирован: снимок реестра в outputs/.review_state.json", "tool": "pfs review lock"}
+{"ts": "2026-12-31T22:01:25+03:00", "kind": "action", "msg": "Вердикт review зафиксирован: снимок реестра в outputs/.review_state.json", "tool": "pfs review lock"}
+{"ts": "2026-12-31T22:01:26+03:00", "kind": "action", "msg": "Вердикт review зафиксирован: снимок реестра в outputs/.review_state.json", "tool": "pfs review lock"}
+{"ts": "2026-12-31T22:01:27+03:00", "kind": "action", "msg": "Роудмап: outputs/roadmap-удержание-подписки-домашних-тренировок.xlsx (проектов: 4, фич: 15; источник: 04_product_strategy.md)", "tool": "pfs roadmap"}
+{"ts": "2026-12-31T22:01:28+03:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/unit_economics.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-31T22:01:28+03:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/cohort_retention.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-31T22:01:28+03:00", "kind": "action", "msg": "Собран outputs/REPORT.md", "tool": "pfs export"}
+{"ts": "2026-12-31T22:01:34+03:00", "kind": "action", "msg": "Собран outputs/presentations/deck.html", "tool": "pfs export --deck"}
+{"ts": "2026-12-31T22:01:34+03:00", "kind": "action", "msg": "Собран финальный пакет: unit_economics.xlsx, cohort_retention.xlsx, REPORT.md, SIX_PAGER.md, REPORT.docx, SIX_PAGER.docx, SIX_PAGER_EN.md, SIX_PAGER_EN.docx, SIX_PAGER.pdf, SIX_PAGER_EN.pdf, deck.html", "tool": "pfs finish"}
+{"ts": "2026-12-31T22:01:34+03:00", "kind": "action", "msg": "Вердикт review зафиксирован: снимок реестра в outputs/.review_state.json", "tool": "pfs review lock"}
+{"ts": "2026-12-31T22:12:35+03:00", "kind": "action", "msg": "Вердикт review зафиксирован: снимок реестра в outputs/.review_state.json", "tool": "pfs review lock"}
+{"ts": "2026-12-31T22:12:37+03:00", "kind": "action", "msg": "Вердикт review зафиксирован: снимок реестра в outputs/.review_state.json", "tool": "pfs review lock"}
+{"ts": "2026-12-31T22:12:37+03:00", "kind": "action", "msg": "Роудмап: outputs/roadmap-удержание-подписки-домашних-тренировок.xlsx (проектов: 4, фич: 15; источник: 04_product_strategy.md)", "tool": "pfs roadmap"}
+{"ts": "2026-12-31T22:12:38+03:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/unit_economics.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-31T22:12:38+03:00", "kind": "action", "msg": "Excel-приложение: outputs/attachments/cohort_retention.xlsx", "tool": "pfs calc"}
+{"ts": "2026-12-31T22:12:38+03:00", "kind": "action", "msg": "Собран outputs/REPORT.md", "tool": "pfs export"}
+{"ts": "2026-12-31T22:12:44+03:00", "kind": "action", "msg": "Собран outputs/presentations/deck.html", "tool": "pfs export --deck"}
+{"ts": "2026-12-31T22:12:44+03:00", "kind": "action", "msg": "Собран финальный пакет: unit_economics.xlsx, cohort_retention.xlsx, REPORT.md, SIX_PAGER.md, REPORT.docx, SIX_PAGER.docx, SIX_PAGER_EN.md, SIX_PAGER_EN.docx, SIX_PAGER.pdf, SIX_PAGER_EN.pdf, deck.html", "tool": "pfs finish"}
+{"ts": "2026-12-31T22:12:45+03:00", "kind": "action", "msg": "Вердикт review зафиксирован: снимок реестра в outputs/.review_state.json", "tool": "pfs review lock"}

@@ -53,7 +53,7 @@ See [ARCHITECTURE.md](ARCHITECTURE.md). In brief:
 | Environment WebSearch / WebFetch | search and reading of open sources | — |
 | pfs CLI + MCP server (Python stdlib) | verifiability guarantees, state, cost | tools/pfs |
 | pdftotext / pypdf (optional) | extracting text from PDFs | — |
-| unittest | 1065 tool tests | tests/ |
+| unittest | 1068 tool tests | tests/ |
 
 ## 4. Key prompts and instructions
 

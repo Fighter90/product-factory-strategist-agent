@@ -118,9 +118,9 @@ def one(n,q,keep=True):
 | Новые | первый месяц | быстро получить пользу |
 
 ## Что известно
-- {F[4]} [{r_}] (сила B)
-- {F[2]} [{c_}]
-- {F[3]} [{g}]
+- {F[4]} [{r_}, {inf}] (сила B)
+- {F[2]} [{c_} — медиана]
+- {F[3]} [{g},H1]
 
 ## Чего мы не знаем
 | Пробел | Почему не знаем | Как узнать | Влияет на решение? |
@@ -148,7 +148,7 @@ Most users are lost in the first month [{inf}]. Confidence is medium.
 | New | first month | get value fast |
 
 ## What we know
-- {F[4]} [{r_}] (grade B)
+- {F[4]} [{r_},{inf}] (grade B)
 - {F[2]} [{c_}]
 - {F[3]} [{g}]
 

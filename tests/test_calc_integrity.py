@@ -8,7 +8,7 @@ import zipfile
 from pathlib import Path
 from unittest import mock
 
-from tools.pfs import ab, calc, check, core, data, decisions, sixpager_lint, sources
+from tools.pfs import ab, calc, check, core, data, decisions, impact, review, sixpager_lint, sources
 from tools.pfs.core import PfsError
 
 
@@ -170,6 +170,39 @@ class LiveModelGuards(unittest.TestCase):
                     "Биллинг | продакт, обязательство K2 | согласовано"):
             self.assertTrue(ok.search(row), row)
         self.assertFalse(bad.search("Billing | — | цену предстоит согласовать"))
+
+    def test_tag_list_is_understood(self):
+        self.assertEqual(impact.split_tags("рост [C001, C004] и [S002;C010], но не [C001]"),
+                         "рост [C001] [C004] и [S002] [C010], но не [C001]")
+        for src, want in (("[C019,H3]", "[C019] [H3]"), ("[C017–C019]", "[C017] [C018] [C019]"),
+                          ("[C024-порог]", "[C024] (порог)"), ("[S001: «цитата»]", "[S001] («цитата»)"),
+                          ("[C011→C013]", "[C011]→[C013]"), ("[06, C025]", "[06] [C025]"), ("[C001–C090]", "[C001] [C090]"),
+                          ("[C001]", "[C001]"), ("[S001 сайт](https://x.ru)", "[S001 сайт](https://x.ru)"),
+                          ("[01, 02]", "[01, 02]"), ("[H1, H2]", "[H1, H2]"), ('["C001", "C002"]', '["C001", "C002"]')):
+            self.assertEqual(impact.split_tags(src), want)
+            self.assertEqual(impact.split_tags(want), want)
+
+    def test_lock_survives_tag_rewrite(self):
+        d = Path(tempfile.mkdtemp())
+        (d / "outputs").mkdir()
+        doc = d / "outputs" / "02_situation.md"
+        doc.write_text("рост [C001,C004]\n", encoding="utf-8")
+        review.lock(d)
+        impact.normalize_tags(d)
+        self.assertEqual(doc.read_text(encoding="utf-8"), "рост [C001] [C004]\n")
+        self.assertEqual(review.changed(d), [])
+
+    def test_made_up_table(self):
+        d = Path(tempfile.mkdtemp())
+        for x in ("outputs", "analysis"):
+            (d / x).mkdir()
+        (d / "analysis" / "orders.csv").write_text("a,b\n1,2\n", encoding="utf-8")
+        (d / "outputs" / "02_situation.md").write_text("Повтор 70% (analysis/orders.csv) [C001]\n", encoding="utf-8")
+        block, tr = {"documents": {"02_situation.md": {}}}, lambda k, **kw: k
+        run = lambda srcs: check.unregistered_data(d, srcs, block, tr)
+        self.assertEqual(len(run({})), 1)
+        self.assertEqual(len(run({"S001": {"path": "sources/raw/orders.csv", "origin": "agent"}})), 1)
+        self.assertEqual(run({"S001": {"path": "sources/raw/orders.csv", "origin": "own"}}), [])
 
     def test_foreign_script(self):
         self.assertTrue(check._CJK.search("список из二十 блюд"))

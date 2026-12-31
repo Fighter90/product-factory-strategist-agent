@@ -9,9 +9,51 @@ from . import claims as claims_mod, core, sources as src_mod
 TAG = re.compile(r"\[((?:C|S|D)\d{3,})\]")
 
 
+_ID = r"[CSD]\d{3,}"
+_ITEM = rf"(?:{_ID}(?:\s*[–—-]\s*{_ID})?|H\d+|\d\d)"
+_MULTI = re.compile(rf"\[(?=[^\[\]\n]*{_ID})({_ITEM}(?:\s*[,;]\s*{_ITEM})*)\](?!\()")
+_NOTED = re.compile(rf"\[({_ID})\s*(→|[–—:;,-]|(?=\s))\s*([^\[\]\n]+)\](?!\()")
+_MAX_RANGE = 12
+
+
+def _items(m: re.Match) -> str:
+    out: list[str] = []
+    for x in re.split(r"\s*[,;]\s*", m.group(1)):
+        ids = re.findall(_ID, x)
+        if len(ids) == 2:
+            lo, hi, width = int(ids[0][1:]), int(ids[1][1:]), len(ids[0]) - 1
+            if ids[0][0] == ids[1][0] and 0 < hi - lo < _MAX_RANGE:
+                ids = [f"{ids[0][0]}{n:0{width}d}" for n in range(lo, hi + 1)]
+            out += ids
+        else:
+            out.append(x)
+    return " ".join(f"[{x}]" for x in out)
+
+
+def split_tags(text: str) -> str:
+    """«[C001, C004]», «[C017–C019]», «[C019,H3]», «[C024-порог]» → теги по одному в скобках.
+
+    Так пишут и люди, и модели, а проверки, влияние и сноски понимают один номер в скобках:
+    ссылка на отозванное утверждение в списке раньше не замечалась."""
+    text = _MULTI.sub(_items, text)
+    return _NOTED.sub(lambda m: f"[{m.group(1)}]→[{m.group(3)}]" if m.group(2) == "→" and re.fullmatch(_ID, m.group(3))
+                      else f"[{m.group(1)}] ({m.group(3).strip()})", text)
+
+
+def normalize_tags(pdir: Path) -> None:
+    for doc in core.files((pdir / "outputs"), "*.md"):
+        if doc.name == "REPORT.md":
+            continue
+        text = doc.read_text(encoding="utf-8")
+        new = split_tags(text)
+        if new != text:
+            core.atomic_write(doc, new)
+
+
 def doc_refs(pdir: Path) -> dict[str, list[tuple[str, int, str]]]:
     """ID → [(документ, строка, текст строки)] по всем outputs/*.md."""
     refs: dict[str, list[tuple[str, int, str]]] = {}
+    normalize_tags(pdir)
     for doc in core.files((pdir / "outputs"), "*.md"):
         for i, line in enumerate(doc.read_text(encoding="utf-8").splitlines(), 1):
             for m in TAG.finditer(line):

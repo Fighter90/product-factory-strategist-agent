@@ -1,17 +1,17 @@
 {
-  "at": "2026-12-31T21:24:52+03:00",
+  "at": "2026-12-31T22:12:47+03:00",
   "claims": 66,
   "sources": 15,
   "claims_sha": "6e6c8874baf20232d3a75abdb93a19dcb80cf704299a16f943bc11622f5ea505",
   "sources_sha": "fa0fbf40982d5dfc908d3ec4f0e3151fe4633962ac3bb57abe2dfac3fda91769",
   "calcs_sha": "f9ed1fc385442f0cbae4e4363d4de69037db26a20597440cc267697471286381",
   "att_shas": {
-    "cohort_retention.xlsx": "ff394d41655b35095e5f143857190ba93ea266980a5520b7e7e2108689f3f267",
-    "growth_model.xlsx": "d3e7c1045a12bc0a13d95788b9763daa774529239242bc4a032e64fc3e24715e",
-    "market_sizing.xlsx": "f0b0d9b8aa1d5c7d00a0a7f6ebb28e06e3c387a4412a0ea4467c4fd94604a6b6",
+    "cohort_retention.xlsx": "5843e3c8689d28c43430e9f7ede64399358a8ad338428f492a3a9c5829b779fb",
+    "growth_model.xlsx": "4e1ca0ebcb0269e520ac76c93a5952adce471a72552628d1cb167388eb4f6a0b",
+    "market_sizing.xlsx": "0d599bd50807c5b16b1c3c43b026c98a95d1027e747cf5476dd698da69e54b35",
     "options_scoring.xlsx": "35cdee0ddd5ea76276d1e055cc49b2109d006a232a595a58f12228733ff345ef",
-    "unit_economics.xlsx": "0158d5283b2c468ae95c1a3eab919d58a6402df117201b7caa21879201ba6561"
+    "unit_economics.xlsx": "69ca6dc14290ac613bc70a34d0f2cf2bb8197fac1c0a6a6cc710f41e8b31de66"
   },
   "calcs_mtime": 1798721013.4349198,
-  "attachments_mtime": 1798741492.079112
+  "attachments_mtime": 1798744367.7260773
 }

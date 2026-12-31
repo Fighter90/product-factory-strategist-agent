@@ -218,7 +218,7 @@ def require_origin(pdir: Path, path: Path | None, url: str | None, origin: str |
         raise PfsError("Открытый источник без ссылки не проверить: добавьте --url. Текст написал агент — --origin agent "
                        "(подтверждает только гипотезы), материал заказчика — --origin own")
     inside = Path(path).resolve().is_relative_to(pdir.resolve())
-    if origin is None and inside and Path(path).suffix.lower() in (".md", ".txt"):
+    if origin is None and inside and Path(path).suffix.lower() in (".md", ".txt", ".csv", ".tsv", ".json", ".xlsx"):
         raise PfsError("Файл лежит в проекте и без ссылки: укажите, откуда текст. --url <адрес> — открытый источник; "
                        "--origin own — материал заказчика; --origin interview — интервью; "
                        "--origin agent — написал агент (подтверждает только гипотезы)")
