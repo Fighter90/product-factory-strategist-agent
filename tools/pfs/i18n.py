@@ -83,6 +83,8 @@ STR: dict[str, dict[str, str]] = {
                              "найдите другой источник или запишите --kind hypothesis. Карты базы знаний источником факта не служат",
         "err_quote_not_found": "Цитаты нет в тексте {sids}: «{quote}». Скопируйте фразу дословно из sources/{sid}.md "
                                "(пропуск внутри цитаты — многоточием); перевод и пересказ — в тексте утверждения, а не в цитате",
+        "warn_unknown_name": "{cid}: названия «{names}» нет в источнике {sids} — не перепутана ли компания? Исправьте: pfs claim supersede; "
+                             "если верно — pfs claim annotate --id {cid} --note \"{names}: откуда\"",
         "err_mixed_script": "{doc}:{lines}: слово из смеси латиницы и кириллицы: «{sample}» — сбой модели, перепишите фразу",
         "err_step_no_doc": "Шаг {step} не закрыт: нет документа outputs/{docs}. Напишите его по шаблону knowledge/templates/ и повторите; "
                            "если шаг сознательно не делаете — pfs step {step} skipped --note \"почему\"",
@@ -248,9 +250,11 @@ STR: dict[str, dict[str, str]] = {
         # ---------- finish.summary_text ----------
         "finish_draft": "✖ ПАКЕТ НЕ ГОТОВ — это черновик, не сообщайте о завершении. Осталось:",
         "finish_draft_sp": "{doc}: незаполненных мест и ошибок {n} — напишите текст по каркасу и доведите pfs check --six-pager до 0 ошибок",
+        "finish_draft_steps": "не закрыты шаги: {steps} — pfs step <шаг> done; сознательно пропустили — pfs step <шаг> skipped --note \"почему\"",
         "finish_draft_doc": "нет {doc} — напишите документ",
         "finish_draft_calc": "нет расчётов: pfs calc scaffold, впишите в calcs.json данные или явные допущения [C###], затем pfs calc all. "
-                             "Считать не из чего — pfs log \"почему\" --kind calc-skip",
+                             "Нет внутренних данных — не причина: посчитайте точку безубыточности на допущениях. "
+                             "В задаче совсем нет денег — pfs log \"почему\" --kind calc-skip",
         "finish_draft_end": "Затем повторите: pfs finish",
         "finish_ready": "✔ Пакет готов.",
         "finish_built": "Собрано ({n}):",
@@ -336,6 +340,8 @@ STR: dict[str, dict[str, str]] = {
                              "source or record it with --kind hypothesis. Knowledge-base cards are not a source of facts",
         "err_quote_not_found": "The quote is not in the text of {sids}: \"{quote}\". Copy the phrase verbatim from sources/{sid}.md "
                                "(mark an omission with an ellipsis); a translation or paraphrase belongs in the claim text, not in the quote",
+        "warn_unknown_name": "{cid}: the name \"{names}\" is not in source {sids} — is it the right company? Fix it with pfs claim supersede; "
+                             "if it is correct — pfs claim annotate --id {cid} --note \"{names}: where from\"",
         "err_mixed_script": "{doc}:{lines}: a word mixing Latin and Cyrillic letters: \"{sample}\" — a model glitch, rewrite the phrase",
         "err_step_no_doc": "Step {step} is not closed: outputs/{docs} is missing. Write it from the template in knowledge/templates/en/ and "
                            "retry; if you skip the step on purpose — pfs step {step} skipped --note \"why\"",
@@ -498,9 +504,11 @@ STR: dict[str, dict[str, str]] = {
         # ---------- finish.summary_text ----------
         "finish_draft": "✖ THE PACK IS NOT READY — this is a draft, do not report completion. Still to do:",
         "finish_draft_sp": "{doc}: {n} empty slots and errors — write the text on the skeleton and bring pfs check --six-pager to 0 errors",
+        "finish_draft_steps": "steps not closed: {steps} — pfs step <step> done; skipped on purpose — pfs step <step> skipped --note \"why\"",
         "finish_draft_doc": "{doc} is missing — write the document",
         "finish_draft_calc": "no calculations: pfs calc scaffold, put data or explicit assumptions [C###] into calcs.json, then pfs calc all. "
-                             "Nothing to calculate from — pfs log \"why\" --kind calc-skip",
+                             "Missing internal data is not a reason: compute the break-even point on assumptions. "
+                             "The task has no money side at all — pfs log \"why\" --kind calc-skip",
         "finish_draft_end": "Then run again: pfs finish",
         "finish_ready": "✔ The pack is ready.",
         "finish_built": "Assembled ({n}):",

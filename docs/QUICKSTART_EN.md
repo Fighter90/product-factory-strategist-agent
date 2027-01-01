@@ -80,7 +80,7 @@ pfs finish    # REPORT, six-pager RU/EN (md/docx), Excel from calcs.json, deck
 ls projects/*/outputs/   # REPORT, six-pager, deck, registries; Excel if calcs.json is filled in
 ```
 
-✅ criterion: REPORT.md, SIX_PAGER.md/.docx, SIX_PAGER_EN.md/.docx, Excel, deck.html — all present; the last line says the pack is ready.
+✅ criterion: REPORT.md, SIX_PAGER.md/.docx, Excel, deck.html — all present (for a Russian project also SIX_PAGER_EN.md/.docx once the English text is written); the last line says the pack is ready.
 If you skip calculations on purpose, say why: `pfs log "why" --kind calc-skip`; otherwise the pack stays "not ready".
 
 ## Step 5. EN run (alternating with RU)

@@ -159,6 +159,26 @@ def add(pdir: Path, text: str, kind: str, sources: list[str] | None = None, deri
     return rec
 
 
+_NAME = re.compile(r"(?<![\w@/.])[A-Z][A-Za-z]*(?:[-.&][A-Za-z]+)*(?![\w@/])")
+
+
+def unknown_names(pdir: Path, claim: dict) -> list[str]:
+    """Латинские названия из русского факта, которых нет в тексте его источников.
+
+    Цитата такую подмену не ловит: российский «Т-Мобайл» стал в утверждении американским T-Mobile.
+    Сокращения (API, MVNO) не в счёт; пояснение в note (pfs claim annotate) снимает замечание."""
+    if claim.get("kind") != "fact" or not claim.get("sources") or not re.search(r"[а-яё]", claim["text"], re.I):
+        return []
+    body = (claim.get("note") or "").lower()
+    for sid in claim["sources"]:
+        p = pdir / "sources" / f"{sid}.md"
+        if not p.exists():
+            return []
+        body += p.read_text(encoding="utf-8", errors="replace").lower()
+    return [w for w in dict.fromkeys(_NAME.findall(claim["text"]))
+            if len(w) > 2 and not w.isupper() and w.lower() not in body]
+
+
 def _require_language(pdir: Path, text: str) -> None:
     """В английском проекте реестр на английском: он целиком печатается в приложении REPORT."""
     cyr, lat = len(re.findall(r"[а-яё]", text, re.I)), len(re.findall(r"[a-z]", text, re.I))

@@ -336,18 +336,27 @@ def cmd_source(a):
         print(impact.impact_text(impact.impact(pdir, res["sid"]), i18n.lang_of(pdir)))
 
 
+def _name_note(pdir, ids: list[str], lang: str) -> None:
+    for c in claims.load(pdir):
+        names = claims.unknown_names(pdir, c) if c["id"] in ids else []
+        if names:
+            print("⚠ " + i18n.t(lang, "warn_unknown_name", cid=c["id"], names=", ".join(names), sids=", ".join(c["sources"])))
+
+
 def cmd_claim(a):
     pdir = _p(a)
     if a.action == "add":
         c = claims.add(pdir, a.text, a.kind, _split(a.source), _split(a.from_ref), a.confidence, a.note, a.quote, grade=a.grade, need_quote=True)
         _cl = i18n.lang_of(pdir)
         print(i18n.t(_cl, "claim_recorded", cid=c['id'], kind=i18n.t(_cl, f"kind_{c['kind']}")))
+        _name_note(pdir, [c["id"]], _cl)
     elif a.action == "add-batch":
         res = claims.add_batch(pdir, core.resolve_input(a.text, pdir), need_quote=True)
         _bl = i18n.lang_of(pdir)
         print(i18n.t(_bl, "batch_created", n=len(res['created']), m=res['skipped']))
         if res["created"]:
             print(i18n.t(_bl, "batch_new", ids=", ".join(res["created"])))
+            _name_note(pdir, res["created"], _bl)
     elif a.action == "list":
         rows = [c for c in claims.load(pdir) if (a.all or c["status"] == "active") and (not a.kind or c["kind"] == a.kind)]
         print(claims.table(rows, i18n.lang_of(pdir)))

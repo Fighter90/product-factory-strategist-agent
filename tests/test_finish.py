@@ -107,8 +107,9 @@ class FinishTests(unittest.TestCase):
         self.assertTrue(deck.exists())
         self.assertIn("Финиш тест: six-pager", deck.read_text(encoding="utf-8"))
         # 5. Артефакты в результате
-        # PRO-54: EN six-pager собирается по умолчанию — +2 артефакта (SIX_PAGER_EN.md + DOCX)
-        self.assertEqual(len(res["artifacts"]), 11)
+        # ненаписанная EN-версия — каркас: лежит для writer'а, но в пакет не входит
+        self.assertEqual(len(res["artifacts"]), 9)
+        self.assertTrue(any("не закрыты шаги" in t for t in res["todo"]))
         # 6. Снимок реестра зафиксирован ПОСЛЕ сборки — предупреждений о несвежести нет
         self.assertEqual(export.freshness_warnings(self.pdir), [])
 
@@ -131,7 +132,7 @@ class FinishTests(unittest.TestCase):
         self.assertFalse((self.pdir / "outputs" / "presentations" / "deck.html").exists())
         self.assertTrue((self.pdir / "outputs" / "REPORT.md").exists())
         self.assertTrue((self.pdir / "outputs" / "SIX_PAGER.docx").exists())
-        self.assertEqual(len(res["artifacts"]), 10)  # PRO-54: EN-версия в пакете по умолчанию
+        self.assertEqual(len(res["artifacts"]), 8)
 
     def test_en_flag_builds_en_version_and_keeps_ru(self):
         finish.run(self.pdir, en=True)
@@ -143,7 +144,12 @@ class FinishTests(unittest.TestCase):
         self.assertIn("unit_economics.xlsx", en)  # приложения упомянуты и в EN-версии
         ru = (self.pdir / "outputs" / "SIX_PAGER.md").read_text(encoding="utf-8")
         self.assertIn("## FAQ-1. Анализ текущего состояния", ru)  # RU не пострадала
-        self.assertTrue((self.pdir / "outputs" / "SIX_PAGER_EN.docx").exists())
+        self.assertFalse((self.pdir / "outputs" / "SIX_PAGER_EN.docx").exists())  # каркас в Word не собираем
+        p = self.pdir / "outputs" / "SIX_PAGER_EN.md"
+        p.write_text(en.replace(core.EN_DRAFT_MARK, "Ready"), encoding="utf-8")  # текст написан
+        (self.pdir / "outputs" / "SIX_PAGER.md").unlink()  # RU-каркас со слотами остановил бы сборку
+        names = {a.name for a in finish.run(self.pdir, en=True, no_deck=True)["artifacts"]}
+        self.assertLessEqual({"SIX_PAGER_EN.md", "SIX_PAGER_EN.docx"}, names)
 
     def test_en_unit_econ_table_is_english(self):
         # Ревью PRO-31 (п.3): заголовок таблицы юнит-экономики и подписи строк идут через _t —

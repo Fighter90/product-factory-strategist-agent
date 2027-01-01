@@ -458,6 +458,10 @@ def run(pdir: Path, strict: bool = False, sixpager: bool = False) -> dict:
             passed.append(name)
 
     # 3. Гэп-трекинг: пробел закрыт в 02, но строка 01 всё ещё «открыт»
+    for c in claims.values():  # название, которого нет в источнике: «Т-Мобайл» → T-Mobile
+        names = claims_mod.unknown_names(pdir, c) if c["status"] == "active" else []
+        if names:
+            warnings.append(tr("warn_unknown_name", cid=c["id"], names=", ".join(names), sids=", ".join(c["sources"])))
     for w in gaps.sync_warnings(pdir):
         warnings.append(w)
     # 4. Сверка RU↔EN six-pager: источники сносок S### и маркеры [^N]; дописанный

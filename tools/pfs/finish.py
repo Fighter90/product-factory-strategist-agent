@@ -67,9 +67,13 @@ def run(pdir: Path, no_deck: bool = False, en: bool = True, no_pdf: bool = False
         if not en_path.exists() or core.EN_DRAFT_MARK in en_path.read_text(encoding="utf-8"):
             en_path = export.build_six_pager(pdir, with_calcs=False, lang="en")
         memo.refresh(en_path, "en")
-        en_docx = docx.convert(en_path)
-        artifacts += [en_path, en_docx]
-        if core.EN_DRAFT_MARK not in en_path.read_text(encoding="utf-8"):
+        if core.EN_DRAFT_MARK in en_path.read_text(encoding="utf-8"):
+            # пустой каркас в пакет комитета не кладём: .md остаётся для six-pager-writer, Word и PDF — нет
+            for ext in (".docx", ".pdf"):
+                en_path.with_suffix(ext).unlink(missing_ok=True)
+        else:
+            en_docx = docx.convert(en_path)
+            artifacts += [en_path, en_docx]
             pdfs.append(en_docx)
     notes: list[str] = []
     if not (no_pdf or os.environ.get("PFS_NO_PDF")):  # PDF для печати комитету — через LibreOffice, если установлен
@@ -91,6 +95,11 @@ def run(pdir: Path, no_deck: bool = False, en: bool = True, no_pdf: bool = False
     # Готов ли пакет на самом деле: первый finish собирает только каркас six-pager, и модель
     # принимала «Собрано» за конец работы. Вердикт — последней строкой сводки.
     todo = [i18n.t(lang, "finish_draft_doc", doc=n) for n in missing]
+    steps = core.read_json(pdir / "state.json", {}).get("steps") or {}
+    opened = [s for s, v in steps.items() if s != "monitoring"
+              and (v.get("status") if isinstance(v, dict) else v) not in ("done", "skipped")]
+    if opened:
+        todo.append(i18n.t(lang, "finish_draft_steps", steps=", ".join(opened)))
     if not calc.has_data(core.read_json(pdir / "calcs.json", {})) and \
             not any(r.get("kind") == "calc-skip" for r in core.read_jsonl(pdir / "log.jsonl")):
         todo.append(i18n.t(lang, "finish_draft_calc"))
@@ -98,7 +107,8 @@ def run(pdir: Path, no_deck: bool = False, en: bool = True, no_pdf: bool = False
     if left:
         todo.append(i18n.t(lang, "finish_draft_sp", doc="SIX_PAGER.md", n=left))
     if en and lang != "en" and core.EN_DRAFT_MARK in (pdir / "outputs" / "SIX_PAGER_EN.md").read_text(encoding="utf-8"):
-        notes.append("SIX_PAGER_EN.md — черновик каркаса: перевод пишет six-pager-writer после русского текста")
+        notes.append("английская версия six-pager не написана и в пакет не вошла: перевод в SIX_PAGER_EN.md пишет "
+                     "six-pager-writer после русского текста; не нужна — pfs finish --no-en")
     core.log(pdir, "action", ("Собран черновик пакета: " if todo else "Собран финальный пакет: ") + ", ".join(p.name for p in artifacts),
              tool="pfs finish")
     return {"check": qc, "artifacts": artifacts, "missing_docs": missing, "stale_warnings": stale, "notes": notes,

@@ -84,6 +84,12 @@ class EvidenceTests(unittest.TestCase):
         from tools.pfs import claims, core, gaps
         listed = gaps.listed("## What we don't know\n\n- G1: competitor prices.\n- G2: churn baseline, closed [C001].\n\n## Next\n- x\n")
         self.assertEqual([g["closed"] for g in listed], [False, True])
+        # название, которого нет в источнике, — повод проверить, та ли это компания
+        src, _ = sources.add(self.pdir, text="Оператор «Т-Мобайл» и Rogers отчитались: 16% абонентов с двумя SIM. " * 3,
+                             url="https://example.org/mvno", title="MVNO")
+        fact = lambda t: {"kind": "fact", "sources": [src["id"]], "text": t, "note": None}
+        self.assertEqual(claims.unknown_names(self.pdir, fact("16% абонентов T-Mobile держат две SIM")), ["T-Mobile"])
+        self.assertEqual(claims.unknown_names(self.pdir, fact("16% абонентов Rogers держат две SIM, это MVNO")), [])
         # реестр английского проекта — на английском
         meta = core.read_json(self.pdir / "project.json", {})
         core.write_json(self.pdir / "project.json", {**meta, "lang": "en"})

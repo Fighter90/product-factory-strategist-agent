@@ -288,9 +288,8 @@ pfs finish                      # full package in one chain: pfs check → calc 
                                 # any check error stops the build (same as pfs check --strict); re-running is idempotent.
                                 # The last line is the verdict: "The pack is ready" or "THE PACK IS NOT READY" with what is left
 pfs finish --no-deck            # same without the HTML deck
-pfs finish --en                 # + EN draft of the six-pager: SIX_PAGER_EN.md + DOCX (tool skeleton in
-                                # English; document sections are marked "[RU source — translate]"; check
-                                # compares RU↔EN tags and warns when the EN draft lags behind RU)
+pfs finish --no-en              # no English version. By default a skeleton SIX_PAGER_EN.md is created next to the Russian
+                                # text; it joins the pack (Word, PDF) once the English text is written
 pfs export                     # REPORT.md: all documents + appendices A–E
                                # registry snapshot in outputs/.export_state.json; if claims/sources/Excel changed after the build — ⚠ on `pfs status` and on the next export
 pfs export --six-pager         # SIX_PAGER.md (FAQ-1…6) + Excel rebuild

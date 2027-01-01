@@ -115,7 +115,7 @@ After step 11 the agent runs `pfs finish` itself and sends one message with link
 | File | What it is |
 |---|---|
 | `SIX_PAGER.md/.docx/.pdf` | committee document in the 6 Pager Gate 1 form (RU) |
-| `SIX_PAGER_EN.md/.docx/.pdf` | the same in English |
+| `SIX_PAGER_EN.md/.docx/.pdf` | the same in English once written; an empty skeleton is not part of the pack |
 | `REPORT.md/.docx` | full report with appendices: claims register, sources, decisions, cost |
 | `attachments/*.xlsx` | Excel: unit economics, growth model, cohorts, market |
 | `deck.html` | 16:9 presentation from the six-pager |

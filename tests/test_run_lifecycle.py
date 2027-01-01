@@ -65,10 +65,9 @@ class FinishAlwaysBuildsSixPager(unittest.TestCase):
     def test_default_run_builds_en_six_pager_without_flag(self):
         res = finish.run(self.pdir, no_deck=True)
         names = {p.name for p in res["artifacts"]}
-        self.assertIn("SIX_PAGER_EN.md", names)
-        self.assertIn("SIX_PAGER_EN.docx", names)
-        self.assertTrue((self.pdir / "outputs" / "SIX_PAGER_EN.md").exists())
-        self.assertTrue((self.pdir / "outputs" / "SIX_PAGER_EN.docx").exists())
+        self.assertTrue((self.pdir / "outputs" / "SIX_PAGER_EN.md").exists())  # каркас готов для перевода
+        self.assertNotIn("SIX_PAGER_EN.docx", names)  # пустой каркас комитету не отдаём
+        self.assertTrue(any("SIX_PAGER_EN.md" in n for n in res["notes"]))
         self.assertTrue((self.pdir / "outputs" / "SIX_PAGER.md").exists())  # RU не пострадала
 
     def test_no_en_flag_skips_en_version(self):

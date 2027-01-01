@@ -80,7 +80,7 @@ pfs finish    # REPORT, six-pager RU/EN (md/docx), Excel по данным calcs
 ls projects/*/outputs/   # REPORT, six-pager, дека, реестры; Excel — если заполнен calcs.json
 ```
 
-✅ критерий: REPORT.md, SIX_PAGER.md/.docx, SIX_PAGER_EN.md/.docx, Excel, deck.html — все на месте; последняя строка — «Пакет готов».
+✅ критерий: REPORT.md, SIX_PAGER.md/.docx, Excel, deck.html — все на месте, SIX_PAGER_EN.md/.docx — если английский текст написан; последняя строка — «Пакет готов».
 Расчётов по задаче нет намеренно — объясните это: `pfs log "почему" --kind calc-skip`, иначе будет «ПАКЕТ НЕ ГОТОВ».
 
 ## Шаг 5. EN-прогон (поочерёдно с RU)
