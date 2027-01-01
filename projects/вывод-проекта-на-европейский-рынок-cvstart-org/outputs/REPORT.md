@@ -776,7 +776,7 @@ Outcome-роадмап (результаты, не фичи) — тактики 
 | LTV/CAC | 234,38 / 30,00 | **7,81** (критерий ≥ 3) |
 | Окупаемость CAC = CAC / CM | 30,00 / 18,75 | **1,60 мес** |
 
-**Вывод (умозаключение):** LTV/CAC ≥ 3 держится до churn ≈ 20,83 %/мес, до CAC ≈ €78,12, до доли переменных расходов ≈ 61,60 % (каждый порог — при прочих равных; сетка — лист «Чувствительность»). Это означает, что модель устойчива при органическом привлечении; все допущения — перенос из глобального плана и проверяются на валидации.
+**Вывод (умозаключение):** LTV/CAC ≥ 3 держится до churn ≈ 20,83 %/мес, до CAC ≈ €78,12, до доли переменных расходов ≈ 71,20 % (каждый порог — при прочих равных; сетка — лист «Чувствительность»). Это означает, что модель устойчива при органическом привлечении; все допущения — перенос из глобального плана и проверяются на валидации.
 
 > **Вывод (умозаключение):** следовательно, инициативы закрывают барьеры FAQ-2 (SERP-занятость → доверие → язык → автопродления) и опираются на существующие активы: 19 готовых локалей [C007], скан 129 бордов [C004], открытый код MIT [C005] — новое строится на готовом.
 
@@ -1047,7 +1047,7 @@ Assumptions (carried over from the global plan, unconfirmed for the EU [C057]): 
 | LTV/CAC | 234.38 / 30.00 | **7.81** (target ≥ 3) |
 | CAC payback = CAC / CM | 30.00 / 18.75 | **1.60 mo** |
 
-**Conclusion (inference):** LTV/CAC ≥ 3 holds up to churn ≈ 20.83 %/mo, a CAC of ≈ €78.12, and a variable-cost share of ≈ 61.60 % (each threshold — all else equal; the grid is on the Sensitivity sheet). This means the model is resilient under organic acquisition; every assumption is carried over from the global plan and is verified during validation.
+**Conclusion (inference):** LTV/CAC ≥ 3 holds up to churn ≈ 20.83 %/mo, a CAC of ≈ €78.12, and a variable-cost share of ≈ 71.20 % (each threshold — all else equal; the grid is on the Sensitivity sheet). This means the model is resilient under organic acquisition; every assumption is carried over from the global plan and is verified during validation.
 
 > **Conclusion (inference):** therefore the initiatives close the barriers of FAQ-2 (a crowded SERP → trust → language → auto-renewals) and build on existing assets: 19 ready locales [C007], the 129-board scan [C004], the MIT open code [C005] — the new work stands on what exists.
 

@@ -11,7 +11,7 @@ from pathlib import Path
 TMP = tempfile.mkdtemp(prefix="pfs-test-xexp-")
 os.environ["PFS_PROJECTS_DIR"] = TMP
 
-from tools.pfs import claims, deck, decisions, export, project, sources  # noqa: E402
+from tools.pfs import calc, claims, deck, decisions, export, project, sources  # noqa: E402
 from tools.pfs.xlsx import Workbook  # noqa: E402
 
 
@@ -230,11 +230,18 @@ class SixPagerAssemblyTests(unittest.TestCase):
         self.assertIn("Допущения: ARPU по коридору конкурентов", self.text)
         self.assertNotIn("[C057]", self.text)  # неизвестный тег уходит из six-pager (реестр — REPORT.md)
         # пороги LTV/CAC ≥ 3: churn 21,75/(3·60) = 12,08 %/мес; CAC 271,875/3 = 90,62;
-        # доля переменных 1 − 180/271,875 = 33,79 %
+        # доля переменных 1 − 3·60·0,08/29 = 50,34 %
         self.assertIn("держится до churn ≈ 12,08 %/мес", self.text)
         self.assertIn("до CAC ≈ 90,62", self.text)
-        self.assertIn("до доли переменных расходов ≈ 33,79 %", self.text)
+        self.assertIn("до доли переменных расходов ≈ 50,34 %", self.text)
         self.assertNotIn("укажите теги", self.text)  # note есть — плейсхолдер не нужен
+        # на этом пороге LTV/CAC ровно 3: 29 × (1 − 0,5034) / 0,08 / 60
+        self.assertAlmostEqual(calc.unit_metrics({"arpu": 29, "vc_share": 1 - 3 * 60 * .08 / 29, "cac": 60,
+                                                  "churn_month": .08})["ltv_cac"], 3, places=6)
+        # название источника из двух строк не рвёт сноску
+        line = export._footnote_line_gost(1, {"id": "S024", "title": "Закон N 289-ФЗ\n\"О платформах\"", "origin": "public"}, "A")
+        self.assertNotIn("\n", line.strip())
+        self.assertIn("S024", line)
 
     def test_tactics_matrix_from_roadmap(self):
         self.assertIn("Матрица тактик (раздел «Инициативы» пакета данных):", self.text)
