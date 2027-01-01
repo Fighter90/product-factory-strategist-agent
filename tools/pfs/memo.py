@@ -157,7 +157,7 @@ def traffic_light(pdir: Path, lang: str = "ru") -> str:
     rows.append((
         "Evidence base" if en else "Доказательная база",
         "evidence-auditor, pfs check" if en else "аудитор доказательств (evidence-auditor), pfs check",
-        _light(errs == 0 and bool(rev) and not conc, errs == 0, lang),
+        _light(errs == 0 and bool(rev) and not conc and (score or 0) >= 80, errs == 0, lang),
         (f"quality score {score}/100, errors {errs}; review lock: {'yes' if rev else 'no'}" if en else
          f"контроль качества {score}/100, ошибок {errs}; ревизия зафиксирована: {'да' if rev else 'нет'}")
         + ((f"; {conc[1]} of {conc[2]} cited sources come from {conc[0]}" if en else

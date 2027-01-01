@@ -26,7 +26,7 @@ claude / opencode / cursor ──► AGENTS.md + .claude/{skills,agents,hooks} +
 ## 2. Установка и доступ
 
 ```bash
-git clone https://github.com/Fighter90/product-factory-strategist-agent.git
+git clone --depth 1 https://github.com/Fighter90/product-factory-strategist-agent.git
 cd product-factory-strategist-agent
 ./scripts/install.sh
 ```

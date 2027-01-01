@@ -6,7 +6,7 @@ dependencies, only the standard library. Windows is not a target platform (sourc
 ## Option 1 — uv (recommended)
 
 ```bash
-git clone https://github.com/Fighter90/product-factory-strategist-agent.git
+git clone --depth 1 https://github.com/Fighter90/product-factory-strategist-agent.git
 cd product-factory-strategist-agent
 uv tool install -e .
 ```

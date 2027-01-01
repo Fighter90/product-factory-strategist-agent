@@ -14,7 +14,8 @@ from .impact import TAG, normalize_tags
 # (ведущий ноль, как в S041), «v1.267.1» — номер версии: всё это не числа утверждения,
 # иначе дата проверки «2026-11-08» ловилась как «серьёзное расхождение (08, 11)» с каждым
 # источником, а дата в заголовке «Сводка за 25.09» — как ложное несовпадение показателей.
-NUM_TOKEN = re.compile(r"\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:[.,]\d+)?")
+# «30 000», «2 275» — одно число (пробел, неразрывный и узкий): иначе сверялись 30 и 275
+NUM_TOKEN = re.compile(r"(?<![\d.,])[1-9]\d{0,2}(?:[ \u00a0\u202f]\d{3})+(?![\d])(?:[.,]\d+)?|\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:[.,]\d+)?")
 YEAR_TOKEN = re.compile(r"^(?:19|20)\d{2}$")
 LEADING_ZERO_TOKEN = re.compile(r"^0\d+$")
 DATE_TOKEN = re.compile(r"(?<![\d.])(?:3[01]|[12]\d|[1-9])\.(?:1[0-2]|0?[1-9])(?:\.(?:\d{2}|\d{4}))?(?![\d.])")
@@ -114,6 +115,10 @@ def en_style_warnings(pdir: Path) -> list[str]:
     return out
 
 
+# «14 · Продажи», «23 и 26 · Права», «бэклог W1–W14» — номера страниц и коды в заголовке, а не показатели
+_TITLE_INDEX = re.compile(r"^\W*\d+(?:\s*(?:и|,|and|&)\s*\d+)*\s*[·.)|:—–]\s+|\b[A-Za-zА-Яа-я]\d+(?:\s*[–—-]\s*[A-Za-zА-Яа-я]?\d+)?\b")
+
+
 def _numbers(text: str) -> dict[float, str]:
     """Числа текста: {значение: как написано}. Годы, даты (25.09, 2026-11-08),
     ID с ведущим нулём (041) и версии (v1.267.1) исключаются (PRO-26, PRO-50)."""
@@ -142,9 +147,8 @@ def _source_body(pdir: Path, sid: str) -> str:
 def numeric_items(pdir: Path, claims: dict[str, dict], srcs: dict[str, dict]) -> list[tuple[str, str]]:
     """PRO-26: числовой кросс-чек реестра — ловит расхождение «заголовок 17 vs утверждение 19»,
     которое иначе доживает до финального аудита. Сообщения — на языке проекта (PRO-57).
-    Возвращает пары (категория, сообщение): «title» — мягкое «возможно, разные показатели»
-    (число подтверждено телом источника), «serious» — серьёзное расхождение, «quote» —
-    выдуманная цитата (PRO-50: последние два в check --strict становятся ошибками).
+    Возвращает пары (категория, сообщение): «serious» — чисел нет ни в заголовке, ни в тексте
+    источника, «quote» — выдуманная цитата (PRO-50: обе в check --strict становятся ошибками).
     1) числа активного утверждения против чисел заголовка источника, на который оно ссылается:
        оба набора непусты и не пересекаются → сообщение с парой C###/S### (пересечение хотя бы
        по одному числу расхождением не считается — утверждение вправе содержать числа сверх заголовка);
@@ -152,7 +156,6 @@ def numeric_items(pdir: Path, claims: dict[str, dict], srcs: dict[str, dict]) ->
     tr = lambda key, **kw: i18n.t(i18n.lang_of(pdir), key, **kw)
     out: list[tuple[str, str]] = []
     bodies: dict[str, set[float]] = {}
-    title_reported: set[str] = set()  # BUG B-11: один мягкий title-варнинг на источник за прогон
     for c in claims.values():
         if c["status"] != "active":
             continue
@@ -168,18 +171,11 @@ def numeric_items(pdir: Path, claims: dict[str, dict], srcs: dict[str, dict]) ->
             if sid not in bodies and (pdir / "sources" / f"{sid}.md").exists():
                 bodies[sid] = set(_numbers(_source_body(pdir, sid)))
             body = bodies.get(sid, set())
-            tnums = _numbers(s.get("title") or "")
+            tnums = _numbers(_TITLE_INDEX.sub(" ", s.get("title") or ""))
             if tnums and cnums and not (set(tnums) & set(cnums)):
-                if set(cnums) & body:
-                    # числа подтверждены текстом источника — заголовок может нести
-                    # другую метрику (кейс C004/S002: звёзды vs локали), это не устаревание.
-                    # BUG B-11: не спамим одно и то же расхождение по каждому утверждению —
-                    # мягкий title-варнинг печатается один раз на источник за прогон
-                    if sid not in title_reported:
-                        title_reported.add(sid)
-                        out.append(("title", tr("warn_num_title_mismatch", cid=c["id"], sid=sid,
-                                                tnums=_fmt(tnums), cnums=_fmt(cnums))))
-                else:
+                # число есть в тексте источника — заголовок просто о другом показателе (звёзды и локали),
+                # замечания нет: раньше такие строки снижали оценку, хотя исправлять было нечего
+                if not set(cnums) & body:
                     out.append(("serious", tr("warn_num_serious", cid=c["id"], sid=sid,
                                               tnums=_fmt(tnums), cnums=_fmt(cnums))))
             quote = c.get("quote")

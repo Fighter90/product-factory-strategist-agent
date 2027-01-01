@@ -61,7 +61,6 @@ STR: dict[str, dict[str, str]] = {
         "warn_en_translate_marker": "SIX_PAGER_EN.md:{lines}: маркер «[RU source — translate]» "
                                     "({n} шт.): «{sample}» — EN-версия пишется, а не переводится "
                                     "(spec: knowledge/templates/SIX_PAGER_PROMPT_EN.md)",
-        "warn_num_title_mismatch": "{cid}/{sid}: числа заголовка источника ({tnums}) не совпадают с числами утверждения ({cnums}); число подтверждено текстом sources/{sid}.md — возможно, разные показатели",
         "warn_num_serious": "{cid}/{sid}: числа утверждения ({cnums}) не совпадают с числами заголовка источника ({tnums}) и отсутствуют в его тексте — серьёзное расхождение, сверьте утверждение с источником",
         "warn_quote_numbers": "{cid}/{sid}: числа из цитаты ({nums}) отсутствуют в тексте источника — проверьте цитату против sources/{sid}.md",
         "warn_banned_term": "{name}: «{term}» — жаргон/англицизм, по стайлгайду (STYLE_RU.md) пишите «{instead}»",
@@ -320,7 +319,6 @@ STR: dict[str, dict[str, str]] = {
         "warn_en_translate_marker": "SIX_PAGER_EN.md:{lines}: marker \"[RU source — translate]\" ({n}): "
                                     "\"{sample}\" — the EN six-pager is written, not translated "
                                     "(spec: knowledge/templates/SIX_PAGER_PROMPT_EN.md)",
-        "warn_num_title_mismatch": "{cid}/{sid}: numbers in the source title ({tnums}) do not match the claim numbers ({cnums}); the number is confirmed by the text of sources/{sid}.md — possibly different metrics",
         "warn_num_serious": "{cid}/{sid}: claim numbers ({cnums}) do not match the source title numbers ({tnums}) and are absent from its text — serious discrepancy, verify the claim against the source",
         "warn_quote_numbers": "{cid}/{sid}: numbers from the quote ({nums}) are absent from the source text — check the quote against sources/{sid}.md",
         "warn_banned_term": "{name}: '{term}' is banned jargon — write '{instead}' per the style guide",

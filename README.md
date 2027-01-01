@@ -67,7 +67,7 @@ pfs status && pfs check --strict                 # где он останови�
 ## Установка
 
 ```bash
-git clone https://github.com/Fighter90/product-factory-strategist-agent.git
+git clone --depth 1 https://github.com/Fighter90/product-factory-strategist-agent.git
 cd product-factory-strategist-agent
 ./scripts/install.sh          # подтягивает все три репозитория (материалы + сайт) и ставит pfs с автопроверкой
 pfs --help
@@ -84,7 +84,7 @@ pfs --help
 > Детали, PEP 668, обновление, удаление, тестирование и troubleshooting — [docs/INSTALL.md](docs/INSTALL.md).
 
 ```bash
-git clone https://github.com/Fighter90/product-factory-strategist-agent.git
+git clone --depth 1 https://github.com/Fighter90/product-factory-strategist-agent.git
 cd product-factory-strategist-agent
 python3 -m tools.pfs doctor                    # установка и окружение: Python, pdftotext, база знаний
 python3 -m unittest discover -s tests          # 1069 тестов

@@ -87,8 +87,8 @@
 # 1. Тесты инструментов (1069, без установки пакетов)
 python3 -m unittest discover -s tests
 
-# 2. Quality gate демо-проекта (100/100)
-python3 -m tools.pfs --project демо check --strict
+# 2. Quality gate актуального примера (98/100, ошибок 0)
+python3 -m tools.pfs --project удержание-подписки-домашних-тренировок check --strict
 
 # 3. Состояние демо (12-й шаг — monitoring) и счётчики
 python3 -m tools.pfs --project демо status

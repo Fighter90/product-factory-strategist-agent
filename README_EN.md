@@ -58,7 +58,7 @@ Other projects in `projects/` are runs of earlier versions (FAQ-1…6 and memo f
 ## Installation
 
 ```bash
-git clone https://github.com/Fighter90/product-factory-strategist-agent.git
+git clone --depth 1 https://github.com/Fighter90/product-factory-strategist-agent.git
 cd product-factory-strategist-agent
 ./scripts/install.sh --lang en   # English messages; without the flag: Russian
 pfs --help
@@ -77,7 +77,7 @@ pfs --help
 Details, PEP 668, updates, uninstall, testing and troubleshooting — [docs/INSTALL_EN.md](docs/INSTALL_EN.md).
 
 ```bash
-git clone https://github.com/Fighter90/product-factory-strategist-agent.git
+git clone --depth 1 https://github.com/Fighter90/product-factory-strategist-agent.git
 cd product-factory-strategist-agent
 python3 -m tools.pfs doctor                    # environment check
 python3 -m unittest discover -s tests          # 1069 tests

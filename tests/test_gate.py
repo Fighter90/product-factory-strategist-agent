@@ -125,6 +125,14 @@ class GateFormatTests(unittest.TestCase):
 
     def test_traffic_light_has_no_service_id(self):
         self.assertNotRegex(memo.traffic_light(self.pdir), r"D\d{3}")
+        # ревизия зафиксирована и ошибок нет, но оценка 54 из 100 — не зелёный
+        from unittest import mock
+        from tools.pfs import check, core
+        core.write_json(self.pdir / "outputs" / ".review_state.json", {"locked": True})
+        for score, light in ((54, "жёлтый"), (95, "зелёный")):
+            with mock.patch.object(check, "run", return_value={"errors": [], "score": score}):
+                row = next(r for r in memo.traffic_light(self.pdir).splitlines() if "Доказательная база" in r)
+            self.assertIn(light, row)
 
     def test_pack_points_to_gate_spec(self):
         export.build_six_pager(self.pdir, with_calcs=False)

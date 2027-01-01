@@ -42,22 +42,12 @@ class NumericCrosscheckTests(unittest.TestCase):
         self.assertIn("19", w[0])
         self.assertIn("17", w[0])
 
-    def test_body_confirmed_mismatch_is_flagged_neutrally(self):
-        """Числа утверждения подтверждены ТЕЛОМ источника, но не заголовком →
-        мягкое предупреждение в нейтральной формулировке: заголовок может нести
-        другую метрику (кейс C004/S002: в заголовке 7602 звёзд, в утверждении 19
-        локалей) — формулировка «заголовок устарел» вводит в заблуждение."""
+    def test_body_confirmed_mismatch_is_quiet(self):
+        """Число утверждения есть в тексте источника, а заголовок о другом показателе (7602 звезды и 19 локалей):
+        исправлять нечего, замечания нет."""
         sources.add(self.pdir, text=BODY_17, title="Продукт: 20 локалей")
-        # в теле источника есть 17 (BODY_17), в утверждении иная пара с 17 → мягкий вариант
         c = claims.add(self.pdir, "Поддержка 17 локалей и 3 языка справки", "fact", ["S001"], grade="B")
-        pair = f"{c['id']}/S001"
-        w = [x for x in self._warns() if pair in x]
-        self.assertTrue(w, self._warns())
-        self.assertNotIn("устарел", w[0])
-        self.assertIn("не совпадают", w[0])
-        self.assertIn("подтверждено текстом", w[0])
-        self.assertIn("20", w[0])
-        self.assertIn("17", w[0])
+        self.assertEqual([x for x in self._warns() if f"{c['id']}/S001" in x], [])
 
     def test_synthetic_source_skips_claim_vs_title(self):
         """Синтетические интервью-источники: заголовок несёт метаданные персоны

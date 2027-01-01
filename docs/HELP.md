@@ -47,7 +47,7 @@
 или `pip install pypdf` — для PDF-источников.
 
 ```bash
-git clone https://github.com/Fighter90/product-factory-strategist-agent.git
+git clone --depth 1 https://github.com/Fighter90/product-factory-strategist-agent.git
 cd product-factory-strategist-agent
 python3 -m tools.pfs doctor     # проверка окружения
 python3 -m unittest discover -s tests   # самопроверка (1069 тестов)

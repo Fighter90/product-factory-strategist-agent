@@ -45,7 +45,7 @@ every file and register is in the [materials](https://strategyproduct.ru/en/mate
 ## 2. Installation (5 minutes)
 
 ```bash
-git clone https://github.com/Fighter90/product-factory-strategist-agent.git
+git clone --depth 1 https://github.com/Fighter90/product-factory-strategist-agent.git
 cd product-factory-strategist-agent
 ./scripts/install.sh --lang en   # pulls the knowledge base and the site, installs pfs, runs pfs doctor
 ```
