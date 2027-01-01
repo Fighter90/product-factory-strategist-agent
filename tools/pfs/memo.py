@@ -190,7 +190,7 @@ def traffic_light(pdir: Path, lang: str = "ru") -> str:
     try:
         sit = (pdir / "outputs" / "02_situation.md")
         sit_ok = sit.exists()
-        gl = gaps._gaps02(sit.read_text(encoding="utf-8")) if sit.exists() else []
+        gl = gaps.listed(sit.read_text(encoding="utf-8")) if sit.exists() else []
         open_gaps = [g for g in gl if not g.get("closed")]
     except Exception:  # noqa: BLE001
         open_gaps = []

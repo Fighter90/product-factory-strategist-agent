@@ -124,13 +124,28 @@ def check_url_allowed(pdir: Path, url: str) -> tuple[bool, str]:
     return _domain_ok(core.read_json(pdir / "project.json", {}), url)
 
 
+# Ключи, которые сайты держат в разметке (карты, платежи, вход). Нам они не нужны, а в открытом репозитории
+# GitHub поднимает по ним тревогу: девять ключей Google пришли с одной страницы developer.android.com.
+_SECRETS = re.compile(
+    rb"AIza[0-9A-Za-z_\-]{35}|\b(?:AKIA|ASIA)[0-9A-Z]{16}\b|\bgh[pousr]_[0-9A-Za-z]{36,}|\bgithub_pat_\w{40,}"
+    rb"|\bglpat-[\w\-]{20,}|\bxox[abeprs]-[0-9A-Za-z\-]{10,}|hooks\.slack\.com/services/[\w/]{20,}"
+    rb"|\b[prs]k_(?:live|test)_[0-9A-Za-z]{16,}|\bsk-(?:proj|ant|or)-[\w\-]{20,}|\bSG\.[\w\-]{20,}\.[\w\-]{30,}"
+    rb"|\b[ps]k\.eyJ[\w\-]{20,}\.[\w\-]{10,}"
+    rb"|-----BEGIN [A-Z ]*PRIVATE KEY-----.*?-----END [A-Z ]*PRIVATE KEY-----", re.S)
+
+
+def redact(data: bytes) -> bytes:
+    """Убрать из скачанной страницы чужие ключи доступа."""
+    return _SECRETS.sub(b"REDACTED_KEY", data)
+
+
 def _save_raw(pdir: Path, url: str, data: bytes, ext: str) -> Path:
     """Сырой ответ канала → sources/raw/<sha1(url)[:10]><ext> (ревью round 2, замечание 3).
     Как у pdf: доказательство фактически полученного и возможность пере-извлечь текст
     другим способом; имя по URL — повторная загрузка того же адреса перезаписывает файл."""
     raw = pdir / "sources" / "raw" / (hashlib.sha1(url.encode()).hexdigest()[:10] + ext)
     raw.parent.mkdir(parents=True, exist_ok=True)
-    raw.write_bytes(data)
+    raw.write_bytes(data if ext == ".pdf" else redact(data))
     return raw
 
 
@@ -142,7 +157,7 @@ def _fetch_text(pdir: Path, url: str) -> tuple[str, str, str, Path | None]:
     if "pdf" in ctype or url.lower().endswith(".pdf"):
         raw_path = _save_raw(pdir, url, data, ".pdf")
         return "pdf", extract.pdf_to_text(raw_path), "", raw_path
-    page_title, body = extract.html_to_text(extract.decode_page(data))
+    page_title, body = extract.html_to_text(extract.decode_page(redact(data)))
     raw_path = _save_raw(pdir, url, data, ".html") if len(body.strip()) >= 200 else None
     return "web", body, page_title, raw_path
 
@@ -490,10 +505,10 @@ def _fetch_via_chain(pdir: Path, url: str, *, prefer: str | None = None) -> tupl
                 if "pdf" in ctype:
                     raise PfsError("pdf через прокси-канал не поддерживается")
                 if channel == "reader":
-                    body = extract.decode_page(data)
+                    body = extract.decode_page(redact(data))
                     page_title = _reader_title(body)
                 else:
-                    page_title, body = extract.html_to_text(extract.decode_page(data))
+                    page_title, body = extract.html_to_text(extract.decode_page(redact(data)))
             if kind in ("web", "pdf") and len(body.strip()) < 200:
                 raise PfsError(f"извлечено {len(body.strip())} знаков — страница рендерится JavaScript или пуста")
             if is_404_title(page_title) or is_404_body(body):
@@ -546,6 +561,7 @@ def fetch(pdir: Path, url: str, *, title: str | None = None, origin: str | None 
     try:
         if via_browser:
             html = extract.fetch_via_browser(url)
+            html = redact(html.encode("utf-8")).decode("utf-8")
             page_title, body = extract.html_to_text(html)
             kind, channel = "web", "browser"
             if len(body.strip()) < 200:

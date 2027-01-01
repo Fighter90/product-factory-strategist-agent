@@ -110,6 +110,21 @@ def _gaps02(text: str) -> list[dict]:
     return out
 
 
+def listed(text: str) -> list[dict]:
+    """Пробелы таблицей или списком («- G1: …»). Списком их пишут модели послабее, и светофор
+    six-pager показывал зелёное «открытых пробелов: 0» при пяти названных."""
+    gs = _gaps02(text)
+    span = None if gs else next((s for s in (_section_span(text, h) for h in UNKNOWN_HEADS) if s), None)
+    if not span:
+        return gs
+    for i, l in enumerate(text.splitlines()[span[0]:span[1]]):
+        m = re.match(r"(?:[-*+]|\d+[.)])\s+(.*\S)", l)
+        if m:
+            gs.append({"n": len(gs) + 1, "title": m.group(1), "cells": [m.group(1)], "line": span[0] + i + 1,
+                       "closed": _is_closed(m.group(1))})
+    return gs
+
+
 def _gap_items01(text: str) -> list[dict]:
     """Нумерованные пункты раздела «Пробелы…» из 01."""
     span = next((s for s in (_section_span(text, h) for h in GAP_HEADS) if s), None)
@@ -228,7 +243,7 @@ def list_text(pdir: Path) -> str:
     if not sit.exists():
         return ("02_situation.md does not exist yet, so there are no gaps." if en else
                 "02_situation.md ещё не создан — пробелов нет.")
-    gs = _gaps02(sit.read_text(encoding="utf-8"))
+    gs = listed(sit.read_text(encoding="utf-8"))
     if not gs:
         return ("02_situation.md has no gaps table (\"What we do not know\")." if en else
                 "В 02_situation.md нет таблицы пробелов («Чего мы не знаем»).")
@@ -240,6 +255,10 @@ def list_text(pdir: Path) -> str:
         mark = (("closed" if en else "закрыт") if g["closed"] else
                 ("partial" if en else "частично") if part else ("open" if en else "открыт"))
         out.append(f"  {g['n']}. [{mark}] {g['title']}")
+    if not _gaps02(sit.read_text(encoding="utf-8")):
+        out.append("This is a plain list. Turn it into a table (Gap | Why | How to close) to use pfs gap close." if en else
+                   "Это список. Чтобы закрывать пробелы командой, оформите его таблицей (Пробел | Почему | Как закрыть).")
+        return "\n".join(out)
     out.append('Close: pfs gap close <number> --claim C### [--note "what closed it"]' if en else
                'Закрыть: pfs gap close <номер> --claim C### [--note "чем закрыт"]')
     return "\n".join(out)

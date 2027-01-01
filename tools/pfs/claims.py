@@ -149,6 +149,7 @@ def add(pdir: Path, text: str, kind: str, sources: list[str] | None = None, deri
         if r["text"].strip() == text.strip() and r["status"] == "active":
             return r
     if need_quote:
+        _require_language(pdir, text)
         _require_quote(pdir, kind, sources, quote)
     rec = {"id": core.next_id("C", rows), "text": text.strip(), "kind": kind, "sources": sources,
            "derived_from": derived_from, "confidence": confidence, "basis": basis, "quote": quote,
@@ -156,6 +157,13 @@ def add(pdir: Path, text: str, kind: str, sources: list[str] | None = None, deri
     core.append_jsonl(pdir / "claims.jsonl", rec)
     core.log(pdir, "claim", f"{rec['id']} [{KIND_RU[kind]}] {text[:90]}", sources=sources or None)
     return rec
+
+
+def _require_language(pdir: Path, text: str) -> None:
+    """В английском проекте реестр на английском: он целиком печатается в приложении REPORT."""
+    cyr, lat = len(re.findall(r"[а-яё]", text, re.I)), len(re.findall(r"[a-z]", text, re.I))
+    if i18n.lang_of(pdir) == "en" and cyr > lat:
+        raise PfsError("The project language is English: write the claim text in English (a quote may stay in the original language).")
 
 
 def _as_list(value) -> list[str]:
@@ -225,6 +233,7 @@ def add_batch(pdir: Path, path: Path, need_quote: bool = False) -> dict:
                 basis = _validate(pdir, kind, sources_list, derived, confidence)
                 _excerpt_grade_cap(pdir, sources_list, grade, derived)  # PRO-59: выписки — сила не выше C
                 if need_quote:
+                    _require_language(pdir, text)
                     _require_quote(pdir, kind, sources_list, item.get("quote"))
                 recs.append({"id": core.next_id("C", rows + recs), "text": text, "kind": kind,
                              "sources": sources_list, "derived_from": derived, "confidence": confidence,
