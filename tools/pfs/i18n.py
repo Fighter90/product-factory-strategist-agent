@@ -254,7 +254,8 @@ STR: dict[str, dict[str, str]] = {
         "finish_draft_steps": "не закрыты шаги: {steps} — pfs step <шаг> done; сознательно пропустили — pfs step <шаг> skipped --note \"почему\"",
         "finish_draft_doc": "нет {doc} — напишите документ",
         "finish_draft_calc": "нет расчётов: pfs calc scaffold, впишите в calcs.json данные или явные допущения [C###], затем pfs calc all. "
-                             "Нет внутренних данных — не причина: посчитайте точку безубыточности на допущениях. "
+                             "Нет внутренних данных — не причина: посчитайте точку безубыточности на допущениях; "
+                             "меняется цена — долю клиентов, которую можно потерять: (P′ − P) / (P′ − c). "
                              "В задаче совсем нет денег — pfs log \"почему\" --kind calc-skip",
         "finish_draft_end": "Затем повторите: pfs finish",
         "finish_ready": "✔ Пакет готов.",
@@ -509,7 +510,8 @@ STR: dict[str, dict[str, str]] = {
         "finish_draft_steps": "steps not closed: {steps} — pfs step <step> done; skipped on purpose — pfs step <step> skipped --note \"why\"",
         "finish_draft_doc": "{doc} is missing — write the document",
         "finish_draft_calc": "no calculations: pfs calc scaffold, put data or explicit assumptions [C###] into calcs.json, then pfs calc all. "
-                             "Missing internal data is not a reason: compute the break-even point on assumptions. "
+                             "Missing internal data is not a reason: compute the break-even point on assumptions; "
+                             "for a price change, the share of customers you can afford to lose: (P′ − P) / (P′ − c). "
                              "The task has no money side at all — pfs log \"why\" --kind calc-skip",
         "finish_draft_end": "Then run again: pfs finish",
         "finish_ready": "✔ The pack is ready.",

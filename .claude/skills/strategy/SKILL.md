@@ -19,6 +19,8 @@ description: Шаг 6. Согласованные продуктовая и ко
    прогнозы помечены как forecast. Расчёт обязателен: `pfs calc scaffold` → впиши в `calcs.json` данные заказчика или
    явные допущения (`pfs claim add … --kind assumption`, цена — по рынку [C###]) → `pfs calc all`. Нет внутренних данных —
    считай диапазоном и назови число, от которого зависит решение: руководителю нужен порядок величин, а не «посчитаем потом».
+   Меняется цена — всегда назови, какую долю клиентов можно потерять без убытка: (P′ − P) / (P′ − c), карта `M-price-change`
+   (8 → 12 €, переменные расходы 2 € — 40%); расходы неизвестны — посчитай для c = 0 и для правдоподобного c.
 6. **Метрики** — NSM/целевая метрика, дерево, контрметрики. **Риски** и их митигация.
 
 ## 05_comms_strategy.md (можно отдать субагенту `comms-strategist`)
@@ -60,6 +62,8 @@ Templates: `knowledge/templates/product_strategy.md`, `knowledge/templates/comms
    forecasts marked as forecast. The calculation is mandatory: `pfs calc scaffold` → put customer data or explicit
    assumptions into `calcs.json` (`pfs claim add … --kind assumption`, price from the market [C###]) → `pfs calc all`.
    No internal data — calculate a range and name the number the decision depends on: the lead needs the order of magnitude.
+   For a price change always state the share of customers you can lose without a loss: (P′ − P) / (P′ − c), map `M-price-change`
+   (€8 → €12, variable cost €2 — 40%); if the cost is unknown, compute it for c = 0 and for a plausible c.
 6. **Metrics** — NSM/target metric, tree, counter-metrics. **Risks** and their mitigation.
 
 ## 05_comms_strategy.md (can be handed to the `comms-strategist` subagent)
