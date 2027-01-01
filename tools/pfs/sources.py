@@ -402,6 +402,25 @@ def page_date(raw: str, url: str = "") -> str | None:
     return "-".join(m.groups()) if m else None
 
 
+_MODIFIED = re.compile(r"(?i)(?:dateModified|article:modified_time|og:updated_time)[^0-9<>]{1,60}?((?:19|20)\d\d-[01]\d-[0-3]\d)")
+
+
+def page_modified(raw_path: Path | None) -> str | None:
+    """Дата последней правки страницы из разметки: старая статья с живыми ценами — не устаревший источник."""
+    if raw_path is None or raw_path.suffix.lower() not in (".html", ".htm") or not raw_path.is_file():
+        return None
+    return max(_MODIFIED.findall(raw_path.read_text(encoding="utf-8", errors="replace")), default=None)
+
+
+def outdated(rec: dict, years: int = 3) -> str | None:
+    """Год источника, если он старше years лет к дате загрузки (дата неизвестна — None)."""
+    day = max(str(rec.get("published") or "")[:10], str(rec.get("modified") or "")[:10])
+    got = str(rec.get("retrieved") or "")[:10]
+    if not (re.match(r"\d{4}-\d\d-\d\d$", day) and re.match(r"\d{4}-\d\d-\d\d$", got)):
+        return None
+    return day[:4] if f"{int(day[:4]) + years}{day[4:]}" < got else None
+
+
 def date_on_page(day: str, raw: str) -> bool:
     """Названа ли дата ГГГГ-ММ-ДД на странице в любом обычном написании."""
     m = re.match(r"^(\d{4})-(\d\d)-(\d\d)", day)
@@ -458,6 +477,8 @@ def _register_web(pdir: Path, *, url: str | None, kind: str, body: str, title: s
             rec["weak_content"] = True  # BUG B-01: навигационная оболочка или почти пустой текст
         if via:
             rec["via"] = via
+        if kind != "text" and page_modified(raw_path):
+            rec["modified"] = page_modified(raw_path)
         if wrong_date:
             rec["published_rejected"] = wrong_date
         if broken_404:

@@ -90,6 +90,11 @@ class EvidenceTests(unittest.TestCase):
         fact = lambda t: {"kind": "fact", "sources": [src["id"]], "text": t, "note": None}
         self.assertEqual(claims.unknown_names(self.pdir, fact("16% абонентов T-Mobile держат две SIM")), ["T-Mobile"])
         self.assertEqual(claims.unknown_names(self.pdir, fact("16% абонентов Rogers держат две SIM, это MVNO")), [])
+        # старый источник: статья 2018 года — да; старая, но правленная недавно — нет; без даты — нет
+        rec = {"retrieved": "2027-01-01T10:00:00+03:00", "published": "2018-09-17"}
+        self.assertEqual(sources.outdated(rec), "2018")
+        self.assertIsNone(sources.outdated({**rec, "modified": "2026-05-01"}))
+        self.assertIsNone(sources.outdated({**rec, "published": None}))
         # реестр английского проекта — на английском
         meta = core.read_json(self.pdir / "project.json", {})
         core.write_json(self.pdir / "project.json", {**meta, "lang": "en"})

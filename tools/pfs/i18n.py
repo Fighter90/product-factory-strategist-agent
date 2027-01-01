@@ -83,6 +83,7 @@ STR: dict[str, dict[str, str]] = {
                              "найдите другой источник или запишите --kind hypothesis. Карты базы знаний источником факта не служат",
         "err_quote_not_found": "Цитаты нет в тексте {sids}: «{quote}». Скопируйте фразу дословно из sources/{sid}.md "
                                "(пропуск внутри цитаты — многоточием); перевод и пересказ — в тексте утверждения, а не в цитате",
+        "warn_old_sources": "Источники старше трёх лет: {items}. Цены и доли рынка из них могли измениться — назовите год рядом с числом или найдите свежий источник",
         "warn_unknown_name": "{cid}: названия «{names}» нет в источнике {sids} — не перепутана ли компания? Исправьте: pfs claim supersede; "
                              "если верно — pfs claim annotate --id {cid} --note \"{names}: откуда\"",
         "err_mixed_script": "{doc}:{lines}: слово из смеси латиницы и кириллицы: «{sample}» — сбой модели, перепишите фразу",
@@ -340,6 +341,7 @@ STR: dict[str, dict[str, str]] = {
                              "source or record it with --kind hypothesis. Knowledge-base cards are not a source of facts",
         "err_quote_not_found": "The quote is not in the text of {sids}: \"{quote}\". Copy the phrase verbatim from sources/{sid}.md "
                                "(mark an omission with an ellipsis); a translation or paraphrase belongs in the claim text, not in the quote",
+        "warn_old_sources": "Sources older than three years: {items}. Prices and market shares may have changed — state the year next to the number or find a newer source",
         "warn_unknown_name": "{cid}: the name \"{names}\" is not in source {sids} — is it the right company? Fix it with pfs claim supersede; "
                              "if it is correct — pfs claim annotate --id {cid} --note \"{names}: where from\"",
         "err_mixed_script": "{doc}:{lines}: a word mixing Latin and Cyrillic letters: \"{sample}\" — a model glitch, rewrite the phrase",

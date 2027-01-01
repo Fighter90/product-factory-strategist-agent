@@ -458,6 +458,10 @@ def run(pdir: Path, strict: bool = False, sixpager: bool = False) -> dict:
             passed.append(name)
 
     # 3. Гэп-трекинг: пробел закрыт в 02, но строка 01 всё ещё «открыт»
+    used = {s for c in claims.values() if c["status"] == "active" and c["kind"] == "fact" for s in c["sources"]}
+    old = [f"{s['id']} — {y}" for s in src_mod.load(pdir) if s["id"] in used for y in [src_mod.outdated(s)] if y]
+    if old:  # цена 2018 года в тексте выглядела сегодняшней
+        warnings.append(tr("warn_old_sources", items=", ".join(old)))
     for c in claims.values():  # название, которого нет в источнике: «Т-Мобайл» → T-Mobile
         names = claims_mod.unknown_names(pdir, c) if c["status"] == "active" else []
         if names:
