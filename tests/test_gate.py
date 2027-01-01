@@ -133,6 +133,16 @@ class GateFormatTests(unittest.TestCase):
             with mock.patch.object(check, "run", return_value={"errors": [], "score": score}):
                 row = next(r for r in memo.traffic_light(self.pdir).splitlines() if "Доказательная база" in r)
             self.assertIn(light, row)
+        # check обновляет сноски и оглавление, но оценку в готовом документе не переписывает
+        import re
+        sp = export.build_six_pager(self.pdir, with_calcs=False)
+        old = re.sub(r"контроль качества \d+/100", "контроль качества 1/100", sp.read_text("utf-8"))
+        self.assertIn("качества 1/100", old)
+        sp.write_text(old, "utf-8")
+        memo.refresh(sp, "ru", lights=False)
+        self.assertIn("качества 1/100", sp.read_text("utf-8"))
+        memo.refresh(sp, "ru")
+        self.assertNotIn("качества 1/100", sp.read_text("utf-8"))
 
     def test_pack_points_to_gate_spec(self):
         export.build_six_pager(self.pdir, with_calcs=False)

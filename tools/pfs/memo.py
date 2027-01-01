@@ -300,8 +300,9 @@ def renumber_footnotes(pdir: Path, text: str, lang: str = "ru") -> str:
     return body.replace(_SENTINEL, refs, 1)
 
 
-def refresh(path: Path, lang: str = "ru", pages: int | None = None) -> bool:
+def refresh(path: Path, lang: str = "ru", pages: int | None = None, lights: bool = True) -> bool:
     """Пересчитать сноски и список источников, объём (реферат) и СОДЕРЖАНИЕ по текущему тексту.
+    lights=False — светофор не трогать: pfs check не меняет оценку в готовом документе, это делает pfs finish.
     True — файл изменён."""
     if not path.exists():
         return False
@@ -312,7 +313,7 @@ def refresh(path: Path, lang: str = "ru", pages: int | None = None) -> bool:
     new = renumber_footnotes(path.parent.parent, text, lang)
     if kind == "gate":
         new = renumber_captions(new)
-        new = _refresh_lights(path.parent.parent, new, lang)
+        new = _refresh_lights(path.parent.parent, new, lang) if lights else new
     new = _final_header_note(new, lang)
     text_for_volume = new
     if VOLUME_MARK in new:

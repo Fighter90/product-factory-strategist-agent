@@ -394,7 +394,7 @@ def cmd_check(a):
     # PRO-50: strict продвигает числовые расхождения в ошибки; PRO-47: --six-pager
     # включает линтер содержания six-pager (в --strict — автоматически, если файл есть)
     if a.six_pager or a.strict:  # меморандум: объём в реферате и СОДЕРЖАНИЕ — по текущему тексту
-        memo.refresh(pdir / "outputs" / "SIX_PAGER.md", i18n.lang_of(pdir))
+        memo.refresh(pdir / "outputs" / "SIX_PAGER.md", i18n.lang_of(pdir), lights=False)
     res = check.run(pdir, strict=a.strict, sixpager=a.six_pager or a.strict)
     if a.six_pager and not res.get("sixpager_checked"):
         res["warnings"].append(i18n.t(i18n.lang_of(pdir), "warn_doc_missing", name="SIX_PAGER.md"))
